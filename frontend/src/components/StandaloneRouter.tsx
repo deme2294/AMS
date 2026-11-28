@@ -8,7 +8,7 @@ import CustomerRegister from '../pages/standalone/CustomerRegister';
 import LoginPage from '../components/demo components/login';
 import QueueTrackingPage from '../pages/dashboard/QueueTracking';
 import RateServicePage from '../pages/standalone/RateServicePage';
-
+import PublicComplaintPage from '../pages/standalone/PublicComplaintPage';
 import ServiceDetailsPage from '../pages/services/ServiceDetailsPage';
 
 const StandaloneRouter: React.FC = () => {
@@ -24,13 +24,17 @@ const StandaloneRouter: React.FC = () => {
         <Route path="/services/details/:id" element={<ServiceDetailsPage />} />
         <Route path="/services/book/:serviceId" element={<ServiceBookingPage />} />
         
-         {/* Customer Auth Routes */}
-         <Route path="/register" element={<CustomerRegister />} />
-         <Route path="/login" element={<LoginPage />} />
+        {/* Customer Auth Routes */}
+        <Route path="/register" element={<CustomerRegister />} />
+        <Route path="/login" element={<LoginPage />} />
         
-         {/* Service Rating */}
-         <Route path="/rate-services" element={<RateServicePage />} />
-         <Route path="/rate-service/:id" element={<RateServicePage />} />
+        {/* Service Rating */}
+        <Route path="/rate-services" element={<RateServicePage />} />
+        <Route path="/rate-service/:id" element={<RateServicePage />} />
+        
+        {/* Complaints & Feedback Portal */}
+        <Route path="/complaints" element={<PublicComplaintPage />} />
+        <Route path="/complaint" element={<PublicComplaintPage />} />
         
         {/* Queue Tracking */}
         <Route path="/queues/track/:referenceNumber" element={<QueueTrackingPage />} />

@@ -7,6 +7,9 @@ module.exports = {
     darkMode: 'class',
     theme: {
         extend: {
+            spacing: {
+                '4.5': '1.125rem',
+            },
             fontFamily: {
                 sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
                 display: ['"Outfit"', 'sans-serif'],
@@ -31,6 +34,10 @@ module.exports = {
                     subtle: '#f8fafc',
                     dark: '#0f172a',
                     darker: '#090d16',
+                },
+                slate: {
+                    750: '#253248',
+                    850: '#141c2e',
                 }
             },
             boxShadow: {

@@ -9,6 +9,8 @@ import {
   FaCheck, FaCopy, FaUserTie, FaMagic, FaCheckDouble
 } from 'react-icons/fa';
 import { useAuth } from '../../components/Auth/AuthContext';
+import { useBranch } from '../../context/BranchContext';
+import { getRolePrefix } from '../../utils/roles';
 import ThemeToggle from '../../components/ThemeToggle';
 import './ServiceBookingPage.css';
 
@@ -16,6 +18,11 @@ const ServiceBookingPage: React.FC = () => {
   const { serviceId } = useParams<{ serviceId: string }>();
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
+  const { branches, selectedBranchId } = useBranch();
+  const [bookingBranchId, setBookingBranchId] = useState<number>(() => {
+    if (typeof selectedBranchId === 'number') return selectedBranchId;
+    return 1;
+  });
 
   const [service, setService] = useState<Service | null>(null);
   const [barbers, setBarbers] = useState<Array<{ id: number; full_name: string }>>([]);
@@ -176,6 +183,7 @@ const ServiceBookingPage: React.FC = () => {
     try {
       const payload = {
         service_id: Number(serviceId),
+        branch_id: bookingBranchId,
         barber_id: selectedBarber || undefined,
         booking_date: selectedDate,
         time_slot: selectedSlot,
@@ -338,8 +346,7 @@ const ServiceBookingPage: React.FC = () => {
           <div className="flex flex-col gap-2.5">
             <button
               onClick={() => {
-                const roleId = user ? Number(user.role_id) : 0;
-                const prefix = roleId === 1 ? 'admin' : roleId === 2 ? 'barber' : roleId === 3 ? 'customer' : roleId === 4 ? 'manager' : roleId === 5 ? 'receptionist' : 'customer';
+                const prefix = getRolePrefix(user);
                 navigate(isAuthenticated ? `/${prefix}/queues/track${createdRef ? `/${createdRef}` : ''}` : `/queues/track${createdRef ? `/${createdRef}` : ''}`);
               }}
               className="sb-submit-btn text-sm py-3.5"
@@ -349,8 +356,7 @@ const ServiceBookingPage: React.FC = () => {
             </button>
             <button
               onClick={() => {
-                const roleId = user ? Number(user.role_id) : 0;
-                const prefix = roleId === 1 ? 'admin' : roleId === 2 ? 'barber' : roleId === 3 ? 'customer' : roleId === 4 ? 'manager' : roleId === 5 ? 'receptionist' : 'customer';
+                const prefix = getRolePrefix(user);
                 navigate(isAuthenticated ? `/${prefix}/services/book` : '/services');
               }}
               className="w-full py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-all border border-slate-200 dark:border-slate-700"
@@ -556,10 +562,58 @@ const ServiceBookingPage: React.FC = () => {
 
           <form onSubmit={handleSubmitBooking} className="space-y-8">
             
-            {/* STEP 1: Select Specialist / Barber */}
+            {/* STEP 1: Select Salon Location */}
             <div>
               <div className="sb-step-header">
                 <span className="sb-step-number">1</span>
+                <h3 className="sb-step-title">Select Salon Branch</h3>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {branches.map((b) => (
+                  <div
+                    key={b.id}
+                    onClick={() => {
+                      setBookingBranchId(b.id);
+                      setSelectedSlot('');
+                    }}
+                    className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                      bookingBranchId === b.id
+                        ? 'border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/40 ring-2 ring-indigo-500/20 shadow-md'
+                        : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white/60 dark:bg-slate-800/40'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-1 mb-1">
+                        <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
+                          {b.branch_code}
+                        </span>
+                        {b.is_main_branch ? (
+                          <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600">HQ</span>
+                        ) : null}
+                      </div>
+                      <h4 className="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">
+                        {b.branch_name}
+                      </h4>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
+                        {b.address || b.city || 'Addis Ababa'}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] font-semibold text-slate-400">
+                      <span>{b.opening_time?.slice(0, 5)} - {b.closing_time?.slice(0, 5)}</span>
+                      {bookingBranchId === b.id && (
+                        <span className="text-indigo-600 dark:text-indigo-400 font-bold">Selected ✓</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* STEP 2: Select Specialist / Barber */}
+            <div>
+              <div className="sb-step-header">
+                <span className="sb-step-number">2</span>
                 <h3 className="sb-step-title">Select Stylist or Specialist</h3>
               </div>
 
@@ -607,10 +661,10 @@ const ServiceBookingPage: React.FC = () => {
               </div>
             </div>
 
-            {/* STEP 2: Appointment Date */}
+            {/* STEP 3: Appointment Date */}
             <div>
               <div className="sb-step-header">
-                <span className="sb-step-number">2</span>
+                <span className="sb-step-number">3</span>
                 <h3 className="sb-step-title">Choose Appointment Date</h3>
               </div>
 
@@ -647,11 +701,11 @@ const ServiceBookingPage: React.FC = () => {
               </div>
             </div>
 
-            {/* STEP 3: Available Time Slots */}
+            {/* STEP 4: Available Time Slots */}
             <div>
               <div className="sb-step-header justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="sb-step-number">3</span>
+                  <span className="sb-step-number">4</span>
                   <h3 className="sb-step-title">Select Appointment Slot</h3>
                 </div>
                 {availableSlots.length > 0 && (
@@ -710,10 +764,10 @@ const ServiceBookingPage: React.FC = () => {
               )}
             </div>
 
-            {/* STEP 4: Client Contact Information */}
+            {/* STEP 5: Client Contact Information */}
             <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
               <div className="sb-step-header mb-4">
-                <span className="sb-step-number">4</span>
+                <span className="sb-step-number">5</span>
                 <h3 className="sb-step-title">Client Information</h3>
               </div>
 

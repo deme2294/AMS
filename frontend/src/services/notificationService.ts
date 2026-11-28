@@ -60,7 +60,7 @@ export const getAllNotifications = async (): Promise<NotificationItem[]> => {
         });
       }
     } catch (error: any) {
-      if (error?.response?.status !== 404 && error?.response?.status !== 403) {
+      if (error?.response?.status !== 401 && error?.response?.status !== 404 && error?.response?.status !== 403) {
         console.warn('Complaint notifications unavailable:', error?.message || error);
       }
     }

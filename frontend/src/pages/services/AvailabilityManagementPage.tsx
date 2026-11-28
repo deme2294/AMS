@@ -448,12 +448,12 @@ const AvailabilityManagementPage: React.FC = () => {
       <div className="row g-4">
         {/* Left Side: Form and Filters */}
         <div className="col-lg-4">
-          <div className="card border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-4 sticky-top" style={{ top: '90px' }}>
-            <h6 className="fw-bold text-slate-800 dark:text-slate-200 mb-3 uppercase tracking-wider text-xs">Filters & Parameters</h6>
+          <div className="card border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 rounded-3xl shadow-sm p-4 sticky-top" style={{ top: '90px' }}>
+            <h6 className="fw-bold text-slate-800 dark:text-slate-100 mb-3 uppercase tracking-wider text-xs">Filters & Parameters</h6>
 
             <Form.Group className="mb-3">
-              <Form.Label className="text-slate-600 dark:text-slate-400 text-xs font-bold">1. Service Type</Form.Label>
-              <Form.Select value={serviceId} onChange={(e) => setServiceId(e.target.value)} className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl py-2.5 font-medium cursor-pointer">
+              <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">1. Service Type</Form.Label>
+              <Form.Select value={serviceId} onChange={(e) => setServiceId(e.target.value)} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2.5 font-medium cursor-pointer">
                 <option value="">Select service...</option>
                 {services.map((s) => (
                   <option key={s.id} value={s.id}>{s.service_name}</option>
@@ -462,8 +462,8 @@ const AvailabilityManagementPage: React.FC = () => {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label className="text-slate-600 dark:text-slate-400 text-xs font-bold">2. Barber Assignment (Optional)</Form.Label>
-              <Form.Select value={barberId} onChange={(e) => setBarberId(e.target.value)} className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl py-2.5 font-medium cursor-pointer">
+              <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">2. Barber Assignment (Optional)</Form.Label>
+              <Form.Select value={barberId} onChange={(e) => setBarberId(e.target.value)} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2.5 font-medium cursor-pointer">
                 <option value="">Global (Any Barber)</option>
                 {barbers.map((b) => (
                   <option key={b.id} value={b.id}>{b.full_name}</option>
@@ -472,17 +472,17 @@ const AvailabilityManagementPage: React.FC = () => {
             </Form.Group>
 
             <Form.Group className="mb-4">
-              <Form.Label className="text-slate-600 dark:text-slate-400 text-xs font-bold">3. Slot Date</Form.Label>
-              <Form.Control type="date" value={date} onChange={(e) => setDate(e.target.value)} className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl py-2.5 font-medium" />
+              <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">3. Slot Date</Form.Label>
+              <Form.Control type="date" value={date} onChange={(e) => setDate(e.target.value)} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2.5 font-medium" />
             </Form.Group>
 
-            <hr className="my-4 border-slate-200 dark:border-slate-800" />
+            <hr className="my-4 border-slate-200 dark:border-slate-700" />
 
-            <h6 className="fw-bold text-slate-800 dark:text-slate-200 mb-3 uppercase tracking-wider text-xs">{mode === 'create' ? 'Create Availability Slot' : 'Edit Availability Slot'}</h6>
+            <h6 className="fw-bold text-slate-800 dark:text-slate-100 mb-3 uppercase tracking-wider text-xs">{mode === 'create' ? 'Create Availability Slot' : 'Edit Availability Slot'}</h6>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <Form.Group className="mb-3">
-                <Form.Label className="text-slate-600 dark:text-slate-400 text-xs font-bold">Start Time</Form.Label>
+                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">Start Time</Form.Label>
                 <div className="d-flex gap-2">
                   <Form.Control
                     type="number"
@@ -491,7 +491,7 @@ const AvailabilityManagementPage: React.FC = () => {
                     name="start_hour"
                     value={formData.start_hour}
                     onChange={handleChange}
-                    className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl py-2"
+                    className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2"
                     required
                   />
                   <Form.Control
@@ -501,10 +501,10 @@ const AvailabilityManagementPage: React.FC = () => {
                     onChange={handleChange}
                     placeholder="MM"
                     style={{ width: 90 }}
-                    className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl py-2 text-center"
+                    className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 text-center"
                     required
                   />
-                  <Form.Select name="start_ampm" value={formData.start_ampm} onChange={handleChange} style={{ width: 110 }} className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl py-2 cursor-pointer">
+                  <Form.Select name="start_ampm" value={formData.start_ampm} onChange={handleChange} style={{ width: 110 }} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 cursor-pointer">
                     <option value="AM">AM</option>
                     <option value="PM">PM</option>
                   </Form.Select>
@@ -512,7 +512,7 @@ const AvailabilityManagementPage: React.FC = () => {
               </Form.Group>
 
               <Form.Group className="mb-3">
-                <Form.Label className="text-slate-600 dark:text-slate-400 text-xs font-bold">End Time</Form.Label>
+                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">End Time</Form.Label>
                 <div className="d-flex gap-2">
                   <Form.Control
                     type="number"
@@ -521,7 +521,7 @@ const AvailabilityManagementPage: React.FC = () => {
                     name="end_hour"
                     value={formData.end_hour}
                     onChange={handleChange}
-                    className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl py-2"
+                    className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2"
                     required
                   />
                   <Form.Control
@@ -531,10 +531,10 @@ const AvailabilityManagementPage: React.FC = () => {
                     onChange={handleChange}
                     placeholder="MM"
                     style={{ width: 90 }}
-                    className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl py-2 text-center"
+                    className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 text-center"
                     required
                   />
-                  <Form.Select name="end_ampm" value={formData.end_ampm} onChange={handleChange} style={{ width: 110 }} className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl py-2 cursor-pointer">
+                  <Form.Select name="end_ampm" value={formData.end_ampm} onChange={handleChange} style={{ width: 110 }} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 cursor-pointer">
                     <option value="AM">AM</option>
                     <option value="PM">PM</option>
                   </Form.Select>
@@ -542,13 +542,13 @@ const AvailabilityManagementPage: React.FC = () => {
               </Form.Group>
 
               <Form.Group className="mb-3">
-                <Form.Label className="text-slate-600 dark:text-slate-400 text-xs font-bold">Max Booking Capacity</Form.Label>
-                <Form.Control type="number" min={1} name="max_bookings" value={formData.max_bookings} onChange={handleChange} className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl py-2.5 font-medium" required />
+                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">Max Booking Capacity</Form.Label>
+                <Form.Control type="number" min={1} name="max_bookings" value={formData.max_bookings} onChange={handleChange} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2.5 font-medium" required />
               </Form.Group>
 
               <Form.Group className="mb-4">
-                <Form.Label className="text-slate-600 dark:text-slate-400 text-xs font-bold">Status</Form.Label>
-                <Form.Select name="slot_status" value={formData.slot_status} onChange={handleChange} className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl py-2.5 font-medium cursor-pointer">
+                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">Status</Form.Label>
+                <Form.Select name="slot_status" value={formData.slot_status} onChange={handleChange} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2.5 font-medium cursor-pointer">
                   <option value="available">Available</option>
                   <option value="closed">Closed</option>
                   <option value="paused">Paused</option>
@@ -565,11 +565,11 @@ const AvailabilityManagementPage: React.FC = () => {
 
         {/* Right Side: Slots List Table */}
         <div className="col-lg-8">
-          <div className="card border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-4 min-h-[600px]">
-            <h6 className="fw-bold text-slate-800 dark:text-slate-200 mb-4 uppercase tracking-wider text-xs">Active Slots Schedule</h6>
+          <div className="card border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 rounded-3xl shadow-sm p-4 min-h-[600px]">
+            <h6 className="fw-bold text-slate-800 dark:text-slate-100 mb-4 uppercase tracking-wider text-xs">Active Slots Schedule</h6>
             {!serviceId ? (
               <div className="flex flex-col items-center justify-center h-[400px] text-center">
-                <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-full mb-3">
+                <div className="bg-slate-100 dark:bg-slate-750 p-4 rounded-full mb-3">
                   <FaPlus className="text-3xl text-slate-400" />
                 </div>
                 <h5 className="font-bold text-slate-800 dark:text-slate-200 mb-1">Select a Service Type</h5>
@@ -577,17 +577,17 @@ const AvailabilityManagementPage: React.FC = () => {
               </div>
             ) : slots.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-[400px] text-center">
-                <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-full mb-3">
+                <div className="bg-slate-100 dark:bg-slate-750 p-4 rounded-full mb-3">
                   <FaTimes className="text-3xl text-slate-400" />
                 </div>
                 <h5 className="font-bold text-slate-800 dark:text-slate-200 mb-1">No Configured Slots Found</h5>
                 <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm">No availability slots configured on the selected date for this service type. Use the slot creator on the left to add one.</p>
               </div>
             ) : (
-              <div className="table-responsive rounded-2xl border border-slate-200 dark:border-slate-800">
+              <div className="table-responsive rounded-2xl border border-slate-200/80 dark:border-slate-700/80 overflow-hidden">
                 <table className="table table-hover align-middle mb-0">
-                  <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
-                    <tr><th className="py-3 px-4 text-xs font-bold uppercase tracking-wider">Start Time</th><th className="py-3 px-4 text-xs font-bold uppercase tracking-wider">End Time</th><th className="py-3 px-4 text-xs font-bold uppercase tracking-wider">Service Type</th><th className="py-3 px-4 text-xs font-bold uppercase tracking-wider">Assigned Barber</th><th className="py-3 px-4 text-xs font-bold uppercase tracking-wider">Capacity</th><th className="py-3 px-4 text-xs font-bold uppercase tracking-wider">Slot Status</th><th className="py-3 px-4 text-xs font-bold uppercase tracking-wider text-end" style={{ width: '120px' }}>Actions</th></tr>
+                  <thead className="bg-slate-100/80 dark:bg-slate-750 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
+                    <tr><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">Start Time</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">End Time</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">Service Type</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">Assigned Barber</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">Capacity</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">Slot Status</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-end" style={{ width: '120px' }}>Actions</th></tr>
                   </thead>
                   <tbody>
                     {slots.map((s) => (

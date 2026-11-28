@@ -17,6 +17,38 @@
   background: white;
 }
 
+.dark .categories-management .ant-table,
+html[data-bs-theme="dark"] .categories-management .ant-table {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+.dark .categories-management .ant-table-thead > tr > th,
+html[data-bs-theme="dark"] .categories-management .ant-table-thead > tr > th {
+  background: #253248 !important;
+  color: #f8fafc !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+.dark .categories-management .ant-table-tbody > tr > td,
+html[data-bs-theme="dark"] .categories-management .ant-table-tbody > tr > td {
+  border-bottom: 1px solid #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+.dark .categories-management .ant-table-tbody > tr:hover > td,
+html[data-bs-theme="dark"] .categories-management .ant-table-tbody > tr:hover > td {
+  background: #2d3b55 !important;
+}
+
+.dark .categories-management .ant-card,
+html[data-bs-theme="dark"] .categories-management .ant-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25) !important;
+}
+
 .categories-management .ant-upload-picture-card-wrapper {
   display: inline-block;
 }

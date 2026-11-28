@@ -51,35 +51,35 @@
 
   .dark .card,
   html[data-bs-theme="dark"] .card {
-    @apply bg-slate-900 border-slate-800/80 text-gray-100 shadow-none !important;
+    @apply bg-slate-800/95 border-slate-700/80 text-slate-100 shadow-lg shadow-black/20 !important;
   }
 
   .dark .card-header,
   html[data-bs-theme="dark"] .card-header {
-    @apply bg-slate-800/60 border-slate-800 text-white !important;
+    @apply bg-slate-750/90 border-slate-700 text-white font-bold !important;
   }
 
   .dark .text-gray-800,
   html[data-bs-theme="dark"] .text-gray-800 {
-    @apply text-white !important;
+    @apply text-white font-bold !important;
   }
 
   .dark .text-gray-500 {
-    @apply text-slate-400 !important;
+    @apply text-slate-300 !important;
   }
 
   .dark .bg-white,
   html[data-bs-theme="dark"] .bg-white {
-    @apply bg-slate-900 !important;
+    @apply bg-slate-800/95 !important;
   }
 
   .dark .bg-gray-50,
   html[data-bs-theme="dark"] .bg-gray-50 {
-    @apply bg-slate-950 !important;
+    @apply bg-slate-850 !important;
   }
 
   .dark .border {
-    @apply border-slate-800 !important;
+    @apply border-slate-700/80 !important;
   }
 }
 
@@ -88,17 +88,17 @@
    ======================================================== */
 
 @layer components {
-  /* Frosted Glass Cards */
+  /* Frosted Glass Cards with High Contrast & Luminance */
   .glass-card {
-    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-800/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] rounded-2xl transition-all duration-300;
+    @apply bg-white dark:bg-slate-800/90 backdrop-blur-xl border border-slate-200/90 dark:border-slate-700/80 shadow-[0_4px_20px_rgb(0,0,0,0.05)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.35)] rounded-2xl transition-all duration-300;
   }
 
   .glass-card-hover {
-    @apply glass-card hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(79,70,229,0.08)] dark:hover:shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:border-indigo-500/30;
+    @apply glass-card hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(79,70,229,0.12)] dark:hover:shadow-[0_16px_36px_rgba(0,0,0,0.45)] hover:border-indigo-400 dark:hover:border-indigo-500/80;
   }
 
   .glass-panel {
-    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-lg border border-slate-200/60 dark:border-slate-800/60 rounded-xl;
+    @apply bg-white/95 dark:bg-slate-800/85 backdrop-blur-lg border border-slate-200/90 dark:border-slate-700/80 rounded-xl;
   }
 
   /* Ambient Mesh Backgrounds */
@@ -1002,4 +1002,27 @@ html[data-bs-theme="dark"] .ant-modal-title {
 
 .dark .ant-pagination-total-text {
   color: #94a3b8 !important;
+}
+
+/* ========================================================
+   RESPONSIVE MOBILE ENHANCEMENTS
+   ======================================================== */
+@media (max-width: 768px) {
+  /* Prevent horizontal scroll on body */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* Responsive tables */
+  .responsive-table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Ensure touch friendly minimum sizes */
+  button, a {
+    touch-action: manipulation;
+  }
 }

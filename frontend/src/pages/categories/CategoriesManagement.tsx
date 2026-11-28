@@ -17,6 +17,7 @@ import {
   Tooltip,
   Spin,
   Empty,
+  Descriptions,
 } from 'antd';
 import {
   PlusOutlined,
@@ -29,6 +30,10 @@ import {
   BgColorsOutlined,
   EyeOutlined,
   LockOutlined,
+  CalendarOutlined,
+  AppstoreOutlined,
+  OrderedListOutlined,
+  InfoCircleOutlined,
 } from '@ant-design/icons';
 import type { UploadFile } from 'antd/es/upload/interface';
 import categoryService, { ServiceCategory, CategoryFormData } from '../../services/categoryService';
@@ -57,6 +62,8 @@ const CategoriesManagement: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<ServiceCategory | null>(null);
+  const [viewingCategory, setViewingCategory] = useState<ServiceCategory | null>(null);
+  const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [form] = Form.useForm();
   const [searchText, setSearchText] = useState('');
   const [fileList, setFileList] = useState<UploadFile[]>([]);
@@ -107,6 +114,11 @@ const CategoriesManagement: React.FC = () => {
     }
     setImageFile(undefined);
     setIsModalOpen(true);
+  };
+
+  const handleViewCategory = (category: ServiceCategory) => {
+    setViewingCategory(category);
+    setIsViewModalOpen(true);
   };
 
   // Synchronize form fields safely when modal is open and Form element is mounted
@@ -239,8 +251,8 @@ const CategoriesManagement: React.FC = () => {
             {imageSrc ? (
               <div
                 className="relative group cursor-pointer"
-                onClick={() => setPreviewImage(imageSrc)}
-                title="Click to view image"
+                onClick={() => handleViewCategory(record)}
+                title="Click to view category details"
               >
                 <img
                   src={imageSrc}
@@ -256,8 +268,10 @@ const CategoriesManagement: React.FC = () => {
               </div>
             ) : (
               <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center text-white text-lg shadow-sm"
+                className="w-12 h-12 rounded-xl flex items-center justify-center text-white text-lg shadow-sm cursor-pointer hover:opacity-90 transition-opacity"
                 style={{ backgroundColor: record.color || '#6366f1' }}
+                onClick={() => handleViewCategory(record)}
+                title="Click to view category details"
               >
                 {isFaIcon ? (
                   <i className={record.icon}></i>
@@ -277,12 +291,16 @@ const CategoriesManagement: React.FC = () => {
       sorter: (a: ServiceCategory, b: ServiceCategory) =>
         a.category_name.localeCompare(b.category_name),
       render: (text: string, record: ServiceCategory) => (
-        <div>
-          <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+        <div
+          className="cursor-pointer group"
+          onClick={() => handleViewCategory(record)}
+          title="Click to view category details"
+        >
+          <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
             <span>{text}</span>
             {record.color && (
               <span
-                className="w-2.5 h-2.5 rounded-full inline-block"
+                className="w-2.5 h-2.5 rounded-full inline-block shrink-0"
                 style={{ backgroundColor: record.color }}
                 title={`Color: ${record.color}`}
               />
@@ -353,9 +371,17 @@ const CategoriesManagement: React.FC = () => {
     {
       title: 'Actions',
       key: 'actions',
-      width: 120,
+      width: 140,
       render: (_: any, record: ServiceCategory) => (
         <Space size="small">
+          <Tooltip title="View Category Details">
+            <Button
+              type="text"
+              icon={<EyeOutlined className="text-blue-600 dark:text-blue-400" />}
+              onClick={() => handleViewCategory(record)}
+              className="hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-lg"
+            />
+          </Tooltip>
           {canManage ? (
             <>
               <Tooltip title="Edit Category">
@@ -438,7 +464,7 @@ const CategoriesManagement: React.FC = () => {
         </div>
       </div>
 
-      <Card className="glass-card !border-slate-200/80 dark:!border-slate-800/80 !shadow-sm overflow-hidden">
+      <Card className="glass-card !border-slate-200/80 dark:!border-slate-700/80 !shadow-sm overflow-hidden">
         <div className="mb-5 flex items-center justify-between gap-4">
           <div className="max-w-md w-full">
             <Input
@@ -472,6 +498,195 @@ const CategoriesManagement: React.FC = () => {
           )}
         </Spin>
       </Card>
+
+      {/* View Category Details Modal */}
+      <Modal
+        title={
+          <div className="flex items-center justify-between pr-6">
+            <div className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
+              <AppstoreOutlined className="text-indigo-500" />
+              <span>Category Details</span>
+            </div>
+            {viewingCategory && (
+              <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">
+                ID #{viewingCategory.id}
+              </span>
+            )}
+          </div>
+        }
+        open={isViewModalOpen}
+        onCancel={() => {
+          setIsViewModalOpen(false);
+          setViewingCategory(null);
+        }}
+        footer={
+          <div className="flex items-center justify-between pt-2">
+            <div>
+              {canManage && viewingCategory && (
+                <span className="text-xs text-slate-400">
+                  Click Edit to modify this category
+                </span>
+              )}
+            </div>
+            <Space>
+              <Button
+                onClick={() => {
+                  setIsViewModalOpen(false);
+                  setViewingCategory(null);
+                }}
+                className="rounded-xl"
+              >
+                Close
+              </Button>
+              {canManage && viewingCategory && (
+                <Button
+                  type="primary"
+                  icon={<EditOutlined />}
+                  onClick={() => {
+                    const target = viewingCategory;
+                    setIsViewModalOpen(false);
+                    setViewingCategory(null);
+                    handleOpenModal(target);
+                  }}
+                  className="btn-modern-primary !rounded-xl !border-0"
+                >
+                  Edit Category
+                </Button>
+              )}
+            </Space>
+          </div>
+        }
+        width={580}
+        destroyOnHidden
+      >
+        {viewingCategory && (
+          <div className="py-2 space-y-5">
+            {/* Header Hero Banner */}
+            <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-indigo-50/40 dark:from-slate-800/60 dark:to-indigo-950/30 border border-slate-200/70 dark:border-slate-700/60">
+              {viewingCategory.image ? (
+                <div
+                  className="relative group cursor-pointer shrink-0"
+                  onClick={() => setPreviewImage(getCategoryImageUrl(viewingCategory.image))}
+                  title="Click to view full image"
+                >
+                  <img
+                    src={getCategoryImageUrl(viewingCategory.image)}
+                    alt={viewingCategory.category_name}
+                    className="w-20 h-20 object-cover rounded-2xl shadow-md border-2 border-white dark:border-slate-700 transition-transform group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-black/40 rounded-2xl opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                    <EyeOutlined className="text-white text-base" />
+                  </div>
+                </div>
+              ) : (
+                <div
+                  className="w-20 h-20 rounded-2xl flex items-center justify-center text-white text-3xl shadow-md shrink-0"
+                  style={{ backgroundColor: viewingCategory.color || '#6366f1' }}
+                >
+                  {viewingCategory.icon && (viewingCategory.icon.startsWith('fa-') || viewingCategory.icon.includes('fa ')) ? (
+                    <i className={viewingCategory.icon}></i>
+                  ) : (
+                    <span>{viewingCategory.icon || viewingCategory.category_name?.charAt(0).toUpperCase() || '✂️'}</span>
+                  )}
+                </div>
+              )}
+
+              <div className="flex-1 text-center sm:text-left">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-0">
+                    {viewingCategory.category_name}
+                  </h3>
+                  <span
+                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                      viewingCategory.status === 'active'
+                        ? 'badge-emerald text-emerald-700 dark:text-emerald-300'
+                        : 'badge-rose text-rose-700 dark:text-rose-300'
+                    }`}
+                  >
+                    {viewingCategory.status === 'active' ? (
+                      <>
+                        <CheckCircleOutlined className="text-[10px]" /> Active
+                      </>
+                    ) : (
+                      <>
+                        <CloseCircleOutlined className="text-[10px]" /> Inactive
+                      </>
+                    )}
+                  </span>
+                </div>
+                {viewingCategory.description && (
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 mb-0 line-clamp-2">
+                    {viewingCategory.description}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Detailed Properties Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
+                  Accent Color
+                </span>
+                <div className="flex items-center gap-2">
+                  <span
+                    className="w-4 h-4 rounded-full border border-slate-300 dark:border-slate-600 shadow-xs inline-block"
+                    style={{ backgroundColor: viewingCategory.color || '#6366f1' }}
+                  />
+                  <span className="font-mono text-xs font-medium text-slate-700 dark:text-slate-200">
+                    {viewingCategory.color || '#6366f1'}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
+                  Display Order
+                </span>
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <OrderedListOutlined className="text-slate-400" />
+                  <span>#{viewingCategory.sort_order ?? 0}</span>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
+                  Icon Identifier
+                </span>
+                <div className="text-xs font-mono font-medium text-slate-700 dark:text-slate-200 truncate">
+                  {viewingCategory.icon || 'Default'}
+                </div>
+              </div>
+            </div>
+
+            {/* Full Description Section */}
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
+                <InfoCircleOutlined /> Full Description
+              </span>
+              <p className="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line mb-0">
+                {viewingCategory.description || (
+                  <span className="text-slate-400 italic">No description provided for this category.</span>
+                )}
+              </p>
+            </div>
+
+            {/* Timestamps if present */}
+            {(viewingCategory.created_at || viewingCategory.updated_at) && (
+              <div className="flex items-center justify-between text-xs text-slate-400 px-1 pt-1 border-t border-slate-100 dark:border-slate-800">
+                {viewingCategory.created_at && (
+                  <span className="flex items-center gap-1">
+                    <CalendarOutlined /> Created: {new Date(viewingCategory.created_at).toLocaleDateString()}
+                  </span>
+                )}
+                {viewingCategory.updated_at && (
+                  <span>Updated: {new Date(viewingCategory.updated_at).toLocaleDateString()}</span>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </Modal>
 
       {/* Edit / Create Modal */}
       <Modal

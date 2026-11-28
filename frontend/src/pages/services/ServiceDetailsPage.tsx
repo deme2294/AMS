@@ -8,6 +8,7 @@ import {
 } from 'react-icons/fa';
 import { Spinner, Badge, Modal, Button } from 'react-bootstrap';
 import { useAuth } from '../../components/Auth/AuthContext';
+import { getRolePrefix } from '../../utils/roles';
 import { publicServiceApi, Service, bookingApi } from '../../services/serviceService';
 import { BACKEND_URL } from '../../services/apiService';
 
@@ -15,6 +16,7 @@ const ServiceDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const rolePrefix = getRolePrefix(user);
   
   const [service, setService] = useState<Service | null>(null);
   const [barbers, setBarbers] = useState<Array<{ id: number; full_name: string; profile_image?: string }>>([]);
@@ -60,7 +62,7 @@ const ServiceDetailsPage: React.FC = () => {
       navigate('/login', { state: { from: `/services/${id}` } });
       return;
     }
-    navigate(`/services/book/${id}`);
+    navigate(`/${rolePrefix}/services/book/${id}`);
   };
 
   const toggleFavorite = () => {
@@ -114,7 +116,7 @@ const ServiceDetailsPage: React.FC = () => {
       <div className="text-center py-16">
         <h3 className="text-2xl font-bold text-gray-700 dark:text-gray-300 mb-4">Service Not Found</h3>
         <button
-          onClick={() => navigate('/services')}
+          onClick={() => navigate(user ? `/${rolePrefix}/services` : '/services')}
           className="btn btn-primary"
         >
           Back to Services
@@ -129,7 +131,7 @@ const ServiceDetailsPage: React.FC = () => {
       <motion.button
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
-        onClick={() => navigate('/services')}
+        onClick={() => navigate(user ? `/${rolePrefix}/services` : '/services')}
         className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-6 group"
       >
         <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" />
@@ -535,6 +537,35 @@ const ServiceDetailsPage: React.FC = () => {
             </div>
           </motion.div>
         </div>
+      </div>
+
+      {/* Mobile/Tablet Sticky Quick-Booking Bottom Bar */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 p-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-2xl z-40 flex items-center justify-between gap-3">
+        <div>
+          <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Total Price</span>
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-xl font-heading font-black text-emerald-600 dark:text-emerald-400">
+              {service.discount_price || service.price} ETB
+            </span>
+            {service.discount_price && (
+              <span className="text-xs text-slate-400 line-through">
+                {service.price} ETB
+              </span>
+            )}
+          </div>
+        </div>
+        <button
+          onClick={handleBookNow}
+          disabled={!service.is_available}
+          className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg transition-all ${
+            service.is_available
+              ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-blue-500/25 active:scale-95'
+              : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+          }`}
+        >
+          <FaCalendarAlt />
+          <span>{service.is_available ? 'Book Appointment' : 'Unavailable'}</span>
+        </button>
       </div>
 
       {/* Share Modal */}

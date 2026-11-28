@@ -363,7 +363,7 @@ const RolesPermissionsPage: React.FC = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="w-full space-y-4 sm:space-y-6 px-0 sm:px-4 lg:px-8 pt-3 sm:pt-5 lg:pt-8 pb-10 bg-slate-50 dark:bg-slate-950 min-h-screen relative"
+            className="w-full space-y-6"
         >
             {/* Toast Notification */}
             <AnimatePresence>
@@ -385,11 +385,11 @@ const RolesPermissionsPage: React.FC = () => {
             </AnimatePresence>
 
             {/* Header Section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-3 sm:px-0">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                     <button
                         onClick={() => navigate(-1)}
-                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all shadow-sm"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-750 transition-all shadow-sm"
                     >
                         <i className="fas fa-arrow-left text-xs"></i>
                         <span>{t('common.back', 'Back')}</span>
@@ -428,8 +428,8 @@ const RolesPermissionsPage: React.FC = () => {
             </div>
 
             {/* KPI Metric Overview Cards */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 px-3 sm:px-0">
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-3.5">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div className="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex items-center gap-3.5">
                     <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg">
                         <i className="fas fa-id-card"></i>
                     </div>
@@ -439,7 +439,7 @@ const RolesPermissionsPage: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-3.5">
+                <div className="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex items-center gap-3.5">
                     <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
                         <i className="fas fa-check-circle"></i>
                     </div>
@@ -449,7 +449,7 @@ const RolesPermissionsPage: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-3.5">
+                <div className="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex items-center gap-3.5">
                     <div className="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/30 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg">
                         <i className="fas fa-puzzle-piece"></i>
                     </div>
@@ -459,7 +459,7 @@ const RolesPermissionsPage: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-3.5">
+                <div className="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex items-center gap-3.5">
                     <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
                         <i className="fas fa-users"></i>
                     </div>
@@ -471,9 +471,9 @@ const RolesPermissionsPage: React.FC = () => {
             </div>
 
             {/* Main Roles Container */}
-            <div className="bg-white dark:bg-slate-900 rounded-none sm:rounded-[2rem] shadow-sm border-y sm:border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="bg-white dark:bg-slate-800/90 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-700/80 overflow-hidden">
                 {/* Search & Filters Bar */}
-                <div className="p-4 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-slate-50/30 dark:bg-slate-800/10">
+                <div className="p-4 sm:p-6 border-b border-slate-200/80 dark:border-slate-700/80 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-750/50">
                     <div className="relative flex-1 max-w-md">
                         <i className="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                         <input
@@ -553,7 +553,7 @@ const RolesPermissionsPage: React.FC = () => {
                             <div className="hidden md:block overflow-x-auto">
                                 <table className="w-full">
                                     <thead>
-                                        <tr className="bg-slate-50 dark:bg-slate-800/40 text-slate-400 text-[10px] font-black uppercase tracking-[0.18em] border-b border-slate-200 dark:border-slate-800">
+                                        <tr className="bg-slate-100/70 dark:bg-slate-750 text-slate-600 dark:text-slate-200 text-[10px] font-black uppercase tracking-[0.18em] border-b border-slate-200/80 dark:border-slate-700/80">
                                             <th className="px-6 py-4 text-left">Role ID</th>
                                             <th className="px-6 py-4 text-left">Designation & Description</th>
                                             <th className="px-6 py-4 text-center">Type</th>

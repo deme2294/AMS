@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { request } from '../../services/apiService';
 import { analyticsApi, ServiceStats, DailyBooking, MonthlyBooking } from '../../services/serviceService';
 import { useAuth } from '../../components/Auth/AuthContext';
+import { getRolePrefix } from '../../utils/roles';
 
 interface DashboardStats {
   totalUsers: number;
@@ -62,16 +63,8 @@ const DashboardOverview: React.FC = () => {
   const shouldLoadGeneralStats = isAdmin || isManager;
   const shouldLoadServiceStats = isAdmin || isManager || isBarber || isReceptionist;
 
-  // Get role prefix for navigation
-  const getRolePrefix = () => {
-    if (isAdmin) return 'admin';
-    if (isManager) return 'manager';
-    if (isBarber) return 'barber';
-    if (isReceptionist) return 'receptionist';
-    if (isCustomer) return 'customer';
-    return 'user';
-  };
-  const rolePrefix = getRolePrefix();
+  // Get dynamic role prefix for navigation
+  const rolePrefix = getRolePrefix(user);
 
   useEffect(() => {
     if (user) {
@@ -209,27 +202,27 @@ const DashboardOverview: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="p-6">
+      <div className="space-y-6">
         <div className="mb-6">
-          <div className="h-8 bg-gray-200 rounded animate-pulse w-64 mb-2"></div>
-          <div className="h-4 bg-gray-200 rounded animate-pulse w-48"></div>
+          <div className="h-8 bg-slate-200 dark:bg-slate-700 rounded-xl animate-pulse w-64 mb-2"></div>
+          <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded-xl animate-pulse w-48"></div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-white rounded-lg shadow p-6 border border-gray-200">
-              <div className="h-4 bg-gray-200 rounded animate-pulse w-24 mb-4"></div>
-              <div className="h-8 bg-gray-200 rounded animate-pulse w-16"></div>
+            <div key={i} className="glass-card p-6">
+              <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded-lg animate-pulse w-24 mb-4"></div>
+              <div className="h-8 bg-slate-200 dark:bg-slate-700 rounded-lg animate-pulse w-16"></div>
             </div>
           ))}
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           {[1, 2].map((i) => (
-            <div key={i} className="bg-white rounded-lg shadow p-6 border border-gray-200">
-              <div className="h-6 bg-gray-200 rounded animate-pulse w-48 mb-4"></div>
+            <div key={i} className="glass-card p-6">
+              <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded-lg animate-pulse w-48 mb-4"></div>
               {[1, 2, 3, 4].map((j) => (
                 <div key={j} className="mb-3">
-                  <div className="h-4 bg-gray-200 rounded animate-pulse w-full mb-2"></div>
-                  <div className="h-2 bg-gray-200 rounded animate-pulse w-full"></div>
+                  <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded-lg animate-pulse w-full mb-2"></div>
+                  <div className="h-2 bg-slate-200 dark:bg-slate-700 rounded-lg animate-pulse w-full"></div>
                 </div>
               ))}
             </div>
@@ -263,7 +256,7 @@ const DashboardOverview: React.FC = () => {
   }
 
   return (
-    <div className="p-4 md:p-6 lg:p-8 space-y-8">
+    <div className="space-y-8">
       {/* Welcome Hero Banner */}
       <div className="glass-card p-6 md:p-8 rounded-3xl relative overflow-hidden bg-gradient-to-r from-indigo-900/90 via-slate-900/95 to-slate-900 text-white border border-indigo-500/20 shadow-xl">
         <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>

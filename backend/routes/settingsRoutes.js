@@ -10,7 +10,8 @@ router.get("/", settingsController.getSystemSettings);
 // Admin-only global appearance updates
 router.put("/", verifyToken, restrictTo(1), settingsController.updateSystemSettings);
 
-router.get("/user-theme", verifyToken, settingsController.getUserThemeSettings);
-router.post("/user-theme", verifyToken, settingsController.saveUserThemeSettings);
+// User-specific theme preferences: optional auth on GET and POST so guest/unauthenticated clients receive 200 OK without throwing 401
+router.get("/user-theme", verifyToken.optional, settingsController.getUserThemeSettings);
+router.post("/user-theme", verifyToken.optional, settingsController.saveUserThemeSettings);
 
 module.exports = router;

@@ -407,6 +407,7 @@ export const bookingApi = {
   // POST create booking
   createBooking: (data: {
     service_id: number;
+    branch_id?: number;
     barber_id?: number;
     booking_date: string;
     time_slot: string;
@@ -427,7 +428,7 @@ export const bookingApi = {
     }),
 
   // GET bookings (admin/barber)
-  getBookings: (filters?: { date?: string; barber_id?: number; status?: string; approval_status?: string }) =>
+  getBookings: (filters?: { date?: string; barber_id?: number; status?: string; approval_status?: string; branch_id?: number | string }) =>
     request<{ success: boolean; data: any[] }>('/service_bookings', { params: filters }),
 
   // GET customer bookings (authenticated customers only)
@@ -691,30 +692,32 @@ export const queueApi = {
     request<{ success: boolean; data: QueueEntry }>(`/queues/track/${referenceNumber}`),
 
   // GET all queue entries (admin/barber)
-  getQueues: (filters?: { queue_status?: string; barber_id?: number; date?: string }) =>
+  getQueues: (filters?: { queue_status?: string; barber_id?: number; branch_id?: number | string; date?: string }) =>
     request<{ success: boolean; data: QueueEntry[] }>('/queues', { params: filters }),
 
   // Update queue status (serving, completed)
-  updateStatus: (id: number, queueStatus: 'not_started' | 'queued' | 'serving' | 'completed') =>
+  updateStatus: (id: number, queueStatus: 'not_started' | 'queued' | 'serving' | 'completed' | 'no_show' | 'cancelled') =>
     request<{ success: boolean; message: string; data: QueueEntry }>(`/queues/${id}/status`, {
       method: 'PUT',
       data: { queue_status: queueStatus },
     }),
 
   // Call next customer for a barber
-  callNextForBarber: (barberId: number) =>
+  callNextForBarber: (barberId: number, branchId?: number | string) =>
     request<{ success: boolean; message: string; data: QueueEntry }>(`/queues/barber/${barberId}/next`, {
       method: 'POST',
+      params: branchId ? { branch_id: branchId } : undefined,
     }),
 
   // Call next customer overall
-  callNextOverall: () =>
+  callNextOverall: (branchId?: number | string) =>
     request<{ success: boolean; message: string; data: QueueEntry }>('/queues/next', {
       method: 'POST',
+      params: branchId ? { branch_id: branchId } : undefined,
     }),
 
   // Get queue stats
-  getStats: (filters?: { barber_id?: number; date?: string }) =>
+  getStats: (filters?: { barber_id?: number; branch_id?: number | string; date?: string }) =>
     request<{ success: boolean; data: { waiting_count: number; serving_count: number; completed_count: number; not_started_count: number; avg_wait_time: number } }>('/queues/stats', {
       params: filters,
     }),

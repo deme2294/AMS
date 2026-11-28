@@ -506,17 +506,49 @@ const initializeDatabase = async () => {
       ]
     },
     {
+      name: 'complaint_categories',
+      create: `CREATE TABLE IF NOT EXISTS \`complaint_categories\` (
+        \`category_id\` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        \`category_name\` varchar(150) NOT NULL,
+        \`category_code\` varchar(50) NOT NULL,
+        \`description\` text DEFAULT NULL,
+        \`icon\` varchar(50) DEFAULT 'fa-exclamation-circle',
+        \`status\` enum('active','inactive') DEFAULT 'active',
+        \`created_at\` timestamp NOT NULL DEFAULT current_timestamp()
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci`,
+      columns: [
+        { name: 'category_id', definition: 'int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY' },
+        { name: 'category_name', definition: 'varchar(150) NOT NULL' },
+        { name: 'category_code', definition: 'varchar(50) NOT NULL' },
+        { name: 'description', definition: 'text DEFAULT NULL' },
+        { name: 'icon', definition: "varchar(50) DEFAULT 'fa-exclamation-circle'" },
+        { name: 'status', definition: "enum('active','inactive') DEFAULT 'active'" },
+        { name: 'created_at', definition: 'timestamp NOT NULL DEFAULT current_timestamp()' }
+      ]
+    },
+    {
       name: 'complaints',
       create: `CREATE TABLE IF NOT EXISTS \`complaints\` (
         \`complaint_id\` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
-        \`user_id\` int(11) NOT NULL,
+        \`reference_number\` varchar(50) DEFAULT NULL,
+        \`user_id\` int(11) DEFAULT NULL,
+        \`name\` varchar(150) DEFAULT NULL,
+        \`email\` varchar(150) DEFAULT NULL,
+        \`phone_number\` varchar(50) DEFAULT NULL,
         \`title\` varchar(150) NOT NULL,
         \`category_id\` bigint(20) unsigned DEFAULT NULL,
+        \`complaint_type\` varchar(100) DEFAULT 'services',
+        \`service_id\` int(11) DEFAULT NULL,
         \`description\` text NOT NULL,
+        \`preferred_resolution\` text DEFAULT NULL,
         \`status\` enum('Pending','In Progress','Resolved','Closed') NOT NULL DEFAULT 'Pending',
         \`priority\` enum('Low','Medium','High','Critical') DEFAULT 'Medium',
         \`tracking_number\` varchar(50) DEFAULT NULL,
         \`resolution_notes\` text DEFAULT NULL,
+        \`admin_response\` text DEFAULT NULL,
+        \`response_date\` datetime DEFAULT NULL,
+        \`responded_by\` int(11) DEFAULT NULL,
+        \`is_public\` tinyint(1) DEFAULT 1,
         \`is_escalated\` tinyint(1) DEFAULT 0,
         \`assigned_department_id\` int(11) DEFAULT NULL,
         \`assigned_to_user_id\` int(11) DEFAULT NULL,
@@ -525,14 +557,25 @@ const initializeDatabase = async () => {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci`,
       columns: [
         { name: 'complaint_id', definition: 'int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY' },
-        { name: 'user_id', definition: 'int(11) NOT NULL' },
+        { name: 'reference_number', definition: 'varchar(50) DEFAULT NULL' },
+        { name: 'user_id', definition: 'int(11) DEFAULT NULL' },
+        { name: 'name', definition: 'varchar(150) DEFAULT NULL' },
+        { name: 'email', definition: 'varchar(150) DEFAULT NULL' },
+        { name: 'phone_number', definition: 'varchar(50) DEFAULT NULL' },
         { name: 'title', definition: 'varchar(150) NOT NULL' },
         { name: 'category_id', definition: 'bigint(20) unsigned DEFAULT NULL' },
+        { name: 'complaint_type', definition: "varchar(100) DEFAULT 'services'" },
+        { name: 'service_id', definition: 'int(11) DEFAULT NULL' },
         { name: 'description', definition: 'text NOT NULL' },
+        { name: 'preferred_resolution', definition: 'text DEFAULT NULL' },
         { name: 'status', definition: "enum('Pending','In Progress','Resolved','Closed') NOT NULL DEFAULT 'Pending'" },
         { name: 'priority', definition: "enum('Low','Medium','High','Critical') DEFAULT 'Medium'" },
         { name: 'tracking_number', definition: 'varchar(50) DEFAULT NULL' },
         { name: 'resolution_notes', definition: 'text DEFAULT NULL' },
+        { name: 'admin_response', definition: 'text DEFAULT NULL' },
+        { name: 'response_date', definition: 'datetime DEFAULT NULL' },
+        { name: 'responded_by', definition: 'int(11) DEFAULT NULL' },
+        { name: 'is_public', definition: 'tinyint(1) DEFAULT 1' },
         { name: 'is_escalated', definition: 'tinyint(1) DEFAULT 0' },
         { name: 'assigned_department_id', definition: 'int(11) DEFAULT NULL' },
         { name: 'assigned_to_user_id', definition: 'int(11) DEFAULT NULL' },
@@ -1138,6 +1181,32 @@ const initializeDatabase = async () => {
     console.log('✅ Ensured Beauty Salon categories, services & sample ratings seeded');
   } catch (err) {
     console.warn("ℹ️ Beauty Salon seeding note:", err.message);
+  }
+
+  // Seed Complaint Categories if empty
+  try {
+    const [compCatCount] = await pool.promise().query("SELECT COUNT(*) as count FROM complaint_categories");
+    if (compCatCount[0].count === 0) {
+      const defaultCategories = [
+        { name: 'Services Quality & Execution', code: 'services', description: 'Concerns regarding styling quality, technique, equipment or service results', icon: 'fa-scissors' },
+        { name: 'Pricing, Discounts & Billing', code: 'prices', description: 'Questions or disputes about service pricing, packages, or checkout receipts', icon: 'fa-money-bill-wave' },
+        { name: 'Barber & Slot Availability', code: 'availability', description: 'Issues with schedule delays, double bookings, or appointment cancellations', icon: 'fa-clock' },
+        { name: 'Staff Professionalism & Conduct', code: 'staff', description: 'Feedback regarding customer service, communication, or staff behavior', icon: 'fa-user-tie' },
+        { name: 'Hygiene, Cleanliness & Facility', code: 'hygiene', description: 'Observations regarding sanitized tools, salon atmosphere, or cleanliness', icon: 'fa-sparkles' },
+        { name: 'General Inquiries & Other Concerns', code: 'other', description: 'Other customer feedback, suggestions, or general complaints', icon: 'fa-comment-dots' }
+      ];
+
+      for (const cat of defaultCategories) {
+        await pool.promise().query(
+          `INSERT INTO complaint_categories (category_name, category_code, description, icon, status)
+           VALUES (?, ?, ?, ?, 'active')`,
+          [cat.name, cat.code, cat.description, cat.icon]
+        );
+      }
+      console.log('✅ Ensured default Complaint Categories seeded');
+    }
+  } catch (compErr) {
+    console.warn("ℹ️ Complaint Categories seeding note:", compErr.message);
   }
 
   try {

@@ -207,6 +207,12 @@ const TrackMyBooking: React.FC = () => {
 
                         {/* Service & Time Details */}
                         <div className="bg-slate-950/40 rounded-xl p-4 border border-slate-900/80 space-y-3">
+                            {queueData.branch_name && (
+                                <div className="flex justify-between items-center text-sm border-b border-slate-900 pb-2">
+                                    <span className="text-slate-500 font-semibold">Salon Location</span>
+                                    <span className="font-extrabold text-indigo-400">{queueData.branch_name}</span>
+                                </div>
+                            )}
                             <div className="flex justify-between items-center text-sm border-b border-slate-900 pb-2">
                                 <span className="text-slate-500 font-semibold">Service</span>
                                 <span className="font-extrabold text-slate-200">{queueData.service_name}</span>

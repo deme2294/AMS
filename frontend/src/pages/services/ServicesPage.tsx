@@ -1953,6 +1953,20 @@ const ServicesPage: React.FC = () => {
                   )}
                 </button>
 
+                {/* Direct Book Appointment */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowViewModal(false);
+                    navigate(`/services/book/${viewingService.id}`);
+                  }}
+                  className="btn-modern btn-modern-primary text-xs py-2 px-3.5 d-flex align-items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold shadow-md shadow-emerald-500/20"
+                  title="Directly book this service"
+                >
+                  <FaCalendarAlt />
+                  <span>Book Appointment</span>
+                </button>
+
                 {/* Preview Client Booking Page */}
                 <button
                   type="button"
@@ -1961,7 +1975,7 @@ const ServicesPage: React.FC = () => {
                   title="Open live client appointment booking page"
                 >
                   <FaCalendarAlt />
-                  <span>Preview Booking Page</span>
+                  <span>Client Page</span>
                   <FaExternalLinkAlt className="text-[10px] opacity-70" />
                 </button>
               </div>

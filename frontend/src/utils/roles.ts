@@ -77,3 +77,43 @@ export const getRoleColor = (roleId: number | string): string => {
     const idx = Math.abs(id) % DYNAMIC_PALETTE.length;
     return DYNAMIC_PALETTE[idx];
 };
+
+/**
+ * Resolves the URL prefix slug for any user role (both standard and dynamically added roles).
+ * Supports:
+ *   - Standard roles: admin, barber, customer, manager, receptionist
+ *   - Dynamic database roles (e.g., 'Senior Barber' -> 'senior-barber', 'Cashier' -> 'cashier')
+ *   - Numeric custom roles fallback (e.g., role_id 6 -> 'role-6')
+ */
+export const getRolePrefix = (user: any): string => {
+    if (!user) return 'customer';
+
+    // 1. Check known standard role IDs
+    const roleId = Number(user.role_id);
+    if (roleId === ROLES.ADMIN) return 'admin';
+    if (roleId === ROLES.BARBER) return 'barber';
+    if (roleId === ROLES.CUSTOMER) return 'customer';
+    if (roleId === ROLES.MANAGER) return 'manager';
+    if (roleId === ROLES.RECEPTIONIST) return 'receptionist';
+
+    // 2. Dynamic custom roles: normalize & slugify role_name if available
+    const rawRoleName = String(user.role_name || user.role || '').trim().toLowerCase();
+    if (rawRoleName) {
+        if (rawRoleName === 'admin') return 'admin';
+        if (rawRoleName === 'barber') return 'barber';
+        if (rawRoleName === 'customer') return 'customer';
+        if (rawRoleName === 'manager') return 'manager';
+        if (rawRoleName === 'receptionist') return 'receptionist';
+
+        // Convert custom names: "Senior Stylist" -> "senior-stylist", "Branch Manager" -> "branch-manager"
+        const slug = rawRoleName.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        if (slug) return slug;
+    }
+
+    // 3. Fallback for custom role with only an ID
+    if (roleId && !isNaN(roleId)) {
+        return `role-${roleId}`;
+    }
+
+    return 'customer';
+};

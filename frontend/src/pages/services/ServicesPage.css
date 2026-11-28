@@ -75,9 +75,9 @@
 }
 
 .dark .services-modern-table th {
-  color: #94a3b8;
-  background: rgba(15, 23, 42, 0.8);
-  border-bottom: 1px solid #1e293b;
+  color: #cbd5e1;
+  background: #253248;
+  border-bottom: 1px solid #334155;
 }
 
 .services-modern-table td {
@@ -90,16 +90,16 @@
 }
 
 .dark .services-modern-table td {
-  border-bottom: 1px solid #1e293b;
-  color: #e2e8f0;
+  border-bottom: 1px solid #334155;
+  color: #f8fafc;
 }
 
 .services-modern-table tbody tr:hover td {
-  background-color: rgba(99, 102, 241, 0.04);
+  background-color: rgba(99, 102, 241, 0.05);
 }
 
 .dark .services-modern-table tbody tr:hover td {
-  background-color: rgba(99, 102, 241, 0.08);
+  background-color: rgba(99, 102, 241, 0.18);
 }
 
 /* Image Thumbnails */
@@ -311,29 +311,68 @@
 /* ========================================================
    ADMIN SERVICE DETAILS VIEW MODAL (LUXURY PRESENTATION)
    ======================================================== */
+.service-view-modal-custom .modal-dialog {
+  max-width: 820px;
+  margin: 1.5rem auto;
+}
+
 .service-view-modal-custom .modal-content {
   border-radius: 1.5rem !important;
   overflow: hidden;
   box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.25);
+  height: 84vh;
+  max-height: 88vh;
+  display: flex !important;
+  flex-direction: column !important;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.dark .service-view-modal-custom .modal-content {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.service-view-modal-custom .modal-body {
+  overflow-y: auto !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+
+.service-view-modal-custom .modal-footer {
+  flex-shrink: 0 !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 20 !important;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.dark .service-view-modal-custom .modal-footer {
+  background: #1e293b;
+  border-top: 1px solid #334155;
 }
 
 .service-view-header {
-  padding: 1.25rem 1.75rem;
+  padding: 1rem 1.5rem;
   background: linear-gradient(135deg, rgba(248, 250, 252, 0.9) 0%, rgba(241, 245, 249, 0.8) 100%);
   border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
 }
 
 .dark .service-view-header {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.85) 100%);
-  border-bottom: 1px solid #1e293b;
+  background: linear-gradient(135deg, #1e293b 0%, #253248 100%);
+  border-bottom: 1px solid #334155;
 }
 
 .service-view-hero {
   position: relative;
   width: 100%;
-  height: 220px;
+  height: 170px;
   background: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .service-view-hero-img {
@@ -381,8 +420,9 @@
 }
 
 .dark .service-stat-box {
-  background: rgba(2, 6, 23, 0.5);
-  border-color: #1e293b;
+  background: #253248;
+  border-color: #3b4d66;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .service-stat-box:hover {
@@ -480,8 +520,9 @@
 }
 
 .dark .service-meta-strip {
-  background: rgba(15, 23, 42, 0.6);
-  border-color: #1e293b;
+  background: #253248;
+  border-color: #3b4d66;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .service-meta-item {

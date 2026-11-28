@@ -130,6 +130,13 @@ const getUserThemeSettings = async (req, res) => {
   try {
     await ensureTables();
     const userId = req.user_id || req.user?.user_id;
+    if (!userId) {
+      return res.status(200).json({
+        success: true,
+        settings: {},
+      });
+    }
+
     const [rows] = await db.promise().query(
       "SELECT settings FROM user_theme_settings WHERE user_id = ?",
       [userId]
@@ -162,6 +169,15 @@ const saveUserThemeSettings = async (req, res) => {
     await ensureTables();
     const userId = req.user_id || req.user?.user_id;
     const incoming = parseThemePayload(req.body);
+
+    if (!userId) {
+      // Guest or unauthenticated client; preference already stored in browser localStorage
+      return res.status(200).json({
+        success: true,
+        message: "Theme preference saved locally",
+        settings: incoming,
+      });
+    }
 
     const [existing] = await db.promise().query(
       "SELECT settings FROM user_theme_settings WHERE user_id = ?",

@@ -117,23 +117,23 @@ const QueueTrackingPage: React.FC = () => {
   const statusInfo = getQueueStatusDetails(queueData?.queue_status, queueData?.approval_status);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 md:p-8 font-sans">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col items-center justify-center p-6 md:p-8 font-sans transition-colors duration-300">
       <div className="w-full max-w-lg space-y-6">
         
         {/* Navigation & Header */}
         <div className="flex items-center gap-3 justify-between">
           <button 
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 px-3 py-1.5 bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800/85 rounded-xl text-slate-400 hover:text-slate-200 text-sm font-semibold transition-all"
+            className="flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 text-sm font-semibold shadow-sm transition-all"
           >
             <FaArrowLeft /> Back
           </button>
           
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-sm">
               <FaCut className="text-white text-sm" />
             </div>
-            <span className="font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400 text-sm">
+            <span className="font-heading font-black tracking-wider text-slate-900 dark:text-white text-sm uppercase">
               Live Queue
             </span>
           </div>
@@ -144,22 +144,22 @@ const QueueTrackingPage: React.FC = () => {
           <motion.div 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-slate-900/60 backdrop-blur-md border border-slate-850 rounded-2xl p-6 shadow-xl"
+            className="bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xl"
           >
-            <h2 className="text-xl font-extrabold text-slate-100">Track Customer Queue</h2>
-            <p className="text-xs text-slate-400 mt-1">
+            <h2 className="text-xl font-heading font-extrabold text-slate-900 dark:text-white">Track Customer Queue</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Enter your booking reference number below to monitor wait times and positions.
             </p>
             
             <form onSubmit={handleSubmit} className="mt-5 space-y-4">
               <div className="relative">
-                <FaLayerGroup className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                <FaLayerGroup className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   value={referenceNumber}
                   onChange={(e) => setReferenceNumber(e.target.value)}
                   placeholder="e.g. BRB-2026-0001"
-                  className="w-full pl-10 pr-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-slate-200 placeholder-slate-650 text-sm font-mono tracking-wider"
+                  className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-slate-800 dark:text-slate-200 placeholder-slate-400 text-sm font-mono tracking-wider transition-colors"
                   required
                 />
               </div>
@@ -167,7 +167,7 @@ const QueueTrackingPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+                className="w-full py-3 btn-modern-primary font-bold rounded-xl shadow-md flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>
@@ -216,13 +216,13 @@ const QueueTrackingPage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-slate-900/60 backdrop-blur-md border border-slate-850 rounded-2xl p-6 space-y-6 shadow-2xl relative overflow-hidden"
+            className="bg-white/95 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-6 shadow-2xl relative overflow-hidden"
           >
             {/* Status Header Badge Banner */}
-            <div className="flex items-center justify-between border-b border-slate-850 pb-4 gap-4 flex-wrap">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 gap-4 flex-wrap">
               <div>
-                <span className="text-2xs font-bold text-slate-500 uppercase tracking-widest block">Reference</span>
-                <span className="text-lg font-mono font-extrabold text-blue-400 mt-0.5 block">{queueData.reference_number}</span>
+                <span className="text-2xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Reference</span>
+                <span className="text-lg font-mono font-extrabold text-indigo-600 dark:text-blue-400 mt-0.5 block">{queueData.reference_number}</span>
               </div>
               
               <div className={`px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider ${statusInfo.color}`}>
@@ -231,22 +231,22 @@ const QueueTrackingPage: React.FC = () => {
             </div>
 
             {/* Service & Staff Info */}
-            <div className="bg-slate-950/40 rounded-xl p-4 border border-slate-900/80 space-y-3">
-              <div className="flex justify-between items-center text-sm border-b border-slate-900 pb-2">
-                <span className="text-slate-500 font-semibold">Service</span>
-                <span className="font-extrabold text-slate-200">{queueData.service_name}</span>
+            <div className="bg-slate-50 dark:bg-slate-950/60 rounded-xl p-4 border border-slate-200/80 dark:border-slate-800/80 space-y-3">
+              <div className="flex justify-between items-center text-sm border-b border-slate-200/60 dark:border-slate-800/60 pb-2">
+                <span className="text-slate-500 dark:text-slate-400 font-semibold">Service</span>
+                <span className="font-extrabold text-slate-900 dark:text-slate-100">{queueData.service_name}</span>
               </div>
-              <div className="flex justify-between items-center text-sm border-b border-slate-900 pb-2">
-                <span className="text-slate-500 font-semibold">Assigned Stylist</span>
-                <span className="font-extrabold text-slate-200">{queueData.barber_name || 'Awaiting Selection'}</span>
+              <div className="flex justify-between items-center text-sm border-b border-slate-200/60 dark:border-slate-800/60 pb-2">
+                <span className="text-slate-500 dark:text-slate-400 font-semibold">Assigned Stylist</span>
+                <span className="font-extrabold text-slate-900 dark:text-slate-100">{queueData.barber_name || 'Awaiting Selection'}</span>
               </div>
-              <div className="flex justify-between items-center text-sm border-b border-slate-900 pb-2">
-                <span className="text-slate-500 font-semibold">Client Profile</span>
-                <span className="font-extrabold text-slate-200">{queueData.customer_name}</span>
+              <div className="flex justify-between items-center text-sm border-b border-slate-200/60 dark:border-slate-800/60 pb-2">
+                <span className="text-slate-500 dark:text-slate-400 font-semibold">Client Profile</span>
+                <span className="font-extrabold text-slate-900 dark:text-slate-100">{queueData.customer_name}</span>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="text-slate-500 font-semibold">Scheduled Date/Slot</span>
-                <span className="font-extrabold text-slate-200">
+                <span className="text-slate-500 dark:text-slate-400 font-semibold">Scheduled Date/Slot</span>
+                <span className="font-extrabold text-slate-900 dark:text-slate-100">
                   {formatDate(queueData.appointment_date)} at {formatTime(queueData.appointment_time)}
                 </span>
               </div>
@@ -254,28 +254,28 @@ const QueueTrackingPage: React.FC = () => {
 
             {/* Queue Board Widgets */}
             {queueData.approval_status === 'approved' && queueData.queue_status !== 'completed' && (
-              <div className="p-5 bg-blue-600/5 border border-blue-500/20 rounded-2xl space-y-4">
+              <div className="p-5 bg-indigo-50/60 dark:bg-blue-600/10 border border-indigo-100 dark:border-blue-500/20 rounded-2xl space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-2xs font-semibold text-slate-400 uppercase tracking-wider block">Position in Queue</span>
-                    <span className="text-3xl font-black text-slate-100 mt-1 block">
+                    <span className="text-2xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Position in Queue</span>
+                    <span className="text-3xl font-heading font-black text-slate-900 dark:text-slate-100 mt-1 block">
                       #{queueData.queue_position}
                     </span>
                   </div>
                   
                   <div className="text-right">
-                    <span className="text-2xs font-semibold text-slate-400 uppercase tracking-wider block">Estimated Wait</span>
-                    <span className="text-3xl font-black text-indigo-400 mt-1 block">
-                      {queueData.estimated_wait_time} <span className="text-xs font-bold text-slate-400">mins</span>
+                    <span className="text-2xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Estimated Wait</span>
+                    <span className="text-3xl font-heading font-black text-indigo-600 dark:text-indigo-400 mt-1 block">
+                      {queueData.estimated_wait_time} <span className="text-xs font-bold text-slate-500 dark:text-slate-400">mins</span>
                     </span>
                   </div>
                 </div>
 
-                {/* Nice progress bar */}
+                {/* Progress bar */}
                 <div className="space-y-1">
-                  <div className="bg-slate-800 rounded-full h-2">
+                  <div className="bg-slate-200 dark:bg-slate-800 rounded-full h-2">
                     <div 
-                      className="bg-gradient-to-r from-blue-500 to-indigo-500 h-2 rounded-full transition-all duration-500" 
+                      className="bg-gradient-to-r from-blue-500 to-indigo-600 h-2 rounded-full transition-all duration-500" 
                       style={{ width: Math.max(5, 100 - (queueData.queue_position * 15)) + '%' }}
                     ></div>
                   </div>
@@ -288,14 +288,14 @@ const QueueTrackingPage: React.FC = () => {
             )}
 
             {/* Stage Status Description Message */}
-            <div className="p-4 bg-slate-900 rounded-xl border border-slate-850 text-center">
-              <p className="text-sm text-slate-300 leading-relaxed font-semibold">
+            <div className="p-4 bg-slate-100/80 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-700/80 text-center">
+              <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-semibold">
                 {statusInfo.desc}
               </p>
             </div>
             
             {/* Auto refresh notice */}
-            <p className="text-3xs text-slate-650 text-center uppercase tracking-widest font-semibold">
+            <p className="text-3xs text-slate-400 dark:text-slate-500 text-center uppercase tracking-widest font-semibold">
               Live updates active • Refreshes in background
             </p>
           </motion.div>

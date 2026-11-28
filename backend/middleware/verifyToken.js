@@ -118,4 +118,37 @@ const verifyToken = async (req, res, next) => {
   }
 };
 
+const optionalVerifyToken = async (req, res, next) => {
+  const authHeader = req.headers["authorization"];
+  const token = (authHeader && authHeader.split(" ")[1]) || req.cookies?.token;
+
+  if (!token) {
+    return next();
+  }
+
+  // SECURITY: Development/Testing Bypass
+  if (process.env.NODE_ENV === 'development' && token === 'ITP_TEST_TOKEN') {
+    req.user = { user_id: 83, role_id: 1, initial_login: Date.now() };
+    req.user_id = 83;
+    req.token = token;
+    return next();
+  }
+
+  try {
+    const jwtSecret = process.env.JWT_SECRET || 'cms_default_jwt_secret_change_me';
+    jwt.verify(token, jwtSecret, async (err, decoded) => {
+      if (!err && decoded && decoded.user_id) {
+        req.user = decoded;
+        req.user_id = decoded.user_id;
+        req.token = token;
+      }
+      return next();
+    });
+  } catch (e) {
+    return next();
+  }
+};
+
+verifyToken.optional = optionalVerifyToken;
+
 module.exports = verifyToken;

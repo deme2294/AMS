@@ -54,10 +54,15 @@ axios.interceptors.response.use(
       url.includes('/user-theme') ||
       url.includes('/logout') ||
       url.includes('/login') ||
-      url.includes('/check-auth');
+      url.includes('/check-auth') ||
+      url.includes('/complaints') ||
+      url.includes('/notifications') ||
+      url.includes('/contact') ||
+      url.includes('/investor-inquiries') ||
+      url.includes('/stats');
 
     if (error.response?.status === 401 && !isExcludedFromAutoLogout) {
-      console.warn('[SECURITY] Session expired detected via interceptor. Triggering logout.');
+      console.warn('[SECURITY] Session expired detected via interceptor on URL:', url, 'Triggering logout.');
       if (onLogoutCallback) onLogoutCallback();
     }
     return Promise.reject(error);
@@ -78,8 +83,17 @@ export async function request<T>(url: string, options: AxiosRequestConfig = {}):
       defaultHeaders['Content-Type'] = 'application/json';
     }
 
+    // Normalize path so it never duplicates /api
+    const cleanUrl = url.startsWith('/api/')
+      ? url.substring(4)
+      : url.startsWith('api/')
+        ? url.substring(3)
+        : url.startsWith('/')
+          ? url
+          : `/${url}`;
+
     const response = await axios({
-      url: `${BACKEND_URL}/api${url}`,
+      url: `${BACKEND_URL}/api${cleanUrl}`,
       withCredentials: true,
       ...options,
       headers: defaultHeaders,
@@ -1648,27 +1662,34 @@ export const removeEmployeePosition = async (id: number): Promise<any> => {
 // --- COMPLAINTS MANAGEMENT API ---
 export interface Complaint {
   complaint_id: number;
-  reference_number: string;
+  reference_number?: string;
   user_id: number | null;
   name: string;
   email: string;
-  phone_number: string;
+  phone_number?: string;
   title: string;
   description: string;
+  complaint_type?: string;
   category_id: number | null;
-  subcategory: string;
+  service_id?: number | null;
+  service_name?: string;
+  subcategory?: string;
   status: 'Pending' | 'In Progress' | 'Resolved' | 'Closed';
-  priority: 'Low' | 'Medium' | 'High';
-  assigned_to: number | null;
-  department: string;
+  priority: 'Low' | 'Medium' | 'High' | 'Critical';
+  assigned_to_user_id?: number | null;
+  assigned_to_name?: string;
+  department?: string;
+  preferred_resolution?: string;
+  admin_response?: string;
+  response_date?: string;
+  responded_by?: number | null;
+  responded_by_name?: string;
   created_at: string;
   updated_at: string;
-  attachment_url: string | null;
-  is_public: boolean;
-  user_name?: string;
-  user_email?: string;
+  attachment_url?: string | null;
+  is_public?: boolean;
   category_name?: string;
-  assigned_to_name?: string;
+  category_icon?: string;
   comments?: ComplaintComment[];
   history?: ComplaintHistory[];
   attachments?: ComplaintAttachment[];
@@ -1679,7 +1700,8 @@ export interface ComplaintComment {
   comment_id: number;
   complaint_id: number;
   user_id: number;
-  message: string;
+  comment_text?: string;
+  message?: string;
   created_at: string;
   user_name?: string;
 }
@@ -1687,32 +1709,41 @@ export interface ComplaintComment {
 export interface ComplaintHistory {
   history_id: number;
   complaint_id: number;
-  status_before: string;
-  status_after: string;
+  old_status?: string;
+  new_status?: string;
+  status_before?: string;
+  status_after?: string;
   changed_by: number;
-  changed_at: string;
+  change_notes?: string;
+  created_at: string;
+  changed_at?: string;
   changed_by_name?: string;
 }
 
 export interface ComplaintAttachment {
   attachment_id: number;
   complaint_id: number;
-  file_url: string;
-  uploaded_at: string;
+  file_name?: string;
+  file_url?: string;
+  file_path?: string;
+  uploaded_at?: string;
 }
 
 export interface ComplaintFeedback {
   feedback_id: number;
   complaint_id: number;
   rating: number;
-  feedback_comment: string;
+  comments?: string;
+  feedback_comment?: string;
   created_at: string;
 }
 
 export interface ComplaintCategory {
   category_id: number;
   category_name: string;
+  category_code?: string;
   description: string;
+  icon?: string;
 }
 
 export interface ComplaintStats {
@@ -1726,9 +1757,26 @@ export interface ComplaintStats {
   lowPriority: number;
 }
 
-export const getAllComplaints = async (): Promise<Complaint[]> => {
-  const response = await request<{ success: boolean; data: Complaint[] }>('/complaints/all', { method: 'GET' });
-  return response.data;
+export interface ComplaintFilters {
+  status?: string;
+  priority?: string;
+  complaint_type?: string;
+  category_id?: string | number;
+  search?: string;
+}
+
+export const getAllComplaints = async (filters?: ComplaintFilters): Promise<Complaint[]> => {
+  const params = new URLSearchParams();
+  if (filters?.status && filters.status !== 'all') params.append('status', filters.status);
+  if (filters?.priority && filters.priority !== 'all') params.append('priority', filters.priority);
+  if (filters?.complaint_type && filters.complaint_type !== 'all') params.append('complaint_type', filters.complaint_type);
+  if (filters?.category_id && filters.category_id !== 'all') params.append('category_id', String(filters.category_id));
+  if (filters?.search) params.append('search', filters.search);
+
+  const qs = params.toString();
+  const url = qs ? `/complaints/all?${qs}` : '/complaints/all';
+  const response = await request<{ success: boolean; data: Complaint[] }>(url, { method: 'GET' });
+  return response.data || [];
 };
 
 export const getComplaintById = async (id: number): Promise<Complaint> => {
@@ -1736,7 +1784,15 @@ export const getComplaintById = async (id: number): Promise<Complaint> => {
   return response.data;
 };
 
-export const updateComplaintStatus = async (id: number, data: { status?: string; assigned_to?: number; department?: string; priority?: string }): Promise<any> => {
+export const updateComplaintStatus = async (
+  id: number,
+  data: {
+    status?: string;
+    priority?: string;
+    assigned_to_user_id?: number;
+    resolution_notes?: string;
+  }
+): Promise<any> => {
   return request(`/complaints/${id}`, { method: 'PUT', data });
 };
 
@@ -1746,12 +1802,16 @@ export const addComplaintComment = async (id: number, message: string): Promise<
 
 export const getComplaintCategories = async (): Promise<ComplaintCategory[]> => {
   const response = await request<{ success: boolean; data: ComplaintCategory[] }>('/complaints/categories', { method: 'GET' });
-  return response.data;
+  return response.data || [];
 };
 
 export const getComplaintStats = async (): Promise<ComplaintStats> => {
-  const response = await request<{ success: boolean; data: ComplaintStats }>('/complaints/stats', { method: 'GET' });
-  return response.data;
+  try {
+    const response = await request<{ success: boolean; data: ComplaintStats }>('/complaints/stats', { method: 'GET' });
+    return response.data || { total: 0, pending: 0, in_progress: 0, resolved: 0, closed: 0, highPriority: 0, mediumPriority: 0, lowPriority: 0 };
+  } catch (err) {
+    return { total: 0, pending: 0, in_progress: 0, resolved: 0, closed: 0, highPriority: 0, mediumPriority: 0, lowPriority: 0 };
+  }
 };
 
 export const deleteComplaint = async (id: number): Promise<any> => {
@@ -1762,11 +1822,13 @@ export const submitComplaint = async (data: {
   title: string;
   description: string;
   category_id?: number;
+  service_id?: number;
   priority?: string;
-  department?: string;
+  complaint_type?: string;
   phone_number?: string;
-  location?: string;
+  name?: string;
   email?: string;
+  preferred_resolution?: string;
 }): Promise<any> => {
   return request('/complaints/submit', { method: 'POST', data });
 };
@@ -1778,21 +1840,23 @@ export interface PublicComplaintData {
   phone_number?: string;
   title: string;
   description: string;
+  complaint_type?: string;
   category_id?: number;
-  subcategory?: string;
-  location?: string;
+  service_id?: number;
   priority?: string;
+  preferred_resolution?: string;
 }
 
 export interface PublicComplaintResponse {
   success: boolean;
   message: string;
   reference_number: string;
+  complaint_id?: number;
 }
 
 export const submitPublicComplaint = async (data: PublicComplaintData): Promise<PublicComplaintResponse> => {
   const response = await axios({
-    url: `/api/complaints/public/submit`,
+    url: `${BACKEND_URL}/api/complaints/public/submit`,
     method: 'POST',
     data,
   });
@@ -1801,10 +1865,20 @@ export const submitPublicComplaint = async (data: PublicComplaintData): Promise<
 
 export const getPublicCategories = async (): Promise<ComplaintCategory[]> => {
   const response = await axios({
-    url: `/api/complaints/public/categories`,
+    url: `${BACKEND_URL}/api/complaints/public/categories`,
     method: 'GET',
   });
-  return response.data.data;
+  return response.data.data || [];
+};
+
+export const trackPublicComplaint = async (referenceNumber: string, email?: string): Promise<{ success: boolean; data: Complaint; message?: string }> => {
+  const params = new URLSearchParams({ reference_number: referenceNumber });
+  if (email) params.append('email', email);
+  const response = await axios({
+    url: `${BACKEND_URL}/api/complaints/track?${params.toString()}`,
+    method: 'GET',
+  });
+  return response.data;
 };
 
 export interface CategoryStats {
@@ -1926,6 +2000,337 @@ export const updateComplaintStatusSimple = async (complaintId: number, status: s
   return response;
 };
 
+// ========================================================
+// ENTERPRISE MULTI-BRANCH MODULE API
+// ========================================================
+
+export interface Branch {
+  id: number;
+  branch_name: string;
+  branch_code: string;
+  phone?: string;
+  email?: string;
+  address?: string;
+  city?: string;
+  is_main_branch: number | boolean;
+  status: 'active' | 'inactive';
+  opening_time?: string;
+  closing_time?: string;
+  staff_count?: number;
+  total_bookings?: number;
+  active_queues?: number;
+  created_at?: string;
+  staff?: any[];
+}
+
+export interface BranchStats {
+  branch: Branch;
+  total_bookings: number;
+  active_staff: number;
+  today_queues: {
+    total_today: number;
+    completed: number;
+    in_progress: number;
+    waiting: number;
+  };
+  total_revenue: number;
+}
+
+export const getBranches = async (params?: { status?: string; search?: string }) => {
+  return request<{ success: boolean; count: number; data: Branch[] }>('/branches', {
+    method: 'GET',
+    params
+  });
+};
+
+export const getBranchById = async (id: number) => {
+  return request<{ success: boolean; data: Branch }>(`/branches/${id}`, {
+    method: 'GET'
+  });
+};
+
+export const createBranch = async (data: Partial<Branch>) => {
+  return request<{ success: boolean; message: string; data: Branch }>('/branches', {
+    method: 'POST',
+    data
+  });
+};
+
+export const updateBranch = async (id: number, data: Partial<Branch>) => {
+  return request<{ success: boolean; message: string }>(`/branches/${id}`, {
+    method: 'PUT',
+    data
+  });
+};
+
+export const getBranchStats = async (id: number) => {
+  return request<{ success: boolean; data: BranchStats }>(`/branches/${id}/stats`, {
+    method: 'GET'
+  });
+};
+
+export const getBranchEmployees = async (branchId: number) => {
+  return request<{ success: boolean; count: number; data: any[] }>(`/branches/${branchId}/employees`, {
+    method: 'GET'
+  });
+};
+
+export const assignBranchEmployee = async (branchId: number, data: { employee_id: number; is_primary?: number; commission_rate?: number }) => {
+  return request<{ success: boolean; message: string }>(`/branches/${branchId}/employees`, {
+    method: 'POST',
+    data
+  });
+};
+
+export const removeBranchEmployee = async (branchId: number, employeeId: number) => {
+  return request<{ success: boolean; message: string }>(`/branches/${branchId}/employees/${employeeId}`, {
+    method: 'DELETE'
+  });
+};
+
+export const getBranchServices = async (branchId: number) => {
+  return request<{ success: boolean; count: number; data: any[] }>(`/branches/${branchId}/services`, {
+    method: 'GET'
+  });
+};
+
+export const updateBranchService = async (branchId: number, data: {
+  service_id: number;
+  custom_price?: number | null;
+  custom_discount_price?: number | null;
+  is_available?: number | boolean;
+}) => {
+  return request<{ success: boolean; message: string }>(`/branches/${branchId}/services`, {
+    method: 'PUT',
+    data
+  });
+};
+
+// ========================================================
+// ENTERPRISE INVENTORY MODULE API
+// ========================================================
+
+export interface InventoryCategory {
+  id: number;
+  name: string;
+  description?: string;
+}
+
+export interface InventoryItem {
+  id: number;
+  category_id?: number;
+  category_name?: string;
+  item_name: string;
+  sku: string;
+  unit_of_measure: string;
+  minimum_stock_alert: number;
+  cost_per_unit: number;
+  supplier_name?: string;
+}
+
+export interface BranchInventoryStock {
+  branch_inventory_id: number;
+  branch_id: number;
+  branch_name: string;
+  branch_code: string;
+  item_id: number;
+  item_name: string;
+  sku: string;
+  unit_of_measure: string;
+  cost_per_unit: number;
+  category_name?: string;
+  quantity: number;
+  reorder_level: number;
+  last_restocked_at?: string;
+  is_low_stock: number | boolean;
+}
+
+export const getInventoryCategories = async () => {
+  return request<{ success: boolean; data: InventoryCategory[] }>('/inventory/categories', {
+    method: 'GET'
+  });
+};
+
+export const getInventoryItems = async (params?: { category_id?: number; search?: string }) => {
+  return request<{ success: boolean; count: number; data: InventoryItem[] }>('/inventory/items', {
+    method: 'GET',
+    params
+  });
+};
+
+export const createInventoryItem = async (data: Partial<InventoryItem>) => {
+  return request<{ success: boolean; message: string; data: any }>('/inventory/items', {
+    method: 'POST',
+    data
+  });
+};
+
+export const getBranchInventory = async (params?: { branch_id?: number | string; low_stock?: boolean }) => {
+  return request<{ success: boolean; count: number; data: BranchInventoryStock[] }>('/inventory/stock', {
+    method: 'GET',
+    params
+  });
+};
+
+export const adjustInventoryStock = async (data: {
+  branch_id: number;
+  item_id: number;
+  quantity_change: number;
+  transaction_type?: string;
+  notes?: string;
+}) => {
+  return request<{ success: boolean; message: string; data: any }>('/inventory/adjust', {
+    method: 'POST',
+    data
+  });
+};
+
+export const transferInventoryStock = async (data: {
+  from_branch_id: number;
+  to_branch_id: number;
+  item_id: number;
+  quantity: number;
+  notes?: string;
+}) => {
+  return request<{ success: boolean; message: string; data: any }>('/inventory/transfer', {
+    method: 'POST',
+    data
+  });
+};
+
+export const getInventoryTransactions = async (params?: {
+  branch_id?: number | string;
+  item_id?: number;
+  type?: string;
+}) => {
+  return request<{ success: boolean; count: number; data: any[] }>('/inventory/transactions', {
+    method: 'GET',
+    params
+  });
+};
+
+export const getServiceMaterials = async (serviceId: number) => {
+  return request<{ success: boolean; data: any[] }>(`/inventory/services/${serviceId}/materials`, {
+    method: 'GET'
+  });
+};
+
+export const setServiceMaterials = async (serviceId: number, requirements: { item_id: number; quantity_required: number }[]) => {
+  return request<{ success: boolean; message: string }>(`/inventory/services/${serviceId}/materials`, {
+    method: 'PUT',
+    data: { requirements }
+  });
+};
+
+// ========================================================
+// ENTERPRISE FINANCIALS & COMMISSIONS API
+// ========================================================
+
+export interface PaymentRecord {
+  id: number;
+  booking_id?: number;
+  branch_id: number;
+  branch_name?: string;
+  branch_code?: string;
+  customer_id?: number;
+  booking_customer_name?: string;
+  customer_fname?: string;
+  customer_lname?: string;
+  amount_paid: number;
+  payment_method: 'cash' | 'bank_transfer' | 'card' | 'telebirr' | 'cbe_birr';
+  payment_status: 'pending' | 'completed' | 'partially_paid' | 'refunded';
+  transaction_reference?: string;
+  notes?: string;
+  created_at: string;
+}
+
+export interface BarberCommission {
+  id: number;
+  booking_id: number;
+  barber_id: number;
+  barber_name: string;
+  position?: string;
+  branch_id: number;
+  branch_name: string;
+  service_amount: number;
+  commission_rate: number;
+  commission_amount: number;
+  status: 'pending' | 'approved' | 'paid';
+  payout_date?: string;
+  reference_number?: string;
+  customer_name?: string;
+  created_at: string;
+}
+
+export interface FinancialSummary {
+  total_revenue: number;
+  cash_revenue: number;
+  telebirr_revenue: number;
+  cbe_revenue: number;
+  bank_revenue: number;
+  total_commissions: number;
+  paid_commissions: number;
+  pending_commissions: number;
+  net_profit: number;
+}
+
+export const recordPayment = async (data: {
+  booking_id?: number;
+  branch_id: number;
+  customer_id?: number;
+  amount_paid: number;
+  payment_method: string;
+  transaction_reference?: string;
+  notes?: string;
+}) => {
+  return request<{ success: boolean; message: string; data: any }>('/financials/payments', {
+    method: 'POST',
+    data
+  });
+};
+
+export const getPayments = async (params?: {
+  branch_id?: number | string;
+  payment_method?: string;
+  payment_status?: string;
+  date_from?: string;
+  date_to?: string;
+}) => {
+  return request<{ success: boolean; count: number; data: PaymentRecord[] }>('/financials/payments', {
+    method: 'GET',
+    params
+  });
+};
+
+export const getCommissions = async (params?: {
+  barber_id?: number;
+  branch_id?: number | string;
+  status?: string;
+}) => {
+  return request<{ success: boolean; count: number; data: BarberCommission[] }>('/financials/commissions', {
+    method: 'GET',
+    params
+  });
+};
+
+export const updateCommissionStatus = async (id: number, data: {
+  status: 'pending' | 'approved' | 'paid';
+  payout_date?: string;
+}) => {
+  return request<{ success: boolean; message: string }>(`/financials/commissions/${id}/status`, {
+    method: 'PUT',
+    data
+  });
+};
+
+export const getFinancialSummary = async (params?: { branch_id?: number | string }) => {
+  return request<{ success: boolean; data: FinancialSummary }>('/financials/summary', {
+    method: 'GET',
+    params
+  });
+};
+
 export default apiClient;
+
 
 

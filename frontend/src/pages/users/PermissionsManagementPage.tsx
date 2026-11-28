@@ -414,7 +414,7 @@ const PermissionsManagementPage: React.FC = () => {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="w-full min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 px-4 sm:px-6 lg:px-10 py-6 sm:py-8"
+      className="w-full space-y-6 text-slate-800 dark:text-slate-100"
     >
       {/* Toast Notification */}
       <AnimatePresence>
@@ -440,7 +440,7 @@ const PermissionsManagementPage: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all shadow-sm"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-750 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all shadow-sm"
           >
             <FaArrowLeft className="text-xs" />
             <span>{t('common.back', 'Back')}</span>
@@ -461,7 +461,7 @@ const PermissionsManagementPage: React.FC = () => {
               if (activeTab === 'comparison') loadComparison(comparedRoleIds);
             }}
             disabled={refreshing}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all shadow-sm"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-750 transition-all shadow-sm"
           >
             <FaSync className={`text-xs ${refreshing ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -477,7 +477,7 @@ const PermissionsManagementPage: React.FC = () => {
       </div>
 
       {/* Page Header & Statistics Header */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm mb-8">
+      <div className="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-sm mb-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-800/40 mb-2">
@@ -494,7 +494,7 @@ const PermissionsManagementPage: React.FC = () => {
 
           {/* Quick Stats Grid */}
           <div className="grid grid-cols-3 gap-3 sm:gap-4 flex-shrink-0">
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex flex-col">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-750 border border-slate-200/80 dark:border-slate-700 flex flex-col">
               <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Modules</span>
               <span className="text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1">{menus.length}</span>
             </div>

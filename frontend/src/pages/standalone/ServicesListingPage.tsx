@@ -5,11 +5,16 @@ import { motion } from 'framer-motion';
 import { 
   FaSearch, FaCut, FaClock, FaStar, FaCalendarAlt, FaToggleOff, FaEye
 } from 'react-icons/fa';
+import { useAuth } from '../../components/Auth/AuthContext';
+import { getRolePrefix } from '../../utils/roles';
 
 const ITEMS_PER_PAGE = 12;
 
 const ServicesListingPage: React.FC = () => {
   const navigate = useNavigate();
+  const { user, isAuthenticated } = useAuth();
+  const rolePrefix = getRolePrefix(user);
+
   const [services, setServices] = useState<Service[]>([]);
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
   const [loading, setLoading] = useState(true);
@@ -74,7 +79,7 @@ const ServicesListingPage: React.FC = () => {
 
   const handleBookNow = (serviceId: number) => {
     localStorage.setItem('selectedServiceId', serviceId.toString());
-    navigate(`/services/book/${serviceId}`);
+    navigate(isAuthenticated ? `/${rolePrefix}/services/book/${serviceId}` : `/services/book/${serviceId}`);
   };
 
   return (
@@ -241,7 +246,7 @@ const ServicesListingPage: React.FC = () => {
                     <div className="flex flex-col gap-2">
                       <div className="grid grid-cols-2 gap-2">
                         <button
-                          onClick={() => navigate(`/services/${service.id}`)}
+                          onClick={() => navigate(isAuthenticated ? `/${rolePrefix}/services/${service.id}` : `/services/${service.id}`)}
                           className="w-full py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 border border-indigo-200/90 dark:border-indigo-800/80 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 dark:hover:text-white shadow-sm"
                         >
                           <FaEye className="text-sm" />

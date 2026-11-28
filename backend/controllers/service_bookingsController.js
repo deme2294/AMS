@@ -17,11 +17,15 @@ const bookingSelect = `
         s.duration_minutes,
         sc.category_name,
         e.name AS barber_name,
+        b.branch_name,
+        b.branch_code,
+        b.city AS branch_city,
         q.id AS queue_id,
         q.queue_position,
         q.estimated_wait_time,
         q.queue_status AS live_queue_status
     FROM service_bookings sb
+    LEFT JOIN branches b ON sb.branch_id = b.id
     LEFT JOIN services s ON sb.service_id = s.id
     LEFT JOIN service_categories sc ON s.category_id = sc.id
     LEFT JOIN employees e ON sb.barber_id = e.employee_id
@@ -149,17 +153,19 @@ const createQueueForBooking = async (booking, reviewedBy) => {
     }
 
     const referenceNumber = booking.reference_number || await generateReferenceNumber();
+    const branchId = booking.branch_id || 1;
     const [positionRows] = await con.promise().query(
-        "SELECT IFNULL(MAX(queue_position), 0) AS max_position FROM queues"
+        "SELECT IFNULL(MAX(queue_position), 0) AS max_position FROM queues WHERE branch_id = ? AND DATE(created_at) = CURDATE()",
+        [branchId]
     );
     const queuePosition = Number(positionRows[0].max_position || 0) + 1;
     const estimatedWaitTime = queuePosition * Number(booking.duration_minutes || 30);
 
     const [queueResult] = await con.promise().query(
         `INSERT INTO queues
-         (booking_id, reference_number, queue_position, estimated_wait_time, queue_status, created_at, updated_at)
-         VALUES (?, ?, ?, ?, 'queued', NOW(), NOW())`,
-        [booking.id, referenceNumber, queuePosition, estimatedWaitTime]
+         (booking_id, branch_id, reference_number, queue_position, estimated_wait_time, queue_status, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, 'queued', NOW(), NOW())`,
+        [booking.id, branchId, referenceNumber, queuePosition, estimatedWaitTime]
     );
 
     await con.promise().query(
@@ -184,6 +190,7 @@ const createBooking = async (req, res) => {
     try {
         let {
             service_id,
+            branch_id = 1,
             barber_id,
             booking_date,
             time_slot,
@@ -193,6 +200,8 @@ const createBooking = async (req, res) => {
             customer_email,
             notes
         } = req.body;
+
+        branch_id = Number(branch_id) || 1;
 
         if (!service_id || !booking_date || !time_slot || !customer_name || !customer_phone) {
             return res.status(400).json({
@@ -274,12 +283,13 @@ const createBooking = async (req, res) => {
 
         const [result] = await con.promise().query(
             `INSERT INTO service_bookings
-             (reference_number, customer_id, service_id, barber_id, availability_slot_id,
+             (reference_number, branch_id, customer_id, service_id, barber_id, availability_slot_id,
               customer_name, customer_email, customer_phone, appointment_date, appointment_time,
               booking_note, booking_status, approval_status, queue_status, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'waiting', 'not_started', NOW(), NOW())`,
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'waiting', 'not_started', NOW(), NOW())`,
             [
                 referenceNumber,
+                branch_id,
                 customerId,
                 service_id,
                 barber_id || slot.barber_id || null,
@@ -313,10 +323,14 @@ const createBooking = async (req, res) => {
 
 const getBookings = async (req, res) => {
     try {
-        const { date, barber_id, status, approval_status } = req.query;
+        const { date, barber_id, status, approval_status, branch_id } = req.query;
         const params = [];
         let query = `${bookingSelect} WHERE 1=1`;
 
+        if (branch_id && branch_id !== 'all') {
+            query += " AND sb.branch_id = ?";
+            params.push(Number(branch_id));
+        }
         if (date) {
             query += " AND sb.appointment_date = ?";
             params.push(date);

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 // Auth Context
 import { AuthProvider, useAuth } from './components/Auth/AuthContext';
+import { BranchProvider } from './context/BranchContext';
 
 // Layout Components
 import MainLayout from './layouts/MainLayout';
@@ -24,31 +25,13 @@ const LoadingIndicator: React.FC = () => (
     </div>
 );
 
-// Helper: Resolve role prefix for currently authenticated user
-const getRolePrefixFromUser = (user: any): string => {
-    if (!user) return 'customer';
-    const roleId = Number(user.role_id);
-    if (roleId === 1) return 'admin';
-    if (roleId === 2) return 'barber';
-    if (roleId === 3) return 'customer';
-    if (roleId === 4) return 'manager';
-    if (roleId === 5) return 'receptionist';
-
-    const roleName = user.role_name?.toLowerCase() || '';
-    if (roleName.includes('admin')) return 'admin';
-    if (roleName.includes('barber')) return 'barber';
-    if (roleName.includes('customer')) return 'customer';
-    if (roleName.includes('manager')) return 'manager';
-    if (roleName.includes('receptionist')) return 'receptionist';
-
-    return 'customer';
-};
+import { getRolePrefix } from './utils/roles';
 
 // Component to redirect un-prefixed paths to role-prefixed paths
 const RoleRedirect: React.FC<{ to: (rolePrefix: string, params: Record<string, string | undefined>) => string }> = ({ to }) => {
     const { user } = useAuth();
     const params = useParams();
-    const rolePrefix = getRolePrefixFromUser(user);
+    const rolePrefix = getRolePrefix(user);
     return <Navigate to={to(rolePrefix, params)} replace />;
 };
 
@@ -108,6 +91,9 @@ const AppContent: React.FC = () => {
                         <Route path="/services/review" element={<RoleRedirect to={(p) => `/${p}/services/review`} />} />
                         <Route path="/services/categories" element={<RoleRedirect to={(p) => `/${p}/services/categories`} />} />
                         <Route path="/categories" element={<RoleRedirect to={(p) => `/${p}/categories`} />} />
+                        <Route path="/complaints" element={<RoleRedirect to={(p) => `/${p}/complaints`} />} />
+                        <Route path="/complaints/manage" element={<RoleRedirect to={(p) => `/${p}/complaints/manage`} />} />
+                        <Route path="/complaints/analytics" element={<RoleRedirect to={(p) => `/${p}/complaints/analytics`} />} />
 
                         <Route path="/users" element={<RoleRedirect to={(p) => `/${p}/users/all`} />} />
                         <Route path="/users/all" element={<RoleRedirect to={(p) => `/${p}/users/all`} />} />
@@ -148,9 +134,11 @@ const AppContent: React.FC = () => {
 const App: React.FC = () => {
     return (
         <AuthProvider>
-            <BrowserRouter basename="/">
-                <AppContent />
-            </BrowserRouter>
+            <BranchProvider>
+                <BrowserRouter basename="/">
+                    <AppContent />
+                </BrowserRouter>
+            </BranchProvider>
         </AuthProvider>
     );
 }

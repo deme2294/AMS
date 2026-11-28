@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  FaHome, FaCut, FaSignInAlt, FaUserPlus, FaBars, FaTimes, FaUser, FaSignOutAlt, FaArrowLeft
+  FaHome, FaCut, FaSignInAlt, FaUserPlus, FaBars, FaTimes, FaUser, FaSignOutAlt, FaArrowLeft, FaExclamationCircle
 } from 'react-icons/fa';
 import { useAuth } from '../components/Auth/AuthContext';
 import ThemeToggle from '../components/ThemeToggle';
@@ -21,6 +21,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
   const navItems = [
     { label: 'Home', path: '/', icon: <FaHome /> },
     { label: 'Our Services', path: '/services', icon: <FaCut /> },
+    { label: 'Feedback & Complaints', path: '/complaints', icon: <FaExclamationCircle /> },
   ];
 
   const handleNavClick = (path: string) => {

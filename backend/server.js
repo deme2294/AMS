@@ -343,6 +343,12 @@ app.use("/api/employees", employeeRoutes);
 app.use("/api/roles", require("./routes/roleRoutes.js"));
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/service-analytics", serviceAnalyticsRoutes);
+app.use("/api/branches", require("./routes/branchRoutes.js"));
+app.use("/branches", require("./routes/branchRoutes.js"));
+app.use("/api/inventory", require("./routes/inventoryRoutes.js"));
+app.use("/inventory", require("./routes/inventoryRoutes.js"));
+app.use("/api/financials", require("./routes/financialRoutes.js"));
+app.use("/financials", require("./routes/financialRoutes.js"));
 app.use("/api/services", require("./routes/serviceRoutes.js"));
 app.use("/api/service-categories", require("./routes/serviceCategoryRoutes.js"));
 app.use("/api/availability", require("./routes/availabilityRoutes.js"));
@@ -352,40 +358,10 @@ app.use("/api/queues", require("./routes/queueRoutes.js"));
 app.use("/api/notifications", require("./routes/notificationRoutes.js"));
 app.use("/api/settings", require("./routes/settingsRoutes.js"));
 app.use("/api/menus", require("./routes/menuRoutes.js"));
+app.use("/api/complaints", require("./routes/complaintRoutes.js"));
+app.use("/complaints", require("./routes/complaintRoutes.js"));
 
-// Complaint Analytics Endpoint - Mock Data for now
-app.get("/api/complaints/analytics", verifyToken, restrictTo([ROLES.ADMIN, ROLES.MANAGER]), (req, res) => {
-  res.json({
-    success: true,
-    data: {
-      statusDistribution: [
-        { status: 'Pending', count: 0 },
-        { status: 'In Progress', count: 0 },
-        { status: 'Resolved', count: 0 },
-        { status: 'Closed', count: 0 }
-      ],
-      priorityDistribution: [
-        { priority: 'Low', count: 0 },
-        { priority: 'Medium', count: 0 },
-        { priority: 'High', count: 0 },
-        { priority: 'Critical', count: 0 }
-      ],
-      typeDistribution: [
-        { complaint_type: 'Service Quality', type: 'Service Quality', count: 0 },
-        { complaint_type: 'Staff Behavior', type: 'Staff Behavior', count: 0 },
-        { complaint_type: 'Facility', type: 'Facility', count: 0 },
-        { complaint_type: 'Booking Issue', type: 'Booking Issue', count: 0 },
-        { complaint_type: 'Other', type: 'Other', count: 0 }
-      ],
-      recentComplaints: []
-    }
-  });
-});
-
-// Notification & Stats fallback routes
-app.get("/api/complaints/stats", (req, res) => {
-  res.json({ success: true, data: { pending: 0, highPriority: 0, total: 0 } });
-});
+// Fallback legacy notification routes
 app.get("/api/contact/messages", (req, res) => {
   res.json({ success: true, data: [] });
 });

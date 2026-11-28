@@ -5,6 +5,7 @@ import {
   FaCheckDouble, FaUsers, FaUserClock, FaCheckCircle, FaUserCheck 
 } from 'react-icons/fa';
 import { queueApi, QueueEntry } from '../../services/serviceService';
+import { useBranch } from '../../context/BranchContext';
 
 interface QueueStats {
   waiting_count: number;
@@ -15,6 +16,7 @@ interface QueueStats {
 }
 
 const QueueManagementPage: React.FC = () => {
+  const { branches, selectedBranchId, currentBranch } = useBranch();
   const [queues, setQueues] = useState<QueueEntry[]>([]);
   const [stats, setStats] = useState<QueueStats>({
     waiting_count: 0,
@@ -32,8 +34,8 @@ const QueueManagementPage: React.FC = () => {
     setError(null);
     try {
       const [queuesRes, statsRes] = await Promise.all([
-        queueApi.getQueues(),
-        queueApi.getStats()
+        queueApi.getQueues({ branch_id: selectedBranchId }),
+        queueApi.getStats({ branch_id: selectedBranchId })
       ]);
 
       if (queuesRes.success) {
@@ -64,12 +66,12 @@ const QueueManagementPage: React.FC = () => {
     // Auto-refresh queue board every 15 seconds to keep it fresh
     const interval = setInterval(fetchData, 15000);
     return () => clearInterval(interval);
-  }, []);
+  }, [selectedBranchId]);
 
   const handleCallNext = async () => {
     setActionLoading(true);
     try {
-      const res = await queueApi.callNextOverall();
+      const res = await queueApi.callNextOverall(selectedBranchId !== 'all' ? selectedBranchId : undefined);
       if (res.success) {
         // Reload all data to ensure position and status are fully aligned
         await fetchData();
@@ -117,11 +119,14 @@ const QueueManagementPage: React.FC = () => {
       {/* Header Block */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
-          <div className="flex items-center gap-2 mb-1.5">
+          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
             <span className="w-2 h-5 bg-gradient-to-b from-blue-500 to-indigo-600 rounded-full"></span>
             <h1 className="text-3xl font-heading font-black tracking-tight text-slate-900 dark:text-white">
               Queue Management Board
             </h1>
+            <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+              {selectedBranchId === 'all' ? 'All Branches (HQ)' : (currentBranch?.branch_name || 'Active Branch')}
+            </span>
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Real-time salon queue workflow. Monitor waiting clients, serve the next customer, and update service stages.

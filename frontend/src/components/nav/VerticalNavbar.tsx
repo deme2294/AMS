@@ -1,12 +1,14 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getMyNavigation, deleteMenu, Menu } from '../../services/apiService';
 import { useAuth } from '../Auth/AuthContext';
+import { getRolePrefix } from '../../utils/roles';
 
 interface VerticalNavbarProps {
   isSidebarOpen: boolean;
   toggleSidebar: () => void;
+  onItemClick?: () => void;
 }
 
 interface NavSectionItem {
@@ -32,7 +34,7 @@ type NavEntry =
   | { type: 'item'; item: NavSectionItem }
   | { type: 'group'; group: NavSectionGroup };
 
-const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSidebar }) => {
+const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSidebar, onItemClick }) => {
   const { t } = useTranslation();
   const { user } = useAuth();
   const location = useLocation();
@@ -42,17 +44,9 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
   const [logo, setLogo] = useState<string | null>(null);
   const [activeColor, setActiveColor] = useState('indigo');
 
-  // Role details â€” must match ROLES constants: Admin=1, Barber=2, Customer=3, Manager=4, Receptionist=5
+  // Dynamic role prefix (supports standard and custom database roles)
   const roleId = user ? Number(user.role_id) : 0;
-  const getRolePrefix = () => {
-    if (roleId === 1) return 'admin';
-    if (roleId === 2) return 'barber';       // ROLES.BARBER = 2
-    if (roleId === 3) return 'customer';     // ROLES.CUSTOMER = 3
-    if (roleId === 4) return 'manager';      // ROLES.MANAGER = 4
-    if (roleId === 5) return 'receptionist'; // ROLES.RECEPTIONIST = 5
-    return 'user';
-  };
-  const rolePrefix = getRolePrefix();
+  const rolePrefix = getRolePrefix(user);
 
   // Helper to translate menu titles if they exist in locales
   const translateTitle = (title: string) => {
@@ -82,7 +76,8 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
           // Filter out any legacy non-barber menu items just in case
           const allowedKeywords = [
             'dashboard', 'service', 'booking', 'queue', 'user', 'role', 
-            'permission', 'overview', 'analytic', 'rate', 'categor', 'availab'
+            'permission', 'overview', 'analytic', 'rate', 'categor', 'availab', 'complaint',
+            'branch', 'inventory', 'financial', 'payment'
           ];
           const filtered = (data || []).filter((m: Menu) => {
             if (!m.is_active) return false;
@@ -140,6 +135,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
     <li className="mb-0.5 px-2">
       <NavLink
         to={to}
+        onClick={onItemClick}
         className={getNavLinkClass}
         title={!isSidebarOpen ? translateTitle(title) : ''}
       >
@@ -178,6 +174,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
         <li className="mb-1 px-2 relative group">
           <Link
             to={basePath}
+            onClick={onItemClick}
             className={`w-full flex justify-center py-2.5 rounded-xl transition-all text-slate-200 ${isCurrentActive ? 'bg-indigo-600/30' : 'hover:bg-white/10'}`}
           >
             <div className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all ${isCurrentActive ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30' : 'bg-white/10 text-slate-300 group-hover:bg-indigo-600 group-hover:text-white'}`}>
@@ -226,6 +223,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
       <li className="group relative">
         <NavLink
           to={to}
+          onClick={onItemClick}
           className={({ isActive }) => `flex items-center justify-between px-3 py-2 text-xs font-medium rounded-lg transition-all duration-150
             ${isActive 
               ? 'text-indigo-400 font-semibold bg-indigo-600/20 border-l-2 border-indigo-500' 
@@ -293,7 +291,23 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
               { title: 'Book Service', path: `/${rolePrefix}/services/book` },
               { title: 'Review Bookings', path: '/admin/services/review' },
               { title: 'Queue Management', path: '/admin/services/queue' },
+              { title: 'Track Queue', path: '/admin/queues/track' },
+            ]
+          }
+        },
+        { type: 'divider', title: 'Feedback & Quality' },
+        {
+          type: 'group',
+          group: {
+            id: 'admin-feedback',
+            title: 'Complaints & Ratings',
+            basePath: '/admin/complaints',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4.414A2 2 0 0 0 3 11.586l-2 2V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12.793a.5.5 0 0 0 .854.353l2.853-2.853A1 1 0 0 1 4.414 12H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/><path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/></svg>',
+            color: 'amber',
+            items: [
+              { title: 'Manage Complaints', path: '/admin/complaints/manage' },
               { title: 'Rate Service', path: `/${rolePrefix}/rate-services` },
+              { title: 'Analytics & Reports', path: '/admin/complaints/analytics' },
             ]
           }
         },
@@ -315,110 +329,148 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             ]
           }
         },
+        { type: 'divider', title: 'Enterprise Salons' },
+        {
+          type: 'group',
+          group: {
+            id: 'admin-enterprise',
+            title: 'Branches & Operations',
+            basePath: '/admin/branches',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 0a.5.5 0 0 1 .5.5V1h10V.5a.5.5 0 0 1 1 0V1h1a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h1V.5a.5.5 0 0 1 .5-.5zM1 3v12h14V3H1zm3 2h2v2H4V5zm4 0h2v2H8V5zm4 0h2v2h-2V5zm-8 4h2v2H4V9zm4 0h2v2H8V9zm4 0h2v2h-2V9zm-8 4h2v2H4v-2zm4 0h2v2H8v-2zm4 0h2v2h-2v-2z"/></svg>',
+            color: 'teal',
+            items: [
+              { title: 'Branch Management', path: '/admin/branches' },
+              { title: 'Material & Inventory', path: '/admin/inventory' },
+              { title: 'Financials & Revenue', path: '/admin/financials' },
+            ]
+          }
+        },
       ];
     }
 
     // ---------------------------------------------------------------
-    // ROLE 2: BARBER â€” Station, Queue, Bookings  (ROLES.BARBER = 2)
+    // ROLE 2: BARBER — Station, Queue, Bookings, Ratings (ROLES.BARBER = 2)
     // ---------------------------------------------------------------
     if (roleId === 2) {
       return [
         { type: 'divider', title: 'Main' },
         {
-          type: 'item',
-          item: {
-            title: 'Overview',
-            path: '/barber/dashboard/overview',
+          type: 'group',
+          group: {
+            id: 'barber-dashboard',
+            title: 'Dashboard',
+            basePath: '/barber/dashboard',
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13z"/></svg>',
+            color: 'indigo',
+            items: [
+              { title: 'Overview', path: '/barber/dashboard/overview' },
+            ]
           }
         },
-        { type: 'divider', title: 'Operations' },
+        { type: 'divider', title: 'Station Operations' },
         {
-          type: 'item',
-          item: {
-            title: 'Queue Management',
-            path: '/barber/services/queue',
+          type: 'group',
+          group: {
+            id: 'barber-operations',
+            title: 'Queue & Bookings',
+            basePath: '/barber/services',
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>',
+            color: 'cyan',
+            items: [
+              { title: 'Queue Management', path: '/barber/services/queue' },
+              { title: 'Assigned Bookings', path: '/barber/services/review' },
+              { title: 'Track Queue', path: '/barber/queues/track' },
+            ]
           }
         },
         {
-          type: 'item',
-          item: {
-            title: 'Browse Services',
-            path: '/barber/services',
+          type: 'group',
+          group: {
+            id: 'barber-catalog',
+            title: 'Services & Booking',
+            basePath: '/barber/services',
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4V.5zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2z"/></svg>',
+            color: 'blue',
+            items: [
+              { title: 'Browse Services', path: '/barber/services' },
+              { title: 'Book Service', path: `/${rolePrefix}/services/book` },
+              { title: 'Availability Schedule', path: '/barber/services/availability' },
+            ]
           }
         },
+        { type: 'divider', title: 'Feedback & Quality' },
         {
-          type: 'item',
-          item: {
-            title: 'Book Service',
-            path: `/${rolePrefix}/services/book`,
-            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/></svg>',
-          }
-        },
-        {
-          type: 'item',
-          item: {
-            title: 'Rate Service',
-            path: `/${rolePrefix}/rate-services`,
+          type: 'group',
+          group: {
+            id: 'barber-ratings',
+            title: 'Client Experience',
+            basePath: `/${rolePrefix}/rate-services`,
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.283.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>',
+            color: 'amber',
+            items: [
+              { title: 'Rate Service', path: `/${rolePrefix}/rate-services` },
+            ]
           }
         },
       ];
     }
 
     // ---------------------------------------------------------------
-    // ROLE 3: CUSTOMER â€” Self-service Experience  (ROLES.CUSTOMER = 3)
+    // ROLE 3: CUSTOMER — Self-service Experience (ROLES.CUSTOMER = 3)
     // ---------------------------------------------------------------
     if (roleId === 3) {
       return [
         { type: 'divider', title: 'Customer Portal' },
         {
-          type: 'item',
-          item: {
-            title: 'My Dashboard',
-            path: '/customer/dashboard/overview',
+          type: 'group',
+          group: {
+            id: 'cust-dashboard',
+            title: 'My Portal',
+            basePath: '/customer/dashboard',
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13z"/></svg>',
+            color: 'indigo',
+            items: [
+              { title: 'My Dashboard', path: '/customer/dashboard/overview' },
+              { title: 'Track My Booking', path: `/${rolePrefix}/track-booking` },
+              { title: 'Live Queue Tracking', path: `/${rolePrefix}/queues/track` },
+            ]
           }
         },
+        { type: 'divider', title: 'Salon Services' },
         {
-          type: 'item',
-          item: {
-            title: 'Browse Services',
-            path: '/customer/services',
+          type: 'group',
+          group: {
+            id: 'cust-services',
+            title: 'Appointments & Services',
+            basePath: '/customer/services',
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4V.5zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2z"/></svg>',
+            color: 'cyan',
+            items: [
+              { title: 'Browse Services', path: '/customer/services' },
+              { title: 'Book Appointment', path: `/${rolePrefix}/services/book` },
+            ]
           }
         },
+        { type: 'divider', title: 'Experience & Care' },
         {
-          type: 'item',
-          item: {
-            title: 'Book Service',
-            path: `/${rolePrefix}/services/book`,
-            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/></svg>',
-          }
-        },
-        {
-          type: 'item',
-          item: {
-            title: 'Rate Service',
-            path: `/${rolePrefix}/rate-services`,
+          type: 'group',
+          group: {
+            id: 'cust-feedback',
+            title: 'Ratings & Support',
+            basePath: `/${rolePrefix}/rate-services`,
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.283.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>',
-          }
-        },
-        {
-          type: 'item',
-          item: {
-            title: 'Track Booking',
-            path: `/${rolePrefix}/track-booking`,
-            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/></svg>',
+            color: 'amber',
+            items: [
+              { title: 'Rate Service', path: `/${rolePrefix}/rate-services` },
+              { title: 'Feedback & Complaints', path: `/${rolePrefix}/complaints` },
+            ]
           }
         },
       ];
     }
 
     // ---------------------------------------------------------------
-    // ROLE 4: MANAGER â€” Operations, Services, Staff, Analytics  (ROLES.MANAGER = 4)
+    // ROLE 4: MANAGER — Operations, Services, Staff, Analytics (ROLES.MANAGER = 4)
     // ---------------------------------------------------------------
     if (roleId === 4) {
       return [
@@ -465,107 +517,190 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
               { title: 'Book Service', path: `/${rolePrefix}/services/book` },
               { title: 'Review Bookings', path: '/manager/services/review' },
               { title: 'Queue Management', path: '/manager/services/queue' },
+              { title: 'Track Queue', path: '/manager/queues/track' },
+            ]
+          }
+        },
+        { type: 'divider', title: 'Feedback & Quality' },
+        {
+          type: 'group',
+          group: {
+            id: 'mgr-feedback',
+            title: 'Complaints & Ratings',
+            basePath: '/manager/complaints',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4.414A2 2 0 0 0 3 11.586l-2 2V2a1 1 0 0 1 1-1h12z"/></svg>',
+            color: 'amber',
+            items: [
+              { title: 'Manage Complaints', path: '/manager/complaints/manage' },
               { title: 'Rate Service', path: `/${rolePrefix}/rate-services` },
+              { title: 'Analytics & Reports', path: '/manager/complaints/analytics' },
             ]
           }
         },
         { type: 'divider', title: 'Team' },
         {
-          type: 'item',
-          item: {
-            title: 'Manage Employees',
-            path: '/manager/users/manage-employees',
+          type: 'group',
+          group: {
+            id: 'mgr-team',
+            title: 'Staff Management',
+            basePath: '/manager/users',
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>',
+            color: 'purple',
+            items: [
+              { title: 'Manage Employees', path: '/manager/users/manage-employees' },
+            ]
+          }
+        },
+        { type: 'divider', title: 'Enterprise Salons' },
+        {
+          type: 'group',
+          group: {
+            id: 'mgr-enterprise',
+            title: 'Branches & Operations',
+            basePath: '/manager/branches',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 0a.5.5 0 0 1 .5.5V1h10V.5a.5.5 0 0 1 1 0V1h1a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h1V.5a.5.5 0 0 1 .5-.5zM1 3v12h14V3H1zm3 2h2v2H4V5zm4 0h2v2H8V5zm4 0h2v2h-2V5zm-8 4h2v2H4V9zm4 0h2v2H8V9zm4 0h2v2h-2V9zm-8 4h2v2H4v-2zm4 0h2v2H8v-2zm4 0h2v2h-2v-2z"/></svg>',
+            color: 'teal',
+            items: [
+              { title: 'Branch Management', path: '/manager/branches' },
+              { title: 'Material & Inventory', path: '/manager/inventory' },
+              { title: 'Financials & Revenue', path: '/manager/financials' },
+            ]
           }
         },
       ];
     }
 
     // ---------------------------------------------------------------
-    // ROLE 5: RECEPTIONIST â€” Walk-ins, Bookings, Queue  (ROLES.RECEPTIONIST = 5)
+    // ROLE 5: RECEPTIONIST — Front Desk, Bookings, Queue, Complaints (ROLES.RECEPTIONIST = 5)
     // ---------------------------------------------------------------
     if (roleId === 5) {
       return [
         { type: 'divider', title: 'Main' },
         {
-          type: 'item',
-          item: {
-            title: 'Overview',
-            path: '/receptionist/dashboard/overview',
+          type: 'group',
+          group: {
+            id: 'rec-dashboard',
+            title: 'Dashboard',
+            basePath: '/receptionist/dashboard',
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13z"/></svg>',
+            color: 'indigo',
+            items: [
+              { title: 'Overview', path: '/receptionist/dashboard/overview' },
+            ]
           }
         },
         { type: 'divider', title: 'Front Desk' },
         {
-          type: 'item',
-          item: {
-            title: 'Review Bookings',
-            path: '/receptionist/services/review',
-            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/></svg>',
-          }
-        },
-        {
-          type: 'item',
-          item: {
-            title: 'Queue Management',
-            path: '/receptionist/services/queue',
+          type: 'group',
+          group: {
+            id: 'rec-operations',
+            title: 'Queue & Walk-ins',
+            basePath: '/receptionist/services',
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>',
+            color: 'cyan',
+            items: [
+              { title: 'Queue Management', path: '/receptionist/services/queue' },
+              { title: 'Review Bookings', path: '/receptionist/services/review' },
+              { title: 'Track Queue', path: '/receptionist/queues/track' },
+            ]
           }
         },
         {
-          type: 'item',
-          item: {
-            title: 'Book Service',
-            path: `/${rolePrefix}/services/book`,
-            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/></svg>',
-          }
-        },
-        {
-          type: 'item',
-          item: {
-            title: 'Browse Services',
-            path: '/receptionist/services',
+          type: 'group',
+          group: {
+            id: 'rec-services',
+            title: 'Services & Scheduling',
+            basePath: '/receptionist/services',
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4V.5zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2z"/></svg>',
+            color: 'blue',
+            items: [
+              { title: 'Browse Services', path: '/receptionist/services' },
+              { title: 'Book Appointment', path: `/${rolePrefix}/services/book` },
+              { title: 'Availability Schedule', path: '/receptionist/services/availability' },
+            ]
           }
         },
+        { type: 'divider', title: 'Customer Relations' },
         {
-          type: 'item',
-          item: {
-            title: 'Rate Service',
-            path: `/${rolePrefix}/rate-services`,
+          type: 'group',
+          group: {
+            id: 'rec-feedback',
+            title: 'Feedback & Support',
+            basePath: `/${rolePrefix}/complaints`,
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.283.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>',
+            color: 'amber',
+            items: [
+              { title: 'Rate Service', path: `/${rolePrefix}/rate-services` },
+              { title: 'Manage Complaints', path: '/receptionist/complaints' },
+            ]
           }
         },
       ];
     }
 
-    // Default fallback (unknown role â€” show generic customer nav)
+    // Dynamic Custom Role fallback: If menus are fetched from database for this custom role
+    if (![1, 2, 3, 4, 5].includes(roleId) && menus.length > 0) {
+      return [
+        { type: 'divider', title: user?.role_name || 'Dynamic Role Portal' },
+        {
+          type: 'group',
+          group: {
+            id: 'custom-portal',
+            title: user?.role_name || 'My Modules',
+            basePath: `/${rolePrefix}`,
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13z"/></svg>',
+            color: 'indigo',
+            items: menus
+              .filter((m: Menu) => Boolean(m.path && m.title))
+              .map((m: Menu) => {
+                const rawPath = m.path || '';
+                const itemPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+                const finalPath = itemPath.startsWith(`/${rolePrefix}`)
+                  ? itemPath
+                  : `/${rolePrefix}${itemPath}`;
+                return {
+                  id: m.id,
+                  title: m.title || 'Module',
+                  path: finalPath,
+                  icon: m.icon || undefined
+                };
+              })
+          }
+        },
+        {
+          type: 'group',
+          group: {
+            id: 'custom-ratings',
+            title: 'Experience & Ratings',
+            basePath: `/${rolePrefix}/rate-services`,
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.283.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>',
+            color: 'amber',
+            items: [
+              { title: 'Rate Service', path: `/${rolePrefix}/rate-services` },
+            ]
+          }
+        }
+      ];
+    }
+
+    // Default fallback (unknown role — show generic customer nav)
     return [
       { type: 'divider', title: 'Customer Portal' },
       {
-        type: 'item',
-        item: {
-          title: 'My Dashboard',
-          path: `/${rolePrefix}/dashboard/overview`,
+        type: 'group',
+        group: {
+          id: 'default-dashboard',
+          title: 'My Portal',
+          basePath: `/${rolePrefix}/dashboard`,
           icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13z"/></svg>',
+          color: 'indigo',
+          items: [
+            { title: 'My Dashboard', path: `/${rolePrefix}/dashboard/overview` },
+            { title: 'Book Service', path: `/${rolePrefix}/services/book` },
+            { title: 'Rate Service', path: `/${rolePrefix}/rate-services` },
+          ]
         }
-      },
-      {
-        type: 'item',
-        item: {
-          title: 'Book Service',
-          path: `/${rolePrefix}/services/book`,
-          icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/></svg>',
-        }
-      },
-      {
-        type: 'item',
-        item: {
-          title: 'Rate Service',
-          path: `/${rolePrefix}/rate-services`,
-          icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.283.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>',
-        }
-      },
+      }
     ];
   };
 

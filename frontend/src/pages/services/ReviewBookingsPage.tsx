@@ -5,6 +5,7 @@ import {
   FaCheck, FaTimes, FaUndo, FaSearch, FaSpinner, FaCommentAlt, FaTags, FaEdit 
 } from 'react-icons/fa';
 import { bookingApi, workflowApi } from '../../services/serviceService';
+import { useBranch } from '../../context/BranchContext';
 
 interface Booking {
   id: number;
@@ -27,6 +28,7 @@ interface Booking {
 }
 
 const ReviewBookingsPage: React.FC = () => {
+  const { selectedBranchId, currentBranch } = useBranch();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -88,7 +90,7 @@ const ReviewBookingsPage: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await bookingApi.getBookings();
+      const res = await bookingApi.getBookings({ branch_id: selectedBranchId });
       if (res.success) {
         setBookings(res.data);
       } else {
@@ -103,7 +105,7 @@ const ReviewBookingsPage: React.FC = () => {
 
   useEffect(() => {
     fetchBookings();
-  }, []);
+  }, [selectedBranchId]);
 
   const handleApprove = async (id: number) => {
     setActionLoadingId(id);

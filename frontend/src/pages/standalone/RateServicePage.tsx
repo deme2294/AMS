@@ -17,29 +17,11 @@ import {
 } from 'react-icons/fa';
 import { useAuth } from '../../components/Auth/AuthContext';
 import { publicServiceApi, Service } from '../../services/serviceService';
+import { getRolePrefix } from '../../utils/roles';
 import ThemeToggle from '../../components/ThemeToggle';
 import './RateServicePage.css';
 
 /* ── Helper: Resolve User's Dedicated Dashboard Overview Route ─────────── */
-export const getRolePrefix = (user: any): string => {
-  if (!user) return 'customer';
-  const roleId = Number(user.role_id);
-  if (roleId === 1) return 'admin';
-  if (roleId === 2) return 'barber';
-  if (roleId === 3) return 'customer';
-  if (roleId === 4) return 'manager';
-  if (roleId === 5) return 'receptionist';
-
-  const roleName = String(user.role_name || '').toLowerCase().trim();
-  if (roleName.includes('admin')) return 'admin';
-  if (roleName.includes('barber')) return 'barber';
-  if (roleName.includes('customer')) return 'customer';
-  if (roleName.includes('manager')) return 'manager';
-  if (roleName.includes('receptionist')) return 'receptionist';
-
-  return 'customer';
-};
-
 export const getUserDashboardOverview = (user: any): string => {
   return `/${getRolePrefix(user)}/dashboard/overview`;
 };

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./Auth/AuthContext";
-import { ROLES } from "../utils/roles";
+import { ROLES, getRolePrefix } from "../utils/roles";
 
 // --- Import All Pages for Dynamic Routing ---
 
@@ -37,6 +37,16 @@ import ManageEmployeesPage    from "../pages/users/ManageEmployeesPage";
 import RolesPermissionsPage   from "../pages/users/RolesPermissionsPage";
 import PermissionsManagementPage from "../pages/users/PermissionsManagementPage";
 
+// Complaints Management
+import ComplaintsManagementPage from "../pages/complaints/ComplaintsManagementPage";
+import ComplaintAnalyticsPage  from "../pages/complaints/ComplaintAnalyticsPage";
+import PublicComplaintPage     from "../pages/standalone/PublicComplaintPage";
+
+// Enterprise Multi-Branch, Inventory & Financials
+import BranchManagementPage from "../pages/branches/BranchManagementPage";
+import InventoryManagementPage from "../pages/inventory/InventoryManagementPage";
+import FinancialsManagementPage from "../pages/financials/FinancialsManagementPage";
+
 // ─────────────────────────────────────────────────────────
 // Route Configuration Map
 // path → component
@@ -48,6 +58,16 @@ const routeConfig: Record<string, React.ComponentType<any>> = {
 
     // Categories Management
     '/categories':           CategoriesManagement,
+
+    // Enterprise Multi-Branch, Inventory & Financials
+    '/branches':             BranchManagementPage,
+    '/inventory':            InventoryManagementPage,
+    '/financials':           FinancialsManagementPage,
+
+    // Complaints Management
+    '/complaints':           ComplaintsManagementPage,
+    '/complaints/manage':    ComplaintsManagementPage,
+    '/complaints/analytics': ComplaintAnalyticsPage,
 
     // Services
     '/services/categories':  ServiceCategoriesPage,
@@ -76,7 +96,9 @@ const routeConfig: Record<string, React.ComponentType<any>> = {
 const ROLE_PERMISSIONS: Record<number, string[]> = {
     [ROLES.ADMIN]: [
         '/dashboard/overview', '/dashboard/analytics',
+        '/branches', '/inventory', '/financials',
         '/categories',
+        '/complaints', '/complaints/manage', '/complaints/analytics',
         '/services/categories', '/services', '/services/availability', '/service-submission',
         '/services/review', '/services/queue',
         '/users/all', '/users/add', '/users/edit/:userId',
@@ -86,7 +108,9 @@ const ROLE_PERMISSIONS: Record<number, string[]> = {
     ],
     [ROLES.MANAGER]: [
         '/dashboard/overview', '/dashboard/analytics',
+        '/branches', '/inventory', '/financials',
         '/categories',
+        '/complaints', '/complaints/manage', '/complaints/analytics',
         '/services/categories', '/services', '/services/availability',
         '/services/review', '/services/queue',
         '/users/manage-employees',
@@ -94,19 +118,22 @@ const ROLE_PERMISSIONS: Record<number, string[]> = {
     ],
     [ROLES.BARBER]: [
         '/dashboard/overview',
-        '/services', '/services/queue',
+        '/services', '/services/queue', '/services/review', '/services/availability',
         '/rate-services', '/rate-service/:id',
     ],
     [ROLES.RECEPTIONIST]: [
         '/dashboard/overview',
-        '/services', '/services/review', '/services/queue',
+        '/inventory', '/financials',
+        '/services', '/services/review', '/services/queue', '/services/availability',
         '/customer/services',
+        '/complaints', '/complaints/manage',
         '/rate-services', '/rate-service/:id',
     ],
     [ROLES.CUSTOMER]: [
         '/dashboard/overview',
         '/services',
         '/customer/services',
+        '/complaints',
         '/rate-services', '/rate-service/:id',
     ],
 };
@@ -146,8 +173,7 @@ const DynamicRoutes: React.FC = () => {
     const [dynamicPaths, setDynamicPaths] = useState<string[]>([]);
 
     const roleId = user ? Number(user.role_id) : 0;
-    const dynamicPrefix = user?.role_name ? user.role_name.toLowerCase().replace(/[^a-z0-9]/g, '') : null;
-    const rolePrefix = ROLE_PREFIX[roleId] || dynamicPrefix || 'user';
+    const rolePrefix = getRolePrefix(user);
 
     useEffect(() => {
         let isMounted = true;
@@ -195,7 +221,14 @@ const DynamicRoutes: React.FC = () => {
     }
 
     // Merge static baseline permissions with dynamic database menu permissions
-    const staticAllowed = ROLE_PERMISSIONS[roleId] || [];
+    const staticAllowed = ROLE_PERMISSIONS[roleId] || [
+        '/dashboard/overview',
+        '/services',
+        '/services/book',
+        '/rate-services',
+        '/track-booking',
+        '/queues/track'
+    ];
     const allowedPaths = new Set<string>([...staticAllowed, ...dynamicPaths]);
 
     // Admin always gets everything in routeConfig
@@ -325,6 +358,20 @@ const DynamicRoutes: React.FC = () => {
             {allowedPaths.has('/permissions') && (
                 <Route path={`/${rolePrefix}/permissions`} element={<PermissionsManagementPage />} />
             )}
+
+            {/* Complaints Management and Submission Routes */}
+            <Route
+                path={`/${rolePrefix}/complaints`}
+                element={
+                    roleId === ROLES.CUSTOMER 
+                        ? <PublicComplaintPage /> 
+                        : (roleId === ROLES.ADMIN || roleId === ROLES.MANAGER || roleId === ROLES.RECEPTIONIST) 
+                            ? <ComplaintsManagementPage /> 
+                            : <PublicComplaintPage />
+                }
+            />
+            <Route path={`/${rolePrefix}/complaints/manage`} element={<ComplaintsManagementPage />} />
+            <Route path={`/${rolePrefix}/complaints/analytics`} element={<ComplaintAnalyticsPage />} />
 
             {/* Access Denied Fallback */}
             <Route
