@@ -88,41 +88,41 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       </div>
 
       {/* STICKY TOPBAR NAVIGATION */}
-      <nav className="sticky top-0 z-50 bg-white/85 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 backdrop-blur-xl shadow-sm dark:shadow-lg transition-colors duration-300">
+      <nav className="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 border-b border-slate-200/80 dark:border-slate-800/80 backdrop-blur-2xl shadow-sm dark:shadow-lg transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-20 items-center">
+          <div className="flex justify-between h-18 sm:h-20 items-center gap-3 xl:gap-6">
             
             {/* Logo Brand & Back Navigation */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               {location.pathname !== '/' && (
                 <button
                   onClick={() => navigate(-1)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all shadow-sm active:scale-95"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all shadow-sm active:scale-95 shrink-0 whitespace-nowrap"
                   title="Go back to previous page"
                   aria-label="Back"
                 >
-                  <FaArrowLeft />
-                  <span className="hidden sm:inline">Back</span>
+                  <FaArrowLeft className="text-xs shrink-0" />
+                  <span className="hidden sm:inline whitespace-nowrap">Back</span>
                 </button>
               )}
 
-              <Link to="/" className="flex items-center gap-3 decoration-none group">
-                <div className="bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 p-2.5 rounded-2xl shadow-lg shadow-indigo-500/25 text-white group-hover:scale-105 transition-transform duration-300">
-                  <FaCut className="text-xl" />
+              <Link to="/" className="flex items-center gap-2.5 sm:gap-3 decoration-none group shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 shadow-md shadow-indigo-500/25 text-white flex items-center justify-center text-lg group-hover:scale-105 transition-transform duration-300 shrink-0">
+                  <FaCut className="text-lg" />
                 </div>
-                <div className="flex flex-col">
-                  <span className="font-heading font-black text-base text-slate-900 dark:text-white tracking-wider leading-none uppercase">
+                <div className="flex flex-col shrink-0">
+                  <span className="font-heading font-black text-sm sm:text-base text-slate-900 dark:text-white tracking-wider leading-none uppercase whitespace-nowrap">
                     BarberShop <span className="text-indigo-600 dark:text-indigo-400">Pro</span>
                   </span>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 block uppercase tracking-widest font-semibold">
+                  <span className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 block uppercase tracking-[0.16em] font-bold whitespace-nowrap">
                     Management Platform
                   </span>
                 </div>
               </Link>
             </div>
 
-            {/* Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center gap-2">
+            {/* Desktop Navigation Links - Integrated Unified Pill Bar */}
+            <div className="hidden lg:flex items-center p-1 bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-inner backdrop-blur-md gap-1 shrink-0">
               {navItems.map((item) => {
                 const isActive = location.pathname === item.path;
                 return (
@@ -130,75 +130,63 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     key={item.label}
                     onClick={() => handleNavClick(item.path)}
                     className={`
-                      flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200
+                      relative flex items-center gap-2 px-3.5 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0
                       ${isActive 
-                        ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-200/80 dark:border-indigo-500/20 shadow-sm' 
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/50 border border-transparent'
+                        ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/70 dark:border-slate-700/70' 
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60 border border-transparent'
                       }
                     `}
                   >
-                    <span>{item.icon}</span>
-                    <span>{item.label}</span>
+                    <span className="text-sm shrink-0">{item.icon}</span>
+                    <span className="whitespace-nowrap">{item.label}</span>
                   </button>
                 );
               })}
             </div>
 
             {/* Desktop Right Side: Theme Toggle + Auth Buttons */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
               {/* System / Dark / Light Theme Toggle */}
-              <div className="pr-1">
+              <div className="shrink-0">
                 <ThemeToggle variant="segmented" />
               </div>
 
-              <div className="h-6 w-px bg-slate-200 dark:bg-slate-800" />
+              <div className="h-6 w-px bg-slate-200 dark:bg-slate-800 shrink-0" />
 
               {isAuthenticated ? (
-                <>
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => handleNavClick('/dashboard/overview')}
-                    className={`
-                      flex items-center gap-2 px-4.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200
-                      ${location.pathname.startsWith('/dashboard') 
-                        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' 
-                        : 'text-slate-700 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/40 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/30'
-                      }
-                    `}
+                    className="flex items-center gap-2 px-3.5 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/25 active:scale-95 transition-all whitespace-nowrap shrink-0"
                   >
-                    <FaUser className="text-xs" />
-                    <span>My Dashboard</span>
+                    <FaUser className="text-xs shrink-0" />
+                    <span className="whitespace-nowrap">Dashboard</span>
                   </button>
                   <button
                     onClick={handleLogoutClick}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-rose-600 dark:text-rose-400 hover:text-white bg-rose-500/10 hover:bg-rose-600 border border-rose-500/20 hover:border-transparent transition-all duration-200"
+                    className="flex items-center gap-2 px-3 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-bold text-rose-600 dark:text-rose-400 hover:text-white bg-rose-500/10 hover:bg-rose-600 border border-rose-500/20 hover:border-transparent transition-all whitespace-nowrap shrink-0"
                   >
-                    <FaSignOutAlt className="text-xs" />
-                    <span>Sign Out</span>
+                    <FaSignOutAlt className="text-xs shrink-0" />
+                    <span className="whitespace-nowrap">Sign Out</span>
                   </button>
-                </>
+                </div>
               ) : (
-                <>
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => handleNavClick('/login')}
-                    className={`
-                      flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200
-                      ${location.pathname === '/login' 
-                        ? 'bg-indigo-50 dark:bg-indigo-600/20 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/20' 
-                        : 'text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/50'
-                      }
-                    `}
+                    className="flex items-center gap-2 px-3 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap shrink-0"
                   >
-                    <FaSignInAlt className="text-xs" />
-                    <span>Sign In</span>
+                    <FaSignInAlt className="text-xs shrink-0" />
+                    <span className="whitespace-nowrap">Sign In</span>
                   </button>
                   <button
                     onClick={() => handleNavClick('/register')}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 via-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold rounded-xl shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all text-sm uppercase tracking-wider"
+                    className="flex items-center gap-2 px-4 xl:px-5 py-2.5 bg-gradient-to-r from-indigo-600 via-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold rounded-xl shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs xl:text-sm uppercase tracking-wider whitespace-nowrap shrink-0"
                   >
-                    <FaUserPlus />
-                    <span>Register</span>
+                    <FaUserPlus className="text-xs shrink-0" />
+                    <span className="whitespace-nowrap">Register</span>
                   </button>
-                </>
+                </div>
               )}
             </div>
 

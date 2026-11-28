@@ -90,7 +90,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         <button
           type="button"
           onClick={() => handleSelectMode('light')}
-          className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-300 ${
+          className={`relative flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-300 shrink-0 whitespace-nowrap ${
             currentMode === 'light'
               ? 'bg-white text-amber-600 shadow-md shadow-amber-500/15 ring-1 ring-amber-400/50 dark:bg-amber-400/15 dark:text-amber-300 dark:ring-amber-400/40 scale-[1.03]'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5'
@@ -98,11 +98,11 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
           title="Light (White) Theme"
           aria-pressed={currentMode === 'light'}
         >
-          <SunIcon className={`w-4 h-4 transition-transform duration-500 ${currentMode === 'light' ? 'rotate-90 text-amber-500 filter drop-shadow-[0_0_4px_rgba(245,158,11,0.5)]' : ''}`} />
+          <SunIcon className={`w-4 h-4 transition-transform duration-500 shrink-0 ${currentMode === 'light' ? 'rotate-90 text-amber-500 filter drop-shadow-[0_0_4px_rgba(245,158,11,0.5)]' : ''}`} />
           {showLabels ? (
-            <span>White</span>
+            <span className="whitespace-nowrap">White</span>
           ) : (
-            <span className="hidden sm:inline">Light</span>
+            <span className="hidden xl:inline whitespace-nowrap">Light</span>
           )}
           {currentMode === 'light' && (
             <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-3.5 h-0.5 bg-amber-500 rounded-full shadow-[0_0_6px_rgba(245,158,11,0.8)]" />
@@ -113,7 +113,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         <button
           type="button"
           onClick={() => handleSelectMode('system')}
-          className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-300 ${
+          className={`relative flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-300 shrink-0 whitespace-nowrap ${
             currentMode === 'system'
               ? 'bg-white text-blue-600 shadow-md shadow-blue-500/15 ring-1 ring-blue-400/50 dark:bg-slate-900 dark:text-blue-300 dark:shadow-[0_0_15px_rgba(59,130,246,0.3)] dark:ring-1 dark:ring-blue-400/50 scale-[1.03]'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5'
@@ -121,11 +121,11 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
           title="System Theme Auto"
           aria-pressed={currentMode === 'system'}
         >
-          <ComputerDesktopIcon className={`w-4 h-4 transition-transform duration-300 ${currentMode === 'system' ? 'text-blue-500 dark:text-blue-400 filter drop-shadow-[0_0_4px_rgba(59,130,246,0.5)]' : ''}`} />
+          <ComputerDesktopIcon className={`w-4 h-4 transition-transform duration-300 shrink-0 ${currentMode === 'system' ? 'text-blue-500 dark:text-blue-400 filter drop-shadow-[0_0_4px_rgba(59,130,246,0.5)]' : ''}`} />
           {showLabels ? (
-            <span>System</span>
+            <span className="whitespace-nowrap">System</span>
           ) : (
-            <span className="hidden sm:inline">System</span>
+            <span className="hidden xl:inline whitespace-nowrap">System</span>
           )}
           {currentMode === 'system' && (
             <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-3.5 h-0.5 bg-blue-500 rounded-full shadow-[0_0_6px_rgba(59,130,246,0.8)]" />
@@ -136,7 +136,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         <button
           type="button"
           onClick={() => handleSelectMode('dark')}
-          className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-300 ${
+          className={`relative flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-300 shrink-0 whitespace-nowrap ${
             currentMode === 'dark'
               ? 'bg-slate-900 text-indigo-300 shadow-md shadow-indigo-500/25 ring-1 ring-indigo-400/50 dark:bg-slate-900 dark:text-indigo-300 dark:shadow-[0_0_15px_rgba(99,102,241,0.35)] dark:ring-1 dark:ring-indigo-400/60 scale-[1.03]'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5'
@@ -144,11 +144,11 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
           title="Dark Theme"
           aria-pressed={currentMode === 'dark'}
         >
-          <MoonIcon className={`w-4 h-4 transition-transform duration-500 ${currentMode === 'dark' ? '-rotate-12 text-indigo-400 filter drop-shadow-[0_0_5px_rgba(129,140,248,0.7)]' : ''}`} />
+          <MoonIcon className={`w-4 h-4 transition-transform duration-500 shrink-0 ${currentMode === 'dark' ? '-rotate-12 text-indigo-400 filter drop-shadow-[0_0_5px_rgba(129,140,248,0.7)]' : ''}`} />
           {showLabels ? (
-            <span>Dark</span>
+            <span className="whitespace-nowrap">Dark</span>
           ) : (
-            <span className="hidden sm:inline">Dark</span>
+            <span className="hidden xl:inline whitespace-nowrap">Dark</span>
           )}
           {currentMode === 'dark' && (
             <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-3.5 h-0.5 bg-indigo-500 rounded-full shadow-[0_0_6px_rgba(99,102,241,0.8)]" />
