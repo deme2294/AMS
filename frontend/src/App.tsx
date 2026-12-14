@@ -80,6 +80,13 @@ const AppContent: React.FC = () => {
                         <Route path="/customer/services" element={<RoleRedirect to={(p) => `/${p}/customer/services`} />} />
                         <Route path="/service-submission" element={<RoleRedirect to={(p) => `/${p}/service-submission`} />} />
 
+                        <Route path="/financials" element={<RoleRedirect to={(p) => `/${p}/financials`} />} />
+                        <Route path="/inventory" element={<RoleRedirect to={(p) => `/${p}/inventory`} />} />
+                        <Route path="/branches" element={<RoleRedirect to={(p) => `/${p}/branches`} />} />
+                        <Route path="/pos" element={<RoleRedirect to={(p) => `/${p}/pos`} />} />
+                        <Route path="/calendar" element={<RoleRedirect to={(p) => `/${p}/calendar`} />} />
+                        <Route path="/marketing" element={<RoleRedirect to={(p) => `/${p}/marketing`} />} />
+
                         <Route path="/services" element={<RoleRedirect to={(p) => `/${p}/services`} />} />
                         <Route path="/services/:id" element={<RoleRedirect to={(p, params) => `/${p}/services/${params.id}`} />} />
                         <Route path="/services/details/:id" element={<RoleRedirect to={(p, params) => `/${p}/services/${params.id}`} />} />

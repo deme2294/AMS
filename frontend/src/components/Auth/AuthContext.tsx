@@ -200,6 +200,11 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
             setTimeout(() => {
                 isLoggingOutRef.current = false;
             }, 1000);
+
+            // Guaranteed navigation to the public homepage for all users
+            if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+                window.location.href = '/';
+            }
         }
     }, []);
 

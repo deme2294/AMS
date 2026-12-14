@@ -360,6 +360,14 @@ app.use("/api/settings", require("./routes/settingsRoutes.js"));
 app.use("/api/menus", require("./routes/menuRoutes.js"));
 app.use("/api/complaints", require("./routes/complaintRoutes.js"));
 app.use("/complaints", require("./routes/complaintRoutes.js"));
+app.use("/api/pos", require("./routes/posRoutes.js"));
+app.use("/pos", require("./routes/posRoutes.js"));
+app.use("/api/reminders", require("./routes/reminderRoutes.js"));
+app.use("/api/marketing", require("./routes/marketingRoutes.js"));
+app.use("/api/blog", require("./routes/blogRoutes.js"));
+app.use("/blog", require("./routes/blogRoutes.js"));
+app.use("/api/packages", require("./routes/packageRoutes.js"));
+app.use("/packages", require("./routes/packageRoutes.js"));
 
 // Fallback legacy notification routes
 app.get("/api/contact/messages", (req, res) => {
@@ -660,6 +668,10 @@ setInterval(async () => {
 }, 60000); // Run every minute
 
 console.log("✅ Appointment reminder scheduler started");
+
+// Multi-Channel WhatsApp / SMS / Email Automated Reminders Daemon
+const { startReminderDaemon } = require('./services/reminderDaemon');
+startReminderDaemon(300000); // Scans every 5 minutes
 
 // (end of file)
 

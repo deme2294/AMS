@@ -2330,6 +2330,250 @@ export const getFinancialSummary = async (params?: { branch_id?: number | string
   });
 };
 
+// ==========================================
+// POS & Billing Types & APIs
+// ==========================================
+export interface PosOrderItem {
+  item_type: 'service' | 'product' | 'package';
+  item_id: number;
+  item_name: string;
+  stylist_id?: number | null;
+  quantity: number;
+  unit_price: number;
+  discount?: number;
+  subtotal: number;
+}
+
+export interface PosOrder {
+  id?: number;
+  order_id?: number;
+  invoice_number: string;
+  branch_id: number;
+  branch_name?: string;
+  customer_id?: number | null;
+  customer_name?: string;
+  customer_phone?: string;
+  cashier_id?: number;
+  cashier_fname?: string;
+  cashier_lname?: string;
+  subtotal: number;
+  discount_type?: 'percentage' | 'fixed';
+  discount_amount: number;
+  tax_rate?: number;
+  tax_amount: number;
+  total_amount: number;
+  payment_method: 'cash' | 'card' | 'bank_transfer' | 'telebirr' | 'cbe_birr' | 'other';
+  payment_status: 'paid' | 'partial' | 'pending' | 'refunded';
+  amount_paid: number;
+  change_due: number;
+  notes?: string;
+  created_at: string;
+}
+
+export interface DailyPosSummary {
+  total_orders: number;
+  total_revenue: number;
+  cash_total: number;
+  card_total: number;
+  digital_total: number;
+}
+
+export const createPosOrder = async (data: {
+  branch_id: number | string;
+  customer_id?: number | null;
+  customer_name?: string;
+  customer_phone?: string;
+  items: PosOrderItem[];
+  discount_type?: 'percentage' | 'fixed';
+  discount_amount?: number;
+  tax_rate?: number;
+  payment_method: string;
+  amount_paid?: number;
+  notes?: string;
+}) => {
+  return request<{ success: boolean; message: string; order: PosOrder }>('/pos/orders', {
+    method: 'POST',
+    data
+  });
+};
+
+export const getPosOrders = async (params?: {
+  branch_id?: number | string;
+  search?: string;
+  start_date?: string;
+  end_date?: string;
+  page?: number;
+  limit?: number;
+}) => {
+  return request<{ success: boolean; orders: PosOrder[]; total: number; page: number; totalPages: number }>('/pos/orders', {
+    method: 'GET',
+    params
+  });
+};
+
+export const getPosOrderDetails = async (id: number | string) => {
+  return request<{ success: boolean; order: PosOrder; items: any[] }>(`/pos/orders/${id}`, {
+    method: 'GET'
+  });
+};
+
+export const getDailyPosSummary = async (params?: { branch_id?: number | string; date?: string }) => {
+  return request<{ success: boolean; date: string; summary: DailyPosSummary }>('/pos/summary/daily', {
+    method: 'GET',
+    params
+  });
+};
+
+// ==========================================
+// Marketing & Retention APIs
+// ==========================================
+export interface AudienceSegments {
+  inactive_60d: number;
+  frequent_visitors: number;
+  high_value: number;
+  total_customers: number;
+}
+
+export interface MarketingCampaign {
+  id: number;
+  title: string;
+  campaign_type: 'inactive_customers' | 'frequent_visitors' | 'high_value' | 'all_subscribers';
+  channel: 'whatsapp' | 'sms' | 'email';
+  criteria_days_inactive: number;
+  promo_code?: string;
+  discount_percentage: number;
+  message_template: string;
+  target_count: number;
+  sent_count: number;
+  status: 'draft' | 'scheduled' | 'running' | 'completed' | 'cancelled';
+  creator_fname?: string;
+  creator_lname?: string;
+  created_at: string;
+}
+
+export const getAudienceSegments = async () => {
+  return request<{ success: boolean; segments: AudienceSegments }>('/marketing/segments', {
+    method: 'GET'
+  });
+};
+
+export const getMarketingCampaigns = async () => {
+  return request<{ success: boolean; campaigns: MarketingCampaign[] }>('/marketing/campaigns', {
+    method: 'GET'
+  });
+};
+
+export const createMarketingCampaign = async (data: Partial<MarketingCampaign>) => {
+  return request<{ success: boolean; message: string; campaign_id: number; target_count: number }>('/marketing/campaigns', {
+    method: 'POST',
+    data
+  });
+};
+
+export const executeMarketingCampaign = async (id: number) => {
+  return request<{ success: boolean; message: string; dispatched: number }>(`/marketing/campaigns/${id}/execute`, {
+    method: 'POST'
+  });
+};
+
+export const getNotificationLogs = async (params?: {
+  channel?: string;
+  status?: string;
+  event_type?: string;
+  page?: number;
+  limit?: number;
+}) => {
+  return request<{ success: boolean; logs: any[]; total: number; page: number; totalPages: number }>('/reminders/logs', {
+    method: 'GET',
+    params
+  });
+};
+
+// ==========================================
+// Blog & CMS APIs
+// ==========================================
+export interface BlogPost {
+  id: number;
+  title: string;
+  slug: string;
+  summary?: string;
+  content: string;
+  featured_image?: string;
+  author_name: string;
+  category: string;
+  tags?: string;
+  seo_meta_title?: string;
+  seo_meta_description?: string;
+  is_published: number;
+  views_count: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export const getPublicBlogPosts = async (params?: { category?: string; search?: string; page?: number; limit?: number }) => {
+  return request<{ success: boolean; posts: BlogPost[]; total: number; page: number }>('/blog/public', {
+    method: 'GET',
+    params
+  });
+};
+
+export const getPublicPostBySlug = async (slug: string) => {
+  return request<{ success: boolean; post: BlogPost }>(`/blog/public/${slug}`, {
+    method: 'GET'
+  });
+};
+
+// ==========================================
+// Service Packages APIs
+// ==========================================
+export interface ServicePackage {
+  id: number;
+  package_name: string;
+  package_slug: string;
+  description?: string;
+  price: number;
+  discount_price?: number;
+  duration_minutes: number;
+  package_image?: string;
+  included_services?: any;
+  is_featured: number;
+  status: string;
+  created_at: string;
+}
+
+export const getServicePackages = async (params?: { status?: string }) => {
+  return request<{ success: boolean; packages: ServicePackage[] }>('/packages', {
+    method: 'GET',
+    params
+  });
+};
+
+// ==========================================
+// General Service & Calendar Helper APIs
+// ==========================================
+export type Service = any;
+export type ServiceBooking = any;
+
+export const getServices = async (params?: any) => {
+  return request<{ success: boolean; data: any[] }>('/services', {
+    method: 'GET',
+    params
+  });
+};
+
+export const getServiceBookings = async (params?: any) => {
+  return request<{ success: boolean; data: any[] }>('/service_bookings', {
+    method: 'GET',
+    params
+  });
+};
+
+export const getEmployees = async () => {
+  return request<{ success: boolean; data: any[] }>('/employees', {
+    method: 'GET'
+  });
+};
+
 export default apiClient;
 
 

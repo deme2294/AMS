@@ -66,7 +66,7 @@ const CustomerDashboard: React.FC = () => {
 
   const handleLogout = async () => {
     await logout();
-    navigate('/');
+    navigate('/', { replace: true });
   };
 
   const handleBookService = (serviceId: number) => {

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  FaHome, FaCut, FaSignInAlt, FaUserPlus, FaBars, FaTimes, FaUser, FaSignOutAlt, FaArrowLeft, FaExclamationCircle
+  FaHome, FaCut, FaSignInAlt, FaUserPlus, FaBars, FaTimes, FaUser, FaSignOutAlt, FaArrowLeft, FaExclamationCircle, FaNewspaper
 } from 'react-icons/fa';
 import { useAuth } from '../components/Auth/AuthContext';
 import ThemeToggle from '../components/ThemeToggle';
@@ -19,9 +19,10 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { label: 'Home', path: '/', icon: <FaHome /> },
-    { label: 'Our Services', path: '/services', icon: <FaCut /> },
-    { label: 'Feedback & Complaints', path: '/complaints', icon: <FaExclamationCircle /> },
+    { label: 'Home', shortLabel: 'Home', path: '/', icon: <FaHome /> },
+    { label: 'Our Services', shortLabel: 'Services', path: '/services', icon: <FaCut /> },
+    { label: 'Style Blog', shortLabel: 'Blog', path: '/blog', icon: <FaNewspaper /> },
+    { label: 'Feedback & Complaints', shortLabel: 'Feedback', path: '/complaints', icon: <FaExclamationCircle /> },
   ];
 
   const handleNavClick = (path: string) => {
@@ -30,7 +31,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
 
   const handleLogoutClick = async () => {
     await logout();
-    navigate('/');
+    navigate('/', { replace: true });
   };
 
   return (
@@ -114,7 +115,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                   <span className="font-heading font-black text-sm sm:text-base text-slate-900 dark:text-white tracking-wider leading-none uppercase whitespace-nowrap">
                     BarberShop <span className="text-indigo-600 dark:text-indigo-400">Pro</span>
                   </span>
-                  <span className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 block uppercase tracking-[0.16em] font-bold whitespace-nowrap">
+                  <span className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 hidden sm:block uppercase tracking-[0.16em] font-bold whitespace-nowrap">
                     Management Platform
                   </span>
                 </div>
@@ -130,7 +131,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     key={item.label}
                     onClick={() => handleNavClick(item.path)}
                     className={`
-                      relative flex items-center gap-2 px-3.5 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0
+                      relative flex items-center gap-2 px-3 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 select-none
                       ${isActive 
                         ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/70 dark:border-slate-700/70' 
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60 border border-transparent'
@@ -138,14 +139,15 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     `}
                   >
                     <span className="text-sm shrink-0">{item.icon}</span>
-                    <span className="whitespace-nowrap">{item.label}</span>
+                    <span className="hidden xl:inline whitespace-nowrap">{item.label}</span>
+                    <span className="inline xl:hidden whitespace-nowrap">{item.shortLabel}</span>
                   </button>
                 );
               })}
             </div>
 
             {/* Desktop Right Side: Theme Toggle + Auth Buttons */}
-            <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
+            <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
               {/* System / Dark / Light Theme Toggle */}
               <div className="shrink-0">
                 <ThemeToggle variant="segmented" />
@@ -157,14 +159,14 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => handleNavClick('/dashboard/overview')}
-                    className="flex items-center gap-2 px-3.5 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/25 active:scale-95 transition-all whitespace-nowrap shrink-0"
+                    className="flex items-center gap-2 px-3.5 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/25 active:scale-95 transition-all whitespace-nowrap shrink-0 select-none"
                   >
                     <FaUser className="text-xs shrink-0" />
                     <span className="whitespace-nowrap">Dashboard</span>
                   </button>
                   <button
                     onClick={handleLogoutClick}
-                    className="flex items-center gap-2 px-3 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-bold text-rose-600 dark:text-rose-400 hover:text-white bg-rose-500/10 hover:bg-rose-600 border border-rose-500/20 hover:border-transparent transition-all whitespace-nowrap shrink-0"
+                    className="flex items-center gap-2 px-3 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-bold text-rose-600 dark:text-rose-400 hover:text-white bg-rose-500/10 hover:bg-rose-600 border border-rose-500/20 hover:border-transparent transition-all whitespace-nowrap shrink-0 select-none"
                   >
                     <FaSignOutAlt className="text-xs shrink-0" />
                     <span className="whitespace-nowrap">Sign Out</span>
@@ -174,14 +176,14 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => handleNavClick('/login')}
-                    className="flex items-center gap-2 px-3 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap shrink-0"
+                    className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap shrink-0 flex-shrink-0 select-none border border-transparent hover:border-slate-200/60 dark:hover:border-slate-700/60"
                   >
                     <FaSignInAlt className="text-xs shrink-0" />
                     <span className="whitespace-nowrap">Sign In</span>
                   </button>
                   <button
                     onClick={() => handleNavClick('/register')}
-                    className="flex items-center gap-2 px-4 xl:px-5 py-2.5 bg-gradient-to-r from-indigo-600 via-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold rounded-xl shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs xl:text-sm uppercase tracking-wider whitespace-nowrap shrink-0"
+                    className="flex items-center gap-1.5 xl:gap-2 px-3.5 xl:px-5 py-2.5 bg-gradient-to-r from-indigo-600 via-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold rounded-xl shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs xl:text-sm uppercase tracking-wider whitespace-nowrap shrink-0 flex-shrink-0 select-none"
                   >
                     <FaUserPlus className="text-xs shrink-0" />
                     <span className="whitespace-nowrap">Register</span>

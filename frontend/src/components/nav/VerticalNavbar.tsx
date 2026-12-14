@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, useLocation, Link } from 'react-router-dom';
+import { NavLink, useLocation, Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getMyNavigation, deleteMenu, Menu } from '../../services/apiService';
 import { useAuth } from '../Auth/AuthContext';
@@ -36,7 +36,8 @@ type NavEntry =
 
 const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSidebar, onItemClick }) => {
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const location = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [menus, setMenus] = useState<Menu[]>([]);
@@ -289,6 +290,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             color: 'cyan',
             items: [
               { title: 'Book Service', path: `/${rolePrefix}/services/book` },
+              { title: 'Master Calendar', path: '/admin/calendar' },
               { title: 'Review Bookings', path: '/admin/services/review' },
               { title: 'Queue Management', path: '/admin/services/queue' },
               { title: 'Track Queue', path: '/admin/queues/track' },
@@ -339,9 +341,11 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 0a.5.5 0 0 1 .5.5V1h10V.5a.5.5 0 0 1 1 0V1h1a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h1V.5a.5.5 0 0 1 .5-.5zM1 3v12h14V3H1zm3 2h2v2H4V5zm4 0h2v2H8V5zm4 0h2v2h-2V5zm-8 4h2v2H4V9zm4 0h2v2H8V9zm4 0h2v2h-2V9zm-8 4h2v2H4v-2zm4 0h2v2H8v-2zm4 0h2v2h-2v-2z"/></svg>',
             color: 'teal',
             items: [
+              { title: 'POS Billing Terminal', path: '/admin/pos' },
               { title: 'Branch Management', path: '/admin/branches' },
               { title: 'Material & Inventory', path: '/admin/inventory' },
               { title: 'Financials & Revenue', path: '/admin/financials' },
+              { title: 'Marketing & Retention', path: '/admin/marketing' },
             ]
           }
         },
@@ -515,6 +519,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             color: 'cyan',
             items: [
               { title: 'Book Service', path: `/${rolePrefix}/services/book` },
+              { title: 'Master Calendar', path: '/manager/calendar' },
               { title: 'Review Bookings', path: '/manager/services/review' },
               { title: 'Queue Management', path: '/manager/services/queue' },
               { title: 'Track Queue', path: '/manager/queues/track' },
@@ -561,9 +566,11 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 0a.5.5 0 0 1 .5.5V1h10V.5a.5.5 0 0 1 1 0V1h1a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h1V.5a.5.5 0 0 1 .5-.5zM1 3v12h14V3H1zm3 2h2v2H4V5zm4 0h2v2H8V5zm4 0h2v2h-2V5zm-8 4h2v2H4V9zm4 0h2v2H8V9zm4 0h2v2h-2V9zm-8 4h2v2H4v-2zm4 0h2v2H8v-2zm4 0h2v2h-2v-2z"/></svg>',
             color: 'teal',
             items: [
+              { title: 'POS Billing Terminal', path: '/manager/pos' },
               { title: 'Branch Management', path: '/manager/branches' },
               { title: 'Material & Inventory', path: '/manager/inventory' },
               { title: 'Financials & Revenue', path: '/manager/financials' },
+              { title: 'Marketing & Retention', path: '/manager/marketing' },
             ]
           }
         },
@@ -599,6 +606,8 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>',
             color: 'cyan',
             items: [
+              { title: 'POS Billing Terminal', path: '/receptionist/pos' },
+              { title: 'Master Calendar', path: '/receptionist/calendar' },
               { title: 'Queue Management', path: '/receptionist/services/queue' },
               { title: 'Review Bookings', path: '/receptionist/services/review' },
               { title: 'Track Queue', path: '/receptionist/queues/track' },
@@ -817,26 +826,71 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
         )}
       </ul>
 
-      {/* Bottom Toggle */}
-      <div className="mt-auto border-t border-slate-800 p-4">
+      {/* Bottom Footer: User Info & Sign Out */}
+      <div className="mt-auto border-t border-slate-800 p-3 space-y-2">
+        <div className={`w-full flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-800/40 border border-slate-800 ${!isSidebarOpen ? 'justify-center' : ''}`}>
+          <div className="flex items-center gap-2.5 overflow-hidden">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
+              {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
+            </div>
+            {isSidebarOpen && (
+              <div className="flex flex-col min-w-0">
+                <span className="text-xs font-bold text-slate-200 truncate">
+                  {user?.name || user?.user_name || 'Staff User'}
+                </span>
+                <span className="text-[10px] text-indigo-400 font-semibold uppercase tracking-wider truncate">
+                  {user?.role_name || (roleId === 1 ? 'Admin' : roleId === 2 ? 'Barber' : roleId === 3 ? 'Customer' : roleId === 4 ? 'Manager' : 'Receptionist')}
+                </span>
+              </div>
+            )}
+          </div>
+          {isSidebarOpen ? (
+            <button
+              onClick={async () => {
+                await logout();
+                navigate('/', { replace: true });
+              }}
+              className="px-2 py-1 rounded-lg text-rose-400 hover:text-white hover:bg-rose-600/30 border border-rose-500/20 hover:border-transparent transition-all text-[11px] font-bold shrink-0 flex items-center gap-1"
+              title="Sign Out to Public Homepage"
+              aria-label="Sign Out"
+            >
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span>Exit</span>
+            </button>
+          ) : (
+            <button
+              onClick={async () => {
+                await logout();
+                navigate('/', { replace: true });
+              }}
+              className="p-1 rounded-lg text-rose-400 hover:text-white hover:bg-rose-600/30 transition-all text-xs"
+              title="Sign Out to Public Homepage"
+              aria-label="Sign Out"
+            >
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+            </button>
+          )}
+        </div>
+
+        {/* Sidebar Collapse Toggle */}
         <button
           onClick={toggleSidebar}
-          className={`w-full flex items-center gap-3 p-2 rounded-xl transition-all duration-300 group hover:bg-white/10 ${!isSidebarOpen ? 'justify-center' : ''}`}
+          className={`w-full flex items-center gap-2 p-1.5 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-white/5 ${!isSidebarOpen ? 'justify-center' : ''}`}
+          title={isSidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
         >
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 group-hover:bg-white/20 text-slate-200 transition-all shadow-sm">
-            <svg className={`w-5 h-5 transition-transform duration-300 ${!isSidebarOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="flex items-center justify-center w-6 h-6 rounded-lg text-slate-400">
+            <svg className={`w-4 h-4 transition-transform duration-300 ${!isSidebarOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </div>
           {isSidebarOpen && (
-            <div className="flex flex-col items-start overflow-hidden">
-              <span className="text-sm font-bold whitespace-nowrap text-slate-200 group-hover:text-indigo-400 transition-colors uppercase tracking-tight">
-                {user?.role_name || (roleId === 1 ? 'Admin' : roleId === 2 ? 'Manager' : roleId === 3 ? 'Barber' : roleId === 4 ? 'Receptionist' : 'Customer')}
-              </span>
-              <span className="text-[10px] text-slate-400 uppercase tracking-widest leading-none">
-                {user?.user_name ? `@${user.user_name}` : 'Logged in'}
-              </span>
-            </div>
+            <span className="text-[11px] font-semibold text-slate-400">
+              Collapse Sidebar
+            </span>
           )}
         </button>
       </div>

@@ -193,7 +193,7 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) =
   const handleLogout = async () => {
     closeDropdown();
     await logout();
-    navigate('/');
+    navigate('/', { replace: true });
   };
 
   const handleChangePassword = async (e: React.FormEvent) => {

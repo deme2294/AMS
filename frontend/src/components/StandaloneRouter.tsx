@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import PublicLayout from '../layouts/PublicLayout';
 import ServicesListingPage from '../pages/standalone/ServicesListingPage';
 import ServiceBookingPage from '../pages/standalone/ServiceBookingPage';
@@ -10,6 +10,8 @@ import QueueTrackingPage from '../pages/dashboard/QueueTracking';
 import RateServicePage from '../pages/standalone/RateServicePage';
 import PublicComplaintPage from '../pages/standalone/PublicComplaintPage';
 import ServiceDetailsPage from '../pages/services/ServiceDetailsPage';
+import PublicBlogPage from '../pages/standalone/PublicBlogPage';
+import PublicBlogPostPage from '../pages/standalone/PublicBlogPostPage';
 
 const StandaloneRouter: React.FC = () => {
   return (
@@ -39,6 +41,13 @@ const StandaloneRouter: React.FC = () => {
         {/* Queue Tracking */}
         <Route path="/queues/track/:referenceNumber" element={<QueueTrackingPage />} />
         <Route path="/queues/track" element={<QueueTrackingPage />} />
+
+        {/* Public Blog & SEO Editorial */}
+        <Route path="/blog" element={<PublicBlogPage />} />
+        <Route path="/blog/:slug" element={<PublicBlogPostPage />} />
+
+        {/* Fallback Catch-all: Navigates any unauthenticated internal path to Public Homepage */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </PublicLayout>
   );

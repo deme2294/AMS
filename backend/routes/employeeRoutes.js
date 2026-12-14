@@ -13,6 +13,7 @@ const VIEW_STAFF       = [ROLES.ADMIN, ROLES.MANAGER, ROLES.RECEPTIONIST];
 // Employee management — Admin and Manager
 router.post('/addEmployee',  verifyToken, restrictTo(MANAGE_EMPLOYEES), addEmployee);
 router.post('/batch',        verifyToken, restrictTo(MANAGE_EMPLOYEES), batchAddEmployees);
+router.get('/',              verifyToken, restrictTo(VIEW_STAFF),       getAllEmployees);
 router.get('/all',           verifyToken, restrictTo(VIEW_STAFF),       getAllEmployees);
 
 // Lookup endpoints — Admin, Manager, Receptionist need these for forms

@@ -152,7 +152,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
   const handleLogout = async () => {
     setOpenDropdown(null);
     await logout();
-    navigate('/');
+    navigate('/', { replace: true });
   };
 
   const getNotificationIcon = (type: string) => {

@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./Auth/AuthContext";
 import { ROLES, getRolePrefix } from "../utils/roles";
 
-// --- Import All Pages for Dynamic Routing ---
+// --- Import All Pages for Dynamic Routing (AMS Enterprise v2.0) ---
 
 // Dashboards
 import DashboardOverview    from "../pages/dashboard/DashboardOverview";
@@ -46,6 +46,9 @@ import PublicComplaintPage     from "../pages/standalone/PublicComplaintPage";
 import BranchManagementPage from "../pages/branches/BranchManagementPage";
 import InventoryManagementPage from "../pages/inventory/InventoryManagementPage";
 import FinancialsManagementPage from "../pages/financials/FinancialsManagementPage";
+import POSBillingPage from "../pages/financials/POSBillingPage";
+import AppointmentCalendarPage from "../pages/services/AppointmentCalendarPage";
+import MarketingCampaignsPage from "../pages/marketing/MarketingCampaignsPage";
 
 // ─────────────────────────────────────────────────────────
 // Route Configuration Map
@@ -63,6 +66,9 @@ const routeConfig: Record<string, React.ComponentType<any>> = {
     '/branches':             BranchManagementPage,
     '/inventory':            InventoryManagementPage,
     '/financials':           FinancialsManagementPage,
+    '/pos':                  POSBillingPage,
+    '/calendar':             AppointmentCalendarPage,
+    '/marketing':            MarketingCampaignsPage,
 
     // Complaints Management
     '/complaints':           ComplaintsManagementPage,
@@ -96,7 +102,7 @@ const routeConfig: Record<string, React.ComponentType<any>> = {
 const ROLE_PERMISSIONS: Record<number, string[]> = {
     [ROLES.ADMIN]: [
         '/dashboard/overview', '/dashboard/analytics',
-        '/branches', '/inventory', '/financials',
+        '/branches', '/inventory', '/financials', '/pos', '/calendar', '/marketing',
         '/categories',
         '/complaints', '/complaints/manage', '/complaints/analytics',
         '/services/categories', '/services', '/services/availability', '/service-submission',
@@ -108,7 +114,7 @@ const ROLE_PERMISSIONS: Record<number, string[]> = {
     ],
     [ROLES.MANAGER]: [
         '/dashboard/overview', '/dashboard/analytics',
-        '/branches', '/inventory', '/financials',
+        '/branches', '/inventory', '/financials', '/pos', '/calendar', '/marketing',
         '/categories',
         '/complaints', '/complaints/manage', '/complaints/analytics',
         '/services/categories', '/services', '/services/availability',
@@ -118,12 +124,13 @@ const ROLE_PERMISSIONS: Record<number, string[]> = {
     ],
     [ROLES.BARBER]: [
         '/dashboard/overview',
+        '/calendar',
         '/services', '/services/queue', '/services/review', '/services/availability',
         '/rate-services', '/rate-service/:id',
     ],
     [ROLES.RECEPTIONIST]: [
         '/dashboard/overview',
-        '/inventory', '/financials',
+        '/inventory', '/financials', '/pos', '/calendar',
         '/services', '/services/review', '/services/queue', '/services/availability',
         '/customer/services',
         '/complaints', '/complaints/manage',
