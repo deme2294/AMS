@@ -79,14 +79,14 @@ const DoubleTopNav: React.FC = () => {
             {/* Shopping Cart */}
             <li className="nav-item d-none d-sm-block">
               <a className="nav-link px-0 notification-indicator notification-indicator-warning notification-indicator-fill fa-icon-wait" href="app/e-commerce/shopping-cart.html">
-                <span className="fas fa-shopping-cart" data-fa-transform="shrink-7" style={{ fontSize: '33px' }}></span>
+                <span className="fas fa-shopping-cart" data-fa-transform="shrink-7" style={{ fontSize: '2.0625rem' }}></span>
                 <span className="notification-indicator-number">1</span>
               </a>
             </li>
             {/* Notifications Dropdown - Needs state/handler */}
             <li className="nav-item dropdown">
               <a className="nav-link notification-indicator notification-indicator-primary px-0 fa-icon-wait" id="navbarDropdownNotification" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-hide-on-body-scroll="data-hide-on-body-scroll">
-                <span className="fas fa-bell" data-fa-transform="shrink-6" style={{ fontSize: '33px' }}></span>
+                <span className="fas fa-bell" data-fa-transform="shrink-6" style={{ fontSize: '2.0625rem' }}></span>
               </a>
               <div className="dropdown-menu dropdown-caret dropdown-caret dropdown-menu-end dropdown-menu-card dropdown-menu-notification dropdown-caret-bg" aria-labelledby="navbarDropdownNotification">
                 <div className="card card-notification shadow-none">

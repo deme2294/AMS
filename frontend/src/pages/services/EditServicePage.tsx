@@ -220,8 +220,8 @@ const EditServicePage: React.FC = () => {
           <div className="relative w-12 h-12 mx-auto mb-4">
             <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-600 border-t-transparent"></div>
           </div>
-          <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">Loading Service</h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Fetching service specifications...</p>
+          <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">{t('service_catalog.loading')}</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{t('service_catalog.loading_details')}</p>
         </div>
       </div>
     );
@@ -234,9 +234,9 @@ const EditServicePage: React.FC = () => {
         {/* Topbar: Breadcrumb, Live Preview Link, and Theme Toggle */}
         <div className="esp-topbar">
           <div className="esp-breadcrumb">
-            <span className="link" onClick={() => navigate('/admin/services')}>Services</span>
+            <span className="link" onClick={() => navigate('/admin/services')}>{t('service_catalog.title')}</span>
             <span className="esp-breadcrumb-sep"><FaChevronRight /></span>
-            <span>Editor</span>
+            <span>{t('service_catalog.editor')}</span>
             <span className="esp-breadcrumb-sep"><FaChevronRight /></span>
             <span className="esp-breadcrumb-active">#{serviceId} ({formData.service_name || 'Editing'})</span>
           </div>
@@ -248,7 +248,7 @@ const EditServicePage: React.FC = () => {
               className="esp-back-btn"
             >
               <FaArrowLeft className="text-xs" />
-              <span>Back to Services</span>
+              <span>{t('service_catalog.back')}</span>
             </button>
 
             <ThemeToggle variant="segmented" />
@@ -263,7 +263,7 @@ const EditServicePage: React.FC = () => {
               <span>{service?.service_name || `Service #${serviceId}`}</span>
             </h1>
             <p>
-              Fine-tune catalogue pricing, appointment duration, customer capacities, and media assets.
+              {t('service_catalog.admin_subtitle')}
             </p>
           </div>
 
@@ -273,7 +273,7 @@ const EditServicePage: React.FC = () => {
             </span>
 
             <span className={`badge-modern ${formData.is_available ? 'badge-modern-success' : 'badge-modern-secondary'} text-xs`}>
-              {formData.is_available ? '● Catalogue Active' : '○ Unavailable'}
+              {formData.is_available ? `● ${t('service_catalog.active')}` : `○ ${t('service_catalog.unavailable')}`}
             </span>
 
             {/* Direct Client Preview Link */}
@@ -281,10 +281,10 @@ const EditServicePage: React.FC = () => {
               type="button"
               onClick={() => window.open(`/services/book/${serviceId}`, '_blank')}
               className="btn-view-client-page"
-              title="Open public booking view in new tab"
+              title={t('service_catalog.preview_booking')}
             >
               <FaCalendarAlt />
-              <span>Preview Live Booking</span>
+              <span>{t('service_catalog.preview_booking')}</span>
               <FaExternalLinkAlt className="text-[10px] opacity-70" />
             </button>
           </div>
@@ -301,7 +301,7 @@ const EditServicePage: React.FC = () => {
         {formSuccess && (
           <div className="mb-4 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-sm font-semibold flex items-center gap-3">
             <FaCheckCircle className="text-lg text-emerald-500" />
-            <span>Service specifications successfully saved to database! Redirecting...</span>
+            <span>{t('service_catalog.update_success')}</span>
           </div>
         )}
 
@@ -319,40 +319,40 @@ const EditServicePage: React.FC = () => {
                     <FaCut />
                   </div>
                   <div>
-                    <h3 className="esp-section-title">Service Identity & Narrative</h3>
-                    <p className="esp-section-subtitle">Basic title, category classification, and treatment descriptions</p>
+                    <h3 className="esp-section-title">{t('service_catalog.service_form.basic_information')}</h3>
+                    <p className="esp-section-subtitle">{t('service_catalog.service_form.description')}</p>
                   </div>
                 </div>
 
                 <div className="esp-form-group">
-                  <label className="esp-form-label">Service Title *</label>
+                  <label className="esp-form-label">{t('service_catalog.service_form.name')} *</label>
                   <input
                     type="text"
                     name="service_name"
                     value={formData.service_name}
                     onChange={handleInputChange}
-                    placeholder="e.g. Deluxe Rosewater Pedicure & Gel Manicure"
+                    placeholder={t('service_catalog.service_form.name_placeholder')}
                     required
                     className="esp-form-input"
                   />
                 </div>
 
                 <div className="esp-form-group">
-                  <label className="esp-form-label">Card Tagline / Short Teaser</label>
+                  <label className="esp-form-label">{t('service_catalog.service_form.short_teaser')}</label>
                   <input
                     type="text"
                     name="short_description"
                     value={formData.short_description}
                     onChange={handleInputChange}
-                    placeholder="e.g. Organic rose petal foot bath, callus smoothing & chip-resistant gel polish"
+                    placeholder={t('service_catalog.service_form.teaser_placeholder')}
                     className="esp-form-input"
                   />
-                  <span className="esp-helper-text">1-line summary displayed on public booking cards</span>
+                  <span className="esp-helper-text">{t('service_catalog.service_form.teaser_placeholder')}</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="esp-form-group">
-                    <label className="esp-form-label">Category *</label>
+                    <label className="esp-form-label">{t('service_catalog.category')} *</label>
                     <select
                       name="category_id"
                       value={formData.category_id}
@@ -360,7 +360,7 @@ const EditServicePage: React.FC = () => {
                       required
                       className="esp-form-select"
                     >
-                      <option value="">Select Service Category...</option>
+                      <option value="">{t('service_catalog.service_form.select_category')}</option>
                       {categories.map((cat) => (
                         <option key={cat.id} value={cat.id}>
                           {cat.category_name}
@@ -370,14 +370,14 @@ const EditServicePage: React.FC = () => {
                   </div>
 
                   <div className="esp-form-group">
-                    <label className="esp-form-label">Assigned Specialist (Optional)</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.assigned_barber')}</label>
                     <select
                       name="barber_id"
                       value={formData.barber_id}
                       onChange={handleInputChange}
                       className="esp-form-select"
                     >
-                      <option value="">First Available (Any Master Stylist)</option>
+                      <option value="">{t('service_catalog.service_form.unassigned')}</option>
                       {barbers.map((b) => (
                         <option key={b.id} value={b.id}>
                           {b.full_name}
@@ -388,13 +388,13 @@ const EditServicePage: React.FC = () => {
                 </div>
 
                 <div className="esp-form-group mb-0">
-                  <label className="esp-form-label">Comprehensive Treatment Description</label>
+                  <label className="esp-form-label">{t('service_catalog.service_form.description')}</label>
                   <textarea
                     rows={4}
                     name="description"
                     value={formData.description}
                     onChange={handleInputChange}
-                    placeholder="Full treatment experience, steps, benefits, products used, and aftercare..."
+                    placeholder={t('service_catalog.service_form.description_placeholder')}
                     className="esp-form-textarea resize-none"
                   />
                 </div>
@@ -407,14 +407,14 @@ const EditServicePage: React.FC = () => {
                     <FaMoneyBillWave />
                   </div>
                   <div>
-                    <h3 className="esp-section-title">Pricing & Promotional Offers</h3>
+                    <h3 className="esp-section-title">{t('service_catalog.service_form.pricing')}</h3>
                     <p className="esp-section-subtitle">Set standard investment fee and optional discount promotions</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="esp-form-group mb-0">
-                    <label className="esp-form-label">Standard Price (ETB) *</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.price_etb')} *</label>
                     <input
                       type="number"
                       name="price"
@@ -429,7 +429,7 @@ const EditServicePage: React.FC = () => {
                   </div>
 
                   <div className="esp-form-group mb-0">
-                    <label className="esp-form-label">Discount Promotional Price (ETB)</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.discount_price')}</label>
                     <input
                       type="number"
                       name="discount_price"
@@ -458,14 +458,14 @@ const EditServicePage: React.FC = () => {
                     <FaClock />
                   </div>
                   <div>
-                    <h3 className="esp-section-title">Appointment Duration & Logistics</h3>
+                    <h3 className="esp-section-title">{t('service_catalog.service_form.timing')}</h3>
                     <p className="esp-section-subtitle">Define treatment length, turnover buffers, and concurrent capacity</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                   <div className="esp-form-group mb-0">
-                    <label className="esp-form-label">Session Duration (min) *</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.duration')} *</label>
                     <input
                       type="number"
                       name="duration_minutes"
@@ -480,7 +480,7 @@ const EditServicePage: React.FC = () => {
                   </div>
 
                   <div className="esp-form-group mb-0">
-                    <label className="esp-form-label">Prep Time (min)</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.preparation')}</label>
                     <input
                       type="number"
                       name="preparation_time"
@@ -494,7 +494,7 @@ const EditServicePage: React.FC = () => {
                   </div>
 
                   <div className="esp-form-group mb-0">
-                    <label className="esp-form-label">Cleanup Time (min)</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.cleanup')}</label>
                     <input
                       type="number"
                       name="cleanup_time"
@@ -510,7 +510,7 @@ const EditServicePage: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="esp-form-group mb-0">
-                    <label className="esp-form-label">Booking Buffer Time (min)</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.buffer')}</label>
                     <input
                       type="number"
                       name="booking_buffer_time"
@@ -524,7 +524,7 @@ const EditServicePage: React.FC = () => {
                   </div>
 
                   <div className="esp-form-group mb-0">
-                    <label className="esp-form-label">Max Customers per Slot</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.max_customers')}</label>
                     <input
                       type="number"
                       name="max_customers_per_slot"
@@ -545,37 +545,37 @@ const EditServicePage: React.FC = () => {
                     <FaSlidersH />
                   </div>
                   <div>
-                    <h3 className="esp-section-title">Catalogue Classification & Visibility</h3>
+                    <h3 className="esp-section-title">{t('service_catalog.service_form.options')}</h3>
                     <p className="esp-section-subtitle">Tier classification and public booking availability</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                   <div className="esp-form-group mb-0">
-                    <label className="esp-form-label">Service Type Tier</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.service_type')}</label>
                     <select
                       name="service_type"
                       value={formData.service_type}
                       onChange={handleInputChange}
                       className="esp-form-select"
                     >
-                      <option value="standard">Standard Salon Treatment</option>
-                      <option value="combo">Combo Treatment Package</option>
-                      <option value="vip">VIP Executive Treatment</option>
-                      <option value="home_service">Home / On-Location Service</option>
+                      <option value="standard">{t('service_catalog.service_form.standard')}</option>
+                      <option value="combo">{t('service_catalog.service_form.combo')}</option>
+                      <option value="vip">{t('service_catalog.service_form.vip')}</option>
+                      <option value="home_service">{t('service_catalog.service_form.home_service')}</option>
                     </select>
                   </div>
 
                   <div className="esp-form-group mb-0">
-                    <label className="esp-form-label">Lifecycle Status</label>
+                    <label className="esp-form-label">{t('service_catalog.status')}</label>
                     <select
                       name="status"
                       value={formData.status}
                       onChange={handleInputChange}
                       className="esp-form-select"
                     >
-                      <option value="active">Active (Available)</option>
-                      <option value="inactive">Inactive (Archived)</option>
+                      <option value="active">{t('service_catalog.active')}</option>
+                      <option value="inactive">{t('service_catalog.inactive')}</option>
                     </select>
                   </div>
                 </div>
@@ -588,9 +588,9 @@ const EditServicePage: React.FC = () => {
                   <div>
                     <span className="esp-toggle-label">
                       <FaStar className="text-amber-400" />
-                      <span>Featured Service Badge</span>
+                      <span>{t('service_catalog.service_form.featured_service')}</span>
                     </span>
-                    <span className="esp-toggle-desc">Highlights this service on the home showcase & top of category lists</span>
+                    <span className="esp-toggle-desc">{t('service_catalog.featured_badge')}</span>
                   </div>
                   <div className="text-2xl cursor-pointer">
                     {formData.is_featured ? (
@@ -608,9 +608,9 @@ const EditServicePage: React.FC = () => {
                   <div>
                     <span className="esp-toggle-label">
                       <FaCheckCircle className={formData.is_available ? 'text-emerald-500' : 'text-slate-400'} />
-                      <span>Accepting Customer Bookings</span>
+                      <span>{t('service_catalog.service_form.available_for_booking')}</span>
                     </span>
-                    <span className="esp-toggle-desc">Toggle off to temporarily pause new appointment reservations</span>
+                    <span>{t('service_catalog.unavailable')}</span>
                   </div>
                   <div className="text-2xl cursor-pointer">
                     {formData.is_available ? (
@@ -631,17 +631,15 @@ const EditServicePage: React.FC = () => {
                 {/* Live Service Preview Card */}
                 <div className="esp-preview-card">
                   <div className="esp-preview-header">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      Live Customer Preview
-                    </span>
-                    <span className="esp-preview-badge">Real-Time</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t('service_catalog.preview_booking')}</span>
+                    <span className="esp-preview-badge">{t('service_catalog.live')}</span>
                   </div>
 
                   <div className="esp-preview-media">
                     {imagePreview || formData.banner_image || formData.service_image ? (
                       <img
                         src={imagePreview || formData.banner_image || formData.service_image}
-                        alt="Preview"
+                        alt={t('service_catalog.service_form.preview')}
                         className="esp-preview-img"
                         onError={(e) => {
                           e.currentTarget.style.display = 'none';
@@ -650,7 +648,7 @@ const EditServicePage: React.FC = () => {
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center text-slate-500 gap-2">
                         <FaCut className="text-4xl text-indigo-400" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Grooming Preview</span>
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-400">{t('service_catalog.service_form.preview')}</span>
                       </div>
                     )}
 
@@ -661,7 +659,7 @@ const EditServicePage: React.FC = () => {
                         </span>
                         {formData.is_featured && (
                           <span className="badge-modern badge-modern-warning text-xs d-inline-flex align-items-center gap-1">
-                            <FaStar className="text-amber-400 text-[10px]" /> Featured
+                            <FaStar className="text-amber-400 text-[10px]" /> {t('service_catalog.featured_badge')}
                           </span>
                         )}
                       </div>
@@ -670,10 +668,10 @@ const EditServicePage: React.FC = () => {
 
                   <div className="esp-preview-body">
                     <h4 className="esp-preview-title">
-                      {formData.service_name || 'Service Title Preview'}
+                      {formData.service_name || t('service_catalog.service_form.name')}
                     </h4>
                     <p className="esp-preview-desc">
-                      {formData.short_description || formData.description || 'Service teaser tagline and luxury details will be rendered here for potential clients.'}
+                      {formData.short_description || formData.description || t('service_catalog.service_form.teaser_placeholder')}
                     </p>
 
                     <div className="esp-preview-stats">
@@ -709,20 +707,20 @@ const EditServicePage: React.FC = () => {
                       <FaImage />
                     </div>
                     <div>
-                      <h3 className="esp-section-title">Media & Brand Assets</h3>
-                      <p className="esp-section-subtitle">Cover photography and hero banners</p>
+                      <h3 className="esp-section-title">{t('service_catalog.service_form.media')}</h3>
+                      <p className="esp-section-subtitle">{t('service_catalog.service_form.banner_hint')}</p>
                     </div>
                   </div>
 
                   {/* Primary Service Image Upload */}
                   <div className="esp-form-group">
-                    <label className="esp-form-label">Cover Image Upload</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.service_image')}</label>
                     <div className="p-3 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl text-center hover:border-indigo-400 transition-all bg-slate-50/50 dark:bg-slate-900/50">
                       {imagePreview ? (
                         <div className="relative rounded-lg overflow-hidden mb-2 max-h-36">
                           <img
                             src={imagePreview}
-                            alt="Uploaded preview"
+                            alt={t('service_catalog.service_form.preview')}
                             className="w-full h-36 object-cover rounded-lg"
                           />
                           <button
@@ -732,7 +730,7 @@ const EditServicePage: React.FC = () => {
                               setImagePreview(null);
                               setImageFile(null);
                             }}
-                            title="Remove image"
+                            title={t('service_catalog.service_form.remove_image')}
                           >
                             <FaTimes />
                           </button>
@@ -740,7 +738,7 @@ const EditServicePage: React.FC = () => {
                       ) : (
                         <div className="py-3">
                           <FaImage className="text-3xl text-slate-400 mx-auto mb-1.5" />
-                          <p className="text-xs text-slate-500 font-semibold mb-0">Choose image file or drag here</p>
+                          <p className="text-xs text-slate-500 font-semibold mb-0">{t('service_catalog.service_form.upload_image')}</p>
                         </div>
                       )}
                       <input
@@ -754,7 +752,7 @@ const EditServicePage: React.FC = () => {
 
                   {/* Direct Image URL */}
                   <div className="esp-form-group">
-                    <label className="esp-form-label">Or Direct Image URL</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.banner_url')}</label>
                     <input
                       type="url"
                       name="service_image"
@@ -772,7 +770,7 @@ const EditServicePage: React.FC = () => {
 
                   {/* Widescreen Banner Image URL */}
                   <div className="esp-form-group mb-0">
-                    <label className="esp-form-label">Widescreen Hero Banner URL</label>
+                    <label className="esp-form-label">{t('service_catalog.service_form.banner_url')}</label>
                     <input
                       type="url"
                       name="banner_image"
@@ -781,7 +779,7 @@ const EditServicePage: React.FC = () => {
                       placeholder="https://images.unsplash.com/photo-banner..."
                       className="esp-form-input text-xs"
                     />
-                    <span className="esp-helper-text">Background for full service detail showcase</span>
+                    <span className="esp-helper-text">{t('service_catalog.service_form.banner_hint')}</span>
                   </div>
                 </div>
 
@@ -792,7 +790,7 @@ const EditServicePage: React.FC = () => {
                     className="esp-btn-cancel"
                     onClick={() => navigate('/admin/services')}
                   >
-                    Cancel
+                    {t('common.cancel')}
                   </button>
 
                   <button
@@ -803,12 +801,12 @@ const EditServicePage: React.FC = () => {
                     {saving ? (
                       <>
                         <Spinner animation="border" size="sm" />
-                        <span>Updating Service...</span>
+                        <span>{t('service_catalog.service_form.saving')}</span>
                       </>
                     ) : (
                       <>
                         <FaEdit />
-                        <span>Save Changes</span>
+                        <span>{t('common.save')}</span>
                       </>
                     )}
                   </button>

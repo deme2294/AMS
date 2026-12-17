@@ -63,7 +63,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="flex h-screen bg-slate-50 dark:bg-slate-950 font-sans text-slate-900 dark:text-slate-100 overflow-hidden">
+    <div className="flex h-[100dvh] min-h-screen bg-slate-50 dark:bg-slate-950 font-sans text-slate-900 dark:text-slate-100 overflow-hidden">
       {/* Mobile Backdrop Overlay */}
       {isMobile && isSidebarOpen && (
         <div
@@ -105,8 +105,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         </header>
 
         {/* Scrollable Content */}
-        <main className="flex-1 overflow-y-auto p-3 sm:p-5 md:p-6 lg:p-8 scroll-smooth relative bg-mesh">
-          <div className="animate-fade-in min-h-[calc(100%-80px)] w-full max-w-full overflow-x-hidden">
+        <main className="flex-1 overflow-y-auto overflow-x-auto p-3 sm:p-5 md:p-6 lg:p-8 scroll-smooth relative bg-mesh">
+          <div className="animate-fade-in min-h-[calc(100%-80px)] w-full min-w-0 max-w-full">
             {children}
           </div>
           <Footer />

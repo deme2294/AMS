@@ -21,6 +21,7 @@ import {
   FaInfoCircle,
 } from 'react-icons/fa';
 import { Alert, Spinner } from 'react-bootstrap';
+import { useTranslation } from 'react-i18next';
 import {
   submitPublicComplaint,
   getPublicCategories,
@@ -34,49 +35,45 @@ import { publicServiceApi, Service } from '../../services/serviceService';
 const COMPLAINT_TYPE_OPTIONS = [
   {
     id: 'services',
-    label: 'Service Quality',
-    desc: 'Styling, technique, tools or haircut execution',
     icon: <FaCut className="text-indigo-500" />,
     color: 'border-indigo-500/30 bg-indigo-50/30 dark:bg-indigo-950/20'
   },
   {
     id: 'prices',
-    label: 'Pricing & Billing',
-    desc: 'Disputes on charges, discounts or package pricing',
     icon: <FaMoneyBillWave className="text-emerald-500" />,
     color: 'border-emerald-500/30 bg-emerald-50/30 dark:bg-emerald-950/20'
   },
   {
     id: 'availability',
-    label: 'Availability & Delay',
-    desc: 'Scheduling delays, barber absences or time slots',
     icon: <FaClock className="text-amber-500" />,
     color: 'border-amber-500/30 bg-amber-50/30 dark:bg-amber-950/20'
   },
   {
     id: 'staff',
-    label: 'Staff Conduct',
-    desc: 'Professionalism, communication or attitude',
     icon: <FaUserTie className="text-purple-500" />,
     color: 'border-purple-500/30 bg-purple-50/30 dark:bg-purple-950/20'
   },
   {
     id: 'hygiene',
-    label: 'Cleanliness & Hygiene',
-    desc: 'Sanitized equipment, cape hygiene or salon facility',
     icon: <FaMagic className="text-cyan-500" />,
     color: 'border-cyan-500/30 bg-cyan-50/30 dark:bg-cyan-950/20'
   },
   {
     id: 'other',
-    label: 'Other Concerns',
-    desc: 'General customer inquiries, website or feedback',
     icon: <FaCommentDots className="text-slate-500" />,
     color: 'border-slate-500/30 bg-slate-50/30 dark:bg-slate-900/30'
   },
 ];
 
+const COMPLAINT_STATUS_KEYS: Record<string, string> = {
+  'In Progress': 'in_progress',
+  Resolved: 'resolved',
+  Closed: 'closed',
+  Pending: 'pending',
+};
+
 const PublicComplaintPage: React.FC = () => {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<'submit' | 'track'>('submit');
 
   // Form State
@@ -139,11 +136,11 @@ const PublicComplaintPage: React.FC = () => {
     setFormError(null);
 
     if (!formData.name.trim() || !formData.email.trim()) {
-      setFormError('Please provide your name and email address.');
+      setFormError(t('complaint_page.validation_contact'));
       return;
     }
     if (!formData.title.trim() || !formData.description.trim()) {
-      setFormError('Please provide a subject and detailed description of the complaint.');
+      setFormError(t('complaint_page.validation_details'));
       return;
     }
 
@@ -165,10 +162,10 @@ const PublicComplaintPage: React.FC = () => {
           preferred_resolution: '',
         });
       } else {
-        setFormError(res.message || 'Failed to submit complaint.');
+        setFormError(res.message || t('complaint_page.submit_failed'));
       }
     } catch (err: any) {
-      setFormError(err.response?.data?.message || err.message || 'An error occurred while submitting.');
+      setFormError(err.response?.data?.message || err.message || t('complaint_page.submit_error'));
     } finally {
       setSubmitting(false);
     }
@@ -177,7 +174,7 @@ const PublicComplaintPage: React.FC = () => {
   const handleTrackSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!trackRefNumber.trim()) {
-      setTrackError('Please enter a Reference Number (e.g. CMP-2026-1234)');
+      setTrackError(t('complaint_page.reference_required'));
       return;
     }
 
@@ -189,10 +186,10 @@ const PublicComplaintPage: React.FC = () => {
       if (res.success && res.data) {
         setTrackedComplaint(res.data);
       } else {
-        setTrackError(res.message || 'No complaint found matching this reference number.');
+        setTrackError(res.message || t('complaint_page.no_match'));
       }
     } catch (err: any) {
-      setTrackError(err.response?.data?.message || err.message || 'Failed to locate complaint.');
+      setTrackError(err.response?.data?.message || err.message || t('complaint_page.track_error'));
     } finally {
       setTrackingLoading(false);
     }
@@ -209,13 +206,13 @@ const PublicComplaintPage: React.FC = () => {
       {/* Header Banner */}
       <div className="text-center max-w-2xl mx-auto mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/60 dark:border-indigo-800/40 text-indigo-600 dark:text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-3">
-          <FaShieldAlt /> Customer Care & Quality Assurance
+          <FaShieldAlt /> {t('complaint_page.badge')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-black font-heading text-slate-900 dark:text-white tracking-tight">
-          Customer Complaints & Feedback
+          {t('complaint_page.title')}
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
-          Your feedback helps us maintain top-tier grooming standards. Submit concerns regarding services, pricing, availability, or staff conduct, and track your resolution in real time.
+          {t('complaint_page.intro')}
         </p>
 
         {/* Tab Toggle */}
@@ -231,7 +228,7 @@ const PublicComplaintPage: React.FC = () => {
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <FaExclamationCircle /> Submit Complaint
+            <FaExclamationCircle /> {t('complaint_page.submit_tab')}
           </button>
           <button
             onClick={() => setActiveTab('track')}
@@ -241,7 +238,7 @@ const PublicComplaintPage: React.FC = () => {
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <FaSearch /> Track Resolution Status
+            <FaSearch /> {t('complaint_page.track_tab')}
           </button>
         </div>
       </div>
@@ -262,15 +259,15 @@ const PublicComplaintPage: React.FC = () => {
                   <FaCheck />
                 </div>
                 <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-                  Complaint Successfully Received
+                  {t('complaint_page.success_title')}
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
-                  We take all feedback seriously. Our management team will review the issue and contact you with a resolution.
+                  {t('complaint_page.success_message')}
                 </p>
 
                 <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 my-6 max-w-md mx-auto shadow-sm">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                    Your Tracking Reference Number
+                    {t('complaint_page.tracking_reference')}
                   </span>
                   <div className="flex items-center justify-center gap-3">
                     <span className="text-2xl font-mono font-black text-indigo-600 dark:text-indigo-400">
@@ -279,7 +276,8 @@ const PublicComplaintPage: React.FC = () => {
                     <button
                       onClick={() => copyToClipboard(submittedRef)}
                       className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors"
-                      title="Copy Reference Number"
+                      title={t('complaint_page.copy_reference')}
+                      aria-label={t('complaint_page.copy_reference')}
                     >
                       {copied ? <FaCheck className="text-emerald-500" /> : <FaCopy />}
                     </button>
@@ -294,13 +292,13 @@ const PublicComplaintPage: React.FC = () => {
                     }}
                     className="btn-modern btn-modern-primary !px-6 !py-2.5 rounded-xl font-bold text-sm"
                   >
-                    Track Status Now
+                    {t('complaint_page.track_now')}
                   </button>
                   <button
                     onClick={() => setSubmittedRef(null)}
                     className="btn-modern btn-modern-secondary !px-6 !py-2.5 rounded-xl font-bold text-sm"
                   >
-                    Submit Another Concern
+                    {t('complaint_page.submit_another')}
                   </button>
                 </div>
               </div>
@@ -316,7 +314,7 @@ const PublicComplaintPage: React.FC = () => {
                   {/* Step 1: Complaint Type Selection */}
                   <div>
                     <label className="block text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-2">
-                      1. What is your complaint related to? <span className="text-rose-500">*</span>
+                      {t('complaint_page.category_question')} <span className="text-rose-500">*</span>
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                       {COMPLAINT_TYPE_OPTIONS.map((type) => {
@@ -334,10 +332,10 @@ const PublicComplaintPage: React.FC = () => {
                             <div className="text-xl mt-0.5 shrink-0">{type.icon}</div>
                             <div className="flex-1">
                               <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-0.5">
-                                {type.label}
+                                {t(`complaint_page.categories.${type.id}`)}
                               </h4>
                               <p className="text-xs text-slate-500 dark:text-slate-400 mb-0 leading-relaxed">
-                                {type.desc}
+                                {t(`complaint_page.category_descriptions.${type.id}`)}
                               </p>
                             </div>
                           </div>
@@ -351,7 +349,7 @@ const PublicComplaintPage: React.FC = () => {
                     {/* Optional Linked Service */}
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        Specific Service (Optional)
+                        {t('complaint_page.specific_service')}
                       </label>
                       <select
                         name="service_id"
@@ -359,7 +357,7 @@ const PublicComplaintPage: React.FC = () => {
                         onChange={handleInputChange}
                         className="input-modern w-full"
                       >
-                        <option value="">-- Select Linked Service (if applicable) --</option>
+                        <option value="">{t('complaint_page.select_service')}</option>
                         {services.map((svc) => (
                           <option key={svc.id} value={svc.id}>
                             {svc.service_name} ({svc.price} ETB)
@@ -371,7 +369,7 @@ const PublicComplaintPage: React.FC = () => {
                     {/* Priority Level */}
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        Urgency / Priority
+                        {t('complaint_page.priority')}
                       </label>
                       <select
                         name="priority"
@@ -379,10 +377,10 @@ const PublicComplaintPage: React.FC = () => {
                         onChange={handleInputChange}
                         className="input-modern w-full"
                       >
-                        <option value="Low">Low - General Feedback / Inquiry</option>
-                        <option value="Medium">Medium - Normal Issue / Needs Attention</option>
-                        <option value="High">High - Significant Dissatisfaction / Urgent</option>
-                        <option value="Critical">Critical - Immediate Management Action Required</option>
+                        <option value="Low">{t('complaint_page.priorities.low')}</option>
+                        <option value="Medium">{t('complaint_page.priorities.medium')}</option>
+                        <option value="High">{t('complaint_page.priorities.high')}</option>
+                        <option value="Critical">{t('complaint_page.priorities.critical')}</option>
                       </select>
                     </div>
                   </div>
@@ -391,13 +389,13 @@ const PublicComplaintPage: React.FC = () => {
                   <div className="space-y-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        Subject / Brief Title <span className="text-rose-500">*</span>
+                        {t('complaint_page.subject')} <span className="text-rose-500">*</span>
                       </label>
                       <input
                         type="text"
                         name="title"
                         required
-                        placeholder="e.g., Unsanitized blades / Delayed appointment on Saturday"
+                        placeholder={t('complaint_page.subject_placeholder')}
                         value={formData.title}
                         onChange={handleInputChange}
                         className="input-modern w-full"
@@ -406,13 +404,13 @@ const PublicComplaintPage: React.FC = () => {
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        Detailed Description of Incident <span className="text-rose-500">*</span>
+                        {t('complaint_page.description')} <span className="text-rose-500">*</span>
                       </label>
                       <textarea
                         name="description"
                         rows={5}
                         required
-                        placeholder="Please provide full details including what happened, date, time of visit, and any barber/staff member involved..."
+                        placeholder={t('complaint_page.description_placeholder')}
                         value={formData.description}
                         onChange={handleInputChange}
                         className="input-modern w-full"
@@ -421,12 +419,12 @@ const PublicComplaintPage: React.FC = () => {
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        Desired Resolution (Optional)
+                        {t('complaint_page.desired_resolution')}
                       </label>
                       <input
                         type="text"
                         name="preferred_resolution"
-                        placeholder="e.g., Full/Partial Refund, Complimentary redo by Senior Barber, Manager Call"
+                        placeholder={t('complaint_page.resolution_placeholder')}
                         value={formData.preferred_resolution}
                         onChange={handleInputChange}
                         className="input-modern w-full"
@@ -437,18 +435,18 @@ const PublicComplaintPage: React.FC = () => {
                   {/* Step 4: Contact Information */}
                   <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                      <FaUser /> Your Contact Information
+                      <FaUser /> {t('complaint_page.contact_heading')}
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div>
                         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                          Full Name <span className="text-rose-500">*</span>
+                          {t('complaint_page.full_name')} <span className="text-rose-500">*</span>
                         </label>
                         <input
                           type="text"
                           name="name"
                           required
-                          placeholder="John Doe"
+                          placeholder={t('complaint_page.full_name_placeholder')}
                           value={formData.name}
                           onChange={handleInputChange}
                           className="input-modern w-full"
@@ -456,13 +454,13 @@ const PublicComplaintPage: React.FC = () => {
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                          Email Address <span className="text-rose-500">*</span>
+                          {t('complaint_page.email')} <span className="text-rose-500">*</span>
                         </label>
                         <input
                           type="email"
                           name="email"
                           required
-                          placeholder="john@example.com"
+                          placeholder={t('complaint_page.email_placeholder')}
                           value={formData.email}
                           onChange={handleInputChange}
                           className="input-modern w-full"
@@ -470,12 +468,12 @@ const PublicComplaintPage: React.FC = () => {
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                          Phone Number (Optional)
+                          {t('complaint_page.phone')}
                         </label>
                         <input
                           type="tel"
                           name="phone_number"
-                          placeholder="+251 911 234 567"
+                          placeholder={t('complaint_page.phone_placeholder')}
                           value={formData.phone_number}
                           onChange={handleInputChange}
                           className="input-modern w-full"
@@ -493,11 +491,11 @@ const PublicComplaintPage: React.FC = () => {
                     >
                       {submitting ? (
                         <>
-                          <Spinner animation="border" size="sm" /> Submitting...
+                          <Spinner animation="border" size="sm" /> {t('complaint_page.submitting')}
                         </>
                       ) : (
                         <>
-                          Submit Complaint <FaArrowRight />
+                          {t('complaint_page.submit_button')} <FaArrowRight />
                         </>
                       )}
                     </button>
@@ -518,10 +516,10 @@ const PublicComplaintPage: React.FC = () => {
           >
             <div className="glass-card p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800/80 max-w-2xl mx-auto">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                <FaSearch className="text-indigo-500" /> Track Resolution by Reference Number
+                <FaSearch className="text-indigo-500" /> {t('complaint_page.track_title')}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
-                Enter your reference code (e.g. <code>CMP-2026-4892</code>) received during submission.
+                {t('complaint_page.track_intro', { example: 'CMP-2026-4892' })}
               </p>
 
               {trackError && (
@@ -533,12 +531,12 @@ const PublicComplaintPage: React.FC = () => {
               <form onSubmit={handleTrackSubmit} className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                    Reference Number <span className="text-rose-500">*</span>
+                    {t('complaint_page.reference_number')} <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. CMP-2026-8492"
+                    placeholder={t('complaint_page.reference_placeholder')}
                     value={trackRefNumber}
                     onChange={(e) => setTrackRefNumber(e.target.value.toUpperCase())}
                     className="input-modern w-full font-mono uppercase"
@@ -547,11 +545,11 @@ const PublicComplaintPage: React.FC = () => {
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                    Email Address (Optional)
+                    {t('complaint_page.email_optional')}
                   </label>
                   <input
                     type="email"
-                    placeholder="Associated email address"
+                    placeholder={t('complaint_page.associated_email')}
                     value={trackEmail}
                     onChange={(e) => setTrackEmail(e.target.value)}
                     className="input-modern w-full"
@@ -565,11 +563,11 @@ const PublicComplaintPage: React.FC = () => {
                 >
                   {trackingLoading ? (
                     <>
-                      <Spinner animation="border" size="sm" /> Searching Database...
+                      <Spinner animation="border" size="sm" /> {t('complaint_page.searching')}
                     </>
                   ) : (
                     <>
-                      <FaSearch /> Search Resolution Status
+                      <FaSearch /> {t('complaint_page.search_status')}
                     </>
                   )}
                 </button>
@@ -587,7 +585,7 @@ const PublicComplaintPage: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
                   <div>
                     <span className="text-[11px] font-mono font-bold text-slate-400 block">
-                      Ref #{trackedComplaint.reference_number}
+                      {t('complaint_page.reference_prefix')} {trackedComplaint.reference_number}
                     </span>
                     <h3 className="text-base font-bold text-slate-900 dark:text-white mb-0">
                       {trackedComplaint.title}
@@ -605,7 +603,9 @@ const PublicComplaintPage: React.FC = () => {
                           : 'badge-amber text-amber-700 dark:text-amber-300'
                       }`}
                     >
-                      <FaClock className="text-xs" /> {trackedComplaint.status}
+                      <FaClock className="text-xs" /> {t(`complaint_page.status.${COMPLAINT_STATUS_KEYS[trackedComplaint.status] || 'other'}`, {
+                        defaultValue: trackedComplaint.status,
+                      })}
                     </span>
                   </div>
                 </div>
@@ -613,7 +613,7 @@ const PublicComplaintPage: React.FC = () => {
                 {/* Complaint Details */}
                 <div className="space-y-2">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-                    Your Submitted Description
+                    {t('complaint_page.submitted_description')}
                   </span>
                   <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line p-4 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800">
                     {trackedComplaint.description}
@@ -625,7 +625,7 @@ const PublicComplaintPage: React.FC = () => {
                   <div className="p-5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border-2 border-emerald-500/30">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <FaCheckCircle /> Official Management Response
+                        <FaCheckCircle /> {t('complaint_page.official_response')}
                       </span>
                       {trackedComplaint.response_date && (
                         <span className="text-[11px] text-slate-400">
@@ -640,7 +640,7 @@ const PublicComplaintPage: React.FC = () => {
                 ) : (
                   <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/40 text-xs text-amber-800 dark:text-amber-300 flex items-center gap-2">
                     <FaInfoCircle className="text-sm shrink-0" />
-                    <span>Your complaint is currently under review by our salon management team. A formal response will be posted here once investigated.</span>
+                    <span>{t('complaint_page.under_review')}</span>
                   </div>
                 )}
               </motion.div>

@@ -11,9 +11,9 @@ module.exports = {
                 '4.5': '1.125rem',
             },
             fontFamily: {
-                sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                sans: ['"Plus Jakarta Sans"', 'Inter', '"Noto Sans Ethiopic"', 'Nyala', 'system-ui', 'sans-serif'],
                 display: ['"Outfit"', 'sans-serif'],
-                heading: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
+                heading: ['"Outfit"', '"Plus Jakarta Sans"', '"Noto Sans Ethiopic"', 'Nyala', 'sans-serif'],
             },
             colors: {
                 brand: {

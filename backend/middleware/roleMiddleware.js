@@ -111,11 +111,29 @@ const managementOnly  = restrictTo([ROLES.ADMIN, ROLES.MANAGER]);
 const staffOnly       = restrictTo([ROLES.ADMIN, ROLES.MANAGER, ROLES.BARBER, ROLES.RECEPTIONIST]);
 const notCustomer     = restrictTo([ROLES.ADMIN, ROLES.MANAGER, ROLES.BARBER, ROLES.RECEPTIONIST]);
 
+const requireAdminRole = (req, res, next) => {
+    if (!req.user) {
+        return res.status(401).json({ success: false, message: "Authentication required" });
+    }
+
+    // Catalog writes must not be granted through dynamic menu permissions.
+    if (Number(req.user.role_id) !== ROLES.ADMIN) {
+        return res.status(403).json({
+            success: false,
+            message: "Access Denied: Only Administrators can manage the service catalogue.",
+            required_roles: [getRoleName(ROLES.ADMIN)],
+        });
+    }
+
+    return next();
+};
+
 module.exports = {
     restrictTo,
     adminOnly,
     managementOnly,
     staffOnly,
     notCustomer,
+    requireAdminRole,
     ROLES,
 };

@@ -9,7 +9,7 @@ const hasMenuPermission = (menuPath) => {
     return async (req, res, next) => {
         try {
             const userId = req.user.user_id;
-            const roleId = req.user.role_id;
+            const roleId = Number(req.user.role_id);
 
             // Admin (Role 1) has unconditional access to all resources
             if (roleId === 1 || req.user.role === 'admin' || req.user.role === 'Admin') {

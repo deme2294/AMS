@@ -22,13 +22,13 @@ import {
     ClockIcon
 } from '@heroicons/react/24/outline';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
     ShieldCheckIcon as ShieldSolidIcon,
     LockClosedIcon as LockSolidIcon,
     CheckCircleIcon as CheckSolidIcon,
     ExclamationTriangleIcon as WarningSolidIcon
 } from '@heroicons/react/24/solid';
-import ParticleBackground from '../ParticleBackground';
 
 const MAX_ATTEMPTS = 5;
 const ATTEMPT_COUNT_KEY = 'login_attempt_count';
@@ -39,6 +39,7 @@ const API_BASE_URL = `${BACKEND_URL}/api`;
 
 
 const LoginPage: React.FC = () => {
+    const { t } = useTranslation();
     // Form state
     const [userName, setUserName] = useState('');
     const [password, setPassword] = useState('');
@@ -70,7 +71,6 @@ const LoginPage: React.FC = () => {
 
     // UI state
     const [isFormFocused, setIsFormFocused] = useState(false);
-    const [currentTime, setCurrentTime] = useState(new Date());
 
     const { login } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
@@ -79,12 +79,6 @@ const LoginPage: React.FC = () => {
     // Handle both string and object 'from' state
     const fromState = location.state?.from;
     let from = typeof fromState === 'string' ? fromState : (fromState?.pathname || "/dashboard/overview");
-
-    // Update time every second for dynamic display
-    useEffect(() => {
-        const timer = setInterval(() => setCurrentTime(new Date()), 1000);
-        return () => clearInterval(timer);
-    }, []);
 
     // Handle success message from registration and pre-fill email
     useEffect(() => {
@@ -385,28 +379,23 @@ const LoginPage: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen relative overflow-hidden flex items-center justify-center p-4 lg:p-6 bg-slate-950">
-            {/* Premium Animated Background with Tech Particles */}
-            <div className="absolute inset-0 z-0">
-                {/* Advanced Tech Particles (tsparticles) */}
-                <ParticleBackground className="absolute inset-0" id="login-particles" />
-
-                {/* Atmospheric Glows */}
-                <div className="absolute top-[-10%] left-[-10%] w-[45%] h-[45%] bg-indigo-600/15 rounded-full blur-[140px] animate-pulse"></div>
-                <div className="absolute bottom-[-10%] right-[-10%] w-[45%] h-[45%] bg-purple-600/15 rounded-full blur-[140px] animate-pulse delay-1000"></div>
-                <div className="absolute top-[30%] right-[20%] w-[25%] h-[25%] bg-cyan-500/10 rounded-full blur-[100px]"></div>
+        <div className="relative isolate flex min-h-[calc(100dvh-14rem)] w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-indigo-50 text-slate-800 shadow-sm dark:border-slate-800 dark:from-slate-950 dark:via-slate-950 dark:to-indigo-950/40 dark:text-slate-100">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+                <div className="absolute top-[-10%] left-[-10%] h-[45%] w-[45%] rounded-full bg-indigo-300/30 blur-[140px] dark:bg-indigo-600/15"></div>
+                <div className="absolute bottom-[-10%] right-[-10%] h-[45%] w-[45%] rounded-full bg-purple-300/25 blur-[140px] dark:bg-purple-600/15"></div>
+                <div className="absolute right-[20%] top-[30%] h-[25%] w-[25%] rounded-full bg-cyan-300/20 blur-[100px] dark:bg-cyan-500/10"></div>
 
                 {/* Mesh Grid */}
-                <div className="absolute inset-0 opacity-[0.04]" style={{
-                    backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)',
+                <div className="absolute inset-0 opacity-[0.04] dark:opacity-[0.06]" style={{
+                    backgroundImage: 'radial-gradient(circle at 2px 2px, #6366f1 1px, transparent 0)',
                     backgroundSize: '40px 40px'
                 }}></div>
             </div>
 
             {/* Main Content */}
-            <div className="relative z-10 w-full max-w-[1600px] h-full flex flex-col lg:flex-row items-center justify-center py-4 lg:py-8">
+            <div className="relative z-10 flex min-w-0 w-full max-w-[1600px] flex-col items-center justify-center gap-8 px-3 py-6 sm:px-6 sm:py-8 xl:flex-row xl:gap-0">
                 {/* Left Side - Branding & Info */}
-                <div className="hidden lg:flex lg:w-[58%] flex-col justify-center pl-4 xl:pl-12 pr-6 h-full">
+                <div className="flex w-full min-w-0 flex-col justify-center px-2 sm:px-4 xl:w-[56%] xl:pl-12 xl:pr-6">
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -415,120 +404,102 @@ const LoginPage: React.FC = () => {
                     >
                         <div className="flex flex-col mb-4">
                             <div>
-                                <h1 className="text-4xl xl:text-5xl font-black tracking-tight text-white mb-2 leading-[1.05] font-display">
-                                    ADVANCED
-                                    <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-teal-300">
-                                        SALON MANAGEMENT
+                                <h1 className="mb-3 text-4xl font-black leading-[1.05] tracking-tight text-slate-900 dark:text-white font-display 2xl:text-5xl">
+                                    {t('login_page.hero_title')}
+                                    <span className="block bg-gradient-to-r from-indigo-600 via-indigo-500 to-teal-500 bg-clip-text text-transparent dark:from-indigo-400 dark:via-sky-300 dark:to-teal-300">
+                                        {t('login_page.hero_title_accent')}
                                     </span>
                                 </h1>
                                 <div className="h-1 w-20 bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full mb-3"></div>
-                                <p className="text-indigo-200/70 font-semibold text-xs uppercase tracking-[0.25em]">AMS Enterprise Operational Suite</p>
+                                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-700 dark:text-indigo-200/80">{t('login_page.brand_description')}</p>
                             </div>
                         </div>
 
-                        <p className="text-sm xl:text-base text-slate-300 mb-6 leading-relaxed max-w-md">
-                            Streamline bookings, optimize customer queues, manage staff schedules, and deliver high-precision salon services with effortless control.
+                        <p className="mb-6 max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-300 xl:text-base">
+                            {t('login_page.hero_description')}
                         </p>
                     </motion.div>
 
                     {/* Feature Highlights */}
                     <div className="space-y-4">
-                        <div className="flex items-center space-x-4 group">
-                            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <div className="group flex items-center space-x-4">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg shadow-indigo-500/20 transition-transform duration-300 group-hover:scale-110">
                                 <ShieldSolidIcon className="w-5 h-5 text-white" />
                             </div>
                             <div>
-                                <h3 className="text-white font-semibold text-sm">Enterprise Security</h3>
-                                <p className="text-slate-400 text-xs">Multi-layer authentication & encryption</p>
+                                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{t('login_page.bookings_title')}</h3>
+                                <p className="text-xs text-slate-600 dark:text-slate-400">{t('login_page.bookings_description')}</p>
                             </div>
                         </div>
 
-                        <div className="flex items-center space-x-4 group">
-                            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <div className="group flex items-center space-x-4">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-fuchsia-600 shadow-lg shadow-purple-500/20 transition-transform duration-300 group-hover:scale-110">
                                 <CloudIcon className="w-5 h-5 text-white" />
                             </div>
                             <div>
-                                <h3 className="text-white font-semibold text-sm">Cloud-Native Platform</h3>
-                                <p className="text-slate-400 text-xs">Scalable infrastructure & real-time sync</p>
+                                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{t('login_page.staff_title')}</h3>
+                                <p className="text-xs text-slate-600 dark:text-slate-400">{t('login_page.staff_description')}</p>
                             </div>
                         </div>
 
-                        <div className="flex items-center space-x-4 group">
-                            <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <div className="group flex items-center space-x-4">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-600 shadow-lg shadow-indigo-500/20 transition-transform duration-300 group-hover:scale-110">
                                 <CpuChipIcon className="w-5 h-5 text-white" />
                             </div>
                             <div>
-                                <h3 className="text-white font-semibold text-sm">Analytics</h3>
-                                <p className="text-slate-400 text-xs">Intelligent insights </p>
+                                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{t('login_page.insights_title')}</h3>
+                                <p className="text-xs text-slate-600 dark:text-slate-400">{t('login_page.insights_description')}</p>
                             </div>
                         </div>
                     </div>
 
-                    {/* System Status */}
-                    <div className="mt-4 p-3 xl:p-4 bg-slate-800/30 backdrop-blur-sm rounded-xl border border-slate-700/30 max-w-lg">
-                        <div className="flex items-center justify-between mb-1 xl:mb-2">
-                            <h4 className="text-white font-semibold flex items-center text-xs xl:text-sm">
-                                <WifiIcon className="w-3 h-3 xl:w-4 xl:h-4 mr-2 text-green-400" />
-                                System Status
-                            </h4>
-                            <div className="flex items-center space-x-2">
-                                <div className="w-1.5 h-1.5 xl:w-2 xl:h-2 bg-green-400 rounded-full animate-pulse"></div>
-                                <span className="text-green-400 text-xs xl:text-sm font-medium">Online</span>
-                            </div>
-                        </div>
-                        <div className="grid grid-cols-2 gap-x-6 gap-y-1 xl:gap-4 text-[10px] xl:text-xs">
-                            <div className="flex justify-between">
-                                <span className="text-slate-400">Uptime:</span>
-                                <span className="text-white font-mono">99.9%</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-slate-400">Response:</span>
-                                <span className="text-white font-mono">12ms</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-slate-400">Users:</span>
-                                <span className="text-white font-mono"></span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-slate-400">Load:</span>
-                                <span className="text-white font-mono">23%</span>
-                            </div>
-                        </div>
+                    <div className="mt-8 max-w-lg rounded-2xl border border-indigo-200/80 bg-white/70 p-4 shadow-sm backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/50">
+                        <p className="text-sm font-semibold text-slate-900 dark:text-white">{t('login_page.workspace_title')}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{t('login_page.workspace_description')}</p>
                     </div>
                 </div>
 
                 {/* Right Side - Login Form */}
-                <div className="w-full lg:w-[40%] flex items-center justify-center px-4 py-2 h-full">
-                    <div className="w-full max-w-sm">
+                <div className="flex h-full w-full items-center justify-center px-1 py-2 sm:px-4 xl:w-[44%]">
+                    <div className="w-full max-w-md">
                         {/* Login Card */}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.2 }}
-                            className={`bg-slate-900/85 backdrop-blur-2xl border border-slate-800/90 rounded-3xl shadow-2xl p-8 transition-all duration-300 ${isFormFocused ? 'border-indigo-500/50 shadow-indigo-500/10' : ''}`}
+                            className={`rounded-3xl border border-slate-200/90 bg-white/90 p-5 shadow-xl shadow-slate-900/5 backdrop-blur-2xl transition-all duration-300 dark:border-slate-800/90 dark:bg-slate-900/85 dark:shadow-black/30 sm:p-8 ${isFormFocused ? 'border-indigo-500/50 shadow-indigo-500/10' : ''}`}
                         >
                             {/* Header */}
                             <div className="text-center mb-7">
-                                <h1 className="text-2xl xl:text-3xl font-bold text-white tracking-tight mb-1">
-                                    Welcome Back
+                                <div className="mx-auto mb-4 flex w-fit items-center gap-2.5 xl:hidden">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/20">
+                                        <SparklesIcon className="h-5 w-5" />
+                                    </div>
+                                    <div className="text-left">
+                                        <p className="text-sm font-black tracking-wide text-slate-900 dark:text-white">BarberShop Pro</p>
+                                        <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{t('login_page.brand_description')}</p>
+                                    </div>
+                                </div>
+                                <h1 className="mb-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white xl:text-3xl">
+                                    {t('login_page.welcome')}
                                 </h1>
-                                <p className="text-slate-400 text-sm">Sign in to your AMS management account</p>
-                                <div className="mt-3 py-1 px-3.5 bg-indigo-500/10 rounded-full inline-flex items-center border border-indigo-500/25">
-                                    <span className="text-[10px] text-indigo-300 font-bold uppercase tracking-widest flex items-center">
-                                        <SparklesIcon className="w-3 h-3 mr-1.5 text-indigo-400" />
-                                        AMS Secure Gateway
+                                <p className="text-sm text-slate-600 dark:text-slate-400">{t('login_page.sign_in_subtitle')}</p>
+                                <div className="mt-3 inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 dark:border-indigo-500/25 dark:bg-indigo-500/10">
+                                    <span className="flex items-center text-[10px] font-bold uppercase tracking-widest text-indigo-700 dark:text-indigo-300">
+                                        <SparklesIcon className="mr-1.5 h-3 w-3 text-indigo-600 dark:text-indigo-400" />
+                                        {t('login_page.workspace_title')}
                                     </span>
                                 </div>
                             </div>
 
                             {/* Success Message from Registration */}
                             {successMessage && (
-                                <div className="mb-6 p-4 bg-emerald-950/40 border border-emerald-500/40 rounded-2xl backdrop-blur-sm">
+                                <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 backdrop-blur-sm dark:border-emerald-500/40 dark:bg-emerald-950/40">
                                     <div className="flex items-center space-x-3">
-                                        <CheckSolidIcon className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+                                        <CheckSolidIcon className="h-5 w-5 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
                                         <div>
-                                            <p className="text-emerald-300 font-semibold text-sm">Success</p>
-                                            <p className="text-emerald-200/90 text-xs mt-0.5">{successMessage}</p>
+                                            <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">{t('common.success')}</p>
+                                            <p className="mt-0.5 text-xs text-emerald-800/90 dark:text-emerald-200/90">{successMessage}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -536,12 +507,12 @@ const LoginPage: React.FC = () => {
 
                             {/* Error Messages */}
                             {error && (
-                                <div className="mb-6 p-4 bg-rose-950/40 border border-rose-500/40 rounded-2xl backdrop-blur-sm">
+                                <div className="mb-6 rounded-2xl border border-rose-200 bg-rose-50 p-4 backdrop-blur-sm dark:border-rose-500/40 dark:bg-rose-950/40">
                                     <div className="flex items-center space-x-3">
-                                        <WarningSolidIcon className="w-5 h-5 text-rose-400 flex-shrink-0" />
+                                        <WarningSolidIcon className="h-5 w-5 flex-shrink-0 text-rose-600 dark:text-rose-400" />
                                         <div>
-                                            <p className="text-rose-300 font-semibold text-sm">Login Failed</p>
-                                            <p className="text-rose-200/90 text-xs mt-0.5">{error}</p>
+                                            <p className="text-sm font-semibold text-rose-800 dark:text-rose-300">{t('login_page.login_failed')}</p>
+                                            <p className="mt-0.5 text-xs text-rose-800/90 dark:text-rose-200/90">{error}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -552,26 +523,26 @@ const LoginPage: React.FC = () => {
                                 <div className={`mb-6 p-4 rounded-2xl backdrop-blur-sm border ${lockMessage.toLowerCase().includes("locked") ||
                                     lockMessage.toLowerCase().includes("maximum") ||
                                     isAccountLocked
-                                    ? "bg-rose-950/40 border-rose-500/40"
-                                    : "bg-amber-950/40 border-amber-500/40"
+                                    ? "bg-rose-50 border-rose-200 dark:bg-rose-950/40 dark:border-rose-500/40"
+                                    : "bg-amber-50 border-amber-200 dark:bg-amber-950/40 dark:border-amber-500/40"
                                     }`}>
                                     <div className="flex items-center space-x-3">
                                         {isAccountLocked ? (
-                                            <LockSolidIcon className="w-5 h-5 text-rose-400 flex-shrink-0" />
+                                            <LockSolidIcon className="h-5 w-5 flex-shrink-0 text-rose-600 dark:text-rose-400" />
                                         ) : (
-                                            <ExclamationTriangleIcon className="w-5 h-5 text-amber-400 flex-shrink-0" />
+                                            <ExclamationTriangleIcon className="h-5 w-5 flex-shrink-0 text-amber-600 dark:text-amber-400" />
                                         )}
                                         <div>
-                                            <p className={`font-semibold text-sm ${isAccountLocked ? 'text-rose-300' : 'text-amber-300'}`}>
-                                                {isAccountLocked ? "Account Locked" : "Security Warning"}
+                                            <p className={`text-sm font-semibold ${isAccountLocked ? 'text-rose-800 dark:text-rose-300' : 'text-amber-800 dark:text-amber-300'}`}>
+                                                {isAccountLocked ? t('login_page.account_locked') : t('login_page.security_alert')}
                                             </p>
-                                            <p className={`text-xs mt-0.5 ${isAccountLocked ? 'text-rose-200/90' : 'text-amber-200/90'}`}>
+                                            <p className={`mt-0.5 text-xs ${isAccountLocked ? 'text-rose-800/90 dark:text-rose-200/90' : 'text-amber-800/90 dark:text-amber-200/90'}`}>
                                                 {lockMessage}
                                             </p>
                                             {isAccountLocked && (
-                                                <div className="mt-4 pt-4 border-t border-rose-500/20">
-                                                    <p className="text-[11px] text-rose-300 mb-3 font-semibold uppercase tracking-wider">
-                                                        Redemption Required
+                                                <div className="mt-4 border-t border-rose-200 pt-4 dark:border-rose-500/20">
+                                                    <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-300">
+                                                        {t('login_page.redemption_required')}
                                                     </p>
                                                     <div className="flex flex-col space-y-2">
                                                         <button
@@ -586,7 +557,7 @@ const LoginPage: React.FC = () => {
                                                             className="w-full py-2.5 bg-gradient-to-r from-rose-600 to-orange-600 text-white text-xs font-bold rounded-xl shadow-lg hover:shadow-rose-500/20 transition-all flex items-center justify-center space-x-2"
                                                         >
                                                             <EnvelopeIcon className="w-4 h-4" />
-                                                            <span>Request New Redemption Code</span>
+                                                            <span>{t('login_page.request_code')}</span>
                                                         </button>
 
                                                         <button
@@ -598,10 +569,10 @@ const LoginPage: React.FC = () => {
                                                                 setForgotEmail(userName);
                                                                 setForgotMsg("Enter the 6-digit redemption code from your email.");
                                                             }}
-                                                            className="w-full py-2.5 bg-slate-800/60 border border-rose-500/30 text-rose-300 text-xs font-bold rounded-xl hover:bg-slate-800 transition-all flex items-center justify-center space-x-2"
+                                                            className="flex w-full items-center justify-center space-x-2 rounded-xl border border-rose-200 bg-white/80 py-2.5 text-xs font-bold text-rose-700 transition-all hover:bg-rose-50 dark:border-rose-500/30 dark:bg-slate-800/60 dark:text-rose-300 dark:hover:bg-slate-800"
                                                         >
                                                             <CheckSolidIcon className="w-4 h-4" />
-                                                            <span>Already Have a Code? Unlock Now</span>
+                                                            <span>{t('login_page.unlock_with_code')}</span>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -615,8 +586,8 @@ const LoginPage: React.FC = () => {
                             <form onSubmit={handleSubmit} className="space-y-4">
                                 {/* Username Field */}
                                 <div>
-                                    <label htmlFor="username" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                                        Username or Email Address
+                                    <label htmlFor="username" className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                        {t('login_page.username_label')}
                                     </label>
                                     <div className="relative">
                                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -634,16 +605,16 @@ const LoginPage: React.FC = () => {
                                             onBlur={() => setIsFormFocused(false)}
                                             required
                                             disabled={isLoading || isAccountLocked}
-                                            className="w-full pl-10 pr-3.5 py-3 bg-slate-950/70 border border-slate-700/80 focus:border-indigo-500 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm"
-                                            placeholder="Enter your username or email"
+                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                            placeholder={t('login_page.username_placeholder')}
                                         />
                                     </div>
                                 </div>
 
                                 {/* Password Field */}
                                 <div>
-                                    <label htmlFor="password" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                                        Password
+                                    <label htmlFor="password" className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                        {t('login_page.password_label')}
                                     </label>
                                     <div className="relative">
                                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -661,13 +632,13 @@ const LoginPage: React.FC = () => {
                                             onBlur={() => setIsFormFocused(false)}
                                             required
                                             disabled={isLoading || isAccountLocked}
-                                            className="w-full pl-10 pr-10 py-3 bg-slate-950/70 border border-slate-700/80 focus:border-indigo-500 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm"
-                                            placeholder="Enter your password"
+                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                            placeholder={t('login_page.password_placeholder')}
                                         />
                                         <button
                                             type="button"
                                             onClick={() => setShowPassword(!showPassword)}
-                                            className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-white transition-colors duration-200"
+                                            className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500 transition-colors duration-200 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                                             disabled={isLoading || isAccountLocked}
                                         >
                                             {showPassword ? (
@@ -687,9 +658,9 @@ const LoginPage: React.FC = () => {
                                             checked={rememberMe}
                                             onChange={(e) => setRememberMe(e.target.checked)}
                                             disabled={isLoading || isAccountLocked}
-                                            className="w-4 h-4 text-indigo-600 bg-slate-950 border-slate-700 rounded focus:ring-indigo-500/20 focus:ring-2 disabled:opacity-50 accent-indigo-600 cursor-pointer"
+                                            className="h-4 w-4 cursor-pointer rounded border-slate-300 bg-white text-indigo-600 accent-indigo-600 focus:ring-2 focus:ring-indigo-500/20 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950"
                                         />
-                                        <span className="text-xs text-slate-300">Remember me</span>
+                                        <span className="text-xs text-slate-700 dark:text-slate-300">{t('login_page.remember_me')}</span>
                                     </label>
                                     <button
                                         type="button"
@@ -697,9 +668,9 @@ const LoginPage: React.FC = () => {
                                             setIsRedeemingOnly(false);
                                             setShowForgotModal(true);
                                         }}
-                                        className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors font-semibold"
+                                        className="text-xs font-semibold text-indigo-700 transition-colors hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
                                     >
-                                        Forgot password?
+                                        {t('login_page.forgot_password')}
                                     </button>
                                 </div>
 
@@ -715,16 +686,16 @@ const LoginPage: React.FC = () => {
                                     {isLoading ? (
                                         <div className="flex items-center justify-center space-x-2">
                                             <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                                            <span>Authenticating...</span>
+                                            <span>{t('login_page.authenticating')}</span>
                                         </div>
                                     ) : isAccountLocked ? (
                                         <div className="flex items-center justify-center space-x-2">
                                             <LockSolidIcon className="w-4 h-4" />
-                                            <span>Account Locked</span>
+                                            <span>{t('login_page.account_locked')}</span>
                                         </div>
                                     ) : (
                                         <div className="flex items-center justify-center space-x-2">
-                                            <span>Sign In to AMS</span>
+                                            <span>{t('login_page.sign_in_button')}</span>
                                             <ArrowRightIcon className="w-4 h-4" />
                                         </div>
                                     )}
@@ -732,40 +703,36 @@ const LoginPage: React.FC = () => {
                             </form>
 
                             {/* Security Notice */}
-                            <div className="mt-4 p-3 bg-slate-800/30 rounded-xl border border-slate-700/50">
+                            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700/50 dark:bg-slate-800/30">
                                 <div className="flex items-center space-x-2 mb-1">
-                                    <ShieldCheckIcon className="w-3 h-3 text-green-400" />
-                                    <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">Security Notice</span>
+                                    <ShieldCheckIcon className="h-3 w-3 text-emerald-600 dark:text-green-400" />
+                                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">{t('login_page.security_notice')}</span>
                                 </div>
-                                <p className="text-[10px] text-slate-400 leading-relaxed">
-                                    This is a secure enterprise system. All activities are monitored and logged.
+                                <p className="text-[10px] leading-relaxed text-slate-600 dark:text-slate-400">
+                                    {t('login_page.secure_signin_notice')}
                                 </p>
                             </div>
                         </motion.div>
 
-                        {/* Footer */}
-                        <div className="text-center mt-4 text-slate-400 text-xs">
-                            <p>© 2026 My Salon Management System</p>
-                        </div>
                     </div>
 
                     {/* Forgot Password Modal */}
                     {
                         showForgotModal && (
-                            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-                                <div className="w-full max-w-md bg-slate-900/95 backdrop-blur-2xl rounded-3xl shadow-2xl border border-slate-800 overflow-hidden">
+                            <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/40 p-3 backdrop-blur-md dark:bg-black/70 sm:items-center sm:p-4">
+                                <div className="my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-slate-200 bg-white/95 shadow-2xl backdrop-blur-2xl dark:border-slate-800 dark:bg-slate-900/95 sm:max-h-[calc(100dvh-2rem)]">
                                     {/* Modal Header */}
-                                    <div className="p-6 border-b border-slate-800">
+                                    <div className="border-b border-slate-200 p-4 dark:border-slate-800 sm:p-6">
                                         <div className="flex items-center justify-between mb-5">
                                             <div className="flex items-center space-x-3">
-                                                <div className={`p-2.5 rounded-xl ${isRedeemingOnly ? 'bg-amber-500/15 text-amber-400 border border-amber-500/20' : 'bg-indigo-500/15 text-indigo-400 border border-indigo-500/20'}`}>
-                                                    {isRedeemingOnly ? <ShieldCheckIcon className="w-5 h-5 text-amber-400" /> : <KeyIcon className="w-5 h-5 text-indigo-400" />}
+                                                <div className={`rounded-xl border p-2.5 ${isRedeemingOnly ? 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/15 dark:text-amber-300' : 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-500/20 dark:bg-indigo-500/15 dark:text-indigo-300'}`}>
+                                                    {isRedeemingOnly ? <ShieldCheckIcon className="h-5 w-5 text-amber-700 dark:text-amber-400" /> : <KeyIcon className="h-5 w-5 text-indigo-700 dark:text-indigo-400" />}
                                                 </div>
                                                 <div>
-                                                    <h3 className="text-lg font-bold text-white">
+                                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                                                         {isRedeemingOnly ? 'Account Redemption' : 'Password Recovery'}
                                                     </h3>
-                                                    <p className="text-xs text-slate-400">
+                                                    <p className="text-xs text-slate-600 dark:text-slate-400">
                                                         {isRedeemingOnly ? 'Secure account unlocking process' : 'Secure account recovery process'}
                                                     </p>
                                                 </div>
@@ -777,17 +744,18 @@ const LoginPage: React.FC = () => {
                                                     setForgotMsg(null);
                                                     setIsRedeemingOnly(false);
                                                 }}
-                                                className="w-8 h-8 rounded-xl bg-slate-800/60 hover:bg-slate-700/80 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+                                                className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:bg-slate-800/60 dark:text-slate-400 dark:hover:bg-slate-700/80 dark:hover:text-white"
+                                                aria-label="Close password recovery"
                                             >
                                                 ✕
                                             </button>
                                         </div>
 
-                                        <div className={`p-4 rounded-2xl border ${isRedeemingOnly ? 'bg-amber-950/20 border-amber-500/20' : 'bg-indigo-950/20 border-indigo-500/20'} relative overflow-hidden group`}>
-                                            <h4 className={`text-xs font-bold uppercase tracking-wider mb-1.5 ${isRedeemingOnly ? 'text-amber-400' : 'text-indigo-400'}`}>
+                                        <div className={`relative overflow-hidden rounded-2xl border p-4 ${isRedeemingOnly ? 'border-amber-200 bg-amber-50 dark:border-amber-500/20 dark:bg-amber-950/20' : 'border-indigo-200 bg-indigo-50 dark:border-indigo-500/20 dark:bg-indigo-950/20'}`}>
+                                            <h4 className={`mb-1.5 text-xs font-bold uppercase tracking-wider ${isRedeemingOnly ? 'text-amber-800 dark:text-amber-400' : 'text-indigo-800 dark:text-indigo-400'}`}>
                                                 {isRedeemingOnly ? 'UNLOCK ACCOUNT' : 'RECOVER ACCOUNT'}
                                             </h4>
-                                            <p className="text-xs text-slate-300 leading-relaxed relative z-10">
+                                            <p className="relative z-10 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                                                 {isRedeemingOnly
                                                     ? "Your account is temporarily locked. Enter the redemption code sent to your email to restore access. No password change is required."
                                                     : "Enter your email address and we'll send you a 6-digit verification code to reset your account password."}
@@ -796,18 +764,18 @@ const LoginPage: React.FC = () => {
                                     </div>
 
                                     {/* Modal Body */}
-                                    <div className="p-6">
+                                    <div className="p-4 sm:p-6">
 
                                         {forgotMsg && (
                                             <div className={`mb-4 p-3.5 rounded-xl border ${forgotMsg.toLowerCase().includes('successful')
-                                                ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300'
-                                                : 'bg-indigo-950/40 border-indigo-500/40 text-indigo-300'
+                                                ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-300'
+                                                : 'border-indigo-200 bg-indigo-50 text-indigo-800 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-300'
                                                 }`}>
                                                 <div className="flex items-center space-x-2.5">
                                                     {(forgotMsg as string).toLowerCase().includes('successful') ? (
-                                                        <CheckSolidIcon className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                                                        <CheckSolidIcon className="h-4 w-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
                                                     ) : (
-                                                        <EnvelopeIcon className="w-4 h-4 text-indigo-400 flex-shrink-0" />
+                                                        <EnvelopeIcon className="h-4 w-4 flex-shrink-0 text-indigo-600 dark:text-indigo-400" />
                                                     )}
                                                     <p className="text-xs">
                                                         {forgotMsg}
@@ -819,7 +787,7 @@ const LoginPage: React.FC = () => {
                                         {forgotStep === 'email' && (
                                             <form onSubmit={handleForgotRequest} className="space-y-4">
                                                 <div>
-                                                    <label htmlFor="forgot-email" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                                                    <label htmlFor="forgot-email" className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                                         Email Address
                                                     </label>
                                                     <div className="relative">
@@ -833,7 +801,7 @@ const LoginPage: React.FC = () => {
                                                             onChange={(e) => setForgotEmail(e.target.value)}
                                                             required
                                                             disabled={forgotLoading}
-                                                            className="w-full pl-10 pr-3.5 py-3 bg-slate-950/70 border border-slate-700/80 focus:border-indigo-500 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 transition-all disabled:opacity-50 text-sm"
+                                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                                             placeholder="Enter your registered email"
                                                         />
                                                     </div>
@@ -863,7 +831,7 @@ const LoginPage: React.FC = () => {
                                                             setForgotStep('otp');
                                                             setForgotMsg("Use the code from the security alert email.");
                                                         }}
-                                                        className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors py-1 text-center font-medium"
+                                                        className="py-1 text-center text-xs font-medium text-indigo-700 transition-colors hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
                                                     >
                                                         Already have a code from system alert?
                                                     </button>
@@ -874,7 +842,7 @@ const LoginPage: React.FC = () => {
                                         {forgotStep === 'otp' && (
                                             <form onSubmit={isRedeemingOnly ? handleRedeemOnly : handleForgotReset} className="space-y-4">
                                                 <div>
-                                                    <label htmlFor="otp" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                                                    <label htmlFor="otp" className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                                         {isRedeemingOnly ? 'Redemption Code' : 'Verification Code'}
                                                     </label>
                                                     <div className="relative">
@@ -888,7 +856,7 @@ const LoginPage: React.FC = () => {
                                                             onChange={(e) => setOtp(e.target.value)}
                                                             required
                                                             disabled={forgotLoading}
-                                                            className="w-full pl-10 pr-3.5 py-3 bg-slate-950/70 border border-slate-700/80 focus:border-indigo-500 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 transition-all disabled:opacity-50 text-sm tracking-widest font-mono text-center"
+                                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-center font-mono text-sm tracking-widest text-slate-900 placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                                             placeholder="Enter 6-digit code"
                                                             maxLength={6}
                                                         />
@@ -897,7 +865,7 @@ const LoginPage: React.FC = () => {
 
                                                 {!isRedeemingOnly && (
                                                     <div>
-                                                        <label htmlFor="new-password" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                                                        <label htmlFor="new-password" className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                                             New Password
                                                         </label>
                                                         <div className="relative">
@@ -911,7 +879,7 @@ const LoginPage: React.FC = () => {
                                                                 onChange={(e) => setNewPassword(e.target.value)}
                                                                 required
                                                                 disabled={forgotLoading}
-                                                                className="w-full pl-10 pr-3.5 py-3 bg-slate-950/70 border border-slate-700/80 focus:border-indigo-500 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 transition-all disabled:opacity-50 text-sm"
+                                                                className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                                                 placeholder="Enter new secure password"
                                                             />
                                                         </div>
@@ -942,63 +910,63 @@ const LoginPage: React.FC = () => {
 
                     {/* Session Conflict Modal */}
                     {sessionConflict && (
-                        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+                        <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-slate-950/40 p-3 backdrop-blur-md dark:bg-black/70 sm:items-center sm:p-4">
                             <motion.div
                                 initial={{ scale: 0.9, opacity: 0 }}
                                 animate={{ scale: 1, opacity: 1 }}
-                                className="w-full max-w-md bg-slate-900 border border-red-500/30 rounded-3xl overflow-hidden shadow-2xl"
+                                className="my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-red-200 bg-white shadow-2xl dark:border-red-500/30 dark:bg-slate-900 sm:max-h-[calc(100dvh-2rem)]"
                             >
                                 <div className="p-6 text-center">
-                                    <div className="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                                        <ExclamationTriangleIcon className="w-10 h-10 text-red-500" />
+                                    <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-red-500/10">
+                                        <ExclamationTriangleIcon className="h-10 w-10 text-red-600 dark:text-red-500" />
                                     </div>
-                                    <h3 className="text-2xl font-bold text-white mb-2">Access Restricted</h3>
-                                    <p className="text-slate-400 text-sm mb-6">
+                                    <h3 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">Access Restricted</h3>
+                                    <p className="mb-6 text-sm text-slate-600 dark:text-slate-400">
                                         Your account is already active on another device. To ensure security, you must log out of the other device before signing in here.
                                     </p>
 
-                                    <div className="mb-6 py-2 px-4 bg-red-500/10 border border-red-500/20 rounded-xl flex items-center space-x-3">
-                                        <ShieldCheckIcon className="w-5 h-5 text-red-400 flex-shrink-0" />
-                                        <p className="text-[11px] text-red-300 text-left">
+                                    <div className="mb-6 flex items-center space-x-3 rounded-xl border border-red-200 bg-red-50 px-4 py-2 dark:border-red-500/20 dark:bg-red-500/10">
+                                        <ShieldCheckIcon className="h-5 w-5 flex-shrink-0 text-red-600 dark:text-red-400" />
+                                        <p className="text-left text-[11px] text-red-800 dark:text-red-300">
                                             A security alert has been dispatched to your email regarding this concurrent session.
                                         </p>
                                     </div>
 
                                     {sessionData && (
-                                        <div className="bg-slate-800/40 rounded-2xl p-4 mb-8 text-left border border-slate-700/50 shadow-inner">
-                                            <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/5">
-                                                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Conflicting Session Info</span>
+                                        <div className="mb-8 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left shadow-inner dark:border-slate-700/50 dark:bg-slate-800/40">
+                                            <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-white/5">
+                                                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Conflicting Session Info</span>
                                                 <div className="flex items-center space-x-1">
                                                     <div className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></div>
-                                                    <span className="text-[9px] text-red-400 font-bold uppercase">LIVE</span>
+                                                    <span className="text-[9px] font-bold uppercase text-red-600 dark:text-red-400">LIVE</span>
                                                 </div>
                                             </div>
                                             <div className="grid grid-cols-1 gap-4">
                                                 <div className="flex items-start space-x-3">
                                                     <div className="w-8 h-8 bg-blue-500/10 rounded-lg flex items-center justify-center mt-0.5">
-                                                        <WifiIcon className="w-4 h-4 text-blue-400" />
+                                                        <WifiIcon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Origin (IP)</p>
-                                                        <p className="text-sm text-white font-mono truncate">{sessionData.ip}</p>
+                                                        <p className="truncate font-mono text-sm text-slate-900 dark:text-white">{sessionData.ip}</p>
                                                     </div>
                                                 </div>
                                                 <div className="flex items-start space-x-3">
                                                     <div className="w-8 h-8 bg-purple-500/10 rounded-lg flex items-center justify-center mt-0.5">
-                                                        <DevicePhoneMobileIcon className="w-4 h-4 text-purple-400" />
+                                                        <DevicePhoneMobileIcon className="h-4 w-4 text-purple-600 dark:text-purple-400" />
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Platform</p>
-                                                        <p className="text-[11px] text-slate-200 line-clamp-2">{sessionData.ua}</p>
+                                                        <p className="line-clamp-2 text-[11px] text-slate-700 dark:text-slate-200">{sessionData.ua}</p>
                                                     </div>
                                                 </div>
                                                 <div className="flex items-start space-x-3">
                                                     <div className="w-8 h-8 bg-green-500/10 rounded-lg flex items-center justify-center mt-0.5">
-                                                        <ClockIcon className="w-4 h-4 text-green-400" />
+                                                        <ClockIcon className="h-4 w-4 text-green-600 dark:text-green-400" />
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Established</p>
-                                                        <p className="text-[11px] text-slate-200">{new Date(sessionData.started).toLocaleString()}</p>
+                                                        <p className="text-[11px] text-slate-700 dark:text-slate-200">{new Date(sessionData.started).toLocaleString()}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1020,14 +988,14 @@ const LoginPage: React.FC = () => {
                                         </button>
                                         <button
                                             onClick={() => setSessionConflict(false)}
-                                            className="w-full py-3 text-slate-400 hover:text-white text-sm font-medium transition-colors"
+                                            className="w-full py-3 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                                         >
                                             Go Back
                                         </button>
                                     </div>
                                 </div>
-                                <div className="bg-red-500/5 p-4 border-t border-red-500/10">
-                                    <p className="text-[10px] text-red-400/70 text-center leading-tight">
+                                <div className="border-t border-red-100 bg-red-50/70 p-4 dark:border-red-500/10 dark:bg-red-500/5">
+                                    <p className="text-center text-[10px] leading-tight text-red-700/80 dark:text-red-400/70">
                                         Note: Terminating the other session will immediately disconnect that device from the system.
                                     </p>
                                 </div>

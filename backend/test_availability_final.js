@@ -1,10 +1,11 @@
 const jwt = require('jsonwebtoken');
 const http = require('http');
+require('dotenv').config({ path: require('path').resolve(__dirname, '.env') });
 
 // Create a test JWT token using the actual user ID from the database
 const token = jwt.sign(
   { user_id: 9001, role_id: 1 },
-  'Hayaltamrat@27',  // JWT_SECRET from .env
+  process.env.JWT_SECRET,
   { expiresIn: '1h' }
 );
 

@@ -50,12 +50,14 @@ import {
   FaUserTie,
 } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "../../components/Auth/AuthContext";
 
 const ITEMS_PER_PAGE = 10;
 
 const ServicesPage: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { isAdmin } = useAuth();
   const [activeMainTab, setActiveMainTab] = useState<'services' | 'packages' | 'ratings'>('services');
   const [services, setServices] = useState<Service[]>([]);
   const [packages, setPackages] = useState<ServicePackage[]>([]);
@@ -160,7 +162,7 @@ const ServicesPage: React.FC = () => {
       }
     } catch (error: any) {
       console.error("Failed to fetch services:", error);
-      showToast("Failed to fetch services", "danger");
+      showToast(t("common.service_fetch_failed", "Failed to fetch services"), "danger");
     } finally {
       setLoading(false);
     }
@@ -265,10 +267,10 @@ const ServicesPage: React.FC = () => {
 
       if (editingPackage) {
         await servicePackageApi.update(editingPackage.id, payload);
-        showToast("Service Package updated successfully!", "success");
+        showToast(t("service_catalog.package_update_success"), "success");
       } else {
         await servicePackageApi.create(payload);
-        showToast("Service Package created successfully!", "success");
+        showToast(t("service_catalog.package_create_success"), "success");
       }
       setShowPackageModal(false);
       fetchPackages();
@@ -436,10 +438,10 @@ const ServicesPage: React.FC = () => {
 
       if (editingService) {
         await serviceApi.update(editingService.id, payload);
-        showToast("Service updated successfully!", "success");
+        showToast(t("service_catalog.update_success"), "success");
       } else {
         await serviceApi.create(payload);
-        showToast("Service created successfully!", "success");
+        showToast(t("service_catalog.create_success"), "success");
       }
 
       setFormSuccess(true);
@@ -449,7 +451,7 @@ const ServicesPage: React.FC = () => {
       }, 1500);
     } catch (error: any) {
       const errorMsg =
-        error.message || "An error occurred while saving the service";
+        error.message || t("service_catalog.save_error");
       setFormError(errorMsg);
       showToast(errorMsg, "danger");
     } finally {
@@ -477,7 +479,7 @@ const ServicesPage: React.FC = () => {
   ) => {
     try {
       await serviceApi.toggleAvailability(id, !currentStatus);
-      showToast("Service availability updated", "success");
+      showToast(t("service_catalog.availability_updated"), "success");
       setViewingService(prev => prev && prev.id === id ? { ...prev, is_available: !currentStatus } : prev);
       fetchServices();
     } catch (error: any) {
@@ -490,7 +492,7 @@ const ServicesPage: React.FC = () => {
     if (confirm(`Are you sure you want to delete the service${nameStr}?`)) {
       try {
         await serviceApi.delete(id);
-        showToast(`Service${nameStr} deleted successfully`, "success");
+        showToast(t("service_catalog.service_deleted", { name: serviceName ? ` "${serviceName}"` : "" }), "success");
         fetchServices();
       } catch (error: any) {
         showToast(error.message || "Failed to delete service", "danger");
@@ -541,17 +543,20 @@ const ServicesPage: React.FC = () => {
           <button
             onClick={() => navigate(-1)}
             className="btn-modern btn-modern-secondary text-xs d-inline-flex align-items-center gap-1.5 mb-2 py-1.5 px-3 rounded-xl cursor-pointer"
-            title="Go back to previous page"
+            title={t("service_catalog.back")}
           >
-            <FaArrowLeft /> Back
+            <FaArrowLeft /> {t("service_catalog.back")}
           </button>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Services & Service Packages</h2>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">{t("service_catalog.title")}</h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mb-0">
-            Manage your service catalogue, tiered categories, pricing, and bundled packages
+            {isAdmin
+              ? t("service_catalog.admin_subtitle")
+              : t("service_catalog.viewer_subtitle")}
           </p>
         </div>
-        <div className="d-flex align-items-center gap-2">
-          {activeMainTab === 'packages' ? (
+        {isAdmin && (
+          <div className="d-flex align-items-center gap-2">
+            {activeMainTab === 'packages' ? (
             <button
               className="btn-modern btn-modern-primary d-flex align-items-center gap-2"
               onClick={() => {
@@ -569,17 +574,18 @@ const ServicesPage: React.FC = () => {
                 setShowPackageModal(true);
               }}
             >
-              <FaPlus /> Add Package
+              <FaPlus /> {t("service_catalog.add_package")}
             </button>
           ) : (
             <button
               className="btn-modern btn-modern-primary d-flex align-items-center gap-2"
-              onClick={() => navigate("/service-submission")}
+              onClick={openCreateModal}
             >
-              <FaPlus /> Quick Add Services
+              <FaPlus /> {t("service_catalog.add_service")}
             </button>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Main Tabs */}
@@ -588,13 +594,13 @@ const ServicesPage: React.FC = () => {
           className={`services-tab-btn ${activeMainTab === 'services' ? 'active' : ''}`}
           onClick={() => setActiveMainTab('services')}
         >
-          <FaCut /> Beauty Services ({services.length})
+          <FaCut /> {t("service_catalog.services_tab")} ({services.length})
         </button>
         <button
           className={`services-tab-btn ${activeMainTab === 'packages' ? 'active' : ''}`}
           onClick={() => setActiveMainTab('packages')}
         >
-          <FaBox /> Spa Packages ({packages.length})
+          <FaBox /> {t("service_catalog.packages_tab")} ({packages.length})
         </button>
         <button
           className={`services-tab-btn ${activeMainTab === 'ratings' ? 'active' : ''}`}
@@ -603,7 +609,7 @@ const ServicesPage: React.FC = () => {
             fetchRatings();
           }}
         >
-          <FaStar className="text-amber-400" /> Salon Reviews & Feedback ({ratingsStats?.total_reviews || ratingsList.length})
+          <FaStar className="text-amber-400" /> {t("service_catalog.reviews_tab")} ({ratingsStats?.total_reviews || ratingsList.length})
         </button>
       </div>
 
@@ -617,7 +623,7 @@ const ServicesPage: React.FC = () => {
                 <input
                   type="text"
                   className="input-modern ps-5"
-                  placeholder="Search services by name..."
+                  placeholder={t("service_catalog.search_services")}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -630,7 +636,7 @@ const ServicesPage: React.FC = () => {
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
               >
-                <option value="all">All Categories</option>
+                <option value="all">{t("service_catalog.all_categories")}</option>
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
                     {cat.category_name}
@@ -644,9 +650,9 @@ const ServicesPage: React.FC = () => {
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
               >
-                <option value="all">All Status</option>
-                <option value="active">Available</option>
-                <option value="inactive">Unavailable</option>
+                <option value="all">{t("service_catalog.all_statuses")}</option>
+                <option value="active">{t("service_catalog.available")}</option>
+                <option value="inactive">{t("service_catalog.unavailable")}</option>
               </select>
             </div>
             <div className="col-md-2">
@@ -664,9 +670,9 @@ const ServicesPage: React.FC = () => {
                   setFeaturedFilter(val === "all" ? null : val === "true");
                 }}
               >
-                <option value="all">All Featured</option>
-                <option value="true">Featured Only</option>
-                <option value="false">Standard Only</option>
+                <option value="all">{t("service_catalog.all_featured")}</option>
+                <option value="true">{t("service_catalog.featured_only")}</option>
+                <option value="false">{t("service_catalog.standard_only")}</option>
               </select>
             </div>
             <div className="col-md-2 text-md-end">
@@ -680,7 +686,7 @@ const ServicesPage: React.FC = () => {
           {loading && (
             <div className="text-center py-5">
               <Spinner animation="border" variant="primary" />
-              <p className="mt-2 text-slate-500 dark:text-slate-400">Loading services...</p>
+              <p className="mt-2 text-slate-500 dark:text-slate-400">{t("service_catalog.loading")}</p>
             </div>
           )}
 
@@ -697,16 +703,16 @@ const ServicesPage: React.FC = () => {
                 <table className="services-modern-table">
                   <thead>
                     <tr>
-                      <th style={{ width: "70px" }}>Image</th>
-                      <th>Service Name</th>
-                      <th>Category</th>
-                      <th>Price</th>
-                      <th>Duration</th>
-                      <th>Type</th>
-                      <th>Rating</th>
-                      <th style={{ width: "90px" }}>Status</th>
-                      <th style={{ width: "90px" }}>Featured</th>
-                      <th style={{ width: "120px" }} className="text-end">Actions</th>
+                      <th style={{ width: "70px" }}>{t("service_catalog.image")}</th>
+                      <th>{t("service_catalog.service_name")}</th>
+                      <th>{t("service_catalog.category")}</th>
+                      <th>{t("service_catalog.price")}</th>
+                      <th>{t("service_catalog.duration")}</th>
+                      <th>{t("service_catalog.type")}</th>
+                      <th>{t("service_catalog.rating")}</th>
+                      <th style={{ width: "90px" }}>{t("service_catalog.status")}</th>
+                      <th style={{ width: "90px" }}>{t("service_catalog.featured")}</th>
+                      <th style={{ width: "120px" }} className="text-end">{t("service_catalog.actions")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -828,7 +834,7 @@ const ServicesPage: React.FC = () => {
                             )}
                           </td>
                           <td>
-                            <button
+                            {isAdmin ? <button
                               className={`btn-modern btn-modern-sm ${service.is_available ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20" : "bg-slate-200/50 text-slate-500 dark:bg-slate-800 dark:text-slate-400 border-transparent"}`}
                               onClick={() =>
                                 handleToggleAvailability(
@@ -842,20 +848,24 @@ const ServicesPage: React.FC = () => {
                               style={{ padding: "4px 8px" }}
                             >
                               {service.is_available ? (
-                                <span className="d-flex align-items-center gap-1 font-medium"><FaToggleOn className="text-emerald-500" size={16} /> Active</span>
+                                <span className="d-flex align-items-center gap-1 font-medium"><FaToggleOn className="text-emerald-500" size={16} /> {t("service_catalog.active")}</span>
                               ) : (
-                                <span className="d-flex align-items-center gap-1 font-medium"><FaToggleOff size={16} /> Inactive</span>
+                                <span className="d-flex align-items-center gap-1 font-medium"><FaToggleOff size={16} /> {t("service_catalog.inactive")}</span>
                               )}
-                            </button>
+                            </button> : (
+                              <span className={`badge-modern ${service.is_available ? "badge-modern-success" : "badge-modern-secondary"} text-xs`}>
+                                {service.is_available ? t("service_catalog.active") : t("service_catalog.inactive")}
+                              </span>
+                            )}
                           </td>
                           <td>
                             {service.is_featured ? (
                               <span className="badge-modern badge-modern-warning text-xs d-inline-flex align-items-center gap-1">
-                                <FaStar className="text-amber-400" /> Featured
+                                <FaStar className="text-amber-400" /> {t("service_catalog.featured_badge")}
                               </span>
                             ) : (
                               <span className="text-xs text-slate-400 d-inline-flex align-items-center gap-1">
-                                <FaEyeSlash /> Regular
+                                <FaEyeSlash /> {t("service_catalog.regular")}
                               </span>
                             )}
                           </td>
@@ -867,26 +877,29 @@ const ServicesPage: React.FC = () => {
                                   setViewingService(service);
                                   setShowViewModal(true);
                                 }}
-                                title="View Service Details"
+                                title={t("service_catalog.view")}
                               >
                                 <FaEye />
                               </button>
 
-                              <button
-                                className="service-action-btn edit"
-                                onClick={() => navigate(`/services/edit/${service.id}`)}
-                                title="Edit Service"
-                              >
-                                <FaEdit />
-                              </button>
-
-                              <button
-                                className="service-action-btn delete"
-                                onClick={() => handleDelete(service.id, service.service_name)}
-                                title="Delete Service"
-                              >
-                                <FaTrash />
-                              </button>
+                              {isAdmin && (
+                                <>
+                                  <button
+                                    className="service-action-btn edit"
+                                    onClick={() => navigate(`/services/edit/${service.id}`)}
+                                    title={t("service_catalog.edit")}
+                                  >
+                                    <FaEdit />
+                                  </button>
+                                  <button
+                                    className="service-action-btn delete"
+                                    onClick={() => handleDelete(service.id, service.service_name)}
+                                    title={t("service_catalog.delete")}
+                                  >
+                                    <FaTrash />
+                                  </button>
+                                </>
+                              )}
                             </div>
                           </td>
                         </motion.tr>
@@ -895,7 +908,9 @@ const ServicesPage: React.FC = () => {
                     {paginatedServices.length === 0 && (
                       <tr>
                         <td colSpan={10} className="text-center py-5 text-slate-500 dark:text-slate-400">
-                          No services match your filters. Click "Quick Add Services" to create one.
+                          {isAdmin
+                            ? t("service_catalog.no_services_admin")
+                            : t("service_catalog.no_services")}
                         </td>
                       </tr>
                     )}
@@ -1028,33 +1043,37 @@ const ServicesPage: React.FC = () => {
                         >
                           <FaEye />
                         </button>
-                        <button
-                          className="service-action-btn edit"
-                          onClick={() => {
-                            setEditingPackage(pkg);
-                            setPackageFormData({
-                              package_name: pkg.package_name,
-                              description: pkg.description || '',
-                              price: String(pkg.price),
-                              discount_price: pkg.discount_price ? String(pkg.discount_price) : '',
-                              duration_minutes: pkg.duration_minutes,
-                              included_services: pkg.included_services || '',
-                              is_featured: pkg.is_featured,
-                              status: pkg.status
-                            });
-                            setShowPackageModal(true);
-                          }}
-                          title="Edit Package"
-                        >
-                          <FaEdit />
-                        </button>
-                        <button
-                          className="service-action-btn delete"
-                          onClick={() => handleDeletePackage(pkg.id, pkg.package_name)}
-                          title="Delete Package"
-                        >
-                          <FaTrash />
-                        </button>
+                        {isAdmin && (
+                          <>
+                            <button
+                              className="service-action-btn edit"
+                              onClick={() => {
+                                setEditingPackage(pkg);
+                                setPackageFormData({
+                                  package_name: pkg.package_name,
+                                  description: pkg.description || '',
+                                  price: String(pkg.price),
+                                  discount_price: pkg.discount_price ? String(pkg.discount_price) : '',
+                                  duration_minutes: pkg.duration_minutes,
+                                  included_services: pkg.included_services || '',
+                                  is_featured: pkg.is_featured,
+                                  status: pkg.status
+                                });
+                                setShowPackageModal(true);
+                              }}
+                              title="Edit Package"
+                            >
+                              <FaEdit />
+                            </button>
+                            <button
+                              className="service-action-btn delete"
+                              onClick={() => handleDeletePackage(pkg.id, pkg.package_name)}
+                              title="Delete Package"
+                            >
+                              <FaTrash />
+                            </button>
+                          </>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -1062,7 +1081,9 @@ const ServicesPage: React.FC = () => {
                 {packages.length === 0 && (
                   <tr>
                     <td colSpan={8} className="text-center py-5 text-slate-500 dark:text-slate-400">
-                      No service packages found. Click "Add Package" to create one.
+                      {isAdmin
+                        ? 'No service packages found. Click "Add Package" to create one.'
+                        : "No service packages found."}
                     </td>
                   </tr>
                 )}
@@ -1352,11 +1373,11 @@ const ServicesPage: React.FC = () => {
             <Modal.Title className="d-flex align-items-center">
               {editingService ? (
                 <>
-                  <FaEdit className="me-2" /> Edit Service
+                  <FaEdit className="me-2" /> {t("service_catalog.edit")}
                 </>
               ) : (
                 <>
-                  <FaPlus className="me-2" /> Add New Service
+                  <FaPlus className="me-2" /> {t("service_catalog.add_service")}
                 </>
               )}
             </Modal.Title>
@@ -1381,10 +1402,10 @@ const ServicesPage: React.FC = () => {
             {formError && <div className="alert alert-danger">{formError}</div>}
             {formSuccess && (
               <div className="alert alert-success">
-                <strong>Success!</strong>{" "}
+                <strong>{t("common.success", "Success!")}</strong>{" "}
                 {editingService
-                  ? "Service updated successfully!"
-                  : "Service created successfully!"}
+                  ? t("service_catalog.update_success")
+                  : t("service_catalog.create_success")}
               </div>
             )}
 
@@ -1393,30 +1414,30 @@ const ServicesPage: React.FC = () => {
               <div className="col-md-8">
                 <h6 className="fw-bold mb-3">
                   <FaCut className="me-2 text-primary" />
-                  Basic Information
+                  {t("service_catalog.service_form.basic_information")}
                 </h6>
 
                 <Form.Group className="mb-3">
-                  <Form.Label>Service Name *</Form.Label>
+                  <Form.Label>{t("service_catalog.service_form.name")} *</Form.Label>
                   <Form.Control
                     type="text"
                     name="service_name"
                     value={formData.service_name}
                     onChange={handleInputChange}
-                    placeholder="e.g., Classic Haircut, Beard Trim"
+                    placeholder={t("service_catalog.service_form.name_placeholder")}
                     required
                   />
                 </Form.Group>
 
                 <Form.Group className="mb-3">
-                  <Form.Label>Category *</Form.Label>
+                  <Form.Label>{t("service_catalog.category")} *</Form.Label>
                   <Form.Select
                     name="category_id"
                     value={formData.category_id}
                     onChange={handleInputChange}
                     required
                   >
-                    <option value="">Select Category...</option>
+                    <option value="">{t("service_catalog.service_form.select_category")}</option>
                     {categories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
                         {cat.category_name}
@@ -1426,13 +1447,13 @@ const ServicesPage: React.FC = () => {
                 </Form.Group>
 
                 <Form.Group className="mb-3">
-                  <Form.Label>Assigned Barber (Optional)</Form.Label>
+                  <Form.Label>{t("service_catalog.service_form.assigned_barber")}</Form.Label>
                   <Form.Select
                     name="barber_id"
                     value={formData.barber_id}
                     onChange={handleInputChange}
                   >
-                    <option value="">Unassigned (General Service)</option>
+                    <option value="">{t("service_catalog.service_form.unassigned")}</option>
                     {barbers.map((barber) => (
                       <option key={barber.id} value={barber.id}>
                         {barber.full_name}
@@ -1440,40 +1461,40 @@ const ServicesPage: React.FC = () => {
                     ))}
                   </Form.Select>
                   <small className="text-muted">
-                    Specific barber can be assigned (optional)
+                    {t("service_catalog.service_form.barber_hint")}
                   </small>
                 </Form.Group>
 
                 <Form.Group className="mb-3">
-                  <Form.Label>Short Teaser (Card Highlight)</Form.Label>
+                  <Form.Label>{t("service_catalog.service_form.short_teaser")}</Form.Label>
                   <Form.Control
                     type="text"
                     name="short_description"
                     value={formData.short_description}
                     onChange={handleInputChange}
-                    placeholder="e.g., Hydrating infusion with hyaluronic acid and LED therapy"
+                    placeholder={t("service_catalog.service_form.teaser_placeholder")}
                   />
                 </Form.Group>
 
                 <Form.Group className="mb-3">
-                  <Form.Label>Full Description</Form.Label>
+                  <Form.Label>{t("service_catalog.service_form.description")}</Form.Label>
                   <Form.Control
                     as="textarea"
                     rows={3}
                     name="description"
                     value={formData.description}
                     onChange={handleInputChange}
-                    placeholder="Describe this beauty treatment or service in detail..."
+                    placeholder={t("service_catalog.service_form.description_placeholder")}
                   />
                 </Form.Group>
 
                 <hr />
-                <h6 className="fw-bold mb-3">Pricing</h6>
+                <h6 className="fw-bold mb-3">{t("service_catalog.service_form.pricing")}</h6>
 
                 <div className="row g-3">
                   <div className="col-md-6">
                     <Form.Group className="mb-3">
-                      <Form.Label>Price (ETB) *</Form.Label>
+                      <Form.Label>{t("service_catalog.service_form.price_etb")} *</Form.Label>
                       <Form.Control
                         type="number"
                         name="price"
@@ -1487,7 +1508,7 @@ const ServicesPage: React.FC = () => {
                   </div>
                   <div className="col-md-6">
                     <Form.Group className="mb-3">
-                      <Form.Label>Discount Price (Optional)</Form.Label>
+                      <Form.Label>{t("service_catalog.service_form.discount_price")}</Form.Label>
                       <Form.Control
                         type="number"
                         name="discount_price"
@@ -1501,12 +1522,12 @@ const ServicesPage: React.FC = () => {
                 </div>
 
                 <hr />
-                <h6 className="fw-bold mb-3">Timing</h6>
+                <h6 className="fw-bold mb-3">{t("service_catalog.service_form.timing")}</h6>
 
                 <div className="row g-3">
                   <div className="col-md-4">
                     <Form.Group className="mb-3">
-                      <Form.Label>Duration (minutes) *</Form.Label>
+                      <Form.Label>{t("service_catalog.service_form.duration")} *</Form.Label>
                       <Form.Control
                         type="number"
                         name="duration_minutes"
@@ -1519,7 +1540,7 @@ const ServicesPage: React.FC = () => {
                   </div>
                   <div className="col-md-4">
                     <Form.Group className="mb-3">
-                      <Form.Label>Preparation Time (min)</Form.Label>
+                      <Form.Label>{t("service_catalog.service_form.preparation")}</Form.Label>
                       <Form.Control
                         type="number"
                         name="preparation_time"
@@ -1531,7 +1552,7 @@ const ServicesPage: React.FC = () => {
                   </div>
                   <div className="col-md-4">
                     <Form.Group className="mb-3">
-                      <Form.Label>Cleanup Time (min)</Form.Label>
+                      <Form.Label>{t("service_catalog.service_form.cleanup")}</Form.Label>
                       <Form.Control
                         type="number"
                         name="cleanup_time"
@@ -1543,7 +1564,7 @@ const ServicesPage: React.FC = () => {
                   </div>
                   <div className="col-md-4">
                     <Form.Group className="mb-3">
-                      <Form.Label>Buffer Time (min)</Form.Label>
+                      <Form.Label>{t("service_catalog.service_form.buffer")}</Form.Label>
                       <Form.Control
                         type="number"
                         name="booking_buffer_time"
@@ -1555,7 +1576,7 @@ const ServicesPage: React.FC = () => {
                   </div>
                   <div className="col-md-4">
                     <Form.Group className="mb-3">
-                      <Form.Label>Max Customers per Slot</Form.Label>
+                      <Form.Label>{t("service_catalog.service_form.max_customers")}</Form.Label>
                       <Form.Control
                         type="number"
                         name="max_customers_per_slot"
@@ -1568,34 +1589,34 @@ const ServicesPage: React.FC = () => {
                 </div>
 
                 <hr />
-                <h6 className="fw-bold mb-3">Options</h6>
+                <h6 className="fw-bold mb-3">{t("service_catalog.service_form.options")}</h6>
 
                 <div className="row g-3">
                   <div className="col-md-4">
                     <Form.Group className="mb-3">
-                      <Form.Label>Service Type</Form.Label>
+                      <Form.Label>{t("service_catalog.service_form.service_type")}</Form.Label>
                       <Form.Select
                         name="service_type"
                         value={formData.service_type}
                         onChange={handleInputChange}
                       >
-                        <option value="standard">Standard</option>
-                        <option value="combo">Combo</option>
-                        <option value="home_service">Home Service</option>
-                        <option value="vip">VIP</option>
+                        <option value="standard">{t("service_catalog.service_form.standard")}</option>
+                        <option value="combo">{t("service_catalog.service_form.combo")}</option>
+                        <option value="home_service">{t("service_catalog.service_form.home_service")}</option>
+                        <option value="vip">{t("service_catalog.service_form.vip")}</option>
                       </Form.Select>
                     </Form.Group>
                   </div>
                   <div className="col-md-4">
                     <Form.Group className="mb-3">
-                      <Form.Label>Status</Form.Label>
+                      <Form.Label>{t("service_catalog.status")}</Form.Label>
                       <Form.Select
                         name="status"
                         value={formData.status}
                         onChange={handleInputChange}
                       >
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
+                        <option value="active">{t("service_catalog.active")}</option>
+                        <option value="inactive">{t("service_catalog.inactive")}</option>
                       </Form.Select>
                     </Form.Group>
                   </div>
@@ -1610,7 +1631,7 @@ const ServicesPage: React.FC = () => {
                         label={
                           <>
                             <FaStar className="me-2 text-warning" />
-                            Featured Service
+                            {t("service_catalog.service_form.featured_service")}
                           </>
                         }
                       />
@@ -1624,7 +1645,7 @@ const ServicesPage: React.FC = () => {
                         name="is_available"
                         checked={formData.is_available}
                         onChange={handleInputChange}
-                        label="Service Available"
+                        label={t("service_catalog.service_form.available_for_booking")}
                       />
                     </Form.Group>
                   </div>
@@ -1633,16 +1654,16 @@ const ServicesPage: React.FC = () => {
 
               {/* Right Column - Media */}
               <div className="col-md-4">
-                <h6 className="fw-bold mb-3">Media</h6>
+                <h6 className="fw-bold mb-3">{t("service_catalog.service_form.media")}</h6>
 
                 <Form.Group className="mb-3">
-                  <Form.Label>Service Image</Form.Label>
+                  <Form.Label>{t("service_catalog.service_form.service_image")}</Form.Label>
                   <div className="border rounded p-3 text-center">
                     {imagePreview ? (
                       <div className="position-relative">
                         <img
                           src={imagePreview}
-                          alt="Preview"
+                          alt={t("service_catalog.service_form.preview")}
                           className="img-fluid rounded"
                           style={{ maxHeight: "200px" }}
                         />
@@ -1658,7 +1679,7 @@ const ServicesPage: React.FC = () => {
                       <div className="py-4">
                         <FaImage className="fa-2x text-muted mb-2" />
                         <p className="text-muted small mb-0">
-                          Upload service image
+                          {t("service_catalog.service_form.upload_image")}
                         </p>
                       </div>
                     )}
@@ -1669,42 +1690,41 @@ const ServicesPage: React.FC = () => {
                       className="mt-2"
                     />
                     <small className="text-muted d-block mt-1">
-                      Recommended: 400x300px
+                      {t("service_catalog.service_form.image_recommendation")}
                     </small>
                   </div>
                 </Form.Group>
 
                 <Form.Group className="mb-3">
-                  <Form.Label>Service Icon (CSS class or SVG)</Form.Label>
+                  <Form.Label>{t("service_catalog.service_form.service_icon")}</Form.Label>
                   <Form.Control
                     type="text"
                     name="service_icon"
                     value={formData.service_icon}
                     onChange={handleInputChange}
-                    placeholder="e.g., fas fa-spa or fa-scissors"
+                    placeholder={t("service_catalog.service_form.icon_placeholder")}
                   />
                   <small className="text-muted">
-                    Optional: FontAwesome class or SVG markup
+                    {t("service_catalog.service_form.icon_hint")}
                   </small>
                 </Form.Group>
 
                 <Form.Group className="mb-3">
-                  <Form.Label>Banner Background URL (Optional)</Form.Label>
+                  <Form.Label>{t("service_catalog.service_form.banner_url")}</Form.Label>
                   <Form.Control
                     type="text"
                     name="banner_image"
                     value={formData.banner_image}
                     onChange={handleInputChange}
-                    placeholder="https://images.unsplash.com/... or /uploads/..."
+                    placeholder={t("service_catalog.service_form.banner_placeholder")}
                   />
                   <small className="text-muted">
-                    Displayed as wide hero background for public showcase
+                    {t("service_catalog.service_form.banner_hint")}
                   </small>
                 </Form.Group>
 
                 <div className="alert alert-info small">
-                  <strong>Note:</strong> Active services will automatically
-                  appear on the customer booking page.
+                  <strong>{t("common.note", "Note:")}</strong> {t("service_catalog.service_form.active_service_note")}
                 </div>
               </div>
             </div>
@@ -1717,7 +1737,7 @@ const ServicesPage: React.FC = () => {
                 onClick={handleResetForm}
                 disabled={submitting || formSuccess}
               >
-                <FaTimes className="me-1" /> Reset Form
+                <FaTimes className="me-1" /> {t("service_catalog.service_form.reset")}
               </button>
               <button
                 type="button"
@@ -1725,7 +1745,7 @@ const ServicesPage: React.FC = () => {
                 onClick={handleCancel}
                 disabled={submitting}
               >
-                Cancel
+                {t("common.cancel")}
               </button>
             </div>
             <button
@@ -1737,17 +1757,17 @@ const ServicesPage: React.FC = () => {
               {submitting ? (
                 <>
                   <Spinner animation="border" size="sm" className="me-2" />{" "}
-                  Saving to Database...
+                  {t("service_catalog.service_form.saving")}
                 </>
               ) : (
                 <>
                   {editingService ? (
                     <>
-                      <FaEdit className="me-2" /> Update Service
+                      <FaEdit className="me-2" /> {t("service_catalog.service_form.update")}
                     </>
                   ) : (
                     <>
-                      <FaPlus className="me-2" /> Submit Service to Database
+                      <FaPlus className="me-2" /> {t("service_catalog.service_form.submit")}
                     </>
                   )}
                 </>

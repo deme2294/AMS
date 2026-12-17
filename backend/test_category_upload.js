@@ -3,7 +3,7 @@ const FormData = require('form-data');
 const fs = require('fs');
 const path = require('path');
 const jwt = require('jsonwebtoken');
-require('dotenv').config({path: './.env'});
+require('dotenv').config({path: path.resolve(__dirname, '.env')});
 
 async function test() {
   try {
@@ -15,7 +15,7 @@ async function test() {
     // Create a mock token for admin
     const token = jwt.sign(
       { user_id: 1, email: 'admin@example.com', role: 1 }, 
-      process.env.JWT_SECRET || 'your_super_secret_jwt_key_here', 
+      process.env.JWT_SECRET,
       { expiresIn: '1h' }
     );
 

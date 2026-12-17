@@ -13,6 +13,7 @@ import {
   FaImage, FaArrowLeft, FaSpa, FaToggleOn, FaToggleOff, FaLayerGroup, FaPalette, FaSortNumericDown
 } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useAuth } from '../../components/Auth/AuthContext';
 
 const ITEMS_PER_PAGE = 8;
 
@@ -41,6 +42,7 @@ const PRESET_ICONS = [
 const ServiceCategoriesPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { isAdmin } = useAuth();
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -257,25 +259,27 @@ const ServiceCategoriesPage: React.FC = () => {
           <button
             onClick={() => navigate(-1)}
             className="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1.5 mb-2 rounded-lg"
-            title="Go back to previous page"
+            title={t('categories_page.back')}
           >
-            <FaArrowLeft /> Back
+            <FaArrowLeft /> {t('categories_page.back')}
           </button>
           <div className="d-flex align-items-center gap-2">
-            <h2 className="h3 mb-0 font-bold text-slate-900 dark:text-white">Beauty Salon & Spa Categories</h2>
-            <Badge bg="pink" className="bg-pink-500 text-white font-semibold">Live Salon</Badge>
+            <h2 className="h3 mb-0 font-bold text-slate-900 dark:text-white">{t('categories_page.title')}</h2>
+            <Badge bg="pink" className="bg-pink-500 text-white font-semibold">{t('categories_page.live')}</Badge>
           </div>
           <p className="text-muted mb-0 small">
-            Configure, style, and publish hair, skincare, nail studio, spa, and bridal categories
+            {isAdmin
+              ? t('categories_page.admin_subtitle')
+              : t('categories_page.viewer_subtitle')}
           </p>
         </div>
-        <button 
+        {isAdmin && <button
           className="btn text-white font-semibold px-4 py-2 rounded-xl shadow-sm d-flex align-items-center gap-2"
           style={{ background: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)' }}
           onClick={openCreateModal}
         >
-          <FaPlus /> Add New Category
-        </button>
+          <FaPlus /> {t('categories_page.add')}
+        </button>}
       </div>
 
       {/* Filters */}
@@ -286,7 +290,7 @@ const ServiceCategoriesPage: React.FC = () => {
             <input
               type="text"
               className="form-control ps-5 rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-800"
-              placeholder="Search beauty categories by name or description..."
+              placeholder={t('categories_page.search')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -298,9 +302,9 @@ const ServiceCategoriesPage: React.FC = () => {
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
           >
-            <option value="all">All Visibility (Active & Inactive)</option>
-            <option value="active">Active & Published Publicly</option>
-            <option value="inactive">Inactive / Hidden</option>
+            <option value="all">{t('categories_page.all_visibility')}</option>
+            <option value="active">{t('categories_page.active')}</option>
+            <option value="inactive">{t('categories_page.inactive')}</option>
           </select>
         </div>
         <div className="col-md-4 text-md-end d-flex align-items-center justify-content-md-end gap-2">
@@ -314,7 +318,7 @@ const ServiceCategoriesPage: React.FC = () => {
       {loading && (
         <div className="text-center py-5">
           <Spinner animation="border" variant="primary" />
-          <p className="mt-2 text-muted">Loading salon categories...</p>
+          <p className="mt-2 text-muted">{t('categories_page.loading')}</p>
         </div>
       )}
 
@@ -350,7 +354,7 @@ const ServiceCategoriesPage: React.FC = () => {
                     <div className="position-absolute top-0 start-0 w-100 h-100 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                     
                     {/* Status Toggle Badge */}
-                    <div className="position-absolute top-2 end-2">
+                    {isAdmin && <div className="position-absolute top-2 end-2">
                       <button
                         onClick={() => handleToggleStatus(cat)}
                         className={`btn btn-sm py-1 px-2.5 rounded-full font-semibold border-0 text-xs d-flex align-items-center gap-1 ${
@@ -360,9 +364,9 @@ const ServiceCategoriesPage: React.FC = () => {
                         }`}
                         title="Click to toggle public visibility"
                       >
-                        {cat.status === 'active' ? <><FaToggleOn /> Active</> : <><FaToggleOff /> Hidden</>}
+                        {cat.status === 'active' ? <><FaToggleOn /> {t('categories_page.active')}</> : <><FaToggleOff /> {t('categories_page.hidden')}</>}
                       </button>
-                    </div>
+                    </div>}
 
                     {/* Order Pill */}
                     <div className="position-absolute top-2 start-2">
@@ -397,15 +401,15 @@ const ServiceCategoriesPage: React.FC = () => {
                           className="d-inline-block rounded-circle" 
                           style={{ width: '12px', height: '12px', backgroundColor: cat.color || '#ec4899' }}
                         />
-                        <span className="text-xs text-muted">Theme Accent</span>
+                        <span className="text-xs text-muted">{t('categories_page.theme_accent')}</span>
                       </div>
-                      <div className="d-flex gap-1.5">
+                      {isAdmin && <div className="d-flex gap-1.5">
                         <button
                           className="btn btn-sm btn-outline-primary rounded-lg py-1 px-2.5"
                           onClick={() => openEditModal(cat)}
-                          title="Edit Category Details"
+                          title={t('categories_page.edit')}
                         >
-                          <FaEdit className="me-1" /> Edit
+                          <FaEdit className="me-1" /> {t('categories_page.edit')}
                         </button>
                         <button
                           className="btn btn-sm btn-outline-danger rounded-lg py-1 px-2"
@@ -414,7 +418,7 @@ const ServiceCategoriesPage: React.FC = () => {
                         >
                           <FaTrash />
                         </button>
-                      </div>
+                      </div>}
                     </div>
                   </div>
                 </div>
@@ -426,11 +430,15 @@ const ServiceCategoriesPage: React.FC = () => {
             <div className="col-12 text-center py-5">
               <div className="p-4 glass-card rounded-2xl max-w-md mx-auto">
                 <FaSpa className="fs-1 text-pink-400 mb-2" />
-                <h5 className="font-bold text-slate-800 dark:text-white">No categories found</h5>
-                <p className="text-muted small">Try adjusting your search or add a new category.</p>
-                <button className="btn btn-primary btn-sm rounded-xl" onClick={openCreateModal}>
-                  <FaPlus className="me-1" /> Create Category
-                </button>
+                <h5 className="font-bold text-slate-800 dark:text-white">{t('categories_page.empty')}</h5>
+                <p className="text-muted small">
+                  {isAdmin ? t('categories_page.empty_admin_hint') : t('categories_page.empty_hint')}
+                </p>
+                {isAdmin && (
+                  <button className="btn btn-primary btn-sm rounded-xl" onClick={openCreateModal}>
+                    <FaPlus className="me-1" /> {t('categories_page.add')}
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -458,47 +466,47 @@ const ServiceCategoriesPage: React.FC = () => {
             style={{ background: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)' }}
           >
             <Modal.Title className="d-flex align-items-center gap-2 fs-5">
-              <FaSpa /> {editingCategory ? 'Edit Salon Category' : 'Create New Salon Category'}
+            <FaSpa /> {editingCategory ? t('categories_page.edit_title') : t('categories_page.create_title')}
             </Modal.Title>
           </Modal.Header>
           <Modal.Body className="p-4">
             {formError && <Alert variant="danger">{formError}</Alert>}
             {formSuccess && (
               <Alert variant="success">
-                {editingCategory ? 'Category updated successfully!' : 'Category created successfully!'}
+                {editingCategory ? t('categories_page.updated') : t('categories_page.created')}
               </Alert>
             )}
 
             <div className="row g-3">
               <div className="col-md-7">
                 <Form.Group className="mb-3">
-                  <Form.Label className="font-semibold text-xs text-uppercase text-muted">Category Name *</Form.Label>
+                  <Form.Label className="font-semibold text-xs text-uppercase text-muted">{t('categories_page.name')} *</Form.Label>
                   <Form.Control
                     type="text"
                     name="category_name"
                     value={formData.category_name}
                     onChange={handleInputChange}
-                    placeholder="e.g., Luxury Facials & Skincare"
+                    placeholder={t('categories_page.name_placeholder')}
                     required
                   />
                 </Form.Group>
 
                 <Form.Group className="mb-3">
-                  <Form.Label className="font-semibold text-xs text-uppercase text-muted">Description</Form.Label>
+                  <Form.Label className="font-semibold text-xs text-uppercase text-muted">{t('categories_page.description')}</Form.Label>
                   <Form.Control
                     as="textarea"
                     rows={3}
                     name="description"
                     value={formData.description}
                     onChange={handleInputChange}
-                    placeholder="Describe treatments, specialty techniques, or customer benefits..."
+                    placeholder={t('categories_page.description_placeholder')}
                   />
                 </Form.Group>
 
                 <div className="row g-2">
                   <div className="col-md-6">
                     <Form.Group className="mb-3">
-                      <Form.Label className="font-semibold text-xs text-uppercase text-muted">Theme Color</Form.Label>
+                      <Form.Label className="font-semibold text-xs text-uppercase text-muted">{t('categories_page.theme_color')}</Form.Label>
                       <div className="d-flex align-items-center gap-2">
                         <Form.Control
                           type="color"
@@ -530,7 +538,7 @@ const ServiceCategoriesPage: React.FC = () => {
                   </div>
                   <div className="col-md-6">
                     <Form.Group className="mb-3">
-                      <Form.Label className="font-semibold text-xs text-uppercase text-muted">Sort Order</Form.Label>
+                      <Form.Label className="font-semibold text-xs text-uppercase text-muted">{t('categories_page.sort_order')}</Form.Label>
                       <Form.Control
                         type="number"
                         name="sort_order"
@@ -543,14 +551,14 @@ const ServiceCategoriesPage: React.FC = () => {
                 </div>
 
                 <Form.Group className="mb-3">
-                  <Form.Label className="font-semibold text-xs text-uppercase text-muted">Public Visibility</Form.Label>
+                  <Form.Label className="font-semibold text-xs text-uppercase text-muted">{t('categories_page.public_visibility')}</Form.Label>
                   <Form.Select
                     name="status"
                     value={formData.status}
                     onChange={handleInputChange}
                   >
-                    <option value="active">Active & Visible in Customer App</option>
-                    <option value="inactive">Inactive / Draft Mode</option>
+                    <option value="active">{t('categories_page.active_public')}</option>
+                    <option value="inactive">{t('categories_page.inactive_draft')}</option>
                   </Form.Select>
                 </Form.Group>
               </div>
@@ -558,7 +566,7 @@ const ServiceCategoriesPage: React.FC = () => {
               <div className="col-md-5">
                 {/* Background Banner URL */}
                 <Form.Group className="mb-3">
-                  <Form.Label className="font-semibold text-xs text-uppercase text-muted">Banner Image URL</Form.Label>
+                  <Form.Label className="font-semibold text-xs text-uppercase text-muted">{t('categories_page.banner_image')}</Form.Label>
                   <Form.Control
                     type="text"
                     name="banner_image"
@@ -566,18 +574,18 @@ const ServiceCategoriesPage: React.FC = () => {
                     onChange={handleInputChange}
                     placeholder="https://images.unsplash.com/... or relative path"
                   />
-                  <small className="text-muted d-block mt-1">Wide header banner for public showcase.</small>
+                  <small className="text-muted d-block mt-1">{t('categories_page.banner_hint')}</small>
                 </Form.Group>
 
                 {/* Thumbnail Image */}
                 <Form.Group className="mb-3">
-                  <Form.Label className="font-semibold text-xs text-uppercase text-muted">Category Thumbnail / Photo</Form.Label>
+                  <Form.Label className="font-semibold text-xs text-uppercase text-muted">{t('categories_page.thumbnail')}</Form.Label>
                   <div className="border rounded-xl p-2.5 text-center bg-slate-50 dark:bg-slate-800">
                     {imagePreview ? (
                       <div className="position-relative">
                         <img
                           src={imagePreview}
-                          alt="Preview"
+                          alt={t('categories_page.preview')}
                           className="img-fluid rounded-lg shadow-sm"
                           style={{ maxHeight: '110px', objectFit: 'cover' }}
                         />
@@ -592,7 +600,7 @@ const ServiceCategoriesPage: React.FC = () => {
                     ) : (
                       <div className="py-3">
                         <FaImage className="fs-3 text-muted mb-1" />
-                        <p className="text-muted small mb-0">Select or drop category image</p>
+                        <p className="text-muted small mb-0">{t('categories_page.choose_image')}</p>
                       </div>
                     )}
                     <Form.Control
@@ -608,7 +616,7 @@ const ServiceCategoriesPage: React.FC = () => {
           </Modal.Body>
           <Modal.Footer className="bg-slate-50 dark:bg-slate-800">
             <button type="button" className="btn btn-secondary rounded-xl" onClick={closeModal}>
-              Cancel
+              {t('categories_page.cancel')}
             </button>
             <button
               type="submit"
@@ -616,8 +624,8 @@ const ServiceCategoriesPage: React.FC = () => {
               style={{ background: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)' }}
               disabled={submitting || formSuccess}
             >
-              {submitting ? <><Spinner animation="border" size="sm" /> Saving...</> : 
-               editingCategory ? 'Update Category' : 'Create Category'}
+              {submitting ? <><Spinner animation="border" size="sm" /> {t('categories_page.saving')}</> :
+               editingCategory ? t('categories_page.update') : t('categories_page.create')}
             </button>
           </Modal.Footer>
         </Form>

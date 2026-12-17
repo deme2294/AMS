@@ -394,7 +394,7 @@ const ManageIdCardPersonsPage: React.FC = () => {
                                                         onChange={() => selectedPersons.length === filtered.length ? setSelectedPersons([]) : setSelectedPersons(filtered)}
                                                         className="dark:border-slate-600"
                                                     />
-                                                    <span className="extra-small text-slate-400 dark:text-slate-500" style={{ fontSize: '10px' }}>SELECT</span>
+                                                    <span className="extra-small text-slate-400 dark:text-slate-500" style={{ fontSize: '0.625rem' }}>SELECT</span>
                                                 </div>
                                             </th>
                                             <th>ID Number</th>
@@ -649,7 +649,7 @@ const ManageIdCardPersonsPage: React.FC = () => {
 
             <style dangerouslySetInnerHTML={{
                 __html: `
-                .avatar-circle { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; text-transform: uppercase; }
+                .avatar-circle { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; text-transform: uppercase; }
                 .bg-primary-soft { background-color: rgba(13, 110, 253, 0.1); }
                 .hover-bg-light-2:hover { background-color: #f0f2f5 !important; border-color: #0d6efd !important; }
                 .photo-preview-box { width: 100px; height: 120px; border: 2px solid #dee2e6; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8f9fa; }

@@ -34,6 +34,14 @@ type NavEntry =
   | { type: 'item'; item: NavSectionItem }
   | { type: 'group'; group: NavSectionGroup };
 
+const ROLE_TRANSLATION_KEYS: Record<number, string> = {
+  1: 'admin',
+  2: 'barber',
+  3: 'customer',
+  4: 'manager',
+  5: 'receptionist',
+};
+
 const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSidebar, onItemClick }) => {
   const { t } = useTranslation();
   const { user, logout } = useAuth();
@@ -48,6 +56,16 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
   // Dynamic role prefix (supports standard and custom database roles)
   const roleId = user ? Number(user.role_id) : 0;
   const rolePrefix = getRolePrefix(user);
+  const translatedRoles: Record<string, string> = {
+    admin: t('app_header.roles.admin'),
+    barber: t('app_header.roles.barber'),
+    customer: t('app_header.roles.customer'),
+    manager: t('app_header.roles.manager'),
+    receptionist: t('app_header.roles.receptionist'),
+  };
+  const roleName = user?.role_name
+    ? translatedRoles[user.role_name.toLowerCase()] || user.role_name
+    : t(`app_header.roles.${ROLE_TRANSLATION_KEYS[roleId] || 'staff'}`);
 
   // Helper to translate menu titles if they exist in locales
   const translateTitle = (title: string) => {
@@ -746,7 +764,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
       <div className={`flex flex-col gap-4 px-4 py-5 ${!isSidebarOpen ? 'items-center' : ''}`}>
         <Link to="/" className={`flex items-center gap-3 ${!isSidebarOpen ? 'justify-center' : ''} group`}>
           {logo ? (
-            <img src={logo} alt="System Logo" className="h-10 w-auto object-contain rounded-xl shadow-sm" />
+            <img src={logo} alt={t('app_header.system_logo')} className="h-10 w-auto object-contain rounded-xl shadow-sm" />
           ) : (
             <div className="h-10 w-10 bg-gradient-to-br from-indigo-500 to-indigo-700 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
               B
@@ -755,10 +773,10 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
           {isSidebarOpen && (
             <div className="flex flex-col">
               <span className="font-heading font-black text-lg tracking-tight text-white leading-none">
-                BMS <span className="text-indigo-400 font-extrabold text-sm tracking-widest uppercase">Portal</span>
+                BMS <span className="text-indigo-400 font-extrabold text-sm tracking-widest uppercase">{t('app_header.portal')}</span>
               </span>
               <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mt-1">
-                Barber Management
+                {t('app_header.barber_management')}
               </span>
             </div>
           )}
@@ -839,7 +857,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
                   {user?.name || user?.user_name || 'Staff User'}
                 </span>
                 <span className="text-[10px] text-indigo-400 font-semibold uppercase tracking-wider truncate">
-                  {user?.role_name || (roleId === 1 ? 'Admin' : roleId === 2 ? 'Barber' : roleId === 3 ? 'Customer' : roleId === 4 ? 'Manager' : 'Receptionist')}
+                  {roleName}
                 </span>
               </div>
             )}
@@ -851,13 +869,13 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
                 navigate('/', { replace: true });
               }}
               className="px-2 py-1 rounded-lg text-rose-400 hover:text-white hover:bg-rose-600/30 border border-rose-500/20 hover:border-transparent transition-all text-[11px] font-bold shrink-0 flex items-center gap-1"
-              title="Sign Out to Public Homepage"
-              aria-label="Sign Out"
+              title={t('app_header.sign_out_public')}
+              aria-label={t('app_header.sign_out')}
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
               </svg>
-              <span>Exit</span>
+              <span>{t('app_header.sign_out')}</span>
             </button>
           ) : (
             <button
@@ -866,8 +884,8 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
                 navigate('/', { replace: true });
               }}
               className="p-1 rounded-lg text-rose-400 hover:text-white hover:bg-rose-600/30 transition-all text-xs"
-              title="Sign Out to Public Homepage"
-              aria-label="Sign Out"
+              title={t('app_header.sign_out_public')}
+              aria-label={t('app_header.sign_out')}
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -880,7 +898,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
         <button
           onClick={toggleSidebar}
           className={`w-full flex items-center gap-2 p-1.5 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-white/5 ${!isSidebarOpen ? 'justify-center' : ''}`}
-          title={isSidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
+          title={isSidebarOpen ? t('app_header.collapse_sidebar') : t('app_header.expand_sidebar')}
         >
           <div className="flex items-center justify-center w-6 h-6 rounded-lg text-slate-400">
             <svg className={`w-4 h-4 transition-transform duration-300 ${!isSidebarOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -889,7 +907,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
           </div>
           {isSidebarOpen && (
             <span className="text-[11px] font-semibold text-slate-400">
-              Collapse Sidebar
+              {t('app_header.collapse_sidebar')}
             </span>
           )}
         </button>

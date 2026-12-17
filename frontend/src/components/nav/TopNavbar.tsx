@@ -24,6 +24,7 @@ interface NotificationItem {
 
 const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) => {
   const { t, i18n } = useTranslation();
+  const selectedLanguageCode = (i18n.resolvedLanguage || i18n.language).split('-')[0];
   const [isFullScreen, setIsFullScreen] = useState(false);
 
   const toggleFullScreen = () => {
@@ -335,7 +336,7 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) =
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 11.37 9.198 15.158 6.412 17M11 13a4.5 4.5 0 01-1.412-1.412 4.5 4.5 0 011.412-1.412" />
             </svg>
             <span className="text-[10px] font-black uppercase tracking-widest bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-600">
-              {i18n.language === 'am' ? 'አማ' : 'EN'}
+              {selectedLanguageCode === 'am' ? 'አማ' : selectedLanguageCode === 'om' ? 'OM' : selectedLanguageCode === 'ti' ? 'ትግ' : 'EN'}
             </span>
           </button>
 
@@ -360,6 +361,26 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) =
               >
                 አማርኛ
                 {i18n.language === 'am' && <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>}
+              </button>
+              <button
+                onClick={() => {
+                   i18n.changeLanguage('om');
+                   setOpenDropdown(null);
+                }}
+                className={`w-full text-left px-4 py-2.5 text-xs flex items-center justify-between font-bold tracking-tight ${selectedLanguageCode === 'om' ? 'text-blue-600 bg-blue-50/50 dark:bg-blue-900/20' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
+              >
+                Afaan Oromoo
+                {selectedLanguageCode === 'om' && <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>}
+              </button>
+              <button
+                onClick={() => {
+                   i18n.changeLanguage('ti');
+                   setOpenDropdown(null);
+                }}
+                className={`w-full text-left px-4 py-2.5 text-xs flex items-center justify-between font-bold tracking-tight ${selectedLanguageCode === 'ti' ? 'text-blue-600 bg-blue-50/50 dark:bg-blue-900/20' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
+              >
+                ትግርኛ
+                {selectedLanguageCode === 'ti' && <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>}
               </button>
             </div>
           )}

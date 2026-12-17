@@ -5,7 +5,7 @@
 const express = require('express');
 const router = express.Router();
 const verifyToken = require('../middleware/verifyToken.js');
-const { restrictTo } = require('../middleware/roleMiddleware.js');
+const { restrictTo, requireAdminRole } = require('../middleware/roleMiddleware.js');
 const { ROLES } = require('../middleware/roles.js');
 const { hasMenuPermission } = require('../middleware/menuPermissionMiddleware.js');
 const auditMiddleware = require('../middleware/auditMiddleware.js');
@@ -48,7 +48,7 @@ router.get('/categories/:id', verifyToken, restrictTo(SERVICE_VIEWERS), serviceC
 
 router.post('/categories',
     verifyToken,
-    restrictTo(SERVICE_MANAGERS),
+    requireAdminRole,
     uploadCategoryImage.single('image'),
     auditMiddleware('CREATE', 'ServiceCategory'),
     serviceController.createServiceCategory
@@ -56,7 +56,7 @@ router.post('/categories',
 
 router.put('/categories/:id',
     verifyToken,
-    restrictTo(SERVICE_MANAGERS),
+    requireAdminRole,
     uploadCategoryImage.single('image'),
     auditMiddleware('UPDATE', 'ServiceCategory'),
     serviceController.updateServiceCategory
@@ -64,7 +64,7 @@ router.put('/categories/:id',
 
 router.delete('/categories/:id',
     verifyToken,
-    restrictTo([ROLES.ADMIN]),
+    requireAdminRole,
     auditMiddleware('DELETE', 'ServiceCategory'),
     serviceController.deleteServiceCategory
 );
@@ -82,7 +82,7 @@ router.get('/',
 
 router.post('/',
     verifyToken,
-    restrictTo(SERVICE_MANAGERS),
+    requireAdminRole,
     hasMenuPermission('/services/add'),
     uploadServiceImage.single('service_image'),
     auditMiddleware('CREATE', 'Service'),
@@ -100,7 +100,7 @@ router.get('/packages/:id',     serviceController.getServicePackageById);
 
 router.post('/packages',
     verifyToken,
-    restrictTo(SERVICE_MANAGERS),
+    requireAdminRole,
     uploadServiceImage.single('package_image'),
     auditMiddleware('CREATE', 'ServicePackage'),
     serviceController.createServicePackage
@@ -108,7 +108,7 @@ router.post('/packages',
 
 router.put('/packages/:id',
     verifyToken,
-    restrictTo(SERVICE_MANAGERS),
+    requireAdminRole,
     uploadServiceImage.single('package_image'),
     auditMiddleware('UPDATE', 'ServicePackage'),
     serviceController.updateServicePackage
@@ -116,7 +116,7 @@ router.put('/packages/:id',
 
 router.delete('/packages/:id',
     verifyToken,
-    restrictTo([ROLES.ADMIN]),
+    requireAdminRole,
     auditMiddleware('DELETE', 'ServicePackage'),
     serviceController.deleteServicePackage
 );
@@ -226,7 +226,7 @@ router.get('/:id', verifyToken, serviceController.getServiceById);
 
 router.put('/:id',
     verifyToken,
-    restrictTo(SERVICE_MANAGERS),
+    requireAdminRole,
     hasMenuPermission('/services'),
     uploadServiceImage.single('service_image'),
     auditMiddleware('UPDATE', 'Service'),
@@ -235,7 +235,7 @@ router.put('/:id',
 
 router.delete('/:id',
     verifyToken,
-    restrictTo([ROLES.ADMIN]),
+    requireAdminRole,
     hasMenuPermission('/services'),
     auditMiddleware('DELETE', 'Service'),
     serviceController.deleteService
@@ -243,7 +243,7 @@ router.delete('/:id',
 
 router.put('/:id/toggle-availability',
     verifyToken,
-    restrictTo(SERVICE_MANAGERS),
+    requireAdminRole,
     hasMenuPermission('/services'),
     auditMiddleware('UPDATE', 'Service'),
     serviceController.toggleServiceAvailability
@@ -251,7 +251,7 @@ router.put('/:id/toggle-availability',
 
 router.put('/:id/approve',
     verifyToken,
-    restrictTo(SERVICE_MANAGERS),
+    requireAdminRole,
     hasMenuPermission('/services'),
     auditMiddleware('UPDATE', 'Service'),
     serviceController.approveService
@@ -259,7 +259,7 @@ router.put('/:id/approve',
 
 router.patch('/:id/approve',
     verifyToken,
-    restrictTo(SERVICE_MANAGERS),
+    requireAdminRole,
     hasMenuPermission('/services'),
     auditMiddleware('UPDATE', 'Service'),
     serviceController.approveService

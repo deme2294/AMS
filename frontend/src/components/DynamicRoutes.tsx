@@ -278,6 +278,7 @@ const DynamicRoutes: React.FC = () => {
             {Object.entries(routeConfig).map(([path, Component]) => {
                 if (path.startsWith('/dashboard/')) return null; // handled above
                 if (!allowedPaths.has(path)) return null;
+                if (path === '/service-submission' && roleId !== ROLES.ADMIN) return null;
                 
                 const rolePath = `/${rolePrefix}${path}`;
                 return <Route key={rolePath} path={rolePath} element={<Component />} />;
@@ -298,8 +299,8 @@ const DynamicRoutes: React.FC = () => {
                 <Route path={`/${rolePrefix}/services/availability`} element={<AvailabilityManagementPage />} />
             )}
 
-            {/* Edit Service Route for Admin and Manager */}
-            {(roleId === ROLES.ADMIN || roleId === ROLES.MANAGER) && (
+            {/* Service catalogue changes are restricted to Administrators. */}
+            {roleId === ROLES.ADMIN && (
                 <Route path={`/${rolePrefix}/services/edit/:serviceId`} element={<EditServicePage />} />
             )}
 
@@ -318,7 +319,7 @@ const DynamicRoutes: React.FC = () => {
             <Route path={`/${rolePrefix}/customer/services`} element={<CustomerServicesPage />} />
 
             {/* Service submission */}
-            {allowedPaths.has('/service-submission') && (
+            {roleId === ROLES.ADMIN && allowedPaths.has('/service-submission') && (
                 <Route path={`/${rolePrefix}/service-submission`} element={<ServiceSubmissionPage />} />
             )}
 
@@ -333,7 +334,7 @@ const DynamicRoutes: React.FC = () => {
                         <Route path="availability" element={allowedPaths.has('/services/availability') ? <AvailabilityManagementPage /> : <Navigate to={`/${rolePrefix}/services`} replace />} />
                         <Route path="book" element={roleId === ROLES.CUSTOMER ? <CustomerServicesPage /> : <ServicesPage />} />
                         <Route path="book/:serviceId" element={<ServiceBookingPage />} />
-                        <Route path="edit/:serviceId" element={<EditServicePage />} />
+                        <Route path="edit/:serviceId" element={roleId === ROLES.ADMIN ? <EditServicePage /> : <Navigate to={`/${rolePrefix}/services`} replace />} />
                         <Route path=":id"    element={<ServiceDetailsPage />} />
                         <Route path="*"      element={<Navigate to={`/${rolePrefix}/services`} replace />} />
                     </Routes>

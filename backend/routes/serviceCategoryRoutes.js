@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const serviceCategoryController = require('../controllers/serviceCategoryController');
 const verifyToken = require('../middleware/verifyToken');
-const { restrictTo } = require('../middleware/roleMiddleware');
+const { restrictTo, requireAdminRole } = require('../middleware/roleMiddleware');
 const { ROLES } = require('../middleware/roles');
 const multer = require('multer');
 const path = require('path');
@@ -63,7 +63,7 @@ router.get(
 router.post(
     '/',
     verifyToken,
-    restrictTo([ROLES.ADMIN, ROLES.MANAGER]),
+    requireAdminRole,
     upload.single('image'),
     serviceCategoryController.createCategory
 );
@@ -71,7 +71,7 @@ router.post(
 router.put(
     '/:id',
     verifyToken,
-    restrictTo([ROLES.ADMIN, ROLES.MANAGER]),
+    requireAdminRole,
     upload.single('image'),
     serviceCategoryController.updateCategory
 );
@@ -79,21 +79,21 @@ router.put(
 router.delete(
     '/:id',
     verifyToken,
-    restrictTo([ROLES.ADMIN, ROLES.MANAGER]),
+    requireAdminRole,
     serviceCategoryController.deleteCategory
 );
 
 router.patch(
     '/:id/toggle-status',
     verifyToken,
-    restrictTo([ROLES.ADMIN, ROLES.MANAGER]),
+    requireAdminRole,
     serviceCategoryController.toggleCategoryStatus
 );
 
 router.put(
     '/sort-order/update',
     verifyToken,
-    restrictTo([ROLES.ADMIN, ROLES.MANAGER]),
+    requireAdminRole,
     serviceCategoryController.updateSortOrder
 );
 

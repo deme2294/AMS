@@ -6,6 +6,8 @@ import {
 } from 'react-icons/fa';
 import { useAuth } from '../components/Auth/AuthContext';
 import ThemeToggle from '../components/ThemeToggle';
+import LanguageSwitcher from '../components/LanguageSwitcher';
+import { useTranslation } from 'react-i18next';
 
 interface PublicLayoutProps {
   children: React.ReactNode;
@@ -15,14 +17,14 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { isAuthenticated, logout } = useAuth();
-  
+  const { t } = useTranslation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { label: 'Home', shortLabel: 'Home', path: '/', icon: <FaHome /> },
-    { label: 'Our Services', shortLabel: 'Services', path: '/services', icon: <FaCut /> },
-    { label: 'Style Blog', shortLabel: 'Blog', path: '/blog', icon: <FaNewspaper /> },
-    { label: 'Feedback & Complaints', shortLabel: 'Feedback', path: '/complaints', icon: <FaExclamationCircle /> },
+    { label: t('public_nav.home'), shortLabel: t('public_nav.home'), path: '/', icon: <FaHome /> },
+    { label: t('public_nav.services'), shortLabel: t('public_nav.services'), path: '/services', icon: <FaCut /> },
+    { label: t('public_nav.blog'), shortLabel: t('public_nav.blog'), path: '/blog', icon: <FaNewspaper /> },
+    { label: t('public_nav.feedback'), shortLabel: t('public_nav.feedback'), path: '/complaints', icon: <FaExclamationCircle /> },
   ];
 
   const handleNavClick = (path: string) => {
@@ -90,33 +92,33 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
 
       {/* STICKY TOPBAR NAVIGATION */}
       <nav className="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 border-b border-slate-200/80 dark:border-slate-800/80 backdrop-blur-2xl shadow-sm dark:shadow-lg transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-18 sm:h-20 items-center gap-3 xl:gap-6">
+        <div className="public-nav-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="public-nav-row flex justify-between h-18 sm:h-20 items-center gap-3 xl:gap-6">
             
             {/* Logo Brand & Back Navigation */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="public-nav-brand-group flex items-center gap-2 sm:gap-3 shrink-0">
               {location.pathname !== '/' && (
                 <button
                   onClick={() => navigate(-1)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all shadow-sm active:scale-95 shrink-0 whitespace-nowrap"
-                  title="Go back to previous page"
-                  aria-label="Back"
+                  className="public-nav-back-button flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all shadow-sm active:scale-95 shrink-0 whitespace-nowrap"
+                  title={t('public_nav.back')}
+                  aria-label={t('public_nav.back')}
                 >
                   <FaArrowLeft className="text-xs shrink-0" />
-                  <span className="hidden sm:inline whitespace-nowrap">Back</span>
+                  <span className="hidden sm:inline whitespace-nowrap">{t('public_nav.back')}</span>
                 </button>
               )}
 
-              <Link to="/" className="flex items-center gap-2.5 sm:gap-3 decoration-none group shrink-0">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 shadow-md shadow-indigo-500/25 text-white flex items-center justify-center text-lg group-hover:scale-105 transition-transform duration-300 shrink-0">
+              <Link to="/" className="public-nav-brand-link flex items-center gap-2.5 sm:gap-3 decoration-none group shrink-0">
+                <div className="public-nav-brand-mark w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 shadow-md shadow-indigo-500/25 text-white flex items-center justify-center text-lg group-hover:scale-105 transition-transform duration-300 shrink-0">
                   <FaCut className="text-lg" />
                 </div>
-                <div className="flex flex-col shrink-0">
-                  <span className="font-heading font-black text-sm sm:text-base text-slate-900 dark:text-white tracking-wider leading-none uppercase whitespace-nowrap">
+                <div className="public-nav-brand-text flex flex-col shrink-0">
+                  <span className="public-nav-brand-title font-heading font-black text-sm sm:text-base text-slate-900 dark:text-white tracking-wider leading-none uppercase whitespace-nowrap">
                     BarberShop <span className="text-indigo-600 dark:text-indigo-400">Pro</span>
                   </span>
                   <span className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 hidden sm:block uppercase tracking-[0.16em] font-bold whitespace-nowrap">
-                    Management Platform
+                    {t('app_header.management_platform')}
                   </span>
                 </div>
               </Link>
@@ -148,6 +150,8 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
 
             {/* Desktop Right Side: Theme Toggle + Auth Buttons */}
             <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
+              <LanguageSwitcher />
+
               {/* System / Dark / Light Theme Toggle */}
               <div className="shrink-0">
                 <ThemeToggle variant="segmented" />
@@ -162,14 +166,14 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     className="flex items-center gap-2 px-3.5 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/25 active:scale-95 transition-all whitespace-nowrap shrink-0 select-none"
                   >
                     <FaUser className="text-xs shrink-0" />
-                    <span className="whitespace-nowrap">Dashboard</span>
+                    <span className="whitespace-nowrap">{t('public_nav.dashboard')}</span>
                   </button>
                   <button
                     onClick={handleLogoutClick}
                     className="flex items-center gap-2 px-3 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-bold text-rose-600 dark:text-rose-400 hover:text-white bg-rose-500/10 hover:bg-rose-600 border border-rose-500/20 hover:border-transparent transition-all whitespace-nowrap shrink-0 select-none"
                   >
                     <FaSignOutAlt className="text-xs shrink-0" />
-                    <span className="whitespace-nowrap">Sign Out</span>
+                    <span className="whitespace-nowrap">{t('public_nav.sign_out')}</span>
                   </button>
                 </div>
               ) : (
@@ -179,26 +183,27 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap shrink-0 flex-shrink-0 select-none border border-transparent hover:border-slate-200/60 dark:hover:border-slate-700/60"
                   >
                     <FaSignInAlt className="text-xs shrink-0" />
-                    <span className="whitespace-nowrap">Sign In</span>
+                    <span className="whitespace-nowrap">{t('public_nav.sign_in')}</span>
                   </button>
                   <button
                     onClick={() => handleNavClick('/register')}
                     className="flex items-center gap-1.5 xl:gap-2 px-3.5 xl:px-5 py-2.5 bg-gradient-to-r from-indigo-600 via-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold rounded-xl shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs xl:text-sm uppercase tracking-wider whitespace-nowrap shrink-0 flex-shrink-0 select-none"
                   >
                     <FaUserPlus className="text-xs shrink-0" />
-                    <span className="whitespace-nowrap">Register</span>
+                    <span className="whitespace-nowrap">{t('public_nav.register')}</span>
                   </button>
                 </div>
               )}
             </div>
 
             {/* Mobile Actions: Theme Toggle & Hamburger */}
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="public-nav-mobile-actions flex items-center gap-2 lg:hidden">
+              <LanguageSwitcher />
               <ThemeToggle variant="dropdown" />
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="p-2.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/30 rounded-xl transition-all duration-200"
-                aria-label="Toggle navigation menu"
+                aria-label={t('app_header.toggle_navigation_menu')}
               >
                 {isMobileMenuOpen ? <FaTimes size={18} /> : <FaBars size={18} />}
               </button>
@@ -220,8 +225,8 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
               <div className="px-4 pt-4 pb-6 space-y-3">
                 {/* Mobile Appearance Switcher */}
                 <div className="pb-3 border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Appearance</span>
-                  <ThemeToggle variant="segmented" showLabels={true} />
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t('common.appearance')}</span>
+                  <ThemeToggle variant="dropdown" />
                 </div>
 
                 {navItems.map((item) => {
@@ -264,7 +269,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                         `}
                       >
                         <FaUser className="text-base text-slate-400" />
-                        <span>My Dashboard</span>
+                        <span>{t('public_nav.my_dashboard')}</span>
                       </button>
                       <button
                         onClick={() => {
@@ -274,7 +279,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                         className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20 transition-all"
                       >
                         <FaSignOutAlt className="text-base text-rose-500" />
-                        <span>Sign Out</span>
+                        <span>{t('public_nav.sign_out')}</span>
                       </button>
                     </>
                   ) : (
@@ -293,7 +298,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                         `}
                       >
                         <FaSignInAlt className="text-base text-slate-400" />
-                        <span>Sign In</span>
+                        <span>{t('public_nav.sign_in')}</span>
                       </button>
                       <button
                         onClick={() => {
@@ -303,7 +308,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                         className="w-full flex items-center justify-center gap-2.5 py-3.5 bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold rounded-xl shadow-md text-sm uppercase tracking-wider"
                       >
                         <FaUserPlus />
-                        <span>Register</span>
+                        <span>{t('public_nav.register')}</span>
                       </button>
                     </>
                   )}
@@ -315,29 +320,29 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       </nav>
 
       {/* SCROLLABLE MAIN CONTENT AREA */}
-      <main className="flex-1 overflow-y-auto flex flex-col min-w-0 bg-transparent scrollbar-thin">
+      <main className="flex-1 overflow-y-auto overflow-x-auto flex flex-col min-w-0 bg-transparent scrollbar-thin">
         {/* Actual Page Render Component */}
-        <div className="flex-1 p-4 md:p-8 lg:p-10 max-w-7xl w-full mx-auto animate-fade-in relative z-10">
+        <div className="min-w-0 flex-1 p-4 md:p-8 lg:p-10 max-w-7xl w-full mx-auto animate-fade-in relative z-10">
           {children}
         </div>
 
         {/* SHARED PROFESSIONAL COPYRIGHT FOOTER */}
         <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-950/60 backdrop-blur-md py-6 text-center text-xs text-slate-500 dark:text-slate-400 w-full mt-auto relative z-10 transition-colors duration-300">
-          <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2">
               <FaCut className="text-indigo-600 dark:text-indigo-400" />
-              <span>© 2026 BarberShop Pro. Precision grooming & appointment management.</span>
+              <span>{t('public_nav.footer')}</span>
             </div>
-            <div className="flex gap-4">
-              <Link to="/" className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200 decoration-none transition-colors">Privacy Policy</Link>
-              <Link to="/" className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200 decoration-none transition-colors">Terms of Service</Link>
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+              <Link to="/" className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200 decoration-none transition-colors">{t('public_nav.privacy')}</Link>
+              <Link to="/" className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200 decoration-none transition-colors">{t('public_nav.terms')}</Link>
               <a
                 href="http://192.168.1.130:5005/complaint-form"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200 decoration-none transition-colors"
               >
-                Feedback & Support
+                {t('public_nav.support')}
               </a>
             </div>
           </div>

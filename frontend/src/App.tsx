@@ -44,6 +44,7 @@ const AppContent: React.FC = () => {
     // Sync HTML lang attribute with current language
     useEffect(() => {
         document.documentElement.lang = i18n.language;
+        document.documentElement.dir = 'ltr';
     }, [i18n.language]);
 
     // Initialize global aesthetic settings from the database & localStorage

@@ -1,5 +1,6 @@
 const con = require("./models/db");
 const http = require('http');
+require('dotenv').config({ path: require('path').resolve(__dirname, '.env') });
 
 // First, get a valid user/token from the database
 const testWithAuth = async () => {
@@ -16,11 +17,11 @@ const testWithAuth = async () => {
     
     console.log("Found user ID:", users[0].user_id);
     
-    // Create a test JWT token (you may need to use the actual JWT_SECRET from .env)
+    // Create a test JWT token using the configured JWT secret.
     const jwt = require('jsonwebtoken');
     const token = jwt.sign(
       { user_id: users[0].user_id, role_id: 1 },
-      process.env.JWT_SECRET || 'Hayaltamrat@27',
+      process.env.JWT_SECRET,
       { expiresIn: '1h' }
     );
     
