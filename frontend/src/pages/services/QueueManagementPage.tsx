@@ -5,6 +5,7 @@ import {
   FaCheckDouble, FaUsers, FaUserClock, FaCheckCircle, FaUserCheck 
 } from 'react-icons/fa';
 import { queueApi, QueueEntry } from '../../services/serviceService';
+import PaginationBar from '../../components/ui/PaginationBar';
 import { useBranch } from '../../context/BranchContext';
 
 interface QueueStats {
@@ -28,6 +29,8 @@ const QueueManagementPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 8;
 
   const fetchData = async () => {
     setLoading(true);
@@ -120,11 +123,11 @@ const QueueManagementPage: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
           <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span className="w-2 h-5 bg-gradient-to-b from-blue-500 to-indigo-600 rounded-full"></span>
+            <span className="w-2 h-5 bg-[#047857] rounded-full"></span>
             <h1 className="text-3xl font-heading font-black tracking-tight text-slate-900 dark:text-white">
               Queue Management Board
             </h1>
-            <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+            <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-[#F5E6B3] border border-[#D1FAE5] dark:border-[#D4AF37]/30">
               {selectedBranchId === 'all' ? 'All Branches (HQ)' : (currentBranch?.branch_name || 'Active Branch')}
             </span>
           </div>
@@ -220,13 +223,15 @@ const QueueManagementPage: React.FC = () => {
       ) : (
         <div className="space-y-4">
           <h2 className="text-base font-heading font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-            <span className="w-1.5 h-4 bg-indigo-600 rounded-full"></span>
+            <span className="w-1.5 h-4 bg-[#047857] rounded-full"></span>
             Active Queue Flow
           </h2>
           
           <div className="space-y-3">
             <AnimatePresence>
-              {queues.map((entry) => {
+              {queues
+                .slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE)
+                .map((entry) => {
                 const isServing = entry.queue_status === 'serving';
                 const isCompleted = entry.queue_status === 'completed';
                 
@@ -330,6 +335,16 @@ const QueueManagementPage: React.FC = () => {
               })}
             </AnimatePresence>
           </div>
+          <PaginationBar
+            currentPage={currentPage}
+            totalPages={Math.max(1, Math.ceil(queues.length / ITEMS_PER_PAGE))}
+            totalItems={queues.length}
+            itemsPerPage={ITEMS_PER_PAGE}
+            onPageChange={(page) => {
+              setCurrentPage(page);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         </div>
       )}
     </div>

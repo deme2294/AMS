@@ -985,12 +985,12 @@ const RolesPermissionsPage: React.FC = () => {
                 show={showUsersModal}
                 onHide={() => setShowUsersModal(false)}
                 centered
-                dialogClassName="max-w-2xl"
-                contentClassName="bg-white dark:bg-slate-900 border-none rounded-3xl overflow-hidden shadow-2xl"
+                dialogClassName="max-w-lg"
+                contentClassName="bg-white dark:bg-slate-900 border-none rounded-2xl overflow-hidden shadow-2xl"
             >
-                <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-950/40 flex items-center justify-center">
+                        <div className="w-9 h-9 rounded-xl bg-[#ECFDF5] text-[#047857] dark:bg-emerald-950/50 dark:text-emerald-400 flex items-center justify-center">
                             <i className="fas fa-users"></i>
                         </div>
                         <div>

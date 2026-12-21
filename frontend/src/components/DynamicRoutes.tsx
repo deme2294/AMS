@@ -277,6 +277,7 @@ const DynamicRoutes: React.FC = () => {
             {/* Map all other permitted routes with role prefix */}
             {Object.entries(routeConfig).map(([path, Component]) => {
                 if (path.startsWith('/dashboard/')) return null; // handled above
+                if (path === '/complaints') return null; // handled below by role-specific complaint route
                 if (!allowedPaths.has(path)) return null;
                 if (path === '/service-submission' && roleId !== ROLES.ADMIN) return null;
                 

@@ -95,6 +95,7 @@ const ComplaintsManagementPage: React.FC = () => {
   const [editStatus, setEditStatus] = useState<string>('Pending');
   const [editPriority, setEditPriority] = useState<string>('Medium');
   const [editNotes, setEditNotes] = useState<string>('');
+  const [notifyCustomer, setNotifyCustomer] = useState<boolean>(true);
   const [savingEdit, setSavingEdit] = useState(false);
 
   useEffect(() => {
@@ -148,6 +149,7 @@ const ComplaintsManagementPage: React.FC = () => {
     setRespondingComplaint(record);
     setResponseMessage(record.admin_response || '');
     setResponseStatus(record.status === 'Pending' ? 'Resolved' : (record.status as any) || 'Resolved');
+    setNotifyCustomer(true);
     setIsResponseModalOpen(true);
   };
 
@@ -160,12 +162,16 @@ const ComplaintsManagementPage: React.FC = () => {
 
     try {
       setSendingResponse(true);
-      await submitAdminResponse(respondingComplaint.complaint_id, responseMessage.trim());
-      await updateComplaintStatus(respondingComplaint.complaint_id, {
-        status: responseStatus,
-      });
+      const res = await submitAdminResponse(
+        respondingComplaint.complaint_id,
+        responseMessage.trim(),
+        responseStatus,
+        notifyCustomer
+      );
 
-      message.success(`Response saved and status updated to "${responseStatus}".`);
+      message.success(
+        res?.message || `Response saved and status updated to "${responseStatus}".`
+      );
       setIsResponseModalOpen(false);
       setRespondingComplaint(null);
       setResponseMessage('');
@@ -182,7 +188,8 @@ const ComplaintsManagementPage: React.FC = () => {
     setEditingComplaint(record);
     setEditStatus(record.status);
     setEditPriority(record.priority);
-    setEditNotes(record.preferred_resolution || '');
+    setEditNotes(record.resolution_notes || '');
+    setNotifyCustomer(true);
     setIsEditModalOpen(true);
   };
 
@@ -190,12 +197,13 @@ const ComplaintsManagementPage: React.FC = () => {
     if (!editingComplaint) return;
     try {
       setSavingEdit(true);
-      await updateComplaintStatus(editingComplaint.complaint_id, {
+      const res = await updateComplaintStatus(editingComplaint.complaint_id, {
         status: editStatus,
         priority: editPriority,
         resolution_notes: editNotes,
+        notify_customer: notifyCustomer,
       });
-      message.success('Complaint status updated successfully');
+      message.success(res?.message || 'Complaint status updated successfully');
       setIsEditModalOpen(false);
       setEditingComplaint(null);
       loadComplaints();
@@ -243,7 +251,7 @@ const ComplaintsManagementPage: React.FC = () => {
         );
       case 'In Progress':
         return (
-          <span className="badge-indigo text-indigo-700 dark:text-indigo-300 text-xs px-2.5 py-1 rounded-full font-bold inline-flex items-center gap-1">
+          <span className="badge-indigo text-[#047857] dark:text-[#A7F3D0] text-xs px-2.5 py-1 rounded-full font-bold inline-flex items-center gap-1">
             <ClockCircleOutlined /> In Progress
           </span>
         );
@@ -287,7 +295,7 @@ const ComplaintsManagementPage: React.FC = () => {
       width: 140,
       render: (ref: string, record: Complaint) => (
         <div>
-          <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 block">
+          <span className="font-mono text-xs font-bold text-[#047857] dark:text-[#10B981] block">
             {ref || `#CMP-${record.complaint_id}`}
           </span>
           <span className="text-[10px] text-slate-400">
@@ -329,14 +337,14 @@ const ComplaintsManagementPage: React.FC = () => {
               {getTypeLabel(record.complaint_type)}
             </span>
             {record.service_name && (
-              <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold truncate">
+              <span className="text-[10px] text-[#047857] dark:text-[#10B981] font-semibold truncate">
                 ✂️ {record.service_name}
               </span>
             )}
           </div>
           <div
             onClick={() => handleOpenView(record)}
-            className="font-bold text-slate-900 dark:text-white text-sm hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer transition-colors line-clamp-1"
+            className="font-bold text-slate-900 dark:text-white text-sm hover:text-[#047857] dark:hover:text-[#10B981] cursor-pointer transition-colors line-clamp-1"
             title="Click to view details"
           >
             {record.title}
@@ -379,9 +387,9 @@ const ComplaintsManagementPage: React.FC = () => {
           <Tooltip title="Respond to Customer">
             <Button
               type="text"
-              icon={<MessageOutlined className="text-indigo-600 dark:text-indigo-400" />}
+              icon={<MessageOutlined className="text-[#047857] dark:text-[#10B981]" />}
               onClick={() => handleOpenResponse(record)}
-              className="hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-lg"
+              className="hover:bg-[#ECFDF5] dark:hover:bg-[#064E3B]/40 rounded-lg"
             />
           </Tooltip>
 
@@ -458,11 +466,11 @@ const ComplaintsManagementPage: React.FC = () => {
           <div className="text-2xl font-black text-amber-600 dark:text-amber-400">{stats.pending}</div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-700/50 shadow-sm">
-          <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider block mb-1">
+        <div className="p-4 rounded-2xl bg-[#ECFDF5]/70 dark:bg-[#064E3B]/40 border border-[#A7F3D0]/80 dark:border-indigo-700/50 shadow-sm">
+          <span className="text-xs font-bold text-[#047857] dark:text-[#A7F3D0] uppercase tracking-wider block mb-1">
             In Progress
           </span>
-          <div className="text-2xl font-black text-indigo-600 dark:text-indigo-400">{stats.in_progress}</div>
+          <div className="text-2xl font-black text-[#047857] dark:text-[#10B981]">{stats.in_progress}</div>
         </div>
 
         <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/50 shadow-sm">
@@ -486,7 +494,7 @@ const ComplaintsManagementPage: React.FC = () => {
               {[
                 { key: 'all', label: 'All Complaints', count: stats.total, color: 'text-slate-700 dark:text-slate-200' },
                 { key: 'Pending', label: 'Pending', count: stats.pending, color: 'text-amber-600 dark:text-amber-400', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' },
-                { key: 'In Progress', label: 'In Progress', count: stats.in_progress, color: 'text-indigo-600 dark:text-indigo-400', badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300' },
+                { key: 'In Progress', label: 'In Progress', count: stats.in_progress, color: 'text-[#047857] dark:text-[#10B981]', badge: 'bg-[#D1FAE5] text-indigo-800 dark:bg-[#064E3B]/60 dark:text-[#A7F3D0]' },
                 { key: 'Resolved', label: 'Resolved', count: stats.resolved, color: 'text-emerald-600 dark:text-emerald-400', badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' },
                 { key: 'Closed', label: 'Closed', count: stats.closed, color: 'text-slate-500', badge: 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-400' },
               ].map((tab) => {
@@ -607,7 +615,7 @@ const ComplaintsManagementPage: React.FC = () => {
                   <div>
                     {/* Top Row: Ref + Status */}
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2 py-0.5 rounded-lg border border-indigo-100 dark:border-indigo-900/40">
+                      <span className="font-mono text-xs font-bold text-[#047857] dark:text-[#10B981] bg-[#ECFDF5] dark:bg-[#064E3B]/40 px-2 py-0.5 rounded-lg border border-indigo-100 dark:border-indigo-900/40">
                         {item.reference_number || `#CMP-${item.complaint_id}`}
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -622,7 +630,7 @@ const ComplaintsManagementPage: React.FC = () => {
                         {getTypeLabel(item.complaint_type)}
                       </span>
                       {item.service_name && (
-                        <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold truncate">
+                        <span className="text-[10px] text-[#047857] dark:text-[#10B981] font-semibold truncate">
                           ✂️ {item.service_name}
                         </span>
                       )}
@@ -631,7 +639,7 @@ const ComplaintsManagementPage: React.FC = () => {
                     {/* Title & Description */}
                     <h3
                       onClick={() => handleOpenView(item)}
-                      className="font-bold text-slate-900 dark:text-white text-base hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer transition-colors line-clamp-1 mb-1"
+                      className="font-bold text-slate-900 dark:text-white text-base hover:text-[#047857] dark:hover:text-[#10B981] cursor-pointer transition-colors line-clamp-1 mb-1"
                     >
                       {item.title}
                     </h3>
@@ -675,7 +683,7 @@ const ComplaintsManagementPage: React.FC = () => {
                         size="small"
                         icon={<MessageOutlined />}
                         onClick={() => handleOpenResponse(item)}
-                        className="rounded-lg text-xs bg-indigo-600 hover:bg-indigo-500"
+                        className="rounded-lg text-xs bg-[#047857] hover:bg-[#064E3B]"
                       >
                         Respond
                       </Button>
@@ -706,7 +714,7 @@ const ComplaintsManagementPage: React.FC = () => {
         title={
           <div className="flex items-center justify-between pr-6">
             <div className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-              <FileTextOutlined className="text-indigo-600" />
+              <FileTextOutlined className="text-[#047857]" />
               <span>Complaint Details</span>
             </div>
             {viewingComplaint && (
@@ -860,7 +868,7 @@ const ComplaintsManagementPage: React.FC = () => {
       <Modal
         title={
           <div className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-            <SendOutlined className="text-indigo-600" />
+            <SendOutlined className="text-[#047857]" />
             <span>Send Resolution Response to Customer</span>
           </div>
         }
@@ -907,6 +915,16 @@ const ComplaintsManagementPage: React.FC = () => {
                 className="input-modern"
               />
             </div>
+
+            <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={notifyCustomer}
+                onChange={(e) => setNotifyCustomer(e.target.checked)}
+                className="rounded border-slate-300 text-[#047857] focus:ring-[#10B981]"
+              />
+              <span>Notify customer via email ({respondingComplaint.email})</span>
+            </label>
 
             <div className="flex items-center justify-end gap-2 pt-2">
               <Button
@@ -986,16 +1004,26 @@ const ComplaintsManagementPage: React.FC = () => {
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                Internal Resolution Notes
+                Resolution & Status Notes
               </label>
               <Input.TextArea
                 rows={3}
                 value={editNotes}
                 onChange={(e) => setEditNotes(e.target.value)}
-                placeholder="Optional internal notes on action taken..."
+                placeholder="Notes on action taken (visible to customer if notified)..."
                 className="input-modern"
               />
             </div>
+
+            <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={notifyCustomer}
+                onChange={(e) => setNotifyCustomer(e.target.checked)}
+                className="rounded border-slate-300 text-[#047857] focus:ring-[#10B981]"
+              />
+              <span>Notify customer via email ({editingComplaint.email})</span>
+            </label>
 
             <div className="flex items-center justify-end gap-2 pt-2">
               <Button onClick={() => setIsEditModalOpen(false)} className="rounded-xl">

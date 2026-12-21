@@ -7,8 +7,9 @@ import {
   FaPhone, FaEnvelope, FaMapMarkerAlt, FaChevronRight
 } from 'react-icons/fa';
 import { Alert, Spinner } from 'react-bootstrap';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../components/Auth/AuthContext';
-import { publicServiceApi, bookingApi, Service, ServiceCategory } from '../../services/serviceService';
+import { publicServiceApi, bookingApi, Service, ServiceCategory, getLocalizedServiceDescription } from '../../services/serviceService';
 
 interface Booking {
   id: number;
@@ -21,6 +22,7 @@ interface Booking {
 }
 
 const CustomerDashboard: React.FC = () => {
+  const { i18n } = useTranslation();
   const navigate = useNavigate();
   const { user, logout, isAuthenticated } = useAuth();
   const [services, setServices] = useState<Service[]>([]);
@@ -281,7 +283,7 @@ const CustomerDashboard: React.FC = () => {
                           </div>
 
                           <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                            {service.description || 'Professional barber service'}
+                            {getLocalizedServiceDescription(service, i18n.language, 'Professional barber service')}
                           </p>
 
                           <div className="flex items-center justify-between">

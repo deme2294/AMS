@@ -381,7 +381,7 @@ const LoginPage: React.FC = () => {
     return (
         <div className="relative isolate flex min-h-[calc(100dvh-14rem)] w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-indigo-50 text-slate-800 shadow-sm dark:border-slate-800 dark:from-slate-950 dark:via-slate-950 dark:to-indigo-950/40 dark:text-slate-100">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-                <div className="absolute top-[-10%] left-[-10%] h-[45%] w-[45%] rounded-full bg-indigo-300/30 blur-[140px] dark:bg-indigo-600/15"></div>
+                <div className="absolute top-[-10%] left-[-10%] h-[45%] w-[45%] rounded-full bg-indigo-300/30 blur-[140px] dark:bg-[#047857]/15"></div>
                 <div className="absolute bottom-[-10%] right-[-10%] h-[45%] w-[45%] rounded-full bg-purple-300/25 blur-[140px] dark:bg-purple-600/15"></div>
                 <div className="absolute right-[20%] top-[30%] h-[25%] w-[25%] rounded-full bg-cyan-300/20 blur-[100px] dark:bg-cyan-500/10"></div>
 
@@ -411,7 +411,7 @@ const LoginPage: React.FC = () => {
                                     </span>
                                 </h1>
                                 <div className="h-1 w-20 bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full mb-3"></div>
-                                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-700 dark:text-indigo-200/80">{t('login_page.brand_description')}</p>
+                                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#047857] dark:text-indigo-200/80">{t('login_page.brand_description')}</p>
                             </div>
                         </div>
 
@@ -423,7 +423,7 @@ const LoginPage: React.FC = () => {
                     {/* Feature Highlights */}
                     <div className="space-y-4">
                         <div className="group flex items-center space-x-4">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg shadow-indigo-500/20 transition-transform duration-300 group-hover:scale-110">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg shadow-[#059669]/20 transition-transform duration-300 group-hover:scale-110">
                                 <ShieldSolidIcon className="w-5 h-5 text-white" />
                             </div>
                             <div>
@@ -443,7 +443,7 @@ const LoginPage: React.FC = () => {
                         </div>
 
                         <div className="group flex items-center space-x-4">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-600 shadow-lg shadow-indigo-500/20 transition-transform duration-300 group-hover:scale-110">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-600 shadow-lg shadow-[#059669]/20 transition-transform duration-300 group-hover:scale-110">
                                 <CpuChipIcon className="w-5 h-5 text-white" />
                             </div>
                             <div>
@@ -453,7 +453,7 @@ const LoginPage: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="mt-8 max-w-lg rounded-2xl border border-indigo-200/80 bg-white/70 p-4 shadow-sm backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/50">
+                    <div className="mt-8 max-w-lg rounded-2xl border border-[#A7F3D0]/80 bg-white/70 p-4 shadow-sm backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/50">
                         <p className="text-sm font-semibold text-slate-900 dark:text-white">{t('login_page.workspace_title')}</p>
                         <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{t('login_page.workspace_description')}</p>
                     </div>
@@ -467,12 +467,12 @@ const LoginPage: React.FC = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.2 }}
-                            className={`rounded-3xl border border-slate-200/90 bg-white/90 p-5 shadow-xl shadow-slate-900/5 backdrop-blur-2xl transition-all duration-300 dark:border-slate-800/90 dark:bg-slate-900/85 dark:shadow-black/30 sm:p-8 ${isFormFocused ? 'border-indigo-500/50 shadow-indigo-500/10' : ''}`}
+                            className={`rounded-3xl border border-slate-200/90 bg-white/90 p-5 shadow-xl shadow-slate-900/5 backdrop-blur-2xl transition-all duration-300 dark:border-slate-800/90 dark:bg-slate-900/85 dark:shadow-black/30 sm:p-8 ${isFormFocused ? 'border-[#047857]/50 shadow-[#059669]/10' : ''}`}
                         >
                             {/* Header */}
                             <div className="text-center mb-7">
                                 <div className="mx-auto mb-4 flex w-fit items-center gap-2.5 xl:hidden">
-                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/20">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#047857] to-[#059669] text-white shadow-md shadow-[#047857]/20">
                                         <SparklesIcon className="h-5 w-5" />
                                     </div>
                                     <div className="text-left">
@@ -484,9 +484,9 @@ const LoginPage: React.FC = () => {
                                     {t('login_page.welcome')}
                                 </h1>
                                 <p className="text-sm text-slate-600 dark:text-slate-400">{t('login_page.sign_in_subtitle')}</p>
-                                <div className="mt-3 inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 dark:border-indigo-500/25 dark:bg-indigo-500/10">
-                                    <span className="flex items-center text-[10px] font-bold uppercase tracking-widest text-indigo-700 dark:text-indigo-300">
-                                        <SparklesIcon className="mr-1.5 h-3 w-3 text-indigo-600 dark:text-indigo-400" />
+                                <div className="mt-3 inline-flex items-center rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-3.5 py-1 dark:border-[#047857]/25 dark:bg-[#059669]/10">
+                                    <span className="flex items-center text-[10px] font-bold uppercase tracking-widest text-[#047857] dark:text-[#A7F3D0]">
+                                        <SparklesIcon className="mr-1.5 h-3 w-3 text-[#047857] dark:text-[#10B981]" />
                                         {t('login_page.workspace_title')}
                                     </span>
                                 </div>
@@ -605,7 +605,7 @@ const LoginPage: React.FC = () => {
                                             onBlur={() => setIsFormFocused(false)}
                                             required
                                             disabled={isLoading || isAccountLocked}
-                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#047857] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                             placeholder={t('login_page.username_placeholder')}
                                         />
                                     </div>
@@ -632,7 +632,7 @@ const LoginPage: React.FC = () => {
                                             onBlur={() => setIsFormFocused(false)}
                                             required
                                             disabled={isLoading || isAccountLocked}
-                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#047857] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                             placeholder={t('login_page.password_placeholder')}
                                         />
                                         <button
@@ -658,7 +658,7 @@ const LoginPage: React.FC = () => {
                                             checked={rememberMe}
                                             onChange={(e) => setRememberMe(e.target.checked)}
                                             disabled={isLoading || isAccountLocked}
-                                            className="h-4 w-4 cursor-pointer rounded border-slate-300 bg-white text-indigo-600 accent-indigo-600 focus:ring-2 focus:ring-indigo-500/20 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950"
+                                            className="h-4 w-4 cursor-pointer rounded border-slate-300 bg-white text-[#047857] accent-indigo-600 focus:ring-2 focus:ring-[#10B981]/20 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950"
                                         />
                                         <span className="text-xs text-slate-700 dark:text-slate-300">{t('login_page.remember_me')}</span>
                                     </label>
@@ -668,7 +668,7 @@ const LoginPage: React.FC = () => {
                                             setIsRedeemingOnly(false);
                                             setShowForgotModal(true);
                                         }}
-                                        className="text-xs font-semibold text-indigo-700 transition-colors hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
+                                        className="text-xs font-semibold text-[#047857] transition-colors hover:text-indigo-800 dark:text-[#10B981] dark:hover:text-[#A7F3D0]"
                                     >
                                         {t('login_page.forgot_password')}
                                     </button>
@@ -680,7 +680,7 @@ const LoginPage: React.FC = () => {
                                     disabled={isLoading || isAccountLocked}
                                     className={`w-full py-3.5 px-6 rounded-xl font-semibold text-white transition-all duration-200 active:scale-[0.98] shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none text-sm flex items-center justify-center space-x-2 ${isAccountLocked
                                         ? 'bg-gradient-to-r from-rose-600 to-red-700 shadow-rose-600/30'
-                                        : 'bg-gradient-to-r from-indigo-600 via-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 shadow-indigo-600/30 hover:shadow-indigo-600/40 hover:-translate-y-0.5'
+                                        : 'bg-gradient-to-r from-[#047857] via-[#059669] to-[#047857] hover:from-indigo-500 hover:to-blue-500 shadow-[#047857]/30 hover:shadow-[#047857]/40 hover:-translate-y-0.5'
                                         }`}
                                 >
                                     {isLoading ? (
@@ -725,8 +725,8 @@ const LoginPage: React.FC = () => {
                                     <div className="border-b border-slate-200 p-4 dark:border-slate-800 sm:p-6">
                                         <div className="flex items-center justify-between mb-5">
                                             <div className="flex items-center space-x-3">
-                                                <div className={`rounded-xl border p-2.5 ${isRedeemingOnly ? 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/15 dark:text-amber-300' : 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-500/20 dark:bg-indigo-500/15 dark:text-indigo-300'}`}>
-                                                    {isRedeemingOnly ? <ShieldCheckIcon className="h-5 w-5 text-amber-700 dark:text-amber-400" /> : <KeyIcon className="h-5 w-5 text-indigo-700 dark:text-indigo-400" />}
+                                                <div className={`rounded-xl border p-2.5 ${isRedeemingOnly ? 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/15 dark:text-amber-300' : 'border-[#A7F3D0] bg-[#ECFDF5] text-[#047857] dark:border-[#047857]/20 dark:bg-[#059669]/15 dark:text-[#A7F3D0]'}`}>
+                                                    {isRedeemingOnly ? <ShieldCheckIcon className="h-5 w-5 text-amber-700 dark:text-amber-400" /> : <KeyIcon className="h-5 w-5 text-[#047857] dark:text-[#10B981]" />}
                                                 </div>
                                                 <div>
                                                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -751,8 +751,8 @@ const LoginPage: React.FC = () => {
                                             </button>
                                         </div>
 
-                                        <div className={`relative overflow-hidden rounded-2xl border p-4 ${isRedeemingOnly ? 'border-amber-200 bg-amber-50 dark:border-amber-500/20 dark:bg-amber-950/20' : 'border-indigo-200 bg-indigo-50 dark:border-indigo-500/20 dark:bg-indigo-950/20'}`}>
-                                            <h4 className={`mb-1.5 text-xs font-bold uppercase tracking-wider ${isRedeemingOnly ? 'text-amber-800 dark:text-amber-400' : 'text-indigo-800 dark:text-indigo-400'}`}>
+                                        <div className={`relative overflow-hidden rounded-2xl border p-4 ${isRedeemingOnly ? 'border-amber-200 bg-amber-50 dark:border-amber-500/20 dark:bg-amber-950/20' : 'border-[#A7F3D0] bg-[#ECFDF5] dark:border-[#047857]/20 dark:bg-[#064E3B]/20'}`}>
+                                            <h4 className={`mb-1.5 text-xs font-bold uppercase tracking-wider ${isRedeemingOnly ? 'text-amber-800 dark:text-amber-400' : 'text-indigo-800 dark:text-[#10B981]'}`}>
                                                 {isRedeemingOnly ? 'UNLOCK ACCOUNT' : 'RECOVER ACCOUNT'}
                                             </h4>
                                             <p className="relative z-10 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
@@ -769,13 +769,13 @@ const LoginPage: React.FC = () => {
                                         {forgotMsg && (
                                             <div className={`mb-4 p-3.5 rounded-xl border ${forgotMsg.toLowerCase().includes('successful')
                                                 ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-300'
-                                                : 'border-indigo-200 bg-indigo-50 text-indigo-800 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-300'
+                                                : 'border-[#A7F3D0] bg-[#ECFDF5] text-indigo-800 dark:border-[#047857]/40 dark:bg-[#064E3B]/40 dark:text-[#A7F3D0]'
                                                 }`}>
                                                 <div className="flex items-center space-x-2.5">
                                                     {(forgotMsg as string).toLowerCase().includes('successful') ? (
                                                         <CheckSolidIcon className="h-4 w-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
                                                     ) : (
-                                                        <EnvelopeIcon className="h-4 w-4 flex-shrink-0 text-indigo-600 dark:text-indigo-400" />
+                                                        <EnvelopeIcon className="h-4 w-4 flex-shrink-0 text-[#047857] dark:text-[#10B981]" />
                                                     )}
                                                     <p className="text-xs">
                                                         {forgotMsg}
@@ -801,7 +801,7 @@ const LoginPage: React.FC = () => {
                                                             onChange={(e) => setForgotEmail(e.target.value)}
                                                             required
                                                             disabled={forgotLoading}
-                                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#047857] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                                             placeholder="Enter your registered email"
                                                         />
                                                     </div>
@@ -810,7 +810,7 @@ const LoginPage: React.FC = () => {
                                                     <button
                                                         type="submit"
                                                         disabled={forgotLoading}
-                                                        className={`w-full py-3 px-6 bg-gradient-to-r ${isRedeemingOnly ? 'from-amber-600 to-orange-600 shadow-amber-600/30' : 'from-indigo-600 via-indigo-600 to-blue-600 shadow-indigo-600/30'} hover:opacity-95 text-white font-semibold rounded-xl transition-all duration-200 active:scale-[0.98] shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm`}
+                                                        className={`w-full py-3 px-6 bg-gradient-to-r ${isRedeemingOnly ? 'from-amber-600 to-orange-600 shadow-amber-600/30' : 'from-[#047857] via-[#059669] to-[#047857] shadow-[#047857]/30'} hover:opacity-95 text-white font-semibold rounded-xl transition-all duration-200 active:scale-[0.98] shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm`}
                                                     >
                                                         {forgotLoading ? (
                                                             <div className="flex items-center justify-center space-x-2">
@@ -831,7 +831,7 @@ const LoginPage: React.FC = () => {
                                                             setForgotStep('otp');
                                                             setForgotMsg("Use the code from the security alert email.");
                                                         }}
-                                                        className="py-1 text-center text-xs font-medium text-indigo-700 transition-colors hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
+                                                        className="py-1 text-center text-xs font-medium text-[#047857] transition-colors hover:text-indigo-800 dark:text-[#10B981] dark:hover:text-[#A7F3D0]"
                                                     >
                                                         Already have a code from system alert?
                                                     </button>
@@ -856,7 +856,7 @@ const LoginPage: React.FC = () => {
                                                             onChange={(e) => setOtp(e.target.value)}
                                                             required
                                                             disabled={forgotLoading}
-                                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-center font-mono text-sm tracking-widest text-slate-900 placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-center font-mono text-sm tracking-widest text-slate-900 placeholder-slate-500 transition-all focus:border-[#047857] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                                             placeholder="Enter 6-digit code"
                                                             maxLength={6}
                                                         />
@@ -879,7 +879,7 @@ const LoginPage: React.FC = () => {
                                                                 onChange={(e) => setNewPassword(e.target.value)}
                                                                 required
                                                                 disabled={forgotLoading}
-                                                                className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                                                className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#047857] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                                                 placeholder="Enter new secure password"
                                                             />
                                                         </div>
@@ -910,59 +910,59 @@ const LoginPage: React.FC = () => {
 
                     {/* Session Conflict Modal */}
                     {sessionConflict && (
-                        <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-slate-950/40 p-3 backdrop-blur-md dark:bg-black/70 sm:items-center sm:p-4">
+                        <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 backdrop-blur-md dark:bg-black/70 sm:p-4">
                             <motion.div
-                                initial={{ scale: 0.9, opacity: 0 }}
+                                initial={{ scale: 0.95, opacity: 0 }}
                                 animate={{ scale: 1, opacity: 1 }}
-                                className="my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-red-200 bg-white shadow-2xl dark:border-red-500/30 dark:bg-slate-900 sm:max-h-[calc(100dvh-2rem)]"
+                                className="my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-2xl sm:rounded-3xl border border-red-200 bg-white shadow-2xl dark:border-red-500/30 dark:bg-slate-900 sm:max-h-[calc(100dvh-2rem)]"
                             >
-                                <div className="p-6 text-center">
-                                    <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-red-500/10">
-                                        <ExclamationTriangleIcon className="h-10 w-10 text-red-600 dark:text-red-500" />
+                                <div className="p-4 sm:p-6 text-center">
+                                    <div className="mx-auto mb-3 sm:mb-4 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-red-500/10">
+                                        <ExclamationTriangleIcon className="h-6 w-6 sm:h-7 sm:w-7 text-red-600 dark:text-red-500" />
                                     </div>
-                                    <h3 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">Access Restricted</h3>
-                                    <p className="mb-6 text-sm text-slate-600 dark:text-slate-400">
+                                    <h3 className="mb-1.5 text-lg sm:text-2xl font-bold text-slate-900 dark:text-white">Access Restricted</h3>
+                                    <p className="mb-3 sm:mb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                                         Your account is already active on another device. To ensure security, you must log out of the other device before signing in here.
                                     </p>
 
-                                    <div className="mb-6 flex items-center space-x-3 rounded-xl border border-red-200 bg-red-50 px-4 py-2 dark:border-red-500/20 dark:bg-red-500/10">
-                                        <ShieldCheckIcon className="h-5 w-5 flex-shrink-0 text-red-600 dark:text-red-400" />
-                                        <p className="text-left text-[11px] text-red-800 dark:text-red-300">
+                                    <div className="mb-4 flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 dark:border-red-500/20 dark:bg-red-500/10">
+                                        <ShieldCheckIcon className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0 text-red-600 dark:text-red-400" />
+                                        <p className="text-left text-[11px] leading-snug text-red-800 dark:text-red-300 m-0">
                                             A security alert has been dispatched to your email regarding this concurrent session.
                                         </p>
                                     </div>
 
                                     {sessionData && (
-                                        <div className="mb-8 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left shadow-inner dark:border-slate-700/50 dark:bg-slate-800/40">
-                                            <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-white/5">
+                                        <div className="mb-4 sm:mb-5 rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:p-4 text-left shadow-inner dark:border-slate-700/50 dark:bg-slate-800/40">
+                                            <div className="mb-2.5 sm:mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-white/5">
                                                 <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Conflicting Session Info</span>
                                                 <div className="flex items-center space-x-1">
                                                     <div className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></div>
                                                     <span className="text-[9px] font-bold uppercase text-red-600 dark:text-red-400">LIVE</span>
                                                 </div>
                                             </div>
-                                            <div className="grid grid-cols-1 gap-4">
+                                            <div className="grid grid-cols-1 gap-2.5 sm:gap-3">
                                                 <div className="flex items-start space-x-3">
-                                                    <div className="w-8 h-8 bg-blue-500/10 rounded-lg flex items-center justify-center mt-0.5">
-                                                        <WifiIcon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                                                    <div className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ECFDF5] dark:bg-emerald-500/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                                                        <WifiIcon className="h-4 w-4 text-[#047857] dark:text-emerald-400" />
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Origin (IP)</p>
-                                                        <p className="truncate font-mono text-sm text-slate-900 dark:text-white">{sessionData.ip}</p>
+                                                        <p className="truncate font-mono text-xs sm:text-sm text-slate-900 dark:text-white">{sessionData.ip}</p>
                                                     </div>
                                                 </div>
                                                 <div className="flex items-start space-x-3">
-                                                    <div className="w-8 h-8 bg-purple-500/10 rounded-lg flex items-center justify-center mt-0.5">
-                                                        <DevicePhoneMobileIcon className="h-4 w-4 text-purple-600 dark:text-purple-400" />
+                                                    <div className="w-7 h-7 sm:w-8 sm:h-8 bg-amber-500/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                                                        <DevicePhoneMobileIcon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Platform</p>
-                                                        <p className="line-clamp-2 text-[11px] text-slate-700 dark:text-slate-200">{sessionData.ua}</p>
+                                                        <p className="line-clamp-2 text-[11px] text-slate-700 dark:text-slate-200 break-words">{sessionData.ua}</p>
                                                     </div>
                                                 </div>
                                                 <div className="flex items-start space-x-3">
-                                                    <div className="w-8 h-8 bg-green-500/10 rounded-lg flex items-center justify-center mt-0.5">
-                                                        <ClockIcon className="h-4 w-4 text-green-600 dark:text-green-400" />
+                                                    <div className="w-7 h-7 sm:w-8 sm:h-8 bg-emerald-500/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                                                        <ClockIcon className="h-4 w-4 text-[#059669] dark:text-emerald-400" />
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Established</p>
@@ -973,29 +973,29 @@ const LoginPage: React.FC = () => {
                                         </div>
                                     )}
 
-                                    <div className="flex flex-col space-y-3">
+                                    <div className="flex flex-col space-y-2">
                                         <button
                                             onClick={handleForceLogin}
                                             disabled={isLoading}
-                                            className="w-full py-4 bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-bold rounded-2xl shadow-lg transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 flex items-center justify-center space-x-2 border border-red-400/20"
+                                            className="w-full py-3 sm:py-3.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white text-xs sm:text-sm font-bold rounded-xl sm:rounded-2xl shadow-lg transition-all active:scale-[0.98] disabled:opacity-50 flex items-center justify-center space-x-2 border border-red-400/20"
                                         >
                                             {isLoading ? (
-                                                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                                                <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                                             ) : (
-                                                <LockClosedIcon className="w-5 h-5" />
+                                                <LockClosedIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                                             )}
                                             <span>FORCE LOGOUT & LOG IN NOW</span>
                                         </button>
                                         <button
                                             onClick={() => setSessionConflict(false)}
-                                            className="w-full py-3 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                                            className="w-full py-2 text-xs sm:text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                                         >
                                             Go Back
                                         </button>
                                     </div>
                                 </div>
-                                <div className="border-t border-red-100 bg-red-50/70 p-4 dark:border-red-500/10 dark:bg-red-500/5">
-                                    <p className="text-center text-[10px] leading-tight text-red-700/80 dark:text-red-400/70">
+                                <div className="border-t border-red-100 bg-red-50/70 px-4 py-3 dark:border-red-500/10 dark:bg-red-500/5">
+                                    <p className="text-center text-[10px] leading-tight text-red-700/80 dark:text-red-400/70 m-0">
                                         Note: Terminating the other session will immediately disconnect that device from the system.
                                     </p>
                                 </div>

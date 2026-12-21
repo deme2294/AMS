@@ -10,6 +10,7 @@ import {
 } from '../../services/notificationService';
 import { 
   getCurrentTheme, 
+  getUserThemeSettings,
   saveUserThemeSettings, 
   applyTheme,
   ThemeSettings 
@@ -79,6 +80,26 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
     fetchNotifications();
     const interval = setInterval(fetchNotifications, 60000); // Refresh every minute
     return () => clearInterval(interval);
+  }, [user]);
+
+  // Hydrate persisted user theme preferences from backend when authenticated
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    (async () => {
+      try {
+        const remote = await getUserThemeSettings();
+        if (active && remote && Object.keys(remote).length > 0) {
+          const merged: ThemeSettings = { ...getCurrentTheme(), ...remote };
+          setTheme(merged);
+          setTempThemeSettings(merged);
+          applyTheme(merged);
+        }
+      } catch {
+        // Non-critical
+      }
+    })();
+    return () => { active = false; };
   }, [user]);
 
   // Sync theme changes across tabs / components
@@ -190,13 +211,13 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
 
   return (
     <>
-      <div className="w-full flex items-center justify-between px-3 sm:px-4 lg:px-6 py-2 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+      <div className="w-full min-w-0 flex items-center justify-between gap-2 px-2.5 sm:px-4 lg:px-6 py-2 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
         {/* Left Side: Toggle & Brand */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {/* Professional Sidebar Toggle Button */}
           <button
             onClick={toggleSidebar}
-            className="w-9 h-9 rounded-xl text-slate-700 hover:text-indigo-600 bg-white hover:bg-slate-100 dark:text-slate-200 dark:hover:text-indigo-300 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 active:scale-95 flex items-center justify-center flex-shrink-0 group"
+            className="w-9 h-9 rounded-xl text-slate-700 hover:text-[#047857] bg-white hover:bg-slate-100 dark:text-slate-200 dark:hover:text-emerald-300 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 flex items-center justify-center flex-shrink-0 group"
             title={isSidebarOpen ? t('app_header.collapse_navigation_sidebar') : t('app_header.expand_navigation_sidebar')}
             aria-label={t('app_header.toggle_navigation_sidebar')}
           >
@@ -210,7 +231,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
           {/* Universal Back Button */}
           <button
             onClick={() => navigate(-1)}
-            className="h-9 px-3 rounded-xl text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-100 dark:text-slate-200 dark:hover:text-white dark:bg-slate-800 dark:hover:bg-slate-700 transition-all focus:outline-none active:scale-95 border border-slate-300 dark:border-slate-700 shadow-sm flex items-center gap-1.5 text-xs font-semibold flex-shrink-0"
+            className="h-9 px-2 sm:px-3 rounded-xl text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-100 dark:text-slate-200 dark:hover:text-white dark:bg-slate-800 dark:hover:bg-slate-700 transition-all focus:outline-none active:scale-95 border border-slate-300 dark:border-slate-700 shadow-sm flex items-center gap-1.5 text-xs font-semibold flex-shrink-0"
             title={t('app_header.back_previous_page')}
             aria-label={t('app_header.back_previous_page')}
           >
@@ -226,7 +247,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
               title={t('app_header.switch_active_salon_branch')}
               aria-label={t('app_header.switch_active_branch')}
             >
-              <div className="w-6 h-6 rounded-lg bg-indigo-500/10 dark:bg-indigo-400/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0">
+              <div className="w-6 h-6 rounded-lg bg-emerald-500/10 dark:bg-emerald-400/20 text-[#047857] dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
                 <BuildingStorefrontIcon className="w-4 h-4" />
               </div>
               <div className="hidden sm:flex flex-col min-w-0 pr-1">
@@ -248,13 +269,13 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
             </button>
 
             {openDropdown === 'branch' && (
-              <div className="absolute left-0 mt-2 w-72 sm:w-80 glass-card p-0 shadow-2xl z-50 overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-2xl animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute left-0 mt-2 w-72 sm:w-80 max-w-[calc(100vw-16px)] glass-card p-0 shadow-2xl z-50 overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-2xl animate-in fade-in zoom-in-95 duration-150">
                 <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40">
                   <div>
                     <h3 className="text-xs font-heading font-bold uppercase tracking-wider text-slate-900 dark:text-white">{t('app_header.active_branch')}</h3>
                     <p className="text-[10px] text-slate-500 dark:text-slate-400">{t('app_header.switch_operational_scope')}</p>
                   </div>
-                  <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-[#047857] dark:text-emerald-400 bg-[#ECFDF5] dark:bg-emerald-950/60 px-2 py-0.5 rounded-full">
                     {t('app_header.location_count', { locationCount: branches.length })}
                   </span>
                 </div>
@@ -268,12 +289,12 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                     }}
                     className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-all text-xs font-medium ${
                       selectedBranchId === 'all'
-                        ? 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 font-semibold'
+                        ? 'bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 font-semibold'
                         : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0 font-bold text-xs">
+                      <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-[#047857] dark:text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold text-xs">
                         ALL
                       </div>
                       <div className="truncate">
@@ -282,7 +303,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                       </div>
                     </div>
                     {selectedBranchId === 'all' && (
-                      <CheckIcon className="w-4 h-4 text-indigo-600 dark:text-indigo-400 flex-shrink-0" />
+                      <CheckIcon className="w-4 h-4 text-[#047857] dark:text-emerald-400 flex-shrink-0" />
                     )}
                   </button>
 
@@ -300,7 +321,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                         }}
                         className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-all text-xs font-medium ${
                           isSelected
-                            ? 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 font-semibold'
+                            ? 'bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 font-semibold'
                             : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
                         }`}
                       >
@@ -327,7 +348,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                           </div>
                         </div>
                         {isSelected && (
-                          <CheckIcon className="w-4 h-4 text-indigo-600 dark:text-indigo-400 flex-shrink-0" />
+                          <CheckIcon className="w-4 h-4 text-[#047857] dark:text-emerald-400 flex-shrink-0" />
                         )}
                       </button>
                     );
@@ -345,16 +366,16 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
           {/* Full Screen Toggle (desktop/tablet only) */}
           <button
             onClick={toggleFullScreen}
-            className="hidden md:flex w-9 h-9 items-center justify-center rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-indigo-600 dark:text-slate-200 dark:hover:text-indigo-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/20 active:scale-95 group"
+            className="hidden md:flex w-9 h-9 items-center justify-center rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-[#047857] dark:text-slate-200 dark:hover:text-emerald-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 group"
             title={isFullScreen ? "Exit Fullscreen" : "Enter Fullscreen"}
             aria-label={isFullScreen ? "Exit Fullscreen" : "Enter Fullscreen"}
           >
             {isFullScreen ? (
-              <svg className="w-4.5 h-4.5 text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-transform duration-200 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-4.5 h-4.5 text-slate-700 dark:text-slate-200 group-hover:text-[#047857] dark:group-hover:text-emerald-300 transition-transform duration-200 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M9 9h6m-6 6h6m3-12v3m0 0h3m-3 0l3-3m-15 15v-3m0 0h-3m3 0l-3 3m15-3v3m0 0h3m-3 0l3 3m-15-15v3m0 0h-3m3 0l-3-3" />
               </svg>
             ) : (
-              <svg className="w-4.5 h-4.5 text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-transform duration-200 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-4.5 h-4.5 text-slate-700 dark:text-slate-200 group-hover:text-[#047857] dark:group-hover:text-emerald-300 transition-transform duration-200 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
               </svg>
             )}
@@ -366,7 +387,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
               const isCurrentlyDark = document.documentElement.classList.contains('dark') || theme.themeMode === 'dark';
               handleThemeChange({ themeMode: isCurrentlyDark ? 'light' : 'dark' });
             }}
-            className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 active:scale-95 flex items-center justify-center group"
+            className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 flex items-center justify-center group"
             title={document.documentElement.classList.contains('dark') || theme.themeMode === 'dark' ? t('app_header.switch_to_light') : t('app_header.switch_to_dark')}
             aria-label={t('app_header.toggle_theme')}
           >
@@ -375,22 +396,22 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                 <SunIcon className="w-4.5 h-4.5 text-amber-500 dark:text-amber-300 group-hover:rotate-45 transition-transform duration-300 drop-shadow-[0_0_6px_rgba(245,158,11,0.5)]" />
               </span>
             ) : (
-              <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60">
-                <MoonIcon className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 group-hover:-rotate-12 transition-transform duration-300 drop-shadow-[0_0_6px_rgba(79,70,229,0.3)]" />
+              <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#ECFDF5] dark:bg-emerald-950/60">
+                <MoonIcon className="w-4.5 h-4.5 text-[#047857] dark:text-emerald-400 group-hover:-rotate-12 transition-transform duration-300 drop-shadow-[0_0_6px_rgba(79,70,229,0.3)]" />
               </span>
             )}
           </button>
 
           {/* Theme Settings Customizer */}
-          <div className="relative" ref={themeRef}>
+          <div className="relative hidden sm:block" ref={themeRef}>
             <button
               onClick={() => setOpenDropdown(openDropdown === 'theme' ? null : 'theme')}
-              className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-indigo-600 dark:text-slate-200 dark:hover:text-indigo-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 active:scale-95 flex items-center justify-center relative group"
+              className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-[#047857] dark:text-slate-200 dark:hover:text-emerald-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 flex items-center justify-center relative group"
               title={t('app_header.theme_settings_customization')}
               aria-label={t('app_header.theme_settings')}
             >
-              <Cog6ToothIcon className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300 text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-300" />
-              <div className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-indigo-500 ring-2 ring-white dark:ring-slate-900 shadow-sm"></div>
+              <Cog6ToothIcon className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300 text-slate-700 dark:text-slate-200 group-hover:text-[#047857] dark:group-hover:text-emerald-300" />
+              <div className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#ECFDF5]0 ring-2 ring-white dark:ring-slate-900 shadow-sm"></div>
             </button>
 
             {openDropdown === 'theme' && (
@@ -409,7 +430,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                         onClick={() => handleThemeChange({ themeMode: 'light' })}
                         className={`flex flex-col items-center p-2 rounded-xl border text-xs font-medium transition-all ${
                           theme.themeMode === 'light' 
-                            ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 shadow-sm font-bold' 
+                            ? 'border-[#047857] bg-[#ECFDF5] text-[#047857] dark:bg-indigo-950/40 dark:text-emerald-300 shadow-sm font-bold' 
                             : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                         }`}
                       >
@@ -420,22 +441,22 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                         onClick={() => handleThemeChange({ themeMode: 'dark' })}
                         className={`flex flex-col items-center p-2 rounded-xl border text-xs font-medium transition-all ${
                           theme.themeMode === 'dark' 
-                            ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 shadow-sm font-bold' 
+                            ? 'border-[#047857] bg-[#ECFDF5] text-[#047857] dark:bg-indigo-950/40 dark:text-emerald-300 shadow-sm font-bold' 
                             : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                         }`}
                       >
-                        <MoonIcon className="w-4 h-4 mb-1 text-indigo-500" />
+                        <MoonIcon className="w-4 h-4 mb-1 text-[#047857] dark:text-[#D4AF37]" />
                         <span>{t('app_header.dark')}</span>
                       </button>
                       <button
                         onClick={() => handleThemeChange({ themeMode: 'system' })}
                         className={`flex flex-col items-center p-2 rounded-xl border text-xs font-medium transition-all ${
                           theme.themeMode === 'system' 
-                            ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 shadow-sm font-bold' 
+                            ? 'border-[#047857] bg-[#ECFDF5] text-[#047857] dark:bg-indigo-950/40 dark:text-emerald-300 shadow-sm font-bold' 
                             : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                         }`}
                       >
-                        <ComputerDesktopIcon className="w-4 h-4 mb-1 text-blue-500" />
+                        <ComputerDesktopIcon className="w-4 h-4 mb-1 text-[#047857] dark:text-emerald-400" />
                         <span>{t('app_header.auto')}</span>
                       </button>
                     </div>
@@ -445,12 +466,12 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                   <div>
                     <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2 block">{t('app_header.brand_accent')}</label>
                     <div className="flex gap-2">
-                      {['#4F46E5', '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'].map((color) => (
+                      {['#047857', '#D4AF37', '#059669', '#064E3B', '#0284C7', '#D97706'].map((color) => (
                         <button
                           key={color}
                           onClick={() => handleThemeChange({ primaryColor: color })}
                           className={`w-7 h-7 rounded-lg transition-all ${
-                            theme.primaryColor === color ? 'ring-2 ring-offset-2 ring-indigo-500 scale-110 shadow-md' : 'opacity-80 hover:opacity-100'
+                            (theme.primaryColor || '#047857').toUpperCase() === color.toUpperCase() ? 'ring-2 ring-offset-2 ring-[#047857] scale-110 shadow-md' : 'opacity-80 hover:opacity-100'
                           }`}
                           style={{ backgroundColor: color }}
                         />
@@ -459,7 +480,11 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                   </div>
 
                   <button
-                    onClick={() => setShowThemeSettings(true)}
+                    onClick={() => {
+                      setTempThemeSettings(theme);
+                      setOpenDropdown(null);
+                      setShowThemeSettings(true);
+                    }}
                     className="w-full btn-modern-secondary text-xs py-2 font-semibold"
                   >
                     {t('app_header.advanced_preferences')}
@@ -473,11 +498,11 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
           <div className="relative" ref={notificationsRef}>
             <button
               onClick={() => setOpenDropdown(openDropdown === 'notifications' ? null : 'notifications')}
-              className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-indigo-600 dark:text-slate-200 dark:hover:text-indigo-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 active:scale-95 flex items-center justify-center relative group"
+              className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-[#047857] dark:text-slate-200 dark:hover:text-emerald-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 flex items-center justify-center relative group"
               title={t('common.notifications')}
               aria-label={t('common.notifications')}
             >
-              <BellAlertIcon className="w-5 h-5 group-hover:scale-105 transition-transform duration-200 text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-300" />
+              <BellAlertIcon className="w-5 h-5 group-hover:scale-105 transition-transform duration-200 text-slate-700 dark:text-slate-200 group-hover:text-[#047857] dark:group-hover:text-emerald-300" />
               {notificationStats?.unread && notificationStats.unread > 0 ? (
                 <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-sm animate-pulse">
                   {notificationStats.unread > 9 ? '9+' : notificationStats.unread}
@@ -535,17 +560,17 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
           </div>
 
           {/* Profile */}
-          <div className="relative pl-2 ml-1 border-l border-slate-200 dark:border-slate-800" ref={profileRef}>
+          <div className="relative pl-1.5 sm:pl-2 ml-0.5 sm:ml-1 border-l border-slate-200 dark:border-slate-800" ref={profileRef}>
             <button
               onClick={() => setOpenDropdown(openDropdown === 'profile' ? null : 'profile')}
               className="flex items-center gap-2.5 p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors focus:outline-none active:scale-95"
             >
-              <div className="w-8 h-8 rounded-xl overflow-hidden bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-heading font-black text-xs flex items-center justify-center shadow-sm">
+              <div className="w-8 h-8 rounded-xl overflow-hidden bg-gradient-to-br from-[#047857] to-[#059669] text-white font-heading font-black text-xs flex items-center justify-center shadow-sm">
                 {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
               </div>
               <div className="hidden md:block text-left">
                 <p className="text-xs font-bold text-slate-800 dark:text-slate-200 leading-tight">{user?.name || t('app_header.user')}</p>
-                <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold leading-tight mt-0.5">{roleName}</p>
+                <p className="text-[10px] text-[#047857] dark:text-emerald-400 font-semibold leading-tight mt-0.5">{roleName}</p>
               </div>
               <svg className={`w-3.5 h-3.5 text-slate-400 transition-transform ${openDropdown === 'profile' ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -584,11 +609,11 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
         <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-[10000] p-4">
           <div className="absolute inset-0" onClick={() => setShowThemeSettings(false)}></div>
           <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden animate-slide-up">
-            <div className="px-6 sm:px-8 py-5 bg-gradient-to-r from-indigo-600 via-indigo-600 to-purple-600 text-white">
+            <div className="px-6 sm:px-8 py-5 bg-[#064E3B] border-b border-[#D4AF37]/30 text-white">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-lg sm:text-xl font-heading font-black tracking-tight uppercase">{t('app_header.advanced_theme_settings')}</h2>
-                  <p className="text-indigo-100 text-xs font-semibold uppercase tracking-wider mt-0.5">{t('app_header.customize_interface')}</p>
+                  <p className="text-[#D1FAE5] text-xs font-semibold uppercase tracking-wider mt-0.5">{t('app_header.customize_interface')}</p>
                 </div>
                 <button
                   onClick={() => setShowThemeSettings(false)}
@@ -607,9 +632,9 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                 <div>
                   <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2 block">{t('app_header.font_family')}</label>
                   <select
-                    value={theme.fontFamily || 'Plus Jakarta Sans'}
+                    value={tempThemeSettings.fontFamily || 'Plus Jakarta Sans'}
                     onChange={(e) => setTempThemeSettings({ ...tempThemeSettings, fontFamily: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 font-medium focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all text-sm"
+                    className="w-full px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 font-medium focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all text-sm"
                   >
                     <option value="Plus Jakarta Sans">{t('app_header.font_default')}</option>
                     <option value="Inter">Inter</option>
@@ -626,22 +651,60 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                   <div className="flex items-center gap-3">
                     <input
                       type="color"
-                      value={tempThemeSettings.primaryColor || '#4F46E5'}
+                      value={tempThemeSettings.primaryColor || '#047857'}
                       onChange={(e) => setTempThemeSettings({ ...tempThemeSettings, primaryColor: e.target.value })}
                       className="w-11 h-11 p-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer shadow-sm"
                     />
                     <input
                       type="text"
-                      value={tempThemeSettings.primaryColor || '#4F46E5'}
+                      value={tempThemeSettings.primaryColor || '#047857'}
                       onChange={(e) => setTempThemeSettings({ ...tempThemeSettings, primaryColor: e.target.value })}
-                      className="flex-1 px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 font-mono text-sm focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all"
-                      placeholder="#4F46E5"
+                      className="flex-1 px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 font-mono text-sm focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+                      placeholder="#047857"
                     />
+                  </div>
+                </div>
+
+                {/* Interface Density */}
+                <div className="md:col-span-2">
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2 block">Layout Density</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {(['compact', 'comfortable', 'spacious'] as const).map((d) => (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => setTempThemeSettings({ ...tempThemeSettings, density: d })}
+                        className={`py-2 px-3 rounded-xl text-xs font-bold capitalize border transition-all ${
+                          (tempThemeSettings.density || 'comfortable') === d
+                            ? 'bg-[#047857] text-white border-[#047857] shadow-sm'
+                            : 'bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-[#ECFDF5] hover:text-[#047857]'
+                        }`}
+                      >
+                        {d}
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const defaults: ThemeSettings = {
+                      themeMode: 'system',
+                      primaryColor: '#047857',
+                      fontFamily: 'Plus Jakarta Sans',
+                      density: 'comfortable',
+                    };
+                    setTempThemeSettings(defaults);
+                    await handleThemeChange(defaults);
+                    setShowThemeSettings(false);
+                  }}
+                  className="px-4 py-2.5 rounded-xl text-xs font-bold border border-[#D4AF37]/60 bg-[#F5E6B3]/40 text-[#A88724] hover:bg-[#D4AF37] hover:text-[#022C22] transition-all"
+                >
+                  Reset Default
+                </button>
                 <button
                   type="button"
                   onClick={() => setShowThemeSettings(false)}

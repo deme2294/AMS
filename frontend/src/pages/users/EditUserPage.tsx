@@ -118,13 +118,13 @@ const EditUserPage: React.FC = () => {
   );
 
   return (
-    <div className="container-fluid min-h-screen bg-slate-50/30 dark:bg-slate-950 py-12 px-6">
-      <div className="max-w-4xl mx-auto space-y-8">
+    <div className="container-fluid min-h-screen bg-slate-50/30 dark:bg-slate-950 py-6 px-4">
+      <div className="max-w-2xl mx-auto space-y-5">
         <button
           onClick={() => navigate('/users/all')}
-          className="flex items-center gap-3 text-slate-400 hover:text-blue-600 transition-all font-black uppercase tracking-[0.2em] text-[10px] group"
+          className="flex items-center gap-2.5 text-slate-400 hover:text-[#047857] transition-all font-black uppercase tracking-[0.2em] text-[10px] group"
         >
-          <div className="w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-center shadow-sm group-hover:-translate-x-1 group-hover:bg-blue-600 group-hover:text-white transition-all">
+          <div className="w-8 h-8 rounded-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-center shadow-sm group-hover:-translate-x-1 group-hover:bg-[#047857] group-hover:text-white transition-all">
             <FaArrowLeft />
           </div>
           {t('users_page.back_to_dashboard')}
@@ -133,11 +133,11 @@ const EditUserPage: React.FC = () => {
         <motion.div
            initial={{ opacity: 0, scale: 0.98, y: 20 }}
            animate={{ opacity: 1, scale: 1, y: 0 }}
-           className="bg-white dark:bg-slate-900 rounded-[3.5rem] shadow-2xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800 overflow-hidden"
+           className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-800 overflow-hidden"
         >
-           <div className="p-10 md:p-20">
-              <div className="flex items-center gap-8 mb-16">
-                 <div className={`w-24 h-24 rounded-[2.2rem] bg-${brandColor}-600 flex items-center justify-center text-white text-4xl shadow-2xl shadow-${brandColor}-500/40 relative transform rotate-3`}>
+           <div className="p-6 sm:p-8">
+              <div className="flex items-center gap-5 mb-8">
+                 <div className={`w-16 h-16 rounded-2xl bg-${brandColor}-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-${brandColor}-500/30 relative`}>
                     <FaUserEdit />
                     <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-emerald-500 rounded-full border-4 border-white dark:border-slate-900 flex items-center justify-center text-[10px] text-white">
                        <FaCheckCircle />

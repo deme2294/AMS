@@ -23,6 +23,9 @@ router.post('/submit', complaintController.submitPublicComplaint);
 router.get('/track', complaintController.trackComplaint);
 router.post('/track', complaintController.trackComplaint);
 
+// Logged-in customer's own complaints
+router.get('/my-complaints', verifyToken, complaintController.getMyComplaints);
+
 
 // ==========================================
 // 2. ADMIN & MANAGER MANAGEMENT ENDPOINTS

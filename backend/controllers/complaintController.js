@@ -2,6 +2,67 @@ const db = require('../models/db');
 const { sendEmail } = require('../services/emailService');
 
 /**
+ * Notify customer via email when complaint status or response is updated
+ */
+const notifyCustomerComplaintUpdate = async ({
+  complaint,
+  oldStatus,
+  newStatus,
+  adminResponse = null,
+  resolutionNotes = null,
+  sendEmailFlag = true,
+}) => {
+  if (!sendEmailFlag || !complaint?.email || !complaint.email.includes('@')) {
+    return false;
+  }
+
+  const ref = complaint.reference_number || `#${complaint.complaint_id}`;
+  const serviceLine = complaint.service_name
+    ? `<p style="color: #475569; font-size: 13px; margin: 6px 0;"><strong>Related Service:</strong> ${complaint.service_name}</p>`
+    : '';
+  const statusLine = oldStatus && oldStatus !== newStatus
+    ? `<p style="color: #475569; font-size: 13px; margin: 6px 0;"><strong>Status Update:</strong> <span style="text-decoration: line-through; color: #94a3b8;">${oldStatus}</span> &rarr; <span style="background: #e0e7ff; color: #3730a3; padding: 3px 8px; border-radius: 4px; font-weight: bold;">${newStatus}</span></p>`
+    : `<p style="color: #475569; font-size: 13px; margin: 6px 0;"><strong>Current Status:</strong> <span style="background: #e0e7ff; color: #3730a3; padding: 3px 8px; border-radius: 4px; font-weight: bold;">${newStatus}</span></p>`;
+  const messageBlock = (adminResponse || resolutionNotes)
+    ? `
+      <div style="background: #f0fdf4; border-left: 4px solid #10b981; padding: 16px; margin: 20px 0; border-radius: 6px;">
+        <p style="margin: 0 0 6px; font-size: 13px; color: #166534; font-weight: bold; text-transform: uppercase;">${adminResponse ? 'Official Resolution Response' : 'Status & Resolution Notes'}</p>
+        <p style="margin: 0; font-size: 14px; color: #1e293b; line-height: 1.6; white-space: pre-line;">${(adminResponse || resolutionNotes).trim()}</p>
+      </div>
+    `
+    : '';
+
+  try {
+    await sendEmail({
+      to: complaint.email.trim(),
+      fromName: 'Salon & Barber Management',
+      subject: `Complaint Update [${ref}]: ${newStatus}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px;">
+          <h2 style="color: #4338ca; margin-top: 0;">Complaint & Feedback Update</h2>
+          <p style="color: #334155; font-size: 15px;">Dear <strong>${complaint.name || 'Customer'}</strong>,</p>
+          <p style="color: #475569; line-height: 1.6;">
+            There is an update on your complaint regarding <strong>"${complaint.title}"</strong> (Ref: <code>${ref}</code>).
+          </p>
+          ${serviceLine}
+          ${statusLine}
+          ${messageBlock}
+          <p style="color: #64748b; font-size: 13px;">
+            You can track full details and service updates anytime using your reference number <strong>${ref}</strong>.
+          </p>
+          <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
+          <p style="font-size: 12px; color: #94a3b8; text-align: center;">Thank you for helping us improve our salon services.</p>
+        </div>
+      `,
+    });
+    return true;
+  } catch (mailErr) {
+    console.warn('Customer notification email note:', mailErr.message);
+    return false;
+  }
+};
+
+/**
  * Generate a distinct human-readable Reference Number (e.g. CMP-2026-8492)
  */
 const generateReferenceNumber = () => {
@@ -184,16 +245,21 @@ const trackComplaint = async (req, res) => {
         c.title,
         c.description,
         c.complaint_type,
+        c.service_id,
         c.status,
         c.priority,
         c.preferred_resolution,
+        c.resolution_notes,
         c.admin_response,
         c.response_date,
         c.created_at,
         c.updated_at,
         cat.category_name,
         cat.icon as category_icon,
-        s.service_name
+        s.service_name,
+        s.price as service_price,
+        s.discount_price as service_discount_price,
+        s.duration_minutes as service_duration_minutes
       FROM complaints c
       LEFT JOIN complaint_categories cat ON c.category_id = cat.category_id
       LEFT JOIN services s ON c.service_id = s.id
@@ -217,9 +283,25 @@ const trackComplaint = async (req, res) => {
       });
     }
 
+    const complaint = rows[0];
+
+    // Include status timeline history for customer tracking
+    try {
+      const [history] = await db.promise().query(
+        `SELECT ch.old_status, ch.new_status, ch.change_notes, ch.created_at
+         FROM complaint_history ch
+         WHERE ch.complaint_id = ?
+         ORDER BY ch.created_at ASC`,
+        [complaint.complaint_id]
+      );
+      complaint.history = history || [];
+    } catch (hErr) {
+      complaint.history = [];
+    }
+
     return res.status(200).json({
       success: true,
-      data: rows[0]
+      data: complaint
     });
   } catch (error) {
     console.error('Error tracking complaint:', error);
@@ -361,15 +443,79 @@ const getComplaintById = async (req, res) => {
 };
 
 /**
+ * Authenticated Customer: Get all complaints submitted by the logged-in user
+ */
+const getMyComplaints = async (req, res) => {
+  try {
+    const userId = req.user?.user_id;
+    const userEmail = req.user?.email;
+
+    if (!userId && !userEmail) {
+      return res.status(401).json({ success: false, message: 'Authentication required' });
+    }
+
+    const [rows] = await db.promise().query(
+      `SELECT 
+        c.complaint_id,
+        c.reference_number,
+        c.title,
+        c.description,
+        c.complaint_type,
+        c.service_id,
+        c.status,
+        c.priority,
+        c.preferred_resolution,
+        c.resolution_notes,
+        c.admin_response,
+        c.response_date,
+        c.created_at,
+        c.updated_at,
+        cat.category_name,
+        s.service_name,
+        s.price as service_price,
+        s.discount_price as service_discount_price,
+        s.duration_minutes as service_duration_minutes
+      FROM complaints c
+      LEFT JOIN complaint_categories cat ON c.category_id = cat.category_id
+      LEFT JOIN services s ON c.service_id = s.id
+      WHERE (c.user_id = ? ${userEmail ? 'OR LOWER(c.email) = LOWER(?)' : ''})
+      ORDER BY c.created_at DESC`,
+      userEmail ? [userId || -1, userEmail] : [userId]
+    );
+
+    return res.status(200).json({
+      success: true,
+      data: rows || []
+    });
+  } catch (error) {
+    console.error('Error fetching customer complaints:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to load your complaints',
+      error: error.message
+    });
+  }
+};
+
+/**
  * Admin / Manager: Update complaint status, priority, or assignee
  */
 const updateComplaintStatus = async (req, res) => {
   try {
     const { id } = req.params;
-    const { status, priority, assigned_to_user_id, resolution_notes } = req.body;
+    const {
+      status,
+      priority,
+      assigned_to_user_id,
+      resolution_notes,
+      notify_customer = true
+    } = req.body;
 
     const [current] = await db.promise().query(
-      'SELECT status, priority, assigned_to_user_id FROM complaints WHERE complaint_id = ?',
+      `SELECT c.*, s.service_name
+       FROM complaints c
+       LEFT JOIN services s ON c.service_id = s.id
+       WHERE c.complaint_id = ?`,
       [id]
     );
 
@@ -377,10 +523,11 @@ const updateComplaintStatus = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Complaint not found' });
     }
 
-    const oldStatus = current[0].status;
+    const complaint = current[0];
+    const oldStatus = complaint.status;
     const newStatus = status || oldStatus;
-    const newPriority = priority || current[0].priority;
-    const newAssignee = assigned_to_user_id !== undefined ? assigned_to_user_id : current[0].assigned_to_user_id;
+    const newPriority = priority || complaint.priority;
+    const newAssignee = assigned_to_user_id !== undefined ? assigned_to_user_id : complaint.assigned_to_user_id;
 
     await db.promise().query(
       `UPDATE complaints 
@@ -389,8 +536,8 @@ const updateComplaintStatus = async (req, res) => {
       [newStatus, newPriority, newAssignee, resolution_notes || null, id]
     );
 
-    // Record in history if status changed
-    if (oldStatus !== newStatus) {
+    // Record in history if status changed or resolution notes were added
+    if (oldStatus !== newStatus || (resolution_notes && resolution_notes.trim())) {
       await db.promise().query(
         `INSERT INTO complaint_history (complaint_id, changed_by, old_status, new_status, change_notes, created_at)
          VALUES (?, ?, ?, ?, ?, NOW())`,
@@ -398,9 +545,23 @@ const updateComplaintStatus = async (req, res) => {
       );
     }
 
+    let notificationSent = false;
+    if (notify_customer && (oldStatus !== newStatus || (resolution_notes && resolution_notes.trim()))) {
+      notificationSent = await notifyCustomerComplaintUpdate({
+        complaint,
+        oldStatus,
+        newStatus,
+        resolutionNotes: resolution_notes || null,
+        sendEmailFlag: true,
+      });
+    }
+
     return res.status(200).json({
       success: true,
-      message: `Complaint #${id} updated successfully.`
+      notification_sent: notificationSent,
+      message: notificationSent
+        ? `Complaint #${id} updated and customer notified.`
+        : `Complaint #${id} updated successfully.`
     });
   } catch (error) {
     console.error('Error updating complaint status:', error);
@@ -425,7 +586,10 @@ const respondToComplaint = async (req, res) => {
     }
 
     const [complaints] = await db.promise().query(
-      'SELECT * FROM complaints WHERE complaint_id = ?',
+      `SELECT c.*, s.service_name
+       FROM complaints c
+       LEFT JOIN services s ON c.service_id = s.id
+       WHERE c.complaint_id = ?`,
       [id]
     );
 
@@ -469,39 +633,20 @@ const respondToComplaint = async (req, res) => {
     }
 
     // Send email to customer if requested
-    if (send_email && complaint.email && complaint.email.includes('@')) {
-      try {
-        await sendEmail({
-          to: complaint.email,
-          fromName: 'Salon & Barber Management',
-          subject: `Resolution Update: Complaint #${complaint.reference_number || id}`,
-          html: `
-            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px;">
-              <h2 style="color: #10b981; margin-top: 0;">Response to your Complaint</h2>
-              <p style="color: #334155; font-size: 15px;">Dear <strong>${complaint.name || 'Customer'}</strong>,</p>
-              <p style="color: #475569; line-height: 1.6;">
-                Our management team has reviewed your complaint regarding <strong>"${complaint.title}"</strong> (Ref: <code>${complaint.reference_number || id}</code>).
-              </p>
-              <div style="background: #f0fdf4; border-left: 4px solid #10b981; padding: 16px; margin: 20px 0; border-radius: 6px;">
-                <p style="margin: 0 0 6px; font-size: 13px; color: #166534; font-weight: bold; text-transform: uppercase;">Official Resolution Response</p>
-                <p style="margin: 0; font-size: 14px; color: #1e293b; line-height: 1.6; white-space: pre-line;">${admin_response.trim()}</p>
-              </div>
-              <p style="color: #475569; font-size: 13px;">
-                Current Status: <span style="background: #e0e7ff; color: #3730a3; padding: 3px 8px; border-radius: 4px; font-weight: bold;">${status}</span>
-              </p>
-              <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
-              <p style="font-size: 12px; color: #94a3b8; text-align: center;">Thank you for helping us improve our salon services.</p>
-            </div>
-          `
-        });
-      } catch (mailErr) {
-        console.warn('Customer response email note:', mailErr.message);
-      }
-    }
+    const notificationSent = await notifyCustomerComplaintUpdate({
+      complaint,
+      oldStatus: complaint.status,
+      newStatus: status,
+      adminResponse: admin_response.trim(),
+      sendEmailFlag: Boolean(send_email),
+    });
 
     return res.status(200).json({
       success: true,
-      message: `Response submitted successfully and complaint marked as "${status}".`
+      notification_sent: notificationSent,
+      message: notificationSent
+        ? `Response submitted, status updated to "${status}", and customer notified.`
+        : `Response submitted successfully and complaint marked as "${status}".`
     });
   } catch (error) {
     console.error('Error responding to complaint:', error);
@@ -686,6 +831,7 @@ module.exports = {
   getPublicCategories,
   submitPublicComplaint,
   trackComplaint,
+  getMyComplaints,
   getAllComplaints,
   getComplaintById,
   updateComplaintStatus,

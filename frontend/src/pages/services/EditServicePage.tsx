@@ -14,13 +14,14 @@ import {
   bookingApi,
   Service,
   ServiceCategory,
+  getLocalizedServiceDescription,
 } from '../../services/serviceService';
 import { BACKEND_URL, fixImageUrl } from '../../services/apiService';
 import ThemeToggle from '../../components/ThemeToggle';
 import './EditServicePage.css';
 
 const EditServicePage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { serviceId } = useParams<{ serviceId: string }>();
   const navigate = useNavigate();
 
@@ -40,6 +41,9 @@ const EditServicePage: React.FC = () => {
     service_name: '',
     short_description: '',
     description: '',
+    description_am: '',
+    description_om: '',
+    description_ti: '',
     price: '',
     discount_price: '',
     duration_minutes: 30,
@@ -86,6 +90,9 @@ const EditServicePage: React.FC = () => {
           service_name: svc.service_name || '',
           short_description: svc.short_description || '',
           description: svc.description || '',
+          description_am: svc.description_am || '',
+          description_om: svc.description_om || '',
+          description_ti: svc.description_ti || '',
           price: String(svc.price ?? ''),
           discount_price: svc.discount_price ? String(svc.discount_price) : '',
           duration_minutes: Number(svc.duration_minutes) || 30,
@@ -179,6 +186,9 @@ const EditServicePage: React.FC = () => {
         service_name: formData.service_name.trim(),
         short_description: formData.short_description.trim() || undefined,
         description: formData.description.trim(),
+        description_am: formData.description_am.trim(),
+        description_om: formData.description_om.trim(),
+        description_ti: formData.description_ti.trim(),
         price: parseFloat(formData.price),
         discount_price: formData.discount_price ? parseFloat(formData.discount_price) : null,
         duration_minutes: parseInt(String(formData.duration_minutes), 10),
@@ -387,7 +397,7 @@ const EditServicePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="esp-form-group mb-0">
+                <div className="esp-form-group">
                   <label className="esp-form-label">{t('service_catalog.service_form.description')}</label>
                   <textarea
                     rows={4}
@@ -397,6 +407,45 @@ const EditServicePage: React.FC = () => {
                     placeholder={t('service_catalog.service_form.description_placeholder')}
                     className="esp-form-textarea resize-none"
                   />
+                </div>
+
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 m-0">
+                    {t('service_catalog.service_form.localized_descriptions_hint')}
+                  </p>
+                  <div className="esp-form-group mb-0">
+                    <label className="esp-form-label">{t('service_catalog.service_form.description_am')}</label>
+                    <textarea
+                      rows={2}
+                      name="description_am"
+                      value={formData.description_am}
+                      onChange={handleInputChange}
+                      placeholder={t('service_catalog.service_form.description_am_placeholder')}
+                      className="esp-form-textarea resize-none"
+                    />
+                  </div>
+                  <div className="esp-form-group mb-0">
+                    <label className="esp-form-label">{t('service_catalog.service_form.description_om')}</label>
+                    <textarea
+                      rows={2}
+                      name="description_om"
+                      value={formData.description_om}
+                      onChange={handleInputChange}
+                      placeholder={t('service_catalog.service_form.description_om_placeholder')}
+                      className="esp-form-textarea resize-none"
+                    />
+                  </div>
+                  <div className="esp-form-group mb-0">
+                    <label className="esp-form-label">{t('service_catalog.service_form.description_ti')}</label>
+                    <textarea
+                      rows={2}
+                      name="description_ti"
+                      value={formData.description_ti}
+                      onChange={handleInputChange}
+                      placeholder={t('service_catalog.service_form.description_ti_placeholder')}
+                      className="esp-form-textarea resize-none"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -671,7 +720,7 @@ const EditServicePage: React.FC = () => {
                       {formData.service_name || t('service_catalog.service_form.name')}
                     </h4>
                     <p className="esp-preview-desc">
-                      {formData.short_description || formData.description || t('service_catalog.service_form.teaser_placeholder')}
+                      {getLocalizedServiceDescription(formData, i18n.language) || formData.short_description || t('service_catalog.service_form.teaser_placeholder')}
                     </p>
 
                     <div className="esp-preview-stats">

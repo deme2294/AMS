@@ -4,6 +4,30 @@
 const con = require("../models/db");
 const { generateReferenceNumber } = require("./queueController");
 
+// Ensure localized description columns exist on services (idempotent)
+let serviceDescColsEnsured = false;
+const ensureServiceDescriptionColumns = async () => {
+    if (serviceDescColsEnsured) return;
+    const cols = [
+        { name: "description_am", after: "description" },
+        { name: "description_om", after: "description_am" },
+        { name: "description_ti", after: "description_om" },
+    ];
+    for (const col of cols) {
+        try {
+            const [rows] = await con.promise().query("SHOW COLUMNS FROM services LIKE ?", [col.name]);
+            if (rows.length === 0) {
+                await con.promise().query(`ALTER TABLE services ADD COLUMN ${col.name} TEXT NULL AFTER ${col.after}`);
+            }
+        } catch (err) {
+            if (err.code !== "ER_DUP_FIELDNAME") {
+                console.warn(`Could not ensure column ${col.name}:`, err.message);
+            }
+        }
+    }
+    serviceDescColsEnsured = true;
+};
+
 // ================================================
 // SERVICE CATEGORIES CONTROLLER
 // ================================================
@@ -320,10 +344,24 @@ const getServicesPublic = async (req, res) => {
         } = req.query;
 
         let query = `
-            SELECT s.*, sc.category_name, e.name as barber_name
+            SELECT s.*, sc.category_name, e.name as barber_name,
+                   COALESCE(sr_agg.unique_count, 0) AS rating_count,
+                   COALESCE(sr_agg.avg_rating, 0) AS rating_avg
             FROM services s
             LEFT JOIN service_categories sc ON s.category_id = sc.id
             LEFT JOIN employees e ON s.barber_id = e.employee_id
+            LEFT JOIN (
+                SELECT sr.service_id,
+                       COUNT(*) AS unique_count,
+                       ROUND(AVG(sr.rating), 2) AS avg_rating
+                FROM service_ratings sr
+                INNER JOIN (
+                    SELECT MAX(id) AS max_id
+                    FROM service_ratings
+                    GROUP BY service_id, COALESCE(user_id, customer_id)
+                ) latest ON sr.id = latest.max_id
+                GROUP BY sr.service_id
+            ) sr_agg ON sr_agg.service_id = s.id
         `;
         const params = [];
 
@@ -341,8 +379,8 @@ const getServicesPublic = async (req, res) => {
             conditions.push("s.is_featured = 1");
         }
         if (search) {
-            conditions.push("(s.service_name LIKE ? OR s.description LIKE ? OR sc.category_name LIKE ?)");
-            params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+            conditions.push("(s.service_name LIKE ? OR s.description LIKE ? OR s.description_am LIKE ? OR s.description_om LIKE ? OR s.description_ti LIKE ? OR sc.category_name LIKE ?)");
+            params.push(`%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`);
         }
 
         if (conditions.length > 0) {
@@ -430,8 +468,8 @@ const getServices = async (req, res) => {
             params.push(created_by);
         }
         if (search) {
-            conditions.push("(s.service_name LIKE ? OR s.description LIKE ? OR sc.category_name LIKE ?)");
-            params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+            conditions.push("(s.service_name LIKE ? OR s.description LIKE ? OR s.description_am LIKE ? OR s.description_om LIKE ? OR s.description_ti LIKE ? OR sc.category_name LIKE ?)");
+            params.push(`%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`);
         }
 
         if (conditions.length > 0) {
@@ -516,12 +554,27 @@ const getServiceByIdForPublic = async (req, res) => {
         const { id } = req.params;
 
         const [services] = await con.promise().query(
-            `SELECT s.*, sc.category_name, e.name as barber_name
+            `SELECT s.*, sc.category_name, e.name as barber_name,
+                    COALESCE(sr_agg.unique_count, 0) AS rating_count,
+                    COALESCE(sr_agg.avg_rating, 0) AS rating_avg
              FROM services s
              LEFT JOIN service_categories sc ON s.category_id = sc.id
              LEFT JOIN employees e ON s.barber_id = e.employee_id
+             LEFT JOIN (
+                 SELECT sr.service_id,
+                        COUNT(*) AS unique_count,
+                        ROUND(AVG(sr.rating), 2) AS avg_rating
+                 FROM service_ratings sr
+                 INNER JOIN (
+                     SELECT MAX(id) AS max_id
+                     FROM service_ratings
+                     WHERE service_id = ?
+                     GROUP BY COALESCE(user_id, customer_id)
+                 ) latest ON sr.id = latest.max_id
+                 GROUP BY sr.service_id
+             ) sr_agg ON sr_agg.service_id = s.id
              WHERE s.id = ? AND s.is_available = 1 AND s.status = 'active'`,
-            [id]
+            [id, id]
         );
 
         if (services.length === 0) {
@@ -580,11 +633,15 @@ const getCategoriesForPublic = async (req, res) => {
 // Create a new service
 const createService = async (req, res) => {
     try {
+        await ensureServiceDescriptionColumns();
         const {
             category_id,
             barber_id,
             service_name,
             description,
+            description_am,
+            description_om,
+            description_ti,
             price,
             discount_price,
             duration_minutes,
@@ -656,17 +713,21 @@ const createService = async (req, res) => {
         // Insert
         const [result] = await con.promise().query(
             `INSERT INTO services (
-                category_id, barber_id, service_name, service_slug, description, 
+                category_id, barber_id, service_name, service_slug, description,
+                description_am, description_om, description_ti,
                 price, discount_price, duration, duration_minutes, service_image, image_url, banner_image, service_icon,
                 is_featured, is_available, max_customers_per_slot, preparation_time,
                 cleanup_time, booking_buffer_time, service_type, status, created_by
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 category_id,
                 barber_id || null,
                 service_name.trim(),
                 slug,
                 description || null,
+                description_am || null,
+                description_om || null,
+                description_ti || null,
                 parseFloat(price),
                 discount_price ? parseFloat(discount_price) : null,
                 parseInt(duration_minutes) || 30,
@@ -713,12 +774,16 @@ const createService = async (req, res) => {
 // Update a service
 const updateService = async (req, res) => {
     try {
+        await ensureServiceDescriptionColumns();
         const { id } = req.params;
         const {
             category_id,
             barber_id,
             service_name,
             description,
+            description_am,
+            description_om,
+            description_ti,
             price,
             discount_price,
             duration_minutes,
@@ -804,6 +869,9 @@ const updateService = async (req, res) => {
             updateValues.push(service_name.trim(), service_name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''));
         }
         if (description !== undefined) { updateFields.push("description = ?"); updateValues.push(description || null); }
+        if (description_am !== undefined) { updateFields.push("description_am = ?"); updateValues.push(description_am || null); }
+        if (description_om !== undefined) { updateFields.push("description_om = ?"); updateValues.push(description_om || null); }
+        if (description_ti !== undefined) { updateFields.push("description_ti = ?"); updateValues.push(description_ti || null); }
         if (price !== undefined && price !== '') { updateFields.push("price = ?"); updateValues.push(parseFloat(price)); }
         if (discount_price !== undefined) {
             const cleanDiscount = (discount_price && discount_price !== '' && discount_price !== 'null')
@@ -1288,22 +1356,43 @@ const createBooking = async (req, res) => {
         const customer_id = req.user ? req.user.user_id : null;
 
         if (customer_id) {
+            // 1) Prevent duplicate active booking for the same service by the same customer
+            const [existingServiceBooking] = await con.promise().query(
+                `SELECT id, reference_number, appointment_date, appointment_time
+                 FROM service_bookings
+                 WHERE customer_id = ?
+                   AND service_id = ?
+                   AND booking_status NOT IN ('completed', 'cancelled', 'no_show', 'rejected')
+                   AND COALESCE(approval_status, 'waiting') != 'rejected'
+                 ORDER BY created_at DESC
+                 LIMIT 1`,
+                [customer_id, service_id]
+            );
+
+            if (existingServiceBooking.length > 0) {
+                return res.status(409).json({
+                    success: false,
+                    code: "DUPLICATE_ACTIVE_BOOKING",
+                    existing_booking_id: existingServiceBooking[0].id,
+                    message: "You already have an active booking for this service. Please edit your existing booking instead."
+                });
+            }
+
+            // 2) Block overlapping time range on the same date across any service
             const [overlaps] = await con.promise().query(
                 `SELECT sb.id
              FROM service_bookings sb
              JOIN availability_slots aus ON sb.availability_slot_id = aus.id
              WHERE sb.customer_id = ?
-               AND sb.service_id = ?
-               AND sb.booking_date = ?
-               AND sb.booking_status NOT IN ('cancelled','no_show')
-               AND aus.slot_status = 'open'
+               AND sb.appointment_date = ?
+               AND sb.booking_status NOT IN ('cancelled','no_show','completed')
+               AND aus.slot_status IN ('available', 'open')
                AND (
-                 -- overlap: start < newEnd AND end > newStart
                  aus.start_time < ?
                  AND aus.end_time > ?
                )
              LIMIT 1`,
-                [customer_id, service_id, booking_date, newEnd, newStart]
+                [customer_id, booking_date, newEnd, newStart]
             );
 
             if (overlaps.length > 0) {
@@ -1746,19 +1835,24 @@ const getServiceRatings = async (req, res) => {
         }
 
         const [ratings] = await con.promise().query(
-            `SELECT sr.id, sr.rating, sr.review_text, sr.created_at,
+            `SELECT sr.id, sr.rating, COALESCE(sr.review_text, sr.review, '') AS review_text, sr.created_at,
                     u.user_name, u.full_name
              FROM service_ratings sr
-             LEFT JOIN users u ON sr.user_id = u.user_id
-             WHERE sr.service_id = ?
+             INNER JOIN (
+                 SELECT MAX(id) AS max_id
+                 FROM service_ratings
+                 WHERE service_id = ?
+                 GROUP BY COALESCE(user_id, customer_id)
+             ) latest ON sr.id = latest.max_id
+             LEFT JOIN users u ON COALESCE(sr.user_id, sr.customer_id) = u.user_id
              ORDER BY sr.created_at DESC
              LIMIT ? OFFSET ?`,
             [id, parseInt(limit), parseInt(offset)]
         );
 
-        // Get total ratings count
+        // Get total unique reviewers count
         const [countRow] = await con.promise().query(
-            "SELECT COUNT(*) as total FROM service_ratings WHERE service_id = ?",
+            "SELECT COUNT(DISTINCT COALESCE(user_id, customer_id)) as total FROM service_ratings WHERE service_id = ?",
             [id]
         );
 
@@ -1790,18 +1884,23 @@ const getServiceRatingsSummary = async (req, res) => {
             return res.status(404).json({ success: false, message: "Service not found or unavailable" });
         }
 
-        // Aggregate ratings
+        // Aggregate ratings (strictly 1 latest rating per unique user)
         const [stats] = await con.promise().query(
             `SELECT 
                 COUNT(*) as total_ratings,
-                AVG(rating) as avg_rating,
-                SUM(CASE WHEN rating = 5 THEN 1 ELSE 0 END) as stars_5,
-                SUM(CASE WHEN rating = 4 THEN 1 ELSE 0 END) as stars_4,
-                SUM(CASE WHEN rating = 3 THEN 1 ELSE 0 END) as stars_3,
-                SUM(CASE WHEN rating = 2 THEN 1 ELSE 0 END) as stars_2,
-                SUM(CASE WHEN rating = 1 THEN 1 ELSE 0 END) as stars_1
-             FROM service_ratings
-             WHERE service_id = ?`,
+                AVG(sr.rating) as avg_rating,
+                SUM(CASE WHEN sr.rating = 5 THEN 1 ELSE 0 END) as stars_5,
+                SUM(CASE WHEN sr.rating = 4 THEN 1 ELSE 0 END) as stars_4,
+                SUM(CASE WHEN sr.rating = 3 THEN 1 ELSE 0 END) as stars_3,
+                SUM(CASE WHEN sr.rating = 2 THEN 1 ELSE 0 END) as stars_2,
+                SUM(CASE WHEN sr.rating = 1 THEN 1 ELSE 0 END) as stars_1
+             FROM service_ratings sr
+             INNER JOIN (
+                 SELECT MAX(id) AS max_id
+                 FROM service_ratings
+                 WHERE service_id = ?
+                 GROUP BY COALESCE(user_id, customer_id)
+             ) latest ON sr.id = latest.max_id`,
             [id]
         );
 
@@ -2021,39 +2120,60 @@ const submitServiceRating = async (req, res) => {
             return res.status(404).json({ success: false, message: "Service not found or unavailable" });
         }
 
-        // Check if this user already rated this service
+        // Check if this user already rated this service (supports both user_id and legacy customer_id)
         const [existing] = await con.promise().query(
-            "SELECT id, rating, review_text FROM service_ratings WHERE service_id = ? AND user_id = ?",
+            "SELECT id, rating, COALESCE(review_text, review, '') AS review_text FROM service_ratings WHERE service_id = ? AND COALESCE(user_id, customer_id) = ? ORDER BY id DESC LIMIT 1",
             [id, user_id]
         );
         const isUpdate = existing.length > 0;
 
-        // Atomic upsert: INSERT ... ON DUPLICATE KEY UPDATE
-        // This guarantees no duplicate rows even under race conditions
-        await con.promise().query(
-            `INSERT INTO service_ratings (service_id, user_id, customer_id, rating, review_text, review, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())
-             ON DUPLICATE KEY UPDATE
-               rating = VALUES(rating),
-               review_text = VALUES(review_text),
-               review = VALUES(review_text),
-               updated_at = NOW()`,
-            [id, user_id, user_id, parsedRating, review_text || null, review_text || null]
-        );
+        if (isUpdate) {
+            await con.promise().query(
+                `UPDATE service_ratings
+                 SET rating = ?,
+                     review_text = ?,
+                     review = ?,
+                     user_id = ?,
+                     customer_id = ?,
+                     updated_at = NOW()
+                 WHERE id = ?`,
+                [parsedRating, review_text || null, review_text || null, user_id, user_id, existing[0].id]
+            );
+            // Clean up any legacy duplicate rows for this same (service_id, user) so total review count stays 1 per user
+            await con.promise().query(
+                `DELETE FROM service_ratings
+                 WHERE service_id = ? AND COALESCE(user_id, customer_id) = ? AND id != ?`,
+                [id, user_id, existing[0].id]
+            );
+        } else {
+            await con.promise().query(
+                `INSERT INTO service_ratings (service_id, user_id, customer_id, rating, review_text, review, created_at, updated_at)
+                 VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())`,
+                [id, user_id, user_id, parsedRating, review_text || null, review_text || null]
+            );
+        }
 
         // Aggregate and update the denormalized avg/count cache on the services row
+        // Count distinct users so updating an existing rating never increments total review count
         try {
             const [avgRows] = await con.promise().query(
-                "SELECT COUNT(*) as cnt, AVG(rating) as avg_val FROM service_ratings WHERE service_id = ?",
+                "SELECT COUNT(DISTINCT COALESCE(user_id, customer_id)) as cnt, AVG(rating) as avg_val FROM service_ratings WHERE service_id = ?",
                 [id]
             );
             if (avgRows && avgRows.length > 0) {
                 const count = avgRows[0].cnt || 0;
                 const avgVal = parseFloat(avgRows[0].avg_val || 0).toFixed(2);
-                await con.promise().query(
-                    "UPDATE services SET rating_avg = ?, rating_count = ? WHERE id = ?",
-                    [avgVal, count, id]
-                );
+                if (isUpdate) {
+                    await con.promise().query(
+                        "UPDATE services SET rating_avg = ?, rating_count = LEAST(COALESCE(rating_count, ?), ?) WHERE id = ?",
+                        [avgVal, count, count, id]
+                    );
+                } else {
+                    await con.promise().query(
+                        "UPDATE services SET rating_avg = ?, rating_count = ? WHERE id = ?",
+                        [avgVal, count, id]
+                    );
+                }
             }
         } catch (syncErr) {
             // Non-critical: rating_avg column may not exist in older schema
@@ -2090,7 +2210,7 @@ const getMyServiceRating = async (req, res) => {
         const user_id = req.user.user_id;
 
         const [rows] = await con.promise().query(
-            "SELECT id, rating, review_text, created_at FROM service_ratings WHERE service_id = ? AND user_id = ?",
+            "SELECT id, rating, COALESCE(review_text, review, '') AS review_text, created_at FROM service_ratings WHERE service_id = ? AND COALESCE(user_id, customer_id) = ? ORDER BY id DESC LIMIT 1",
             [serviceId, user_id]
         );
 
@@ -2104,6 +2224,233 @@ const getMyServiceRating = async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Failed to fetch your rating",
+            error: error.message
+        });
+    }
+};
+
+// GET all ratings submitted by the current logged-in user
+const getAllMyRatings = async (req, res) => {
+    try {
+        const user_id = req.user.user_id;
+        const [rows] = await con.promise().query(
+            "SELECT id, service_id, rating, COALESCE(review_text, review, '') AS review_text, created_at, updated_at FROM service_ratings WHERE COALESCE(user_id, customer_id) = ?",
+            [user_id]
+        );
+        return res.status(200).json({ success: true, data: rows });
+    } catch (error) {
+        console.error("Error fetching user ratings:", error);
+        return res.status(500).json({ success: false, message: "Failed to fetch your ratings", error: error.message });
+    }
+};
+
+// UPDATE an existing booking (Customer owner for active bookings, or Admin/Manager/Receptionist)
+const updateBooking = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const {
+            service_id,
+            barber_id,
+            booking_date,
+            time_slot,
+            availability_slot_id,
+            customer_name,
+            customer_phone,
+            customer_email,
+            notes
+        } = req.body;
+
+        const [existingRows] = await con.promise().query(
+            "SELECT * FROM service_bookings WHERE id = ?",
+            [id]
+        );
+        if (existingRows.length === 0) {
+            return res.status(404).json({ success: false, message: "Booking not found" });
+        }
+
+        const existing = existingRows[0];
+        const roleId = Number(req.user?.role_id || 0);
+        const isStaffManager = [1, 2, 4].includes(roleId);
+        const isOwner = Number(existing.customer_id) === Number(req.user?.user_id);
+
+        if (!isStaffManager && !isOwner) {
+            return res.status(403).json({ success: false, message: "You do not have permission to edit this booking" });
+        }
+
+        if (!isStaffManager && ['completed', 'cancelled', 'no_show'].includes(String(existing.booking_status))) {
+            return res.status(400).json({ success: false, message: "Completed or cancelled bookings cannot be edited" });
+        }
+
+        const nextServiceId = service_id ? Number(service_id) : Number(existing.service_id);
+        const nextBarberId = barber_id !== undefined ? (barber_id ? Number(barber_id) : null) : existing.barber_id;
+        const nextDate = booking_date || existing.appointment_date;
+        const nextTime = time_slot || existing.appointment_time;
+
+        // Verify service exists and is active
+        const [svcRows] = await con.promise().query(
+            "SELECT id FROM services WHERE id = ? AND status = 'active' AND is_available = 1",
+            [nextServiceId]
+        );
+        if (svcRows.length === 0) {
+            return res.status(404).json({ success: false, message: "Selected service not found or unavailable" });
+        }
+
+        // Verify barber if provided
+        if (nextBarberId) {
+            const [barberRows] = await con.promise().query(
+                "SELECT employee_id FROM employees WHERE employee_id = ?",
+                [nextBarberId]
+            );
+            if (barberRows.length === 0) {
+                return res.status(404).json({ success: false, message: "Selected barber not found" });
+            }
+        }
+
+        let nextSlotId = availability_slot_id !== undefined && availability_slot_id !== '' ? Number(availability_slot_id) : existing.availability_slot_id;
+        const slotChanged =
+            nextServiceId !== Number(existing.service_id) ||
+            String(nextDate).slice(0, 10) !== String(existing.appointment_date).slice(0, 10) ||
+            String(nextTime).slice(0, 5) !== String(existing.appointment_time).slice(0, 5) ||
+            (barber_id !== undefined && Number(nextBarberId || 0) !== Number(existing.barber_id || 0));
+
+        if (slotChanged) {
+            const params = [nextServiceId, String(nextDate).slice(0, 10), nextTime];
+            let slotQuery = `
+                SELECT aus.id as availability_slot_id, aus.max_bookings
+                FROM availability_slots aus
+                WHERE aus.service_id = ?
+                  AND aus.available_date = ?
+                  AND aus.start_time = ?
+                  AND aus.slot_status IN ('available','open')
+            `;
+            if (nextBarberId) {
+                slotQuery += ` AND (aus.barber_id = ? OR aus.barber_id IS NULL)`;
+                params.push(nextBarberId);
+            } else {
+                slotQuery += ` AND aus.barber_id IS NULL`;
+            }
+            slotQuery += ` ORDER BY (CASE WHEN aus.barber_id = ? THEN 0 ELSE 1 END), aus.id DESC LIMIT 1`;
+            params.push(nextBarberId || null);
+
+            const [slots] = await con.promise().query(slotQuery, params);
+            if (slots.length > 0) {
+                nextSlotId = slots[0].availability_slot_id;
+                const maxBookings = Number(slots[0].max_bookings || 1);
+                const [usage] = await con.promise().query(
+                    `SELECT COUNT(*) as cnt
+                     FROM service_bookings
+                     WHERE availability_slot_id = ?
+                       AND id != ?
+                       AND booking_status NOT IN ('cancelled','no_show')`,
+                    [nextSlotId, id]
+                );
+                if (Number(usage[0].cnt) >= maxBookings) {
+                    return res.status(409).json({
+                        success: false,
+                        message: "This slot reached its maximum capacity. Please select another time."
+                    });
+                }
+            }
+        }
+
+        await con.promise().query(
+            `UPDATE service_bookings
+             SET service_id = ?,
+                 barber_id = ?,
+                 availability_slot_id = ?,
+                 appointment_date = ?,
+                 appointment_time = ?,
+                 customer_name = ?,
+                 customer_phone = ?,
+                 customer_email = ?,
+                 booking_note = ?,
+                 updated_at = NOW()
+             WHERE id = ?`,
+            [
+                nextServiceId,
+                nextBarberId,
+                nextSlotId,
+                String(nextDate).slice(0, 10),
+                nextTime,
+                customer_name || existing.customer_name,
+                customer_phone || existing.customer_phone,
+                customer_email !== undefined ? customer_email : existing.customer_email,
+                notes !== undefined ? notes : existing.booking_note,
+                id
+            ]
+        );
+
+        await con.promise().query(
+            `UPDATE booking_reviews
+             SET service_id = ?, barber_id = ?
+             WHERE booking_id = ?`,
+            [nextServiceId, nextBarberId, id]
+        );
+
+        const [updatedRows] = await con.promise().query(
+            `SELECT sb.*, s.service_name, s.price, sc.category_name, e.name as barber_name
+             FROM service_bookings sb
+             LEFT JOIN services s ON sb.service_id = s.id
+             LEFT JOIN service_categories sc ON s.category_id = sc.id
+             LEFT JOIN employees e ON sb.barber_id = e.employee_id
+             WHERE sb.id = ?`,
+            [id]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Booking updated successfully",
+            data: updatedRows[0]
+        });
+    } catch (error) {
+        console.error("Error updating booking:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to update booking",
+            error: error.message
+        });
+    }
+};
+
+// DELETE a rating (Admin / Manager moderation) and re-sync service avg/count
+const deleteAdminRating = async (req, res) => {
+    try {
+        const { ratingId } = req.params;
+        const [rows] = await con.promise().query(
+            "SELECT id, service_id FROM service_ratings WHERE id = ?",
+            [ratingId]
+        );
+        if (rows.length === 0) {
+            return res.status(404).json({ success: false, message: "Rating not found" });
+        }
+        const serviceId = rows[0].service_id;
+
+        await con.promise().query("DELETE FROM service_ratings WHERE id = ?", [ratingId]);
+
+        try {
+            const [avgRows] = await con.promise().query(
+                "SELECT COUNT(DISTINCT COALESCE(user_id, customer_id)) as cnt, AVG(rating) as avg_val FROM service_ratings WHERE service_id = ?",
+                [serviceId]
+            );
+            const count = avgRows[0]?.cnt || 0;
+            const avgVal = count > 0 ? parseFloat(avgRows[0].avg_val || 0).toFixed(2) : '0.00';
+            await con.promise().query(
+                "UPDATE services SET rating_avg = ?, rating_count = ? WHERE id = ?",
+                [avgVal, count, serviceId]
+            );
+        } catch (syncErr) {
+            console.warn('[deleteAdminRating] avg sync warning:', syncErr.message);
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Rating deleted successfully"
+        });
+    } catch (error) {
+        console.error("Error deleting rating:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to delete rating",
             error: error.message
         });
     }
@@ -2497,6 +2844,7 @@ module.exports = {
     getBarbers,
     getAvailableSlots,
     createBooking,
+    updateBooking,
     getBookings,
     getCustomerBookings,
     approveBooking,
@@ -2514,6 +2862,8 @@ module.exports = {
     getServiceRatingsSummary,
     submitServiceRating,
     getMyServiceRating,
-    getAllAdminRatings
+    getAllMyRatings,
+    getAllAdminRatings,
+    deleteAdminRating
 };
 

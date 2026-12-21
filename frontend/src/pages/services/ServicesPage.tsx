@@ -13,6 +13,7 @@ import {
   ServiceFilters,
   ServiceRatingItem,
   AdminRatingsStats,
+  getLocalizedServiceDescription,
 } from "../../services/serviceService";
 import { BACKEND_URL, fixImageUrl } from "../../services/apiService";
 import Pagination from "../../components/Pagination";
@@ -56,7 +57,7 @@ const ITEMS_PER_PAGE = 10;
 
 const ServicesPage: React.FC = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { isAdmin } = useAuth();
   const [activeMainTab, setActiveMainTab] = useState<'services' | 'packages' | 'ratings'>('services');
   const [services, setServices] = useState<Service[]>([]);
@@ -126,6 +127,9 @@ const ServicesPage: React.FC = () => {
     service_name: "",
     short_description: "",
     description: "",
+    description_am: "",
+    description_om: "",
+    description_ti: "",
     price: "",
     discount_price: "",
     duration_minutes: 30,
@@ -325,6 +329,9 @@ const ServicesPage: React.FC = () => {
       service_name: "",
       short_description: "",
       description: "",
+      description_am: "",
+      description_om: "",
+      description_ti: "",
       price: "",
       discount_price: "",
       duration_minutes: 30,
@@ -413,6 +420,9 @@ const ServicesPage: React.FC = () => {
         service_name: formData.service_name,
         short_description: formData.short_description || undefined,
         description: formData.description,
+        description_am: formData.description_am,
+        description_om: formData.description_om,
+        description_ti: formData.description_ti,
         price: parseFloat(formData.price),
         discount_price: formData.discount_price
           ? parseFloat(formData.discount_price)
@@ -1199,7 +1209,7 @@ const ServicesPage: React.FC = () => {
                       <div className="d-flex align-items-center gap-2.5">
                         <div 
                           className="rounded-circle d-flex align-items-center justify-content-center text-white font-bold text-sm"
-                          style={{ width: '38px', height: '38px', background: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)' }}
+                          style={{ width: '38px', height: '38px', background: 'linear-gradient(135deg, #047857 0%, #064E3B 100%)' }}
                         >
                           {(review.customer_name || 'C').charAt(0).toUpperCase()}
                         </div>
@@ -1208,7 +1218,7 @@ const ServicesPage: React.FC = () => {
                             {review.customer_name}
                           </h6>
                           <span className="text-xs text-muted">
-                            Service: <strong className="text-pink-500">{review.service_name}</strong>
+                            Service: <strong className="text-[#047857] dark:text-emerald-400">{review.service_name}</strong>
                           </span>
                         </div>
                       </div>
@@ -1223,9 +1233,36 @@ const ServicesPage: React.FC = () => {
                         </span>
                       </div>
                     </div>
-                    <p className="text-slate-600 dark:text-slate-300 text-sm mb-0 mt-2 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800/80">
+                    <p className="text-slate-600 dark:text-slate-300 text-sm mb-3 mt-2 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800/80">
                       "{review.review_text || 'No comment provided by customer.'}"
                     </p>
+                    <div className="d-flex justify-content-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/admin/services/edit/${review.service_id}`)}
+                        className="px-3 py-1 rounded-lg text-xs font-semibold bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 hover:bg-[#D1FAE5] transition-colors border border-[#A7F3D0] dark:border-emerald-800/60"
+                      >
+                        Manage Service
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!window.confirm('Delete this customer rating?')) return;
+                          try {
+                            const res = await ratingsApi.deleteAdminRating(review.id);
+                            if (res.success) {
+                              await fetchRatings();
+                              await fetchServices();
+                            }
+                          } catch (err) {
+                            console.error('Failed to delete rating:', err);
+                          }
+                        }}
+                        className="px-3 py-1 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition-colors border border-rose-200 dark:border-rose-800/60"
+                      >
+                        Remove
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -1487,6 +1524,43 @@ const ServicesPage: React.FC = () => {
                     placeholder={t("service_catalog.service_form.description_placeholder")}
                   />
                 </Form.Group>
+
+                <div className="p-3 rounded-3 bg-light dark:bg-slate-900/40 border mb-3">
+                  <p className="text-muted small mb-2">{t("service_catalog.service_form.localized_descriptions_hint")}</p>
+                  <Form.Group className="mb-2">
+                    <Form.Label className="small fw-semibold">{t("service_catalog.service_form.description_am")}</Form.Label>
+                    <Form.Control
+                      as="textarea"
+                      rows={2}
+                      name="description_am"
+                      value={formData.description_am}
+                      onChange={handleInputChange}
+                      placeholder={t("service_catalog.service_form.description_am_placeholder")}
+                    />
+                  </Form.Group>
+                  <Form.Group className="mb-2">
+                    <Form.Label className="small fw-semibold">{t("service_catalog.service_form.description_om")}</Form.Label>
+                    <Form.Control
+                      as="textarea"
+                      rows={2}
+                      name="description_om"
+                      value={formData.description_om}
+                      onChange={handleInputChange}
+                      placeholder={t("service_catalog.service_form.description_om_placeholder")}
+                    />
+                  </Form.Group>
+                  <Form.Group className="mb-0">
+                    <Form.Label className="small fw-semibold">{t("service_catalog.service_form.description_ti")}</Form.Label>
+                    <Form.Control
+                      as="textarea"
+                      rows={2}
+                      name="description_ti"
+                      value={formData.description_ti}
+                      onChange={handleInputChange}
+                      placeholder={t("service_catalog.service_form.description_ti_placeholder")}
+                    />
+                  </Form.Group>
+                </div>
 
                 <hr />
                 <h6 className="fw-bold mb-3">{t("service_catalog.service_form.pricing")}</h6>
@@ -1916,7 +1990,11 @@ const ServicesPage: React.FC = () => {
                     Service Description
                   </h6>
                   <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-                    {viewingService.description || viewingService.short_description || "No full narrative provided. This service represents luxury grooming crafted with precision and premium products."}
+                    {getLocalizedServiceDescription(
+                      viewingService,
+                      i18n.language,
+                      viewingService.short_description || "No full narrative provided. This service represents luxury grooming crafted with precision and premium products."
+                    )}
                   </div>
                 </div>
 

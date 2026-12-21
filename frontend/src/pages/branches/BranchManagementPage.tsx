@@ -27,11 +27,14 @@ import {
   updateBranchService
 } from '../../services/apiService';
 import { useBranch } from '../../context/BranchContext';
+import PaginationBar from '../../components/ui/PaginationBar';
 
 const BranchManagementPage: React.FC = () => {
   const { branches, refreshBranches, selectedBranchId, setSelectedBranchId } = useBranch();
   const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 6;
 
   // Modals state
   const [isBranchModalOpen, setIsBranchModalOpen] = useState(false);
@@ -240,17 +243,17 @@ const BranchManagementPage: React.FC = () => {
       )}
 
       {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 text-white p-6 sm:p-8 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-800 dark:from-emerald-900 dark:via-emerald-950 dark:to-teal-950 text-white p-6 sm:p-8 shadow-2xl border border-emerald-500/25">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-indigo-200 text-xs font-bold uppercase tracking-wider mb-3">
-              <SparklesIcon className="w-4 h-4 text-amber-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-emerald-100 text-xs font-bold uppercase tracking-wider mb-3">
+              <SparklesIcon className="w-4 h-4 text-amber-300" />
               <span>Enterprise Control</span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
               Salon Branch Management
             </h1>
-            <p className="text-sm sm:text-base text-indigo-200/90 mt-1 max-w-2xl">
+            <p className="text-sm sm:text-base text-emerald-100/90 mt-1 max-w-2xl">
               Centralized administration for all salon locations, branch-specific working hours, staff deployments, and custom service pricing.
             </p>
           </div>
@@ -279,7 +282,7 @@ const BranchManagementPage: React.FC = () => {
         <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 shadow-md hover:shadow-lg transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">Total Branches</span>
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-400/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
               <BuildingStorefrontIcon className="w-5 h-5" />
             </div>
           </div>
@@ -345,7 +348,7 @@ const BranchManagementPage: React.FC = () => {
             placeholder="Search branch by name, code, or city..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 placeholder:text-slate-400 dark:placeholder:text-slate-400 transition-all"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 placeholder:text-slate-400 dark:placeholder:text-slate-400 transition-all"
           />
         </div>
         <div className="text-xs font-bold text-slate-500 dark:text-slate-300">
@@ -355,22 +358,24 @@ const BranchManagementPage: React.FC = () => {
 
       {/* Branches Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {filteredBranches.map((branch) => {
+        {filteredBranches
+          .slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE)
+          .map((branch) => {
           const isSelected = selectedBranchId === branch.id;
           return (
             <div
               key={branch.id}
               className={`rounded-3xl border p-5 sm:p-6 transition-all duration-300 relative flex flex-col justify-between ${
                 isSelected
-                  ? 'border-indigo-500 ring-2 ring-indigo-500/30 bg-indigo-50/30 dark:bg-slate-800 shadow-xl'
-                  : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 shadow-md hover:shadow-xl hover:border-indigo-400 dark:hover:border-indigo-500'
+                  ? 'border-emerald-500 ring-2 ring-emerald-500/30 bg-emerald-50/30 dark:bg-slate-800 shadow-xl'
+                  : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 shadow-md hover:shadow-xl hover:border-emerald-400 dark:hover:border-emerald-500'
               }`}
             >
               <div>
                 {/* Branch Card Header - Clean non-overlapping layout */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                    <div className="w-11 h-11 rounded-2xl bg-indigo-500/15 dark:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0 border border-indigo-200/50 dark:border-indigo-700/50 shadow-sm">
+                    <div className="w-11 h-11 rounded-2xl bg-emerald-500/15 dark:bg-emerald-500/25 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-200/50 dark:border-emerald-700/50 shadow-sm">
                       <BuildingStorefrontIcon className="w-6 h-6" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -378,7 +383,7 @@ const BranchManagementPage: React.FC = () => {
                         <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white truncate">
                           {branch.branch_name}
                         </h3>
-                        <span className="px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/80 text-[11px] font-mono font-bold shrink-0">
+                        <span className="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 text-[11px] font-mono font-bold shrink-0">
                           {branch.branch_code}
                         </span>
                       </div>
@@ -478,11 +483,21 @@ const BranchManagementPage: React.FC = () => {
           );
         })}
       </div>
+      <PaginationBar
+        currentPage={currentPage}
+        totalPages={Math.max(1, Math.ceil(filteredBranches.length / ITEMS_PER_PAGE))}
+        totalItems={filteredBranches.length}
+        itemsPerPage={ITEMS_PER_PAGE}
+        onPageChange={(page) => {
+          setCurrentPage(page);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
 
       {/* Modal: Create / Edit Branch */}
       {isBranchModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-xl glass-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-6 sm:p-8 animate-in fade-in zoom-in-95 duration-150">
+          <div className="w-full max-w-md glass-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-5 max-h-[90dvh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
               <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
                 {editingBranch ? 'Edit Salon Branch' : 'Register New Salon Branch'}
@@ -653,7 +668,7 @@ const BranchManagementPage: React.FC = () => {
       {/* Modal: Staff Management */}
       {isStaffModalOpen && activeBranchForStaff && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-2xl glass-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-6 sm:p-8 animate-in fade-in zoom-in-95 duration-150">
+          <div className="w-full max-w-lg glass-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-5 max-h-[90dvh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
               <div>
                 <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
@@ -764,7 +779,7 @@ const BranchManagementPage: React.FC = () => {
       {/* Modal: Branch Services & Custom Pricing */}
       {isServicesModalOpen && activeBranchForServices && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-3xl glass-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-6 sm:p-8 animate-in fade-in zoom-in-95 duration-150">
+          <div className="w-full max-w-xl glass-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-5 max-h-[90dvh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
               <div>
                 <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">

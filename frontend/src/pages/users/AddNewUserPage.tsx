@@ -153,12 +153,12 @@ const AddNewUserPage: React.FC = () => {
   }
 
   return (
-    <div className="container-fluid min-h-screen bg-slate-50/30 dark:bg-slate-950 py-12 px-6">
-      <div className="max-w-4xl mx-auto space-y-8">
+    <div className="container-fluid min-h-screen bg-slate-50/30 dark:bg-slate-950 py-6 px-4">
+      <div className="max-w-2xl mx-auto space-y-5">
         {/* Back Navigation */}
         <button
           onClick={() => navigate('/users/all')}
-          className="flex items-center gap-3 text-slate-400 hover:text-blue-600 transition-all font-black uppercase tracking-[0.2em] text-[10px] group mb-4"
+          className="flex items-center gap-2.5 text-slate-400 hover:text-[#047857] transition-all font-black uppercase tracking-[0.2em] text-[10px] group mb-2"
         >
           <div className="w-8 h-8 rounded-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-center shadow-sm group-hover:-translate-x-1 group-hover:shadow-md transition-all">
             <FaArrowLeft />
@@ -167,9 +167,9 @@ const AddNewUserPage: React.FC = () => {
         </button>
 
         <motion.div
-           initial={{ opacity: 0, y: 30 }}
+           initial={{ opacity: 0, y: 20 }}
            animate={{ opacity: 1, y: 0 }}
-           className="bg-white dark:bg-slate-900 rounded-[3rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] dark:shadow-none border border-slate-100/50 dark:border-slate-800/50 overflow-hidden relative"
+           className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-800 overflow-hidden relative"
         >
            {/* Decorative background accent */}
            <div className={`absolute top-0 right-0 w-64 h-64 bg-${brandColor}-500/5 rounded-full blur-3xl -mr-32 -mt-32`}></div>

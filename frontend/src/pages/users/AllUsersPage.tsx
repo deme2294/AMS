@@ -448,7 +448,7 @@ const AllUsersPage: React.FC = () => {
             to="/users/roles"
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-slate-800 hover:bg-slate-900 text-slate-100 shadow-sm border border-slate-700 transition-all no-underline"
           >
-            <FaShieldAlt className="text-indigo-400 text-xs" />
+            <FaShieldAlt className="text-[#10B981] text-xs" />
             <span>Dynamic Roles</span>
           </Link>
           <button
@@ -722,7 +722,7 @@ const AllUsersPage: React.FC = () => {
                               {/* Assign Role quick action */}
                               <button
                                 onClick={() => handleOpenRoleAssign(u)}
-                                className="px-2.5 py-1.5 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 rounded-xl hover:bg-indigo-100 transition-all border border-indigo-200/50 dark:border-indigo-800/30 flex items-center gap-1.5"
+                                className="px-2.5 py-1.5 bg-[#ECFDF5] dark:bg-indigo-900/20 text-[#047857] dark:text-[#10B981] rounded-xl hover:bg-[#D1FAE5] transition-all border border-[#A7F3D0]/50 dark:border-[#064E3B]/30 flex items-center gap-1.5"
                                 title="Assign Role"
                               >
                                 <FaUserTag className="text-[10px]" />
@@ -895,7 +895,7 @@ const AllUsersPage: React.FC = () => {
       >
         <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-950/40 flex items-center justify-center text-lg">
+            <div className="w-10 h-10 rounded-xl bg-[#D1FAE5] text-[#047857] dark:bg-[#064E3B]/40 flex items-center justify-center text-lg">
               <FaExchangeAlt />
             </div>
             <div>
@@ -929,7 +929,7 @@ const AllUsersPage: React.FC = () => {
                 value={targetRoleId}
                 onChange={e => setTargetRoleId(e.target.value)}
                 required
-                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#10B981]/20"
               >
                 <option value="">-- Choose Role --</option>
                 {roles.map(r => (
@@ -941,8 +941,8 @@ const AllUsersPage: React.FC = () => {
             </div>
 
             {targetRoleId && (
-              <div className="p-3.5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/30 text-xs text-slate-600 dark:text-slate-300">
-                <span className="font-bold text-indigo-600 dark:text-indigo-400">Role Scope:</span>{' '}
+              <div className="p-3.5 rounded-2xl bg-[#ECFDF5]/50 dark:bg-[#064E3B]/20 border border-indigo-100 dark:border-indigo-900/30 text-xs text-slate-600 dark:text-slate-300">
+                <span className="font-bold text-[#047857] dark:text-[#10B981]">Role Scope:</span>{' '}
                 {roles.find(r => String(r.role_id) === String(targetRoleId))?.description ||
                   'Custom access rights defined by dynamic permissions matrix.'}
               </div>
@@ -960,7 +960,7 @@ const AllUsersPage: React.FC = () => {
             <button
               type="submit"
               disabled={roleAssigning}
-              className="px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition-all flex items-center gap-2"
+              className="px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#047857] hover:bg-[#064E3B] shadow-md transition-all flex items-center gap-2"
             >
               {roleAssigning && <Spinner animation="border" size="sm" />}
               <span>Apply Role Assignment</span>
@@ -974,14 +974,14 @@ const AllUsersPage: React.FC = () => {
         show={showUserModal}
         onHide={() => !submitting && setShowUserModal(false)}
         centered
-        dialogClassName="max-w-2xl"
-        contentClassName="bg-white dark:bg-slate-900 border-none rounded-3xl overflow-hidden shadow-2xl"
+        dialogClassName="max-w-lg"
+        contentClassName="bg-white dark:bg-slate-900 border-none rounded-2xl overflow-hidden shadow-2xl"
       >
-        <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                editingUser ? 'bg-amber-100 text-amber-600' : 'bg-blue-100 text-blue-600'
+              className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                editingUser ? 'bg-amber-100 text-amber-600' : 'bg-[#ECFDF5] text-[#047857] dark:bg-emerald-950/50 dark:text-emerald-400'
               }`}
             >
               {editingUser ? <FaEdit /> : <FaUserPlus />}
@@ -1237,12 +1237,12 @@ const AllUsersPage: React.FC = () => {
         show={showPermsModal}
         onHide={() => setShowPermsModal(false)}
         centered
-        dialogClassName="max-w-3xl"
-        contentClassName="bg-white dark:bg-slate-900 border-none rounded-3xl overflow-hidden shadow-2xl"
+        dialogClassName="max-w-xl"
+        contentClassName="bg-white dark:bg-slate-900 border-none rounded-2xl overflow-hidden shadow-2xl"
       >
-        <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-950/40 flex items-center justify-center text-lg">
+            <div className="w-9 h-9 rounded-xl bg-[#ECFDF5] text-[#047857] dark:bg-emerald-950/50 dark:text-emerald-400 flex items-center justify-center text-base">
               <FaShieldAlt />
             </div>
             <div>

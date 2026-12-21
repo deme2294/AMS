@@ -127,21 +127,28 @@ export const applyTheme = (settings: ThemeSettings) => {
     }
   }
 
-  // Apply primary color
+  // Apply primary brand color across CSS tokens
   if (settings.primaryColor) {
     root.style.setProperty('--primary-color', settings.primaryColor);
+    root.style.setProperty('--brand-primary', settings.primaryColor);
+    root.style.setProperty('--bs-primary', settings.primaryColor);
+    root.style.setProperty('--bs-link-color', settings.primaryColor);
     localStorage.setItem('lms_color', settings.primaryColor);
   }
 
-  // Apply font family
+  // Apply font family immediately
   if (settings.fontFamily) {
+    const fontStack = `"${settings.fontFamily}", "Plus Jakarta Sans", Inter, "Noto Sans Ethiopic", system-ui, sans-serif`;
     root.style.setProperty('--font-family', settings.fontFamily);
+    root.style.fontFamily = fontStack;
+    body.style.fontFamily = fontStack;
     localStorage.setItem('lms_font', settings.fontFamily);
   }
 
   // Apply density
   if (settings.density) {
     root.setAttribute('data-density', settings.density);
+    body.setAttribute('data-density', settings.density);
     localStorage.setItem('lms_density', settings.density);
   }
 

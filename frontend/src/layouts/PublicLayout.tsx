@@ -37,7 +37,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-800 dark:text-slate-100 font-sans relative overflow-hidden flex flex-col transition-colors duration-300">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-800 dark:text-slate-100 font-sans relative overflow-x-clip flex flex-col transition-colors duration-300">
       
       {/* PROFESSIONAL MOVABLE GRADIENT BACKGROUND */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -92,15 +92,15 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
 
       {/* STICKY TOPBAR NAVIGATION */}
       <nav className="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 border-b border-slate-200/80 dark:border-slate-800/80 backdrop-blur-2xl shadow-sm dark:shadow-lg transition-colors duration-300">
-        <div className="public-nav-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="public-nav-row flex justify-between h-18 sm:h-20 items-center gap-3 xl:gap-6">
+        <div className="public-nav-container w-full max-w-screen-2xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="public-nav-row flex flex-wrap sm:flex-nowrap justify-between min-h-[4.25rem] sm:min-h-[4.75rem] py-2 items-center gap-2 sm:gap-3 xl:gap-4">
             
             {/* Logo Brand & Back Navigation */}
-            <div className="public-nav-brand-group flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="public-nav-brand-group flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 xl:flex-initial">
               {location.pathname !== '/' && (
                 <button
                   onClick={() => navigate(-1)}
-                  className="public-nav-back-button flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all shadow-sm active:scale-95 shrink-0 whitespace-nowrap"
+                  className="public-nav-back-button flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all shadow-sm active:scale-95 shrink-0 whitespace-nowrap"
                   title={t('public_nav.back')}
                   aria-label={t('public_nav.back')}
                 >
@@ -109,15 +109,15 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 </button>
               )}
 
-              <Link to="/" className="public-nav-brand-link flex items-center gap-2.5 sm:gap-3 decoration-none group shrink-0">
-                <div className="public-nav-brand-mark w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 shadow-md shadow-indigo-500/25 text-white flex items-center justify-center text-lg group-hover:scale-105 transition-transform duration-300 shrink-0">
-                  <FaCut className="text-lg" />
+              <Link to="/" className="public-nav-brand-link flex items-center gap-2 sm:gap-2.5 decoration-none group min-w-0">
+                <div className="public-nav-brand-mark w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-600 to-teal-600 shadow-md shadow-emerald-500/25 text-white flex items-center justify-center text-sm sm:text-lg group-hover:scale-105 transition-transform duration-300 shrink-0">
+                  <FaCut className="text-sm sm:text-lg" />
                 </div>
-                <div className="public-nav-brand-text flex flex-col shrink-0">
-                  <span className="public-nav-brand-title font-heading font-black text-sm sm:text-base text-slate-900 dark:text-white tracking-wider leading-none uppercase whitespace-nowrap">
-                    BarberShop <span className="text-indigo-600 dark:text-indigo-400">Pro</span>
+                <div className="public-nav-brand-text flex flex-col min-w-0">
+                  <span className="public-nav-brand-title font-heading font-black text-xs sm:text-base text-slate-900 dark:text-white tracking-wide sm:tracking-wider leading-none uppercase truncate">
+                    BarberShop <span className="text-emerald-600 dark:text-emerald-400">Pro</span>
                   </span>
-                  <span className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 hidden sm:block uppercase tracking-[0.16em] font-bold whitespace-nowrap">
+                  <span className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 hidden 2xl:block uppercase tracking-[0.16em] font-bold whitespace-nowrap">
                     {t('app_header.management_platform')}
                   </span>
                 </div>
@@ -125,7 +125,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
             </div>
 
             {/* Desktop Navigation Links - Integrated Unified Pill Bar */}
-            <div className="hidden lg:flex items-center p-1 bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-inner backdrop-blur-md gap-1 shrink-0">
+            <div className="hidden xl:flex items-center p-1 bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-inner backdrop-blur-md gap-1 min-w-0 mx-auto overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
               {navItems.map((item) => {
                 const isActive = location.pathname === item.path;
                 return (
@@ -133,28 +133,30 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     key={item.label}
                     onClick={() => handleNavClick(item.path)}
                     className={`
-                      relative flex items-center gap-2 px-3 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 select-none
+                      relative flex items-center gap-1.5 2xl:gap-2 px-2.5 2xl:px-3.5 py-2 rounded-xl text-xs 2xl:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 select-none
                       ${isActive 
-                        ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/70 dark:border-slate-700/70' 
+                        ? 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-sm border border-emerald-200/70 dark:border-emerald-700/70' 
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60 border border-transparent'
                       }
                     `}
                   >
                     <span className="text-sm shrink-0">{item.icon}</span>
-                    <span className="hidden xl:inline whitespace-nowrap">{item.label}</span>
-                    <span className="inline xl:hidden whitespace-nowrap">{item.shortLabel}</span>
+                    <span className="whitespace-nowrap">{item.label}</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Desktop Right Side: Theme Toggle + Auth Buttons */}
-            <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
+            {/* Desktop Right Side: Language + Theme Toggle + Auth Buttons */}
+            <div className="hidden xl:flex items-center gap-2 2xl:gap-2.5 shrink-0 ml-auto">
               <LanguageSwitcher />
 
-              {/* System / Dark / Light Theme Toggle */}
-              <div className="shrink-0">
-                <ThemeToggle variant="segmented" />
+              {/* Compact Theme Toggle on xl, icon-only Segmented on 2xl+ */}
+              <div className="shrink-0 2xl:hidden">
+                <ThemeToggle variant="dropdown" />
+              </div>
+              <div className="hidden 2xl:block shrink-0">
+                <ThemeToggle variant="segmented" showLabels={false} />
               </div>
 
               <div className="h-6 w-px bg-slate-200 dark:bg-slate-800 shrink-0" />
@@ -163,31 +165,31 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => handleNavClick('/dashboard/overview')}
-                    className="flex items-center gap-2 px-3.5 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/25 active:scale-95 transition-all whitespace-nowrap shrink-0 select-none"
+                    className="flex items-center gap-1.5 px-3 2xl:px-4 py-2 rounded-xl text-xs 2xl:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-500/25 active:scale-95 transition-all whitespace-nowrap shrink-0 select-none"
                   >
                     <FaUser className="text-xs shrink-0" />
                     <span className="whitespace-nowrap">{t('public_nav.dashboard')}</span>
                   </button>
                   <button
                     onClick={handleLogoutClick}
-                    className="flex items-center gap-2 px-3 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-bold text-rose-600 dark:text-rose-400 hover:text-white bg-rose-500/10 hover:bg-rose-600 border border-rose-500/20 hover:border-transparent transition-all whitespace-nowrap shrink-0 select-none"
+                    className="flex items-center gap-1.5 px-3 2xl:px-3.5 py-2 rounded-xl text-xs 2xl:text-sm font-bold text-rose-600 dark:text-rose-400 hover:text-white bg-rose-500/10 hover:bg-rose-600 border border-rose-500/20 hover:border-transparent transition-all whitespace-nowrap shrink-0 select-none"
                   >
                     <FaSignOutAlt className="text-xs shrink-0" />
                     <span className="whitespace-nowrap">{t('public_nav.sign_out')}</span>
                   </button>
                 </div>
               ) : (
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-1.5 2xl:gap-2 shrink-0">
                   <button
                     onClick={() => handleNavClick('/login')}
-                    className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap shrink-0 flex-shrink-0 select-none border border-transparent hover:border-slate-200/60 dark:hover:border-slate-700/60"
+                    className="flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-2 rounded-xl text-xs 2xl:text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap shrink-0 flex-shrink-0 select-none border border-transparent hover:border-slate-200/60 dark:hover:border-slate-700/60"
                   >
                     <FaSignInAlt className="text-xs shrink-0" />
                     <span className="whitespace-nowrap">{t('public_nav.sign_in')}</span>
                   </button>
                   <button
                     onClick={() => handleNavClick('/register')}
-                    className="flex items-center gap-1.5 xl:gap-2 px-3.5 xl:px-5 py-2.5 bg-gradient-to-r from-indigo-600 via-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold rounded-xl shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs xl:text-sm uppercase tracking-wider whitespace-nowrap shrink-0 flex-shrink-0 select-none"
+                    className="flex items-center gap-1.5 px-3 2xl:px-4 py-2 bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl shadow-md shadow-emerald-500/25 hover:shadow-lg hover:shadow-emerald-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs 2xl:text-sm uppercase tracking-wider whitespace-nowrap shrink-0 flex-shrink-0 select-none"
                   >
                     <FaUserPlus className="text-xs shrink-0" />
                     <span className="whitespace-nowrap">{t('public_nav.register')}</span>
@@ -196,14 +198,16 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
               )}
             </div>
 
-            {/* Mobile Actions: Theme Toggle & Hamburger */}
-            <div className="public-nav-mobile-actions flex items-center gap-2 lg:hidden">
+            {/* Mobile & Tablet Actions: Language, Theme Toggle & Hamburger */}
+            <div className="public-nav-mobile-actions flex items-center gap-1.5 sm:gap-2 xl:hidden shrink-0 ml-auto">
               <LanguageSwitcher />
               <ThemeToggle variant="dropdown" />
               <button
+                type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/30 rounded-xl transition-all duration-200"
+                className="p-2 sm:p-2.5 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/50 rounded-xl transition-all duration-200 shrink-0"
                 aria-label={t('app_header.toggle_navigation_menu')}
+                aria-expanded={isMobileMenuOpen}
               >
                 {isMobileMenuOpen ? <FaTimes size={18} /> : <FaBars size={18} />}
               </button>
@@ -212,7 +216,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu with Framer Motion */}
+        {/* Mobile & Tablet Dropdown Menu with Framer Motion */}
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
@@ -220,7 +224,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
-              className="lg:hidden bg-white/95 dark:bg-slate-950/95 border-b border-slate-200 dark:border-slate-800 backdrop-blur-xl"
+              className="xl:hidden bg-white/95 dark:bg-slate-950/95 border-b border-slate-200 dark:border-slate-800 backdrop-blur-xl overflow-y-auto max-h-[calc(100dvh-4.5rem)]"
             >
               <div className="px-4 pt-4 pb-6 space-y-3">
                 {/* Mobile Appearance Switcher */}
@@ -320,9 +324,9 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       </nav>
 
       {/* SCROLLABLE MAIN CONTENT AREA */}
-      <main className="flex-1 overflow-y-auto overflow-x-auto flex flex-col min-w-0 bg-transparent scrollbar-thin">
+      <main className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col min-w-0 bg-transparent scrollbar-thin">
         {/* Actual Page Render Component */}
-        <div className="min-w-0 flex-1 p-4 md:p-8 lg:p-10 max-w-7xl w-full mx-auto animate-fade-in relative z-10">
+        <div className="min-w-0 flex-1 p-3 sm:p-5 md:p-8 lg:p-10 max-w-7xl w-full mx-auto animate-fade-in relative z-10">
           {children}
         </div>
 

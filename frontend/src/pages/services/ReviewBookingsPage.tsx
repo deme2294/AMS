@@ -5,6 +5,7 @@ import {
   FaCheck, FaTimes, FaUndo, FaSearch, FaSpinner, FaCommentAlt, FaTags, FaEdit 
 } from 'react-icons/fa';
 import { bookingApi, workflowApi } from '../../services/serviceService';
+import PaginationBar from '../../components/ui/PaginationBar';
 import { useBranch } from '../../context/BranchContext';
 
 interface Booking {
@@ -35,6 +36,8 @@ const ReviewBookingsPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'waiting' | 'approved' | 'rejected' | 'changes_requested'>('waiting');
   const [searchTerm, setSearchTerm] = useState('');
   const [actionLoadingId, setActionLoadingId] = useState<number | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 6;
   
   // Rejection modal/input states
   const [rejectingId, setRejectingId] = useState<number | null>(null);
@@ -226,7 +229,7 @@ const ReviewBookingsPage: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2 h-5 bg-gradient-to-b from-indigo-500 to-purple-600 rounded-full"></span>
+            <span className="w-2 h-5 bg-[#047857] rounded-full"></span>
             <h1 className="text-3xl font-heading font-black tracking-tight text-slate-900 dark:text-white">
               Review Bookings
             </h1>
@@ -360,7 +363,7 @@ const ReviewBookingsPage: React.FC = () => {
           onClick={() => setActiveTab('waiting')}
           className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-200 ${
             activeTab === 'waiting'
-              ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25'
+              ? 'bg-[#047857] text-white shadow-md shadow-[#047857]/25'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
@@ -423,9 +426,12 @@ const ReviewBookingsPage: React.FC = () => {
           <p className="text-slate-400 text-xs mt-1">Select another tab or try searching for another name!</p>
         </div>
       ) : (
+        <>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <AnimatePresence>
-            {filteredBookings.map((booking) => (
+            {filteredBookings
+              .slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE)
+              .map((booking) => (
               <motion.div
                 key={booking.id}
                 layout
@@ -624,6 +630,17 @@ const ReviewBookingsPage: React.FC = () => {
             ))}
           </AnimatePresence>
         </div>
+        <PaginationBar
+          currentPage={currentPage}
+          totalPages={Math.max(1, Math.ceil(filteredBookings.length / ITEMS_PER_PAGE))}
+          totalItems={filteredBookings.length}
+          itemsPerPage={ITEMS_PER_PAGE}
+          onPageChange={(page) => {
+            setCurrentPage(page);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+        </>
       )}
     </div>
   );

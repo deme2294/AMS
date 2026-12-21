@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { publicServiceApi, bookingApi, Service } from '../../services/serviceService';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { publicServiceApi, bookingApi, Service, getLocalizedServiceDescription } from '../../services/serviceService';
 import { BACKEND_URL } from '../../services/apiService';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -8,14 +8,17 @@ import {
   FaArrowLeft, FaCut, FaStickyNote, FaStar, FaShieldAlt,
   FaCheck, FaCopy, FaUserTie, FaMagic, FaCheckDouble
 } from 'react-icons/fa';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../components/Auth/AuthContext';
 import { useBranch } from '../../context/BranchContext';
 import { getRolePrefix } from '../../utils/roles';
-import ThemeToggle from '../../components/ThemeToggle';
 import './ServiceBookingPage.css';
 
 const ServiceBookingPage: React.FC = () => {
+  const { i18n } = useTranslation();
   const { serviceId } = useParams<{ serviceId: string }>();
+  const [searchParams] = useSearchParams();
+  const editBookingIdParam = searchParams.get('editBookingId');
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
   const { branches, selectedBranchId } = useBranch();
@@ -24,6 +27,11 @@ const ServiceBookingPage: React.FC = () => {
     return 1;
   });
 
+  const [editBookingId, setEditBookingId] = useState<number | null>(
+    editBookingIdParam ? Number(editBookingIdParam) : null
+  );
+  const [activeServiceId, setActiveServiceId] = useState<number>(Number(serviceId || 0));
+  const [allServices, setAllServices] = useState<Service[]>([]);
   const [service, setService] = useState<Service | null>(null);
   const [barbers, setBarbers] = useState<Array<{ id: number; full_name: string }>>([]);
   const [loading, setLoading] = useState(true);
@@ -52,14 +60,19 @@ const ServiceBookingPage: React.FC = () => {
     navigate('/login', { state: { from: `/services/book/${serviceId}` } });
   };
 
-  // Fetch service details and barbers on mount
+  useEffect(() => {
+    if (serviceId) setActiveServiceId(Number(serviceId));
+  }, [serviceId]);
+
+  // Fetch service details, all services (for edit mode), and barbers on mount
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const [serviceRes, barbersRes] = await Promise.all([
-          publicServiceApi.getById(Number(serviceId)),
-          publicServiceApi.getBarbers()
+        const [serviceRes, barbersRes, allSvcRes] = await Promise.all([
+          publicServiceApi.getById(Number(activeServiceId || serviceId)),
+          publicServiceApi.getBarbers(),
+          publicServiceApi.getAll()
         ]);
         if (serviceRes.success && serviceRes.data) {
           setService(serviceRes.data);
@@ -67,16 +80,67 @@ const ServiceBookingPage: React.FC = () => {
         if (barbersRes.success && barbersRes.data) {
           setBarbers(barbersRes.data);
         }
+        if (allSvcRes.success && allSvcRes.data) {
+          setAllServices(allSvcRes.data);
+        }
       } catch (err: any) {
         setError('Failed to load service details. Please try again.');
       } finally {
         setLoading(false);
       }
     };
-    if (serviceId) {
+    if (activeServiceId || serviceId) {
       fetchData();
     }
-  }, [serviceId]);
+  }, [activeServiceId, serviceId]);
+
+  // Load existing booking into Edit Mode if ?editBookingId is provided or customer already has an active booking for this service
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const loadExistingBooking = async () => {
+      try {
+        const res = await bookingApi.getCustomerBookings();
+        if (!res.success || !Array.isArray(res.data)) return;
+
+        let match: any = null;
+        if (editBookingIdParam) {
+          match = res.data.find((b: any) => Number(b.id) === Number(editBookingIdParam));
+        } else if (serviceId) {
+          match = res.data.find((b: any) => {
+            const st = String(b.booking_status || b.status || '').toLowerCase();
+            const ap = String(b.approval_status || '').toLowerCase();
+            return (
+              Number(b.service_id) === Number(serviceId) &&
+              !['completed', 'cancelled', 'no_show', 'rejected'].includes(st) &&
+              ap !== 'rejected'
+            );
+          });
+        }
+
+        if (match) {
+          setEditBookingId(Number(match.id));
+          if (match.service_id) setActiveServiceId(Number(match.service_id));
+          if (match.barber_id) setSelectedBarber(Number(match.barber_id));
+          if (match.appointment_date || match.booking_date) {
+            setSelectedDate(String(match.appointment_date || match.booking_date).slice(0, 10));
+          }
+          if (match.appointment_time || match.time_slot) {
+            setSelectedSlot(String(match.appointment_time || match.time_slot).slice(0, 8));
+          }
+          setCreatedRef(match.reference_number || null);
+          setFormData((prev) => ({
+            customer_name: match.customer_name || prev.customer_name,
+            customer_phone: match.customer_phone || prev.customer_phone,
+            customer_email: match.customer_email || prev.customer_email,
+            notes: match.booking_note || match.notes || prev.notes || '',
+          }));
+        }
+      } catch (e) {
+        // ignore
+      }
+    };
+    loadExistingBooking();
+  }, [isAuthenticated, editBookingIdParam, serviceId]);
 
   // Restore draft if user was redirected to sign in and returned
   useEffect(() => {
@@ -117,11 +181,12 @@ const ServiceBookingPage: React.FC = () => {
   // Fetch available slots when date or barber changes
   useEffect(() => {
     const fetchSlots = async () => {
-      if (!selectedDate || !serviceId) return;
+      const targetSvcId = Number(activeServiceId || serviceId);
+      if (!selectedDate || !targetSvcId) return;
       try {
         setLoadingSlots(true);
         const res = await bookingApi.getAvailableSlots(
-          Number(serviceId),
+          targetSvcId,
           selectedDate,
           selectedBarber || undefined
         );
@@ -138,7 +203,7 @@ const ServiceBookingPage: React.FC = () => {
       }
     };
     fetchSlots();
-  }, [selectedDate, selectedBarber, serviceId]);
+  }, [selectedDate, selectedBarber, activeServiceId, serviceId]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -181,22 +246,32 @@ const ServiceBookingPage: React.FC = () => {
     setSubmitting(true);
     setError(null);
     try {
+      const targetSvcId = Number(activeServiceId || serviceId);
       const payload = {
-        service_id: Number(serviceId),
+        service_id: targetSvcId,
         branch_id: bookingBranchId,
-        barber_id: selectedBarber || undefined,
+        barber_id: selectedBarber ? Number(selectedBarber) : undefined,
         booking_date: selectedDate,
         time_slot: selectedSlot,
         ...formData,
       };
-      const res = await bookingApi.createBooking(payload);
+      const res = editBookingId
+        ? await bookingApi.updateBooking(editBookingId, {
+            ...payload,
+            barber_id: selectedBarber ? Number(selectedBarber) : null,
+          })
+        : await bookingApi.createBooking(payload);
+
       if (res.success) {
-        setCreatedRef(res.data?.reference_number || null);
+        setCreatedRef(res.data?.reference_number || createdRef || null);
         setSuccess(true);
       } else {
         setError(res.message || 'Booking submission failed. Please try again.');
       }
     } catch (err: any) {
+      if (err?.response?.data?.existing_booking_id) {
+        setEditBookingId(Number(err.response.data.existing_booking_id));
+      }
       setError(err.message || 'Network error occurred while reserving your slot.');
     } finally {
       setSubmitting(false);
@@ -261,8 +336,8 @@ const ServiceBookingPage: React.FC = () => {
       <div className="sb-page-wrapper flex items-center justify-center">
         <div className="text-center p-8 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full">
           <div className="relative w-14 h-14 mx-auto mb-4">
-            <div className="absolute inset-0 rounded-full border-4 border-indigo-500/20 animate-ping"></div>
-            <div className="animate-spin rounded-full h-14 w-14 border-4 border-indigo-600 border-t-transparent"></div>
+            <div className="absolute inset-0 rounded-full border-4 border-[#047857]/20 animate-ping"></div>
+            <div className="animate-spin rounded-full h-14 w-14 border-4 border-[#047857] border-t-transparent"></div>
           </div>
           <h3 className="font-bold text-slate-800 dark:text-slate-100 text-lg mb-1">Loading Service</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">Preparing appointment calendar...</p>
@@ -287,7 +362,7 @@ const ServiceBookingPage: React.FC = () => {
           </div>
 
           <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-2 font-display">
-            Booking Confirmed!
+            {editBookingId ? 'Booking Updated!' : 'Booking Confirmed!'}
           </h2>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 mb-6">
@@ -311,7 +386,7 @@ const ServiceBookingPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopyRef}
-                className="px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-slate-700 text-xs font-bold transition-all flex items-center gap-1.5 border border-indigo-200/60 dark:border-slate-700"
+                className="px-3.5 py-2 rounded-xl bg-[#ECFDF5] dark:bg-slate-800 text-[#047857] dark:text-emerald-400 hover:bg-[#D1FAE5] dark:hover:bg-slate-700 text-xs font-bold transition-all flex items-center gap-1.5 border border-[#A7F3D0] dark:border-slate-700"
                 title="Copy reference code"
               >
                 {copied ? <FaCheck className="text-emerald-500" /> : <FaCopy />}
@@ -334,7 +409,7 @@ const ServiceBookingPage: React.FC = () => {
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">Time Window:</span>
-              <span className="font-bold text-indigo-600 dark:text-indigo-400">{formatSlotTime(selectedSlot)}</span>
+              <span className="font-bold text-[#047857] dark:text-emerald-400">{formatSlotTime(selectedSlot)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">Total Due:</span>
@@ -411,8 +486,6 @@ const ServiceBookingPage: React.FC = () => {
               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               <span>Online Booking Open</span>
             </div>
-            {/* Live Theme Toggle */}
-            <ThemeToggle variant="segmented" />
           </div>
         </div>
 
@@ -480,7 +553,11 @@ const ServiceBookingPage: React.FC = () => {
                 </h1>
 
                 <p className="sb-service-description mb-6">
-                  {service.description || service.short_description || 'Indulge in tailored master styling, precision grooming, and rejuvenating self-care treatments.'}
+                  {getLocalizedServiceDescription(
+                    service,
+                    i18n.language,
+                    service.short_description || 'Indulge in tailored master styling, precision grooming, and rejuvenating self-care treatments.'
+                  )}
                 </p>
               </div>
 
@@ -579,7 +656,7 @@ const ServiceBookingPage: React.FC = () => {
                     }}
                     className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
                       bookingBranchId === b.id
-                        ? 'border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/40 ring-2 ring-indigo-500/20 shadow-md'
+                        ? 'border-[#047857] bg-[#ECFDF5]/60 dark:bg-emerald-950/40 ring-2 ring-[#047857]/20 shadow-md'
                         : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white/60 dark:bg-slate-800/40'
                     }`}
                   >
@@ -602,7 +679,7 @@ const ServiceBookingPage: React.FC = () => {
                     <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] font-semibold text-slate-400">
                       <span>{b.opening_time?.slice(0, 5)} - {b.closing_time?.slice(0, 5)}</span>
                       {bookingBranchId === b.id && (
-                        <span className="text-indigo-600 dark:text-indigo-400 font-bold">Selected ✓</span>
+                        <span className="text-[#047857] dark:text-emerald-400 font-bold">Selected ✓</span>
                       )}
                     </div>
                   </div>
@@ -612,6 +689,37 @@ const ServiceBookingPage: React.FC = () => {
 
             {/* STEP 2: Select Specialist / Barber */}
             <div>
+              {editBookingId && (
+                <div className="mb-5 p-4 rounded-2xl bg-[#F5E6B3]/40 dark:bg-[#D4AF37]/10 border border-[#D4AF37]/50 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-[#A88724] dark:text-[#F5E6B3]">
+                      Editing Active Booking {createdRef ? `(${createdRef})` : ''} — change service, barber, or time below
+                    </span>
+                  </div>
+                  {allServices.length > 0 && (
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                        Selected Service
+                      </label>
+                      <select
+                        value={activeServiceId}
+                        onChange={(e) => {
+                          setActiveServiceId(Number(e.target.value));
+                          setSelectedSlot('');
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#047857]/30"
+                      >
+                        {allServices.map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {s.service_name} — {s.discount_price || s.price} ETB
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <div className="sb-step-header">
                 <span className="sb-step-number">2</span>
                 <h3 className="sb-step-title">Select Stylist or Specialist</h3>
@@ -717,7 +825,7 @@ const ServiceBookingPage: React.FC = () => {
 
               {loadingSlots ? (
                 <div className="sb-slot-empty flex items-center justify-center gap-3">
-                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-indigo-500 border-t-transparent"></div>
+                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-[#047857] border-t-transparent"></div>
                   <span className="text-xs font-semibold">Updating slot calendar...</span>
                 </div>
               ) : availableSlots.length === 0 ? (
@@ -737,7 +845,7 @@ const ServiceBookingPage: React.FC = () => {
                       setSelectedDate(tomorrow.toISOString().split('T')[0]);
                       setSelectedSlot('');
                     }}
-                    className="px-4 py-2 bg-indigo-50 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 rounded-xl text-xs font-bold hover:bg-indigo-100 dark:hover:bg-slate-700 transition-all border border-indigo-200/60 dark:border-slate-700"
+                    className="px-4 py-2 bg-[#ECFDF5] dark:bg-slate-800 text-[#047857] dark:text-emerald-400 rounded-xl text-xs font-bold hover:bg-[#D1FAE5] dark:hover:bg-slate-700 transition-all border border-[#A7F3D0] dark:border-slate-700"
                   >
                     Check Tomorrow's Schedule &rarr;
                   </button>
@@ -849,7 +957,7 @@ const ServiceBookingPage: React.FC = () => {
               >
                 <div className="sb-summary-header">
                   <h4>Appointment Summary</h4>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 bg-white/60 dark:bg-slate-900/60 px-2.5 py-1 rounded-full border border-indigo-200 dark:border-indigo-800">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#047857] dark:text-emerald-400 bg-white/60 dark:bg-slate-900/60 px-2.5 py-1 rounded-full border border-[#A7F3D0] dark:border-emerald-800">
                     Live Calculation
                   </span>
                 </div>
@@ -933,7 +1041,7 @@ const ServiceBookingPage: React.FC = () => {
               ) : (
                 <>
                   <FaCalendarAlt />
-                  <span>Confirm & Reserve Appointment • {pricingInfo.currentPrice} ETB</span>
+                  <span>{editBookingId ? 'Save Booking Changes' : 'Confirm & Reserve Appointment'} • {pricingInfo.currentPrice} ETB</span>
                 </>
               )}
             </button>

@@ -28,7 +28,7 @@ const LanguageSwitcher: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative" ref={containerRef}>
+    <div className="relative shrink-0" ref={containerRef}>
       <button
         type="button"
         onClick={() => setIsOpen((open) => !open)}
@@ -42,7 +42,7 @@ const LanguageSwitcher: React.FC = () => {
       </button>
       {isOpen && (
         <div
-          className="absolute right-0 z-[100] mt-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl dark:border-slate-700 dark:bg-slate-800"
+          className="absolute right-0 z-[100] mt-2 w-44 max-w-[calc(100vw-16px)] overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl dark:border-slate-700 dark:bg-slate-800"
           role="menu"
           aria-label={t('common.language', 'Language')}
         >

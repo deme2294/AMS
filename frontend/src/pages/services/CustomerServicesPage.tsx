@@ -3,13 +3,16 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaClock, FaStar, FaSearch, FaTimes, FaChevronRight,
-  FaTag, FaGem, FaSpa, FaHeart, FaCheck, FaComments
+  FaTag, FaGem, FaSpa, FaCheck, FaComments, FaEye, FaEdit
 } from 'react-icons/fa';
 import { Spinner, Modal } from 'react-bootstrap';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../components/Auth/AuthContext';
-import { publicServiceApi, ratingsApi, Service, ServiceCategory } from '../../services/serviceService';
+import PaginationBar from '../../components/ui/PaginationBar';
+import { publicServiceApi, ratingsApi, bookingApi, Service, ServiceCategory, getLocalizedServiceDescription } from '../../services/serviceService';
 
 const CustomerServicesPage: React.FC = () => {
+  const { i18n } = useTranslation();
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
   const [services, setServices] = useState<Service[]>([]);
@@ -18,8 +21,10 @@ const CustomerServicesPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const [showFeaturedOnly, setShowFeaturedOnly] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 6;
 
-  // Rating Modal state
+  // Rating Modal state & existing user ratings/bookings
   const [ratingModalService, setRatingModalService] = useState<Service | null>(null);
   const [userRating, setUserRating] = useState<number>(5);
   const [hoverRating, setHoverRating] = useState<number>(0);
@@ -27,10 +32,12 @@ const CustomerServicesPage: React.FC = () => {
   const [submittingRating, setSubmittingRating] = useState(false);
   const [ratingSuccessMsg, setRatingSuccessMsg] = useState<string | null>(null);
   const [ratingErrorMsg, setRatingErrorMsg] = useState<string | null>(null);
+  const [myRatingsMap, setMyRatingsMap] = useState<Record<number, { rating: number; review_text?: string }>>({});
+  const [activeBookingsByService, setActiveBookingsByService] = useState<Record<number, any>>({});
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [isAuthenticated]);
 
   const fetchData = async () => {
     try {
@@ -41,6 +48,35 @@ const CustomerServicesPage: React.FC = () => {
       ]);
       if (servicesRes.success) setServices(servicesRes.data);
       if (categoriesRes.success) setCategories(categoriesRes.data);
+
+      if (isAuthenticated) {
+        const [myRatingsRes, myBookingsRes] = await Promise.allSettled([
+          ratingsApi.getAllMyRatings(),
+          bookingApi.getCustomerBookings()
+        ]);
+
+        if (myRatingsRes.status === 'fulfilled' && myRatingsRes.value?.success) {
+          const map: Record<number, { rating: number; review_text?: string }> = {};
+          (myRatingsRes.value.data || []).forEach((r) => {
+            map[Number(r.service_id)] = { rating: Number(r.rating), review_text: r.review_text || '' };
+          });
+          setMyRatingsMap(map);
+        }
+
+        if (myBookingsRes.status === 'fulfilled' && myBookingsRes.value?.success) {
+          const bookingMap: Record<number, any> = {};
+          (myBookingsRes.value.data || []).forEach((b: any) => {
+            const st = String(b.booking_status || b.status || '').toLowerCase();
+            const ap = String(b.approval_status || '').toLowerCase();
+            if (!['completed', 'cancelled', 'no_show', 'rejected'].includes(st) && ap !== 'rejected') {
+              if (!bookingMap[Number(b.service_id)]) {
+                bookingMap[Number(b.service_id)] = b;
+              }
+            }
+          });
+          setActiveBookingsByService(bookingMap);
+        }
+      }
     } catch (error) {
       console.error('Failed to fetch services:', error);
     } finally {
@@ -49,20 +85,47 @@ const CustomerServicesPage: React.FC = () => {
   };
 
   const handleBookService = (serviceId: number) => {
-    navigate(`/services/book/${serviceId}`);
+    const existingBooking = activeBookingsByService[serviceId];
+    if (existingBooking) {
+      navigate(`/customer/services/book/${serviceId}?editBookingId=${existingBooking.id}`);
+    } else {
+      navigate(`/customer/services/book/${serviceId}`);
+    }
   };
 
-  const handleOpenRatingModal = (service: Service) => {
+  const handleViewService = (serviceId: number) => {
+    navigate(`/customer/services/${serviceId}`);
+  };
+
+  const handleOpenRatingModal = async (service: Service) => {
     if (!isAuthenticated) {
       navigate('/login', { state: { from: '/services' } });
       return;
     }
+    const existing = myRatingsMap[service.id];
     setRatingModalService(service);
-    setUserRating(5);
+    setUserRating(existing ? existing.rating : 5);
     setHoverRating(0);
-    setReviewComment('');
+    setReviewComment(existing?.review_text || '');
     setRatingSuccessMsg(null);
     setRatingErrorMsg(null);
+
+    if (!existing) {
+      try {
+        const res = await ratingsApi.getMyRating(service.id);
+        if (res.success && res.data) {
+          const loaded = {
+            rating: Number(res.data.rating),
+            review_text: res.data.review_text || res.data.review || '',
+          };
+          setMyRatingsMap((prev) => ({ ...prev, [service.id]: loaded }));
+          setUserRating(loaded.rating);
+          setReviewComment(loaded.review_text);
+        }
+      } catch {
+        // ignore
+      }
+    }
   };
 
   const handleCloseRatingModal = () => {
@@ -85,7 +148,19 @@ const CustomerServicesPage: React.FC = () => {
       );
 
       if (res.success) {
-        setRatingSuccessMsg('Thank you! Your verified rating & review have been submitted.');
+        const isEdit = !!myRatingsMap[ratingModalService.id];
+        setMyRatingsMap((prev) => ({
+          ...prev,
+          [ratingModalService.id]: {
+            rating: userRating,
+            review_text: reviewComment.trim(),
+          },
+        }));
+        setRatingSuccessMsg(
+          isEdit
+            ? 'Your rating & review have been updated!'
+            : 'Thank you! Your verified rating & review have been submitted.'
+        );
         setTimeout(async () => {
           handleCloseRatingModal();
           // Refresh list to update ratings count & average
@@ -111,6 +186,16 @@ const CustomerServicesPage: React.FC = () => {
     return matchesSearch && matchesCategory && matchesFeatured;
   });
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, selectedCategory, showFeaturedOnly]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredServices.length / ITEMS_PER_PAGE));
+  const paginatedServices = filteredServices.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
   const formatDuration = (minutes: number) => {
     const hrs = Math.floor(minutes / 60);
     const mins = minutes % 60;
@@ -135,33 +220,33 @@ const CustomerServicesPage: React.FC = () => {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-rose-950 via-slate-900 to-purple-950 p-8 md:p-12 text-white border border-rose-500/20 shadow-2xl"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#022C22] via-[#064E3B] to-[#047857] p-8 md:p-10 text-white border border-[#D4AF37]/30 shadow-2xl"
       >
-        <div className="absolute -right-16 -top-16 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -left-16 -bottom-16 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -right-16 -top-16 w-80 h-80 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -left-16 -bottom-16 w-80 h-80 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold uppercase tracking-wider mb-4">
-            <FaGem className="text-rose-400 text-xs" /> Luxe Beauty Salon & Spa Sanctuary
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F5E6B3] text-xs font-semibold uppercase tracking-wider mb-4">
+            <FaGem className="text-[#D4AF37] text-xs" /> Luxe Beauty Salon & Spa Sanctuary
           </div>
           <h1 className="text-3xl md:text-5xl font-heading font-black tracking-tight mb-4 leading-tight">
-            Indulge in Premium <span className="bg-gradient-to-r from-rose-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">Beauty & Wellness</span>
+            Indulge in Premium <span className="text-[#F5E6B3]">Beauty & Wellness</span>
           </h1>
-          <p className="text-slate-300 text-sm md:text-base leading-relaxed mb-6 max-w-2xl">
+          <p className="text-emerald-100/90 text-sm md:text-base leading-relaxed mb-6 max-w-2xl">
             Explore our curated menu of bespoke hair styling, medical facials, luxury nail artistry, bridal makeup, and rejuvenating body spa rituals. Book online and join the live queue effortlessly.
           </p>
 
-          <div className="flex flex-wrap gap-4 text-xs font-medium text-slate-300">
-            <div className="flex items-center gap-2 bg-white/5 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <div className="flex flex-wrap gap-4 text-xs font-medium text-emerald-50">
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15">
+              <span className="w-2 h-2 rounded-full bg-emerald-300"></span>
               Verified Top Stylists & Therapists
             </div>
-            <div className="flex items-center gap-2 bg-white/5 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
-              <span className="w-2 h-2 rounded-full bg-rose-400"></span>
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15">
+              <span className="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
               Live Salon Queue Tracking
             </div>
-            <div className="flex items-center gap-2 bg-white/5 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
-              <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15">
+              <span className="w-2 h-2 rounded-full bg-[#F5E6B3]"></span>
               Authentic Customer Reviews
             </div>
           </div>
@@ -184,7 +269,7 @@ const CustomerServicesPage: React.FC = () => {
               placeholder="Search treatments, hair styling, facials, spa massages..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-10 py-3 text-sm bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 outline-none transition-all"
+              className="w-full pl-10 pr-10 py-3 text-sm bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-[#047857]/30 focus:border-[#047857] outline-none transition-all"
             />
             {searchTerm && (
               <button
@@ -201,8 +286,8 @@ const CustomerServicesPage: React.FC = () => {
             onClick={() => setShowFeaturedOnly(!showFeaturedOnly)}
             className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shrink-0 ${
               showFeaturedOnly
-                ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-white shadow-lg shadow-amber-500/25 ring-2 ring-amber-400'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                ? 'bg-[#D4AF37] text-[#022C22] shadow-lg shadow-[#D4AF37]/25 ring-2 ring-[#F5E6B3]'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#ECFDF5] hover:text-[#047857] dark:hover:bg-slate-700'
             }`}
           >
             <FaStar className="text-xs" /> Featured Only
@@ -215,8 +300,8 @@ const CustomerServicesPage: React.FC = () => {
             onClick={() => setSelectedCategory(null)}
             className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
               !selectedCategory
-                ? 'bg-rose-600 text-white shadow-md shadow-rose-500/25'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                ? 'bg-[#047857] text-white shadow-md shadow-[#047857]/25'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#ECFDF5] hover:text-[#047857] dark:hover:bg-slate-700'
             }`}
           >
             All Services ({services.length})
@@ -234,11 +319,11 @@ const CustomerServicesPage: React.FC = () => {
                     ? 'text-white shadow-md'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
-                style={isSelected ? { backgroundColor: cat.color || '#ec4899' } : {}}
+                style={isSelected ? { backgroundColor: cat.color || '#047857' } : {}}
               >
                 <span
                   className="w-2.5 h-2.5 rounded-full"
-                  style={{ backgroundColor: cat.color || '#ec4899' }}
+                  style={{ backgroundColor: cat.color || '#047857' }}
                 />
                 {cat.category_name}
                 <span className="text-[10px] opacity-75 font-normal">({count})</span>
@@ -262,16 +347,17 @@ const CustomerServicesPage: React.FC = () => {
           animate={{ opacity: 1 }}
           className="text-center py-16 glass-card"
         >
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center mb-4">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-400 flex items-center justify-center mb-4">
             <FaSpa className="text-2xl" />
           </div>
           <h3 className="text-lg font-heading font-bold text-slate-800 dark:text-slate-200 mb-1">No services found</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">Try adjusting your search query or choosing another category</p>
         </motion.div>
       ) : (
+        <>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence>
-            {filteredServices.map((service, index) => {
+            {paginatedServices.map((service, index) => {
               const ratingAvg = Number(service.rating_avg || 0);
               const ratingCount = Number(service.rating_count || 0);
 
@@ -301,8 +387,8 @@ const CustomerServicesPage: React.FC = () => {
                         }}
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-rose-500/20 via-pink-500/10 to-purple-500/20">
-                        <FaSpa className="text-5xl text-rose-400/50" />
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5]/40 to-[#F5E6B3]/30 dark:from-[#064E3B]/40 dark:to-[#022C22]/60">
+                        <FaSpa className="text-5xl text-[#047857]/40 dark:text-emerald-400/40" />
                       </div>
                     )}
 
@@ -311,15 +397,15 @@ const CustomerServicesPage: React.FC = () => {
 
                     {/* Featured Ribbon */}
                     {service.is_featured && (
-                      <div className="absolute top-3 left-3 px-3 py-1 bg-gradient-to-r from-amber-500 to-yellow-500 text-white text-[10px] font-extrabold uppercase tracking-wider rounded-full flex items-center gap-1 shadow-md shadow-amber-500/30">
+                      <div className="absolute top-3 left-3 px-3 py-1 bg-[#D4AF37] text-[#022C22] text-[10px] font-extrabold uppercase tracking-wider rounded-full flex items-center gap-1 shadow-md shadow-[#D4AF37]/30">
                         <FaStar /> Featured
                       </div>
                     )}
 
                     {/* Category Tag */}
                     {service.category_name && (
-                      <div className="absolute bottom-3 left-3 px-3 py-1 bg-black/60 backdrop-blur-md text-white text-xs font-bold rounded-xl border border-white/20 flex items-center gap-1.5">
-                        <FaTag className="text-[10px] text-rose-400" />
+                      <div className="absolute bottom-3 left-3 px-3 py-1 bg-[#022C22]/75 backdrop-blur-md text-white text-xs font-bold rounded-xl border border-white/20 flex items-center gap-1.5">
+                        <FaTag className="text-[10px] text-[#D4AF37]" />
                         {service.category_name}
                       </div>
                     )}
@@ -329,10 +415,10 @@ const CustomerServicesPage: React.FC = () => {
                       {service.discount_price ? (
                         <div>
                           <span className="text-xs text-slate-400 line-through mr-1.5">{service.price} ETB</span>
-                          <span className="text-sm font-heading font-black text-rose-600 dark:text-rose-400">{service.discount_price} ETB</span>
+                          <span className="text-sm font-heading font-black text-[#047857] dark:text-emerald-400">{service.discount_price} ETB</span>
                         </div>
                       ) : (
-                        <span className="text-sm font-heading font-black text-rose-600 dark:text-rose-400">{service.price} ETB</span>
+                        <span className="text-sm font-heading font-black text-[#047857] dark:text-emerald-400">{service.price} ETB</span>
                       )}
                     </div>
                   </div>
@@ -366,18 +452,18 @@ const CustomerServicesPage: React.FC = () => {
                         )}
                       </div>
 
-                      <h3 className="font-heading font-bold text-slate-900 dark:text-white text-lg leading-snug group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors mb-1">
+                      <h3 className="font-heading font-bold text-slate-900 dark:text-white text-lg leading-snug group-hover:text-[#047857] dark:group-hover:text-emerald-400 transition-colors mb-1">
                         {service.service_name}
                       </h3>
 
                       {service.short_description && (
-                        <p className="text-xs font-semibold text-rose-600 dark:text-rose-400 mb-2">
+                        <p className="text-xs font-semibold text-[#047857] dark:text-[#F5E6B3] mb-2">
                           {service.short_description}
                         </p>
                       )}
 
                       <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                        {service.description || 'Premium beauty care tailored to your unique elegance and well-being.'}
+                        {getLocalizedServiceDescription(service, i18n.language, 'Premium beauty care tailored to your unique elegance and well-being.')}
                       </p>
                     </div>
 
@@ -385,35 +471,54 @@ const CustomerServicesPage: React.FC = () => {
                       {/* Meta duration info */}
                       <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-4 pt-3 border-t border-slate-100 dark:border-slate-800">
                         <span className="flex items-center gap-1.5 font-medium">
-                          <FaClock className="text-rose-500" />
+                          <FaClock className="text-[#047857] dark:text-emerald-400" />
                           Duration: <strong className="text-slate-800 dark:text-slate-200">{formatDuration(service.duration_minutes)}</strong>
                         </span>
                       </div>
 
-                      {/* Action Buttons: Book & Rate */}
-                      <div className="grid grid-cols-5 gap-2">
+                      {/* Action Buttons: View, Rate/Edit Rating, and Book/Edit Booking */}
+                      <div className="space-y-2">
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            onClick={() => handleViewService(service.id)}
+                            className="py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 bg-[#ECFDF5] dark:bg-emerald-950/50 hover:bg-[#D1FAE5] dark:hover:bg-emerald-900/60 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 transition-all active:scale-95"
+                            title="View full service details, reviews & specs"
+                          >
+                            <FaEye className="text-xs" /> View Details
+                          </button>
+
+                          <button
+                            onClick={() => handleOpenRatingModal(service)}
+                            className={`py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border transition-all active:scale-95 ${
+                              myRatingsMap[service.id]
+                                ? 'bg-[#F5E6B3]/50 dark:bg-[#D4AF37]/15 text-[#A88724] dark:text-[#F5E6B3] border-[#D4AF37]/50 hover:bg-[#F5E6B3]/80'
+                                : 'bg-slate-50 dark:bg-slate-800 hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/40 text-slate-700 dark:text-slate-200 hover:text-[#047857] dark:hover:text-emerald-300 border-slate-200 dark:border-slate-700'
+                            }`}
+                            title={myRatingsMap[service.id] ? 'Update your existing rating & review' : 'Share your review & rating for this service'}
+                          >
+                            <FaComments className={`text-xs ${myRatingsMap[service.id] ? 'text-[#A88724] dark:text-[#D4AF37]' : 'text-[#047857] dark:text-emerald-400'}`} />
+                            {myRatingsMap[service.id] ? 'Update Rating' : 'Rate Service'}
+                          </button>
+                        </div>
+
                         <button
                           onClick={() => handleBookService(service.id)}
                           disabled={!service.is_available}
-                          className={`col-span-3 py-2.5 px-3 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all duration-200 shadow-md ${
-                            service.is_available
-                              ? 'bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white shadow-rose-500/25 active:scale-95'
-                              : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed'
+                          className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all duration-200 shadow-md ${
+                            !service.is_available
+                              ? 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed'
+                              : activeBookingsByService[service.id]
+                              ? 'bg-[#D4AF37] hover:bg-[#A88724] text-[#022C22] hover:text-white shadow-[#D4AF37]/25 active:scale-95'
+                              : 'bg-[#047857] hover:bg-[#064E3B] text-white shadow-[#047857]/25 active:scale-95'
                           }`}
                         >
-                          {service.is_available ? (
-                            <>Book Now <FaChevronRight className="text-[10px]" /></>
-                          ) : (
+                          {!service.is_available ? (
                             'Unavailable'
+                          ) : activeBookingsByService[service.id] ? (
+                            <><FaEdit className="text-xs" /> Edit Active Booking</>
+                          ) : (
+                            <>Book Now <FaChevronRight className="text-[10px]" /></>
                           )}
-                        </button>
-
-                        <button
-                          onClick={() => handleOpenRatingModal(service)}
-                          className="col-span-2 py-2.5 px-2 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700 transition-all active:scale-95"
-                          title="Share your review & rating for this service"
-                        >
-                          <FaComments className="text-xs text-rose-500" /> Rate
                         </button>
                       </div>
                     </div>
@@ -423,6 +528,17 @@ const CustomerServicesPage: React.FC = () => {
             })}
           </AnimatePresence>
         </div>
+        <PaginationBar
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={filteredServices.length}
+          itemsPerPage={ITEMS_PER_PAGE}
+          onPageChange={(page) => {
+            setCurrentPage(page);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+        </>
       )}
 
       {/* Customer Rating & Review Modal */}
@@ -433,15 +549,15 @@ const CustomerServicesPage: React.FC = () => {
         backdrop="static"
         dialogClassName="modal-modern"
       >
-        <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-5">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
-                <FaStar className="text-base" />
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-2xl">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <FaStar className="text-sm" />
               </div>
               <div>
-                <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white">
-                  Rate Beauty Service
+                <h3 className="font-heading font-bold text-base text-slate-900 dark:text-white leading-tight">
+                  {ratingModalService && myRatingsMap[ratingModalService.id] ? 'Update Service Rating' : 'Rate Beauty Service'}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   {ratingModalService?.service_name}
@@ -465,19 +581,19 @@ const CustomerServicesPage: React.FC = () => {
               <p className="text-xs text-slate-500 dark:text-slate-400">{ratingSuccessMsg}</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmitRating} className="space-y-5">
+            <form onSubmit={handleSubmitRating} className="space-y-4">
               {ratingErrorMsg && (
-                <div className="p-3 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl text-rose-600 dark:text-rose-400 text-xs font-semibold">
+                <div className="p-2.5 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl text-rose-600 dark:text-rose-400 text-xs font-semibold">
                   {ratingErrorMsg}
                 </div>
               )}
 
               {/* Star Rating Picker */}
-              <div className="text-center py-2">
-                <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wider">
+              <div className="text-center py-1">
+                <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
                   Select Your Rating
                 </label>
-                <div className="flex items-center justify-center gap-2">
+                <div className="flex items-center justify-center gap-1.5">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
@@ -485,7 +601,7 @@ const CustomerServicesPage: React.FC = () => {
                       onClick={() => setUserRating(star)}
                       onMouseEnter={() => setHoverRating(star)}
                       onMouseLeave={() => setHoverRating(0)}
-                      className="p-1 text-2xl transition-transform hover:scale-125 focus:outline-none"
+                      className="p-1 text-xl transition-transform hover:scale-125 focus:outline-none"
                     >
                       <FaStar
                         className={
@@ -512,28 +628,30 @@ const CustomerServicesPage: React.FC = () => {
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
                   placeholder="Share details of your experience, the stylist's skill, ambiance, and results..."
-                  className="w-full p-3 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 outline-none transition-all resize-none"
+                  className="w-full p-2.5 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-[#047857]/25 focus:border-[#047857] outline-none transition-all resize-none"
                 />
               </div>
 
               {/* Buttons */}
-              <div className="flex gap-3 pt-2">
+              <div className="flex gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={handleCloseRatingModal}
-                  className="flex-1 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                  className="flex-1 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingRating}
-                  className="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 shadow-md shadow-rose-500/25 flex items-center justify-center gap-2 transition-all"
+                  className="flex-1 py-2 rounded-xl text-xs font-bold text-white bg-[#047857] hover:bg-[#064E3B] shadow-md shadow-[#047857]/25 flex items-center justify-center gap-2 transition-all"
                 >
                   {submittingRating ? (
                     <>
-                      <Spinner animation="border" size="sm" /> Submitting...
+                      <Spinner animation="border" size="sm" /> Saving...
                     </>
+                  ) : ratingModalService && myRatingsMap[ratingModalService.id] ? (
+                    'Update Review'
                   ) : (
                     'Submit Review'
                   )}

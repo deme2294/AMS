@@ -15,10 +15,11 @@ import {
   FaCommentDots,
   FaHome
 } from 'react-icons/fa';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../components/Auth/AuthContext';
-import { publicServiceApi, Service } from '../../services/serviceService';
+import PaginationBar from '../../components/ui/PaginationBar';
+import { publicServiceApi, ratingsApi, Service, getLocalizedServiceDescription } from '../../services/serviceService';
 import { getRolePrefix } from '../../utils/roles';
-import ThemeToggle from '../../components/ThemeToggle';
 import './RateServicePage.css';
 
 /* ── Helper: Resolve User's Dedicated Dashboard Overview Route ─────────── */
@@ -124,6 +125,7 @@ const formatRating = (rating: number | null | undefined): string => {
    MAIN COMPONENT
    ═════════════════════════════════════════════════════════════════════════ */
 const RateServicePage: React.FC = () => {
+  const { i18n } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
@@ -135,6 +137,9 @@ const RateServicePage: React.FC = () => {
   const [service, setService] = useState<Service | null>(null);
   const [filteredServices, setFilteredServices] = useState<Service[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(6);
+  const [myRatingsMap, setMyRatingsMap] = useState<Record<number, number>>({});
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [selectedRating, setSelectedRating] = useState(0);
@@ -161,10 +166,20 @@ const RateServicePage: React.FC = () => {
   const loadServicesList = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await publicServiceApi.getAll();
-      if (res.success) {
-        setServices(res.data);
-        setFilteredServices(res.data);
+      const [res, myRatingsRes] = await Promise.allSettled([
+        publicServiceApi.getAll(),
+        ratingsApi.getAllMyRatings(),
+      ]);
+      if (res.status === 'fulfilled' && res.value.success) {
+        setServices(res.value.data);
+        setFilteredServices(res.value.data);
+      }
+      if (myRatingsRes.status === 'fulfilled' && myRatingsRes.value.success) {
+        const map: Record<number, number> = {};
+        (myRatingsRes.value.data || []).forEach((r) => {
+          map[Number(r.service_id)] = Number(r.rating);
+        });
+        setMyRatingsMap(map);
       }
     } finally {
       setLoading(false);
@@ -261,14 +276,6 @@ const RateServicePage: React.FC = () => {
   if (loading) {
     return (
       <div className="rs-page-container">
-        <header className="rs-navbar">
-          <div className="rs-navbar-inner">
-            <button className="rs-back-link" onClick={() => navigate(overviewPath)}>
-              <FaArrowLeft /> Return to Dashboard
-            </button>
-            <ThemeToggle variant="segmented" showLabels={false} />
-          </div>
-        </header>
         <div className="rs-loading-box">
           <Spinner animation="border" variant="warning" style={{ width: '3rem', height: '3rem' }} />
           <p className="fw-semibold">Loading service details...</p>
@@ -283,16 +290,6 @@ const RateServicePage: React.FC = () => {
   if (!serviceId || isNaN(serviceId)) {
     return (
       <div className="rs-page-container">
-        {/* Navigation Bar with White/Dark Theme Toggle */}
-        <header className="rs-navbar">
-          <div className="rs-navbar-inner">
-            <button className="rs-back-link" onClick={() => navigate(overviewPath)}>
-              <FaArrowLeft /> Back to Dashboard
-            </button>
-            <ThemeToggle variant="segmented" showLabels={false} />
-          </div>
-        </header>
-
         <main className="rs-content-wrapper">
           {/* Header Banner */}
           <div className="rs-header-banner">
@@ -312,29 +309,78 @@ const RateServicePage: React.FC = () => {
               className="rs-search-input"
               placeholder="Search services by name, category, or treatment..."
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setCurrentPage(1);
+              }}
             />
           </div>
 
+          {/* Upper Pagination Controls: Showing count + Per-Page Select */}
+          {filteredServices.length > 0 && (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 px-4 py-3 rounded-2xl bg-white dark:bg-[#14251D] border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm">
+              <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 m-0">
+                Showing{' '}
+                <strong className="text-[#047857] dark:text-emerald-400">
+                  {(currentPage - 1) * itemsPerPage + 1}
+                </strong>
+                –
+                <strong className="text-[#047857] dark:text-emerald-400">
+                  {Math.min(currentPage * itemsPerPage, filteredServices.length)}
+                </strong>{' '}
+                of <strong>{filteredServices.length}</strong> services
+              </p>
+
+              <div className="flex items-center gap-2">
+                <label
+                  htmlFor="rate-services-per-page"
+                  className="text-xs font-bold text-slate-600 dark:text-slate-300 m-0 whitespace-nowrap"
+                >
+                  Show per page:
+                </label>
+                <select
+                  id="rate-services-per-page"
+                  value={itemsPerPage}
+                  onChange={(e) => {
+                    setItemsPerPage(Number(e.target.value));
+                    setCurrentPage(1);
+                  }}
+                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#ECFDF5] dark:bg-[#0B1713] text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-[#1E3A2F] focus:outline-none focus:ring-2 focus:ring-[#047857]/30 cursor-pointer"
+                >
+                  <option value={6}>6 Services</option>
+                  <option value={9}>9 Services</option>
+                  <option value={12}>12 Services</option>
+                  <option value={18}>18 Services</option>
+                </select>
+              </div>
+            </div>
+          )}
+
           {/* Services Grid */}
           <div className="rs-picker-grid">
-            {filteredServices.map((svc) => (
+            {filteredServices
+              .slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
+              .map((svc) => {
+                const avg = Number(svc.avg_rating ?? svc.rating_avg ?? 0);
+                const totalRev = Number(svc.total_ratings ?? svc.rating_count ?? 0);
+                const isAlreadyRated = !!myRatingsMap[svc.id];
+                return (
               <div
                 key={svc.id}
                 className="rs-picker-card"
                 onClick={() => navigate(`/${rolePrefix}/rate-service/${svc.id}`)}
               >
                 <div className="rs-picker-rating-row">
-                  {svc.avg_rating != null && svc.avg_rating > 0 ? (
+                  {avg > 0 ? (
                     <>
                       <div className="d-flex align-items-center">
-                        {renderStars(svc.avg_rating)}
+                        {renderStars(avg)}
                       </div>
                       <span className="fw-bold" style={{ color: '#f59e0b', fontSize: '0.85rem' }}>
-                        {formatRating(svc.avg_rating)}
+                        {formatRating(avg)}
                       </span>
                       <span style={{ color: 'var(--rs-text-muted)', fontSize: '0.78rem' }}>
-                        ({svc.total_ratings || 0})
+                        ({totalRev})
                       </span>
                     </>
                   ) : (
@@ -349,13 +395,30 @@ const RateServicePage: React.FC = () => {
                   <span className="fw-bold" style={{ color: 'var(--rs-badge-price-text)', fontSize: '1.05rem' }}>
                     {svc.price.toFixed(2)} ETB
                   </span>
-                  <button type="button" className="rs-picker-rate-btn">
-                    Rate Now <FaChevronRight style={{ fontSize: '0.75rem' }} />
+                  <button
+                    type="button"
+                    className="rs-picker-rate-btn"
+                    style={isAlreadyRated ? { backgroundColor: '#F5E6B3', color: '#A88724', borderColor: '#D4AF37' } : undefined}
+                  >
+                    {isAlreadyRated ? 'Update Rating' : 'Rate Now'} <FaChevronRight style={{ fontSize: '0.75rem' }} />
                   </button>
                 </div>
               </div>
-            ))}
+                );
+              })}
           </div>
+
+          {/* Lower / Bottom Pagination Bar (Previous / Pages / Next) */}
+          <PaginationBar
+            currentPage={currentPage}
+            totalPages={Math.max(1, Math.ceil(filteredServices.length / itemsPerPage))}
+            totalItems={filteredServices.length}
+            itemsPerPage={itemsPerPage}
+            onPageChange={(page) => {
+              setCurrentPage(page);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
 
           {filteredServices.length === 0 && (
             <div className="text-center py-5" style={{ color: 'var(--rs-text-muted)' }}>
@@ -374,14 +437,6 @@ const RateServicePage: React.FC = () => {
   if (!service) {
     return (
       <div className="rs-page-container">
-        <header className="rs-navbar">
-          <div className="rs-navbar-inner">
-            <button className="rs-back-link" onClick={() => navigate(overviewPath)}>
-              <FaArrowLeft /> Return to Dashboard
-            </button>
-            <ThemeToggle variant="segmented" showLabels={false} />
-          </div>
-        </header>
         <div className="rs-loading-box">
           <FaExclamationTriangle style={{ fontSize: '3rem', color: '#ef4444' }} />
           <h4 className="fw-bold mt-2">Service Not Found</h4>
@@ -429,35 +484,6 @@ const RateServicePage: React.FC = () => {
           </div>
         </div>
       )}
-
-      {/* Top Navbar with Theme Toggle (Supports White and Dark) */}
-      <header className="rs-navbar">
-        <div className="rs-navbar-inner">
-          <div className="d-flex align-items-center gap-2">
-            <button
-              type="button"
-              className="rs-back-link"
-              onClick={() => navigate(overviewPath)}
-              title="Return to your Dashboard Overview"
-            >
-              <FaArrowLeft /> Dashboard
-            </button>
-            <span style={{ color: 'var(--rs-text-dim)', opacity: 0.5 }}>|</span>
-            <button
-              type="button"
-              className="rs-back-link"
-              onClick={() => navigate(`/${rolePrefix}/rate-services`)}
-            >
-              All Services
-            </button>
-          </div>
-
-          <div className="d-flex align-items-center gap-3">
-            {/* Theme Toggle Component (Light / System / Dark) */}
-            <ThemeToggle variant="segmented" showLabels={false} />
-          </div>
-        </div>
-      </header>
 
       {/* Main Rating View */}
       <main className="rs-content-wrapper">
@@ -658,9 +684,9 @@ const RateServicePage: React.FC = () => {
                 </div>
 
                 {/* Service Description */}
-                {service.description && (
+                {getLocalizedServiceDescription(service, i18n.language) && (
                   <div className="rs-description-quote">
-                    "{service.description}"
+                    "{getLocalizedServiceDescription(service, i18n.language)}"
                   </div>
                 )}
 

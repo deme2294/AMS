@@ -80,83 +80,34 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
 
   const currentMode = theme.themeMode || 'system';
 
-  // Segmented control (Default for topbar)
+  // Single-button Light <-> Dark toggle
   if (variant === 'segmented') {
+    const isDark = effectiveTheme === 'dark';
+    const nextMode = isDark ? 'light' : 'dark';
     return (
-      <div 
-        className={`inline-flex items-center p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-950/90 border border-slate-300/80 dark:border-slate-800 shadow-inner backdrop-blur-xl transition-all duration-300 ${className}`}
-        role="group"
-        aria-label={t('app_header.theme_mode_switcher')}
+      <button
+        type="button"
+        onClick={() => handleSelectMode(nextMode)}
+        className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold border border-[#E5E7EB] dark:border-[#1E3A2F] bg-white dark:bg-[#14251D] text-[#1F2937] dark:text-[#F8FAFC] hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/50 hover:border-[#047857] dark:hover:border-[#D4AF37]/50 shadow-sm transition-all duration-200 active:scale-95 shrink-0 whitespace-nowrap ${className}`}
+        title={isDark ? t('app_header.switch_to_light') : t('app_header.switch_to_dark')}
+        aria-label={isDark ? t('app_header.switch_to_light') : t('app_header.switch_to_dark')}
+        aria-pressed={isDark}
       >
-        {/* Light ("White") Option */}
-        <button
-          type="button"
-          onClick={() => handleSelectMode('light')}
-          className={`relative flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-300 shrink-0 whitespace-nowrap ${
-            currentMode === 'light'
-              ? 'bg-white text-amber-600 shadow-md shadow-amber-500/15 ring-1 ring-amber-400/50 dark:bg-amber-400/15 dark:text-amber-300 dark:ring-amber-400/40 scale-[1.03]'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5'
-          }`}
-          title={t('app_header.switch_to_light')}
-          aria-pressed={currentMode === 'light'}
-        >
-          <SunIcon className={`w-4 h-4 transition-transform duration-500 shrink-0 ${currentMode === 'light' ? 'rotate-90 text-amber-500 filter drop-shadow-[0_0_4px_rgba(245,158,11,0.5)]' : ''}`} />
-          {showLabels ? (
-            <span className="whitespace-nowrap">{t('app_header.light')}</span>
-          ) : (
-            <span className="hidden xl:inline whitespace-nowrap">{t('app_header.light')}</span>
-          )}
-          {currentMode === 'light' && (
-            <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-3.5 h-0.5 bg-amber-500 rounded-full shadow-[0_0_6px_rgba(245,158,11,0.8)]" />
-          )}
-        </button>
-
-        {/* System Option */}
-        <button
-          type="button"
-          onClick={() => handleSelectMode('system')}
-          className={`relative flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-300 shrink-0 whitespace-nowrap ${
-            currentMode === 'system'
-              ? 'bg-white text-blue-600 shadow-md shadow-blue-500/15 ring-1 ring-blue-400/50 dark:bg-slate-900 dark:text-blue-300 dark:shadow-[0_0_15px_rgba(59,130,246,0.3)] dark:ring-1 dark:ring-blue-400/50 scale-[1.03]'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5'
-          }`}
-          title={t('app_header.auto')}
-          aria-pressed={currentMode === 'system'}
-        >
-          <ComputerDesktopIcon className={`w-4 h-4 transition-transform duration-300 shrink-0 ${currentMode === 'system' ? 'text-blue-500 dark:text-blue-400 filter drop-shadow-[0_0_4px_rgba(59,130,246,0.5)]' : ''}`} />
-          {showLabels ? (
-            <span className="whitespace-nowrap">{t('app_header.theme_modes.system')}</span>
-          ) : (
-            <span className="hidden xl:inline whitespace-nowrap">{t('app_header.theme_modes.system')}</span>
-          )}
-          {currentMode === 'system' && (
-            <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-3.5 h-0.5 bg-blue-500 rounded-full shadow-[0_0_6px_rgba(59,130,246,0.8)]" />
-          )}
-        </button>
-
-        {/* Dark Option */}
-        <button
-          type="button"
-          onClick={() => handleSelectMode('dark')}
-          className={`relative flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-300 shrink-0 whitespace-nowrap ${
-            currentMode === 'dark'
-              ? 'bg-slate-900 text-indigo-300 shadow-md shadow-indigo-500/25 ring-1 ring-indigo-400/50 dark:bg-slate-900 dark:text-indigo-300 dark:shadow-[0_0_15px_rgba(99,102,241,0.35)] dark:ring-1 dark:ring-indigo-400/60 scale-[1.03]'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5'
-          }`}
-          title={t('app_header.switch_to_dark')}
-          aria-pressed={currentMode === 'dark'}
-        >
-          <MoonIcon className={`w-4 h-4 transition-transform duration-500 shrink-0 ${currentMode === 'dark' ? '-rotate-12 text-indigo-400 filter drop-shadow-[0_0_5px_rgba(129,140,248,0.7)]' : ''}`} />
-          {showLabels ? (
-            <span className="whitespace-nowrap">{t('app_header.dark')}</span>
-          ) : (
-            <span className="hidden xl:inline whitespace-nowrap">{t('app_header.dark')}</span>
-          )}
-          {currentMode === 'dark' && (
-            <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-3.5 h-0.5 bg-indigo-500 rounded-full shadow-[0_0_6px_rgba(99,102,241,0.8)]" />
-          )}
-        </button>
-      </div>
+        {isDark ? (
+          <SunIcon className="w-4 h-4 text-[#D4AF37] shrink-0" />
+        ) : (
+          <MoonIcon className="w-4 h-4 text-[#047857] shrink-0" />
+        )}
+        {showLabels ? (
+          <span className="whitespace-nowrap">
+            {isDark ? t('app_header.light') : t('app_header.dark')}
+          </span>
+        ) : (
+          <span className="hidden xl:inline whitespace-nowrap">
+            {isDark ? t('app_header.light') : t('app_header.dark')}
+          </span>
+        )}
+      </button>
     );
   }
 

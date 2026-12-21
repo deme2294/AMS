@@ -7,12 +7,14 @@ import {
   FaCalendarAlt, FaHeart, FaRegHeart, FaShare, FaMapMarkerAlt
 } from 'react-icons/fa';
 import { Spinner, Badge, Modal, Button } from 'react-bootstrap';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../components/Auth/AuthContext';
 import { getRolePrefix } from '../../utils/roles';
-import { publicServiceApi, Service, bookingApi } from '../../services/serviceService';
+import { publicServiceApi, Service, bookingApi, getLocalizedServiceDescription } from '../../services/serviceService';
 import { BACKEND_URL } from '../../services/apiService';
 
 const ServiceDetailsPage: React.FC = () => {
+  const { i18n } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -322,7 +324,7 @@ const ServiceDetailsPage: React.FC = () => {
                       About This Service
                     </h3>
                     <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                      {service.description || 'Professional service tailored to meet your needs with expert care and attention to detail.'}
+                      {getLocalizedServiceDescription(service, i18n.language, 'Professional service tailored to meet your needs with expert care and attention to detail.')}
                     </p>
 
                     {service.short_description && (
@@ -559,7 +561,7 @@ const ServiceDetailsPage: React.FC = () => {
           disabled={!service.is_available}
           className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg transition-all ${
             service.is_available
-              ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-blue-500/25 active:scale-95'
+              ? 'bg-gradient-to-r from-[#047857] to-[#059669] text-white shadow-blue-500/25 active:scale-95'
               : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
           }`}
         >

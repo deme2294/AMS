@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation, Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getMyNavigation, deleteMenu, Menu } from '../../services/apiService';
@@ -34,6 +34,156 @@ type NavEntry =
   | { type: 'item'; item: NavSectionItem }
   | { type: 'group'; group: NavSectionGroup };
 
+const renderNavIcon = (icon?: string) => {
+  if (!icon) {
+    return (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+    );
+  }
+  const isSvg = icon.trim().startsWith('<svg');
+  return isSvg ? (
+    <div className="w-4 h-4 flex items-center justify-center icon-svg-container" dangerouslySetInnerHTML={{ __html: icon }} />
+  ) : (
+    <i className={`${icon} text-sm`}></i>
+  );
+};
+
+const SectionDivider: React.FC<{ title: string; isSidebarOpen: boolean }> = ({ title, isSidebarOpen }) => (
+  <div className={`px-5 mt-5 mb-2 transition-opacity duration-300 ${!isSidebarOpen ? 'hidden' : 'block'}`}>
+    <p className="text-[11px] font-bold text-emerald-300/70 uppercase tracking-wider font-heading">{title}</p>
+  </div>
+);
+
+const NavItem: React.FC<{
+  to: string;
+  title: string;
+  icon?: string;
+  isSidebarOpen: boolean;
+  onItemClick?: () => void;
+}> = ({ to, title, icon, isSidebarOpen, onItemClick }) => (
+  <li className="mb-0.5 px-2">
+    <NavLink
+      to={to}
+      onClick={onItemClick}
+      className={({ isActive }) => {
+        const base = `flex items-center ${isSidebarOpen ? 'px-3.5' : 'justify-center px-2'} py-2.5 text-sm font-medium transition-all duration-200 rounded-xl mx-2 my-0.5 group relative`;
+        return isActive
+          ? `${base} bg-emerald-600/30 text-white font-semibold shadow-sm border border-emerald-400/35 backdrop-blur-sm`
+          : `${base} text-emerald-100/80 hover:text-white hover:bg-emerald-500/15`;
+      }}
+      title={!isSidebarOpen ? title : ''}
+    >
+      {({ isActive }) => (
+        <>
+          <div className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 ${isActive ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/40' : 'bg-emerald-900/40 text-emerald-200 group-hover:bg-emerald-600 group-hover:text-white'}`}>
+            {renderNavIcon(icon)}
+          </div>
+          <span className={`ml-3 transition-all duration-300 ${!isSidebarOpen ? 'hidden w-0 opacity-0' : 'block opacity-100 font-medium whitespace-nowrap overflow-hidden text-sm'}`}>
+            {title}
+          </span>
+          {!isSidebarOpen && (
+            <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50 shadow-xl border border-slate-700/80 transition-opacity">
+              {title}
+            </div>
+          )}
+        </>
+      )}
+    </NavLink>
+  </li>
+);
+
+const SidebarDropdown: React.FC<{
+  id: string;
+  title: string;
+  icon?: string;
+  basePath: string;
+  items: NavSectionItem[];
+  isSidebarOpen: boolean;
+  isOpen: boolean;
+  pathname: string;
+  onToggle: (id: string, element: HTMLLIElement | null) => void;
+  onCollapsedClick: (id: string) => void;
+  children: React.ReactNode;
+}> = ({ id, title, icon, basePath, items, isSidebarOpen, isOpen, pathname, onToggle, onCollapsedClick, children }) => {
+  const isCurrentActive =
+    pathname.startsWith(basePath) ||
+    items.some((item) => pathname === item.path || pathname.startsWith(`${item.path}/`));
+
+  if (!isSidebarOpen) {
+    return (
+      <li className="mb-1 px-2 relative group">
+        <Link
+          to={basePath}
+          onClick={() => onCollapsedClick(id)}
+          className={`w-full flex justify-center py-2.5 rounded-xl transition-all text-emerald-100 ${isCurrentActive ? 'bg-emerald-600/35' : 'hover:bg-emerald-500/20'}`}
+        >
+          <div className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all ${isCurrentActive ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30' : 'bg-emerald-900/50 text-emerald-200 group-hover:bg-emerald-500 group-hover:text-white'}`}>
+            {renderNavIcon(icon)}
+          </div>
+        </Link>
+        <div className="absolute left-full top-2 ml-2 px-3 py-1.5 bg-emerald-950 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50 shadow-xl border border-emerald-700/80">
+          {title}
+        </div>
+      </li>
+    );
+  }
+
+  return (
+    <li className="mb-1 px-2">
+      <button
+        type="button"
+        onClick={(e) => onToggle(id, e.currentTarget.closest('li'))}
+        aria-expanded={isOpen}
+        className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-sm font-medium transition-all duration-200 rounded-xl group
+          ${isCurrentActive || isOpen ? 'text-white bg-emerald-600/30 border border-emerald-400/40 shadow-sm' : 'text-emerald-100/85 hover:text-white hover:bg-emerald-500/15 border border-transparent'}`}
+      >
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+          <div className={`flex items-center justify-center h-8 w-8 min-w-[32px] rounded-lg transition-all shrink-0 ${isCurrentActive || isOpen ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/30' : 'bg-emerald-900/50 text-emerald-200 group-hover:bg-emerald-500 group-hover:text-white'}`}>
+            {renderNavIcon(icon)}
+          </div>
+          <span className="font-semibold whitespace-normal leading-snug text-sm text-left break-words">{title}</span>
+        </div>
+        <svg
+          className={`w-4 h-4 shrink-0 text-emerald-300/80 transition-transform duration-200 ${isOpen ? 'rotate-90 text-emerald-300' : ''}`}
+          fill="none" viewBox="0 0 24 24" stroke="currentColor"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+      {isOpen && (
+        <div className="mt-1">
+          <ul className="pl-3 border-l-2 border-emerald-800/80 ml-6 space-y-0.5 pt-1 pb-1">
+            {children}
+          </ul>
+        </div>
+      )}
+    </li>
+  );
+};
+
+const DropdownItem: React.FC<{ title: string; to: string; onItemClick?: () => void }> = ({ title, to, onItemClick }) => (
+  <li className="group relative">
+    <NavLink
+      to={to}
+      onClick={onItemClick}
+      className={({ isActive }) => `flex items-center justify-between px-3 py-2 text-xs font-medium rounded-lg transition-all duration-150
+        ${isActive 
+          ? 'text-emerald-300 font-semibold bg-emerald-600/25 border-l-2 border-emerald-400' 
+          : 'text-emerald-100/70 hover:text-white hover:bg-emerald-500/10'
+        }`}
+    >
+      {({ isActive }) => (
+        <span className="flex items-center gap-2">
+          <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-emerald-400' : 'bg-emerald-700 group-hover:bg-emerald-400'}`}></span>
+          {title}
+        </span>
+      )}
+    </NavLink>
+  </li>
+);
+
 const ROLE_TRANSLATION_KEYS: Record<number, string> = {
   1: 'admin',
   2: 'barber',
@@ -51,7 +201,9 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
   const [menus, setMenus] = useState<Menu[]>([]);
   const [loading, setLoading] = useState(true);
   const [logo, setLogo] = useState<string | null>(null);
-  const [activeColor, setActiveColor] = useState('indigo');
+  const [activeColor, setActiveColor] = useState('emerald');
+  const [expandedGroupId, setExpandedGroupId] = useState<string | null>(null);
+  const hasInitializedGroupRef = useRef(false);
 
   // Dynamic role prefix (supports standard and custom database roles)
   const roleId = user ? Number(user.role_id) : 0;
@@ -119,145 +271,19 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
     return () => { isMounted = false; };
   }, [roleId]);
 
-  // Reusable Icon Renderer
-  const renderIcon = (icon?: string) => {
-    if (!icon) {
-      return (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      );
+  const handleToggleGroup = (groupId: string, listItem: HTMLLIElement | null) => {
+    const nextOpen = expandedGroupId !== groupId;
+    setExpandedGroupId(nextOpen ? groupId : null);
+    if (nextOpen && listItem) {
+      setTimeout(() => {
+        listItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }, 60);
     }
-    const isSvg = icon.trim().startsWith('<svg');
-    return isSvg ? (
-      <div className="w-4 h-4 flex items-center justify-center icon-svg-container" dangerouslySetInnerHTML={{ __html: icon }} />
-    ) : (
-      <i className={`${icon} text-sm`}></i>
-    );
   };
 
-  const getNavLinkClass = ({ isActive }: { isActive: boolean }) => {
-    const base = `flex items-center ${isSidebarOpen ? 'px-3.5' : 'justify-center px-2'} py-2.5 text-sm font-medium transition-all duration-200 rounded-xl mx-2 my-0.5 group relative`;
-    if (isActive) {
-      return `${base} bg-indigo-600/30 text-white font-semibold shadow-sm border border-indigo-500/30 backdrop-blur-sm`;
-    }
-    return `${base} text-slate-300 hover:text-white hover:bg-white/10`;
-  };
-
-  const SectionDivider = ({ title }: { title: string }) => (
-    <div className={`px-5 mt-5 mb-2 transition-opacity duration-300 ${!isSidebarOpen ? 'hidden' : 'block'}`}>
-      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-heading">{translateTitle(title)}</p>
-    </div>
-  );
-
-  const NavItem = ({ to, title, icon }: { to: string, title: string, icon?: string }) => (
-    <li className="mb-0.5 px-2">
-      <NavLink
-        to={to}
-        onClick={onItemClick}
-        className={getNavLinkClass}
-        title={!isSidebarOpen ? translateTitle(title) : ''}
-      >
-        {({ isActive }) => (
-          <>
-            <div className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 ${isActive ? `bg-indigo-600 text-white shadow-md shadow-indigo-500/40` : `bg-white/10 text-slate-300 group-hover:bg-indigo-600 group-hover:text-white`}`}>
-              {renderIcon(icon)}
-            </div>
-            <span className={`ml-3 transition-all duration-300 ${!isSidebarOpen ? 'hidden w-0 opacity-0' : 'block opacity-100 font-medium whitespace-nowrap overflow-hidden text-sm'}`}>
-              {translateTitle(title)}
-            </span>
-            {!isSidebarOpen && (
-              <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50 shadow-xl border border-slate-700/80 transition-opacity">
-                {translateTitle(title)}
-              </div>
-            )}
-          </>
-        )}
-      </NavLink>
-    </li>
-  );
-
-  const Dropdown = ({ title, icon, basePath, children }: { title: string, icon?: string, basePath: string, children: React.ReactNode }) => {
-    // Check if current route matches this dropdown
-    const isCurrentActive = location.pathname.startsWith(basePath);
-    const [isOpen, setIsOpen] = useState(isCurrentActive);
-
-    useEffect(() => {
-      if (isCurrentActive) {
-        setIsOpen(true);
-      }
-    }, [isCurrentActive]);
-
-    if (!isSidebarOpen) {
-      return (
-        <li className="mb-1 px-2 relative group">
-          <Link
-            to={basePath}
-            onClick={onItemClick}
-            className={`w-full flex justify-center py-2.5 rounded-xl transition-all text-slate-200 ${isCurrentActive ? 'bg-indigo-600/30' : 'hover:bg-white/10'}`}
-          >
-            <div className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all ${isCurrentActive ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30' : 'bg-white/10 text-slate-300 group-hover:bg-indigo-600 group-hover:text-white'}`}>
-              {renderIcon(icon)}
-            </div>
-          </Link>
-          <div className="absolute left-full top-2 ml-2 px-3 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50 shadow-xl border border-slate-700/80">
-            {translateTitle(title)}
-          </div>
-        </li>
-      );
-    }
-
-    return (
-      <li className="mb-1 px-2">
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          className={`w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-medium transition-all duration-200 rounded-xl group
-            ${isCurrentActive ? 'text-white bg-indigo-600/20 border border-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-white/10'}`}
-        >
-          <div className="flex items-center gap-3 overflow-hidden">
-            <div className={`flex items-center justify-center h-8 w-8 min-w-[32px] rounded-lg transition-all ${isCurrentActive ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/30' : 'bg-white/10 text-slate-300 group-hover:bg-indigo-600 group-hover:text-white'}`}>
-              {renderIcon(icon)}
-            </div>
-            <span className="font-semibold whitespace-nowrap overflow-hidden text-sm">{translateTitle(title)}</span>
-          </div>
-          <svg
-            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-90 text-indigo-400' : ''}`}
-            fill="none" viewBox="0 0 24 24" stroke="currentColor"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-        <div className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-96 opacity-100 mt-1' : 'max-h-0 opacity-0'}`}>
-          <ul className="pl-3 border-l-2 border-slate-800 ml-6 space-y-0.5 pt-1 pb-1">
-            {children}
-          </ul>
-        </div>
-      </li>
-    );
-  };
-
-  const DropdownItem = ({ title, to }: { title: string, to: string }) => {
-    return (
-      <li className="group relative">
-        <NavLink
-          to={to}
-          onClick={onItemClick}
-          className={({ isActive }) => `flex items-center justify-between px-3 py-2 text-xs font-medium rounded-lg transition-all duration-150
-            ${isActive 
-              ? 'text-indigo-400 font-semibold bg-indigo-600/20 border-l-2 border-indigo-500' 
-              : 'text-slate-400 hover:text-white hover:bg-white/5'
-            }`}
-        >
-          {({ isActive }) => (
-            <span className="flex items-center gap-2">
-              <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-indigo-400' : 'bg-slate-600 group-hover:bg-slate-400'}`}></span>
-              {translateTitle(title)}
-            </span>
-          )}
-        </NavLink>
-      </li>
-    );
+  const handleCollapsedGroupClick = (groupId: string) => {
+    setExpandedGroupId(groupId);
+    onItemClick?.();
   };
 
   // Build permitted navigation structure per role
@@ -733,6 +759,22 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
 
   const roleNavItems = getRoleNavigation();
 
+  // Sync expanded sidebar group whenever the route changes (collapses previous group and expands the active one)
+  useEffect(() => {
+    const matchedGroup = roleNavItems.find(
+      (entry): entry is Extract<NavEntry, { type: 'group' }> =>
+        entry.type === 'group' &&
+        (location.pathname.startsWith(entry.group.basePath) ||
+          entry.group.items.some(
+            (item) => location.pathname === item.path || location.pathname.startsWith(`${item.path}/`)
+          ))
+    );
+    if (matchedGroup) {
+      setExpandedGroupId(matchedGroup.group.id);
+      hasInitializedGroupRef.current = true;
+    }
+  }, [location.pathname, roleId, menus.length]);
+
   // Search filtering logic
   const filteredNavItems: NavEntry[] = searchQuery.trim()
     ? roleNavItems.reduce<NavEntry[]>((acc, entry) => {
@@ -759,23 +801,23 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
     : roleNavItems;
 
   return (
-    <nav className="font-sans overscroll-contain flex flex-col h-full bg-slate-900 border-r border-slate-800 text-slate-100 transition-all duration-300">
+    <nav className="font-sans overscroll-contain flex flex-col h-full bg-gradient-to-b from-emerald-900 via-emerald-950 to-teal-950 dark:from-emerald-950 dark:via-[#05241b] dark:to-slate-950 border-r border-emerald-800/60 dark:border-emerald-900/60 text-emerald-50 transition-all duration-300">
       {/* Brand Header */}
       <div className={`flex flex-col gap-4 px-4 py-5 ${!isSidebarOpen ? 'items-center' : ''}`}>
         <Link to="/" className={`flex items-center gap-3 ${!isSidebarOpen ? 'justify-center' : ''} group`}>
           {logo ? (
             <img src={logo} alt={t('app_header.system_logo')} className="h-10 w-auto object-contain rounded-xl shadow-sm" />
           ) : (
-            <div className="h-10 w-10 bg-gradient-to-br from-indigo-500 to-indigo-700 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+            <div className="h-10 w-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-md shadow-emerald-500/30 group-hover:scale-105 transition-transform">
               B
             </div>
           )}
           {isSidebarOpen && (
             <div className="flex flex-col">
               <span className="font-heading font-black text-lg tracking-tight text-white leading-none">
-                BMS <span className="text-indigo-400 font-extrabold text-sm tracking-widest uppercase">{t('app_header.portal')}</span>
+                BMS <span className="text-emerald-400 font-extrabold text-sm tracking-widest uppercase">{t('app_header.portal')}</span>
               </span>
-              <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mt-1">
+              <span className="text-[10px] text-emerald-200/70 uppercase tracking-wider font-semibold mt-1">
                 {t('app_header.barber_management')}
               </span>
             </div>
@@ -785,7 +827,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
         {/* Search Bar */}
         <div className={`relative w-full mt-1 transition-all duration-300 ${!isSidebarOpen ? 'px-0 opacity-0 h-0 overflow-hidden' : 'opacity-100 h-10'}`}>
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <svg className="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-4 w-4 text-emerald-300/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
@@ -793,50 +835,60 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="block w-full pl-9 pr-3 py-2 text-xs border border-slate-700/80 rounded-xl bg-slate-800/60 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all"
+            className="block w-full pl-9 pr-3 py-2 text-xs border border-emerald-800/70 rounded-xl bg-emerald-950/60 text-white placeholder-emerald-200/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400 transition-all"
             placeholder={t('common.search')}
           />
         </div>
       </div>
 
       {/* Menu List */}
-      <ul className="flex flex-col space-y-1 pt-2 flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+      <ul className="flex flex-col space-y-1 pt-2 pb-6 flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-10 gap-3">
-            <div className="w-8 h-8 border-4 border-indigo-600/20 border-t-indigo-500 rounded-full animate-spin"></div>
-            <span className="text-xs text-slate-400 font-bold uppercase tracking-widest">{t('common.loading')}</span>
+            <div className="w-8 h-8 border-4 border-emerald-500/20 border-t-emerald-400 rounded-full animate-spin"></div>
+            <span className="text-xs text-emerald-200/70 font-bold uppercase tracking-widest">{t('common.loading')}</span>
           </div>
         ) : (
           filteredNavItems.map((entry, index) => {
             if (entry.type === 'divider') {
-              return <SectionDivider key={`divider-${index}`} title={entry.title} />;
+              return <SectionDivider key={`divider-${index}`} title={translateTitle(entry.title)} isSidebarOpen={isSidebarOpen} />;
             }
             if (entry.type === 'item') {
               return (
                 <NavItem
                   key={entry.item.path}
                   to={entry.item.path}
-                  title={entry.item.title}
+                  title={translateTitle(entry.item.title)}
                   icon={entry.item.icon}
+                  isSidebarOpen={isSidebarOpen}
+                  onItemClick={onItemClick}
                 />
               );
             }
             if (entry.type === 'group') {
               return (
-                <Dropdown
+                <SidebarDropdown
                   key={entry.group.id}
-                  title={entry.group.title}
+                  id={entry.group.id}
+                  title={translateTitle(entry.group.title)}
                   icon={entry.group.icon}
                   basePath={entry.group.basePath}
+                  items={entry.group.items}
+                  isSidebarOpen={isSidebarOpen}
+                  isOpen={expandedGroupId === entry.group.id}
+                  pathname={location.pathname}
+                  onToggle={handleToggleGroup}
+                  onCollapsedClick={handleCollapsedGroupClick}
                 >
                   {entry.group.items.map((subItem) => (
                     <DropdownItem
                       key={subItem.path}
-                      title={subItem.title}
+                      title={translateTitle(subItem.title)}
                       to={subItem.path}
+                      onItemClick={onItemClick}
                     />
                   ))}
-                </Dropdown>
+                </SidebarDropdown>
               );
             }
             return null;
@@ -844,53 +896,21 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
         )}
       </ul>
 
-      {/* Bottom Footer: User Info & Sign Out */}
-      <div className="mt-auto border-t border-slate-800 p-3 space-y-2">
-        <div className={`w-full flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-800/40 border border-slate-800 ${!isSidebarOpen ? 'justify-center' : ''}`}>
-          <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
-              {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
-            </div>
-            {isSidebarOpen && (
-              <div className="flex flex-col min-w-0">
-                <span className="text-xs font-bold text-slate-200 truncate">
-                  {user?.name || user?.user_name || 'Staff User'}
-                </span>
-                <span className="text-[10px] text-indigo-400 font-semibold uppercase tracking-wider truncate">
-                  {roleName}
-                </span>
-              </div>
-            )}
+      {/* Bottom Footer: User Info & Collapse Toggle */}
+      <div className="mt-auto border-t border-emerald-900/60 p-3 space-y-2">
+        <div className={`w-full flex items-center gap-2.5 p-2 rounded-xl bg-emerald-950/60 border border-emerald-900/60 ${!isSidebarOpen ? 'justify-center' : ''}`}>
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#047857] to-[#064E3B] border border-[#D4AF37]/40 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
+            {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
           </div>
-          {isSidebarOpen ? (
-            <button
-              onClick={async () => {
-                await logout();
-                navigate('/', { replace: true });
-              }}
-              className="px-2 py-1 rounded-lg text-rose-400 hover:text-white hover:bg-rose-600/30 border border-rose-500/20 hover:border-transparent transition-all text-[11px] font-bold shrink-0 flex items-center gap-1"
-              title={t('app_header.sign_out_public')}
-              aria-label={t('app_header.sign_out')}
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-              </svg>
-              <span>{t('app_header.sign_out')}</span>
-            </button>
-          ) : (
-            <button
-              onClick={async () => {
-                await logout();
-                navigate('/', { replace: true });
-              }}
-              className="p-1 rounded-lg text-rose-400 hover:text-white hover:bg-rose-600/30 transition-all text-xs"
-              title={t('app_header.sign_out_public')}
-              aria-label={t('app_header.sign_out')}
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-              </svg>
-            </button>
+          {isSidebarOpen && (
+            <div className="flex flex-col min-w-0">
+              <span className="text-xs font-bold text-emerald-50 truncate">
+                {user?.name || user?.user_name || 'Staff User'}
+              </span>
+              <span className="text-[10px] text-[#F5E6B3] font-semibold uppercase tracking-wider truncate">
+                {roleName}
+              </span>
+            </div>
           )}
         </div>
 

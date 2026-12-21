@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaExclamationCircle,
@@ -22,10 +23,12 @@ import {
 } from 'react-icons/fa';
 import { Alert, Spinner } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../components/Auth/AuthContext';
 import {
   submitPublicComplaint,
   getPublicCategories,
   trackPublicComplaint,
+  getMyComplaints,
   ComplaintCategory,
   Complaint,
   PublicComplaintData,
@@ -35,8 +38,8 @@ import { publicServiceApi, Service } from '../../services/serviceService';
 const COMPLAINT_TYPE_OPTIONS = [
   {
     id: 'services',
-    icon: <FaCut className="text-indigo-500" />,
-    color: 'border-indigo-500/30 bg-indigo-50/30 dark:bg-indigo-950/20'
+    icon: <FaCut className="text-[#059669]" />,
+    color: 'border-[#047857]/30 bg-[#ECFDF5]/30 dark:bg-[#064E3B]/20'
   },
   {
     id: 'prices',
@@ -74,6 +77,7 @@ const COMPLAINT_STATUS_KEYS: Record<string, string> = {
 
 const PublicComplaintPage: React.FC = () => {
   const { t } = useTranslation();
+  const { isAuthenticated } = useAuth();
   const [activeTab, setActiveTab] = useState<'submit' | 'track'>('submit');
 
   // Form State
@@ -103,10 +107,30 @@ const PublicComplaintPage: React.FC = () => {
   const [trackingLoading, setTrackingLoading] = useState(false);
   const [trackedComplaint, setTrackedComplaint] = useState<Complaint | null>(null);
   const [trackError, setTrackError] = useState<string | null>(null);
+  const [myComplaints, setMyComplaints] = useState<Complaint[]>([]);
+  const [loadingMyComplaints, setLoadingMyComplaints] = useState(false);
 
   useEffect(() => {
     loadCategoriesAndServices();
   }, []);
+
+  useEffect(() => {
+    if (isAuthenticated && activeTab === 'track') {
+      loadMyComplaints();
+    }
+  }, [isAuthenticated, activeTab]);
+
+  const loadMyComplaints = async () => {
+    try {
+      setLoadingMyComplaints(true);
+      const list = await getMyComplaints();
+      setMyComplaints(list || []);
+    } catch (e) {
+      console.warn('Could not load my complaints:', e);
+    } finally {
+      setLoadingMyComplaints(false);
+    }
+  };
 
   const loadCategoriesAndServices = async () => {
     try {
@@ -171,9 +195,8 @@ const PublicComplaintPage: React.FC = () => {
     }
   };
 
-  const handleTrackSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!trackRefNumber.trim()) {
+  const trackByReference = async (refNumber: string, email?: string) => {
+    if (!refNumber.trim()) {
       setTrackError(t('complaint_page.reference_required'));
       return;
     }
@@ -182,7 +205,7 @@ const PublicComplaintPage: React.FC = () => {
       setTrackingLoading(true);
       setTrackError(null);
       setTrackedComplaint(null);
-      const res = await trackPublicComplaint(trackRefNumber.trim(), trackEmail.trim() || undefined);
+      const res = await trackPublicComplaint(refNumber.trim(), email?.trim() || undefined);
       if (res.success && res.data) {
         setTrackedComplaint(res.data);
       } else {
@@ -195,6 +218,11 @@ const PublicComplaintPage: React.FC = () => {
     }
   };
 
+  const handleTrackSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await trackByReference(trackRefNumber, trackEmail);
+  };
+
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
     setCopied(true);
@@ -205,7 +233,7 @@ const PublicComplaintPage: React.FC = () => {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12">
       {/* Header Banner */}
       <div className="text-center max-w-2xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/60 dark:border-indigo-800/40 text-indigo-600 dark:text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] dark:bg-[#064E3B]/40 border border-[#A7F3D0]/60 dark:border-[#064E3B]/40 text-[#047857] dark:text-[#10B981] text-xs font-semibold uppercase tracking-wider mb-3">
           <FaShieldAlt /> {t('complaint_page.badge')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-black font-heading text-slate-900 dark:text-white tracking-tight">
@@ -216,7 +244,7 @@ const PublicComplaintPage: React.FC = () => {
         </p>
 
         {/* Tab Toggle */}
-        <div className="inline-flex p-1.5 rounded-2xl bg-slate-200/80 dark:bg-slate-800/80 border border-slate-300/60 dark:border-slate-700/60 mt-6 shadow-inner">
+        <div className="inline-flex flex-wrap justify-center max-w-full gap-1 p-1.5 rounded-2xl bg-slate-200/80 dark:bg-slate-800/80 border border-slate-300/60 dark:border-slate-700/60 mt-6 shadow-inner">
           <button
             onClick={() => {
               setActiveTab('submit');
@@ -224,7 +252,7 @@ const PublicComplaintPage: React.FC = () => {
             }}
             className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
               activeTab === 'submit'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                ? 'bg-white dark:bg-slate-900 text-[#047857] dark:text-[#10B981] shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -234,7 +262,7 @@ const PublicComplaintPage: React.FC = () => {
             onClick={() => setActiveTab('track')}
             className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
               activeTab === 'track'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                ? 'bg-white dark:bg-slate-900 text-[#047857] dark:text-[#10B981] shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -270,7 +298,7 @@ const PublicComplaintPage: React.FC = () => {
                     {t('complaint_page.tracking_reference')}
                   </span>
                   <div className="flex items-center justify-center gap-3">
-                    <span className="text-2xl font-mono font-black text-indigo-600 dark:text-indigo-400">
+                    <span className="text-2xl font-mono font-black text-[#047857] dark:text-[#10B981]">
                       {submittedRef}
                     </span>
                     <button
@@ -303,7 +331,7 @@ const PublicComplaintPage: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <div className="glass-card p-6 sm:p-10 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800/80">
+              <div className="section-indigo p-6 sm:p-10 rounded-3xl shadow-xl">
                 {formError && (
                   <Alert variant="danger" className="rounded-2xl mb-6">
                     {formError}
@@ -325,7 +353,7 @@ const PublicComplaintPage: React.FC = () => {
                             onClick={() => setFormData((prev) => ({ ...prev, complaint_type: type.id }))}
                             className={`p-4 rounded-2xl border-2 transition-all cursor-pointer flex items-start gap-3.5 ${
                               isSelected
-                                ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 shadow-md ring-2 ring-indigo-500/20'
+                                ? 'border-indigo-600 bg-[#ECFDF5]/50 dark:bg-[#064E3B]/40 shadow-md ring-2 ring-indigo-500/20'
                                 : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900/60'
                             }`}
                           >
@@ -487,7 +515,7 @@ const PublicComplaintPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="btn-modern btn-modern-primary !px-8 !py-3 rounded-2xl font-bold text-sm shadow-lg shadow-indigo-500/25 inline-flex items-center gap-2"
+                      className="btn-modern btn-modern-primary !px-8 !py-3 rounded-2xl font-bold text-sm shadow-lg shadow-[#059669]/25 inline-flex items-center gap-2"
                     >
                       {submitting ? (
                         <>
@@ -514,9 +542,9 @@ const PublicComplaintPage: React.FC = () => {
             transition={{ duration: 0.2 }}
             className="space-y-6"
           >
-            <div className="glass-card p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800/80 max-w-2xl mx-auto">
+            <div className="section-cyan p-6 sm:p-8 rounded-3xl shadow-xl max-w-2xl mx-auto">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                <FaSearch className="text-indigo-500" /> {t('complaint_page.track_title')}
+                <FaSearch className="text-[#059669]" /> {t('complaint_page.track_title')}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
                 {t('complaint_page.track_intro', { example: 'CMP-2026-4892' })}
@@ -574,6 +602,73 @@ const PublicComplaintPage: React.FC = () => {
               </form>
             </div>
 
+            {/* Authenticated Customer's Submitted Complaints Quick List */}
+            {isAuthenticated && (
+              <div className="section-indigo p-5 sm:p-6 rounded-3xl shadow-md max-w-2xl mx-auto">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white m-0">
+                    {t('complaint_page.my_complaints_title', 'My Submitted Complaints')}
+                  </h4>
+                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    {myComplaints.length}
+                  </span>
+                </div>
+                {loadingMyComplaints ? (
+                  <div className="text-xs text-slate-400 py-3">{t('common.loading')}</div>
+                ) : myComplaints.length === 0 ? (
+                  <p className="text-xs text-slate-500 dark:text-slate-400 m-0">
+                    {t('complaint_page.my_complaints_empty', 'You have not submitted any complaints yet.')}
+                  </p>
+                ) : (
+                  <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
+                    {myComplaints.map((item) => (
+                      <button
+                        key={item.complaint_id}
+                        type="button"
+                        onClick={() => {
+                          if (item.reference_number) {
+                            setTrackRefNumber(item.reference_number);
+                            trackByReference(item.reference_number);
+                          }
+                        }}
+                        className="w-full text-left p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:border-[#10B981] transition-all flex flex-wrap items-center justify-between gap-2"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-mono font-bold text-[#047857] dark:text-[#10B981]">
+                            {item.reference_number}
+                          </div>
+                          <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                            {item.title}
+                          </div>
+                          {item.service_name && (
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
+                              <FaCut className="text-[10px] text-[#059669]" />
+                              <span>{item.service_name}</span>
+                            </div>
+                          )}
+                        </div>
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${
+                            item.status === 'Resolved'
+                              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                              : item.status === 'In Progress'
+                              ? 'bg-[#D1FAE5] text-[#047857] dark:bg-[#064E3B]/50 dark:text-[#A7F3D0]'
+                              : item.status === 'Closed'
+                              ? 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                              : 'bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
+                          }`}
+                        >
+                          {t(`complaint_page.status.${COMPLAINT_STATUS_KEYS[item.status] || 'other'}`, {
+                            defaultValue: item.status,
+                          })}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Track Result Card */}
             {trackedComplaint && (
               <motion.div
@@ -597,7 +692,7 @@ const PublicComplaintPage: React.FC = () => {
                         trackedComplaint.status === 'Resolved'
                           ? 'badge-emerald text-emerald-700 dark:text-emerald-300'
                           : trackedComplaint.status === 'In Progress'
-                          ? 'badge-indigo text-indigo-700 dark:text-indigo-300'
+                          ? 'badge-indigo text-[#047857] dark:text-[#A7F3D0]'
                           : trackedComplaint.status === 'Closed'
                           ? 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                           : 'badge-amber text-amber-700 dark:text-amber-300'
@@ -610,6 +705,74 @@ const PublicComplaintPage: React.FC = () => {
                   </div>
                 </div>
 
+                {/* Status Progress Stepper */}
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { key: 'Pending', label: t('complaint_page.status.pending', 'Pending') },
+                    { key: 'In Progress', label: t('complaint_page.status.in_progress', 'In Progress') },
+                    {
+                      key: trackedComplaint.status === 'Closed' ? 'Closed' : 'Resolved',
+                      label:
+                        trackedComplaint.status === 'Closed'
+                          ? t('complaint_page.status.closed', 'Closed')
+                          : t('complaint_page.status.resolved', 'Resolved'),
+                    },
+                  ].map((step, idx) => {
+                    const currentIdx =
+                      trackedComplaint.status === 'Pending'
+                        ? 0
+                        : trackedComplaint.status === 'In Progress'
+                        ? 1
+                        : 2;
+                    const isDone = idx <= currentIdx;
+                    return (
+                      <div
+                        key={step.key}
+                        className={`p-2.5 rounded-xl border text-center text-xs font-bold transition-all ${
+                          isDone
+                            ? 'bg-[#ECFDF5] dark:bg-[#064E3B]/40 border-[#10B981]/50 text-[#047857] dark:text-[#A7F3D0]'
+                            : 'bg-slate-50/50 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 text-slate-400'
+                        }`}
+                      >
+                        {step.label}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Related Service Tracking Card */}
+                {(trackedComplaint.service_name || trackedComplaint.service_id) && (
+                  <div className="p-4 rounded-2xl bg-[#ECFDF5]/50 dark:bg-[#064E3B]/20 border border-[#A7F3D0]/80 dark:border-[#064E3B]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#047857] dark:text-[#10B981] flex items-center gap-1.5">
+                        <FaCut /> {t('complaint_page.related_service_label', 'Related Service')}
+                      </span>
+                      <div className="text-sm font-bold text-slate-900 dark:text-white">
+                        {trackedComplaint.service_name}
+                      </div>
+                      {(trackedComplaint.service_price != null || trackedComplaint.service_duration_minutes != null) && (
+                        <div className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-3">
+                          {trackedComplaint.service_price != null && (
+                            <span>{trackedComplaint.service_discount_price || trackedComplaint.service_price} ETB</span>
+                          )}
+                          {trackedComplaint.service_duration_minutes != null && (
+                            <span>{trackedComplaint.service_duration_minutes} min</span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    {trackedComplaint.service_id && (
+                      <Link
+                        to={`/services/book/${trackedComplaint.service_id}`}
+                        className="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm shrink-0"
+                      >
+                        <span>{t('complaint_page.view_service', 'View / Book Service')}</span>
+                        <FaArrowRight className="text-[10px]" />
+                      </Link>
+                    )}
+                  </div>
+                )}
+
                 {/* Complaint Details */}
                 <div className="space-y-2">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
@@ -621,9 +784,9 @@ const PublicComplaintPage: React.FC = () => {
                 </div>
 
                 {/* Official Resolution / Response */}
-                {trackedComplaint.admin_response ? (
-                  <div className="p-5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border-2 border-emerald-500/30">
-                    <div className="flex items-center justify-between mb-2">
+                {trackedComplaint.admin_response || trackedComplaint.resolution_notes ? (
+                  <div className="p-5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border-2 border-emerald-500/30 space-y-2">
+                    <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
                         <FaCheckCircle /> {t('complaint_page.official_response')}
                       </span>
@@ -634,13 +797,42 @@ const PublicComplaintPage: React.FC = () => {
                       )}
                     </div>
                     <p className="text-sm text-slate-800 dark:text-slate-200 whitespace-pre-line mb-0 font-medium">
-                      {trackedComplaint.admin_response}
+                      {trackedComplaint.admin_response || trackedComplaint.resolution_notes}
                     </p>
                   </div>
                 ) : (
                   <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/40 text-xs text-amber-800 dark:text-amber-300 flex items-center gap-2">
                     <FaInfoCircle className="text-sm shrink-0" />
                     <span>{t('complaint_page.under_review')}</span>
+                  </div>
+                )}
+
+                {/* Status Update Timeline */}
+                {trackedComplaint.history && trackedComplaint.history.length > 0 && (
+                  <div className="space-y-3 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                      {t('complaint_page.status_timeline', 'Status Update Timeline')}
+                    </span>
+                    <div className="space-y-2.5">
+                      {trackedComplaint.history.map((h, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
+                        >
+                          <div>
+                            <span className="font-bold text-slate-800 dark:text-slate-200">
+                              {h.old_status ? `${h.old_status} → ${h.new_status}` : h.new_status}
+                            </span>
+                            {h.change_notes && (
+                              <p className="text-slate-500 dark:text-slate-400 m-0 mt-0.5">{h.change_notes}</p>
+                            )}
+                          </div>
+                          <span className="text-[11px] text-slate-400 shrink-0">
+                            {new Date(h.created_at).toLocaleString()}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
               </motion.div>

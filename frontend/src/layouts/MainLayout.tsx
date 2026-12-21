@@ -79,7 +79,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         onMouseLeave={() => setIsHovered(false)}
         className={`
           flex-shrink-0 transition-all duration-300 ease-in-out
-          bg-slate-900 border-r border-slate-800
+          bg-gradient-to-b from-emerald-900 via-emerald-950 to-teal-950 dark:from-emerald-950 dark:via-[#05241b] dark:to-slate-950 border-r border-emerald-800/60 dark:border-emerald-900/60
           ${isMobile
             ? (isSidebarOpen 
                 ? 'fixed inset-y-0 left-0 shadow-2xl w-[280px] max-w-[85vw] z-[70] translate-x-0' 
@@ -105,7 +105,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         </header>
 
         {/* Scrollable Content */}
-        <main className="flex-1 overflow-y-auto overflow-x-auto p-3 sm:p-5 md:p-6 lg:p-8 scroll-smooth relative bg-mesh">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-5 md:p-6 lg:p-8 scroll-smooth relative bg-mesh">
           <div className="animate-fade-in min-h-[calc(100%-80px)] w-full min-w-0 max-w-full">
             {children}
           </div>

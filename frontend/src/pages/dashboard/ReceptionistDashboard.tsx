@@ -87,11 +87,11 @@ const ReceptionistDashboard: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8 animate-fade-in">
       {/* Header */}
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-5">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
+      <div className="section-green rounded-2xl p-5 sm:p-6">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-700 to-teal-600 dark:from-emerald-400 dark:to-teal-300 bg-clip-text text-transparent">
           Receptionist Desk
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
           Manage live salon queues, verify customer appointments, and coordinate barber schedules.
         </p>
       </div>
@@ -100,7 +100,7 @@ const ReceptionistDashboard: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         <Link
           to={`/${rolePrefix}/services/review`}
-          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-2xl hover:from-blue-700 hover:to-blue-800 transition-all shadow-md active:scale-98"
+          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-[#047857] hover:bg-[#064E3B] text-white rounded-2xl transition-all shadow-md active:scale-98"
         >
           <FaClipboardList className="text-2xl sm:text-3xl mb-2" />
           <span className="font-bold text-xs sm:text-sm text-center">Review Bookings</span>
@@ -108,7 +108,7 @@ const ReceptionistDashboard: React.FC = () => {
 
         <Link
           to={`/${rolePrefix}/services/queue`}
-          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-amber-600 to-amber-700 text-white rounded-2xl hover:from-amber-700 hover:to-amber-800 transition-all shadow-md active:scale-98"
+          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-[#D4AF37] hover:bg-[#A88724] text-[#022C22] hover:text-white rounded-2xl transition-all shadow-md active:scale-98"
         >
           <FaUsers className="text-2xl sm:text-3xl mb-2" />
           <span className="font-bold text-xs sm:text-sm text-center">Manage Queue</span>
@@ -116,7 +116,7 @@ const ReceptionistDashboard: React.FC = () => {
 
         <Link
           to={`/${rolePrefix}/services`}
-          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-purple-600 to-purple-700 text-white rounded-2xl hover:from-purple-700 hover:to-purple-800 transition-all shadow-md active:scale-98"
+          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-[#064E3B] hover:bg-[#022C22] text-white rounded-2xl transition-all shadow-md active:scale-98"
         >
           <FaCalendarAlt className="text-2xl sm:text-3xl mb-2" />
           <span className="font-bold text-xs sm:text-sm text-center">Services Catalog</span>
@@ -124,7 +124,7 @@ const ReceptionistDashboard: React.FC = () => {
 
         <Link
           to={`/${rolePrefix}/dashboard/analytics`}
-          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-emerald-600 to-emerald-700 text-white rounded-2xl hover:from-emerald-700 hover:to-emerald-800 transition-all shadow-md active:scale-98"
+          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-emerald-600 hover:bg-[#047857] text-white rounded-2xl transition-all shadow-md active:scale-98"
         >
           <FaChartLine className="text-2xl sm:text-3xl mb-2" />
           <span className="font-bold text-xs sm:text-sm text-center">Analytics</span>
@@ -210,7 +210,7 @@ const ReceptionistDashboard: React.FC = () => {
           </h2>
           <Link
             to={`/${rolePrefix}/services/review`}
-            className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition-colors"
+            className="px-3.5 py-1.5 bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-semibold rounded-lg transition-colors"
           >
             Review All
           </Link>
@@ -240,7 +240,7 @@ const ReceptionistDashboard: React.FC = () => {
                   </span>
                   <Link
                     to={`/${rolePrefix}/services/review`}
-                    className="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 dark:hover:text-white text-xs font-bold rounded-lg transition-colors"
+                    className="px-3 py-1 bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-400 hover:bg-[#047857] hover:text-white dark:hover:bg-[#047857] dark:hover:text-white text-xs font-bold rounded-lg transition-colors"
                   >
                     Action
                   </Link>

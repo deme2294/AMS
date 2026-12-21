@@ -132,6 +132,14 @@ router.get('/available-slots', serviceController.getAvailableSlots);
 // Create a booking — any authenticated user
 router.post('/bookings', verifyToken, serviceController.createBooking);
 
+// Update an existing booking — booking owner (active) or Admin/Manager/Receptionist
+router.put('/bookings/:id',
+    verifyToken,
+    restrictTo([ROLES.ADMIN, ROLES.MANAGER, ROLES.RECEPTIONIST, ROLES.CUSTOMER]),
+    auditMiddleware('UPDATE', 'ServiceBooking'),
+    serviceController.updateBooking
+);
+
 // View all bookings — all staff
 router.get('/bookings',
     verifyToken,
@@ -205,12 +213,21 @@ router.get('/public/:id/ratings',           serviceController.getServiceRatings)
 router.post('/public/:id/rate', verifyToken, serviceController.submitServiceRating);
 router.get('/public/:id/rate',  verifyToken, serviceController.getMyServiceRating);
 
-// Admin ratings monitoring across all salon services
+// Admin ratings monitoring & moderation across all salon services
 router.get('/admin/ratings',
     verifyToken,
     restrictTo(SERVICE_MANAGERS),
     serviceController.getAllAdminRatings
 );
+router.delete('/admin/ratings/:ratingId',
+    verifyToken,
+    restrictTo(SERVICE_MANAGERS),
+    auditMiddleware('DELETE', 'ServiceRating'),
+    serviceController.deleteAdminRating
+);
+
+// Current user's ratings across all services
+router.get('/ratings/my', verifyToken, serviceController.getAllMyRatings);
 
 // Authenticated / general service ratings routes
 router.get('/:id/ratings/summary',          serviceController.getServiceRatingsSummary);

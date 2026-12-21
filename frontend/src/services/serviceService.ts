@@ -58,6 +58,9 @@ export interface Service {
   service_name: string;
   service_slug: string;
   description: string | null;
+  description_am?: string | null;
+  description_om?: string | null;
+  description_ti?: string | null;
   short_description?: string | null;
   price: number;
   discount_price: number | null;
@@ -89,6 +92,22 @@ export interface Service {
   stars_4?: number;
   stars_5?: number;
 }
+
+/**
+ * Returns the service description in the active local language, falling back to default description.
+ */
+export const getLocalizedServiceDescription = (
+  service: Pick<Service, 'description' | 'description_am' | 'description_om' | 'description_ti'> | null | undefined,
+  language?: string,
+  fallback = ''
+): string => {
+  if (!service) return fallback;
+  const lang = (language || 'en').split('-')[0].toLowerCase();
+  if (lang === 'am' && service.description_am?.trim()) return service.description_am;
+  if (lang === 'om' && service.description_om?.trim()) return service.description_om;
+  if (lang === 'ti' && service.description_ti?.trim()) return service.description_ti;
+  return service.description || fallback;
+};
 
 export interface ServicePackage {
   id: number;
@@ -232,6 +251,9 @@ export const serviceApi = {
     if (data.barber_id !== undefined) formData.append('barber_id', data.barber_id ? String(data.barber_id) : '');
     if (data.service_name) formData.append('service_name', data.service_name);
     if (data.description !== undefined) formData.append('description', data.description || '');
+    if (data.description_am !== undefined) formData.append('description_am', data.description_am || '');
+    if (data.description_om !== undefined) formData.append('description_om', data.description_om || '');
+    if (data.description_ti !== undefined) formData.append('description_ti', data.description_ti || '');
     if (data.short_description !== undefined) formData.append('short_description', data.short_description || '');
     if (data.price) formData.append('price', String(data.price));
     if (data.discount_price !== undefined) formData.append('discount_price', data.discount_price ? String(data.discount_price) : '');
@@ -264,6 +286,9 @@ export const serviceApi = {
     if (data.barber_id !== undefined) formData.append('barber_id', data.barber_id ? String(data.barber_id) : '');
     if (data.service_name) formData.append('service_name', data.service_name);
     if (data.description !== undefined) formData.append('description', data.description || '');
+    if (data.description_am !== undefined) formData.append('description_am', data.description_am || '');
+    if (data.description_om !== undefined) formData.append('description_om', data.description_om || '');
+    if (data.description_ti !== undefined) formData.append('description_ti', data.description_ti || '');
     if (data.short_description !== undefined) formData.append('short_description', data.short_description || '');
     if (data.price !== undefined) formData.append('price', String(data.price));
     if (data.discount_price !== undefined) formData.append('discount_price', data.discount_price ? String(data.discount_price) : '');
@@ -421,6 +446,26 @@ export const bookingApi = {
       data,
     }),
 
+  // PUT update existing booking (service, barber, date/time, notes)
+  updateBooking: (
+    bookingId: number,
+    data: {
+      service_id?: number;
+      barber_id?: number | null;
+      booking_date?: string;
+      time_slot?: string;
+      availability_slot_id?: number;
+      customer_name?: string;
+      customer_phone?: string;
+      customer_email?: string;
+      notes?: string;
+    }
+  ) =>
+    request<{ success: boolean; message: string; data: any }>(`/services/bookings/${bookingId}`, {
+      method: 'PUT',
+      data,
+    }),
+
   // GET barbers (for selection) - barber users only; includes username
   getBarbers: (params?: { role_id?: number | string }) =>
     request<{ success: boolean; data: Array<{ id: number; full_name: string; username?: string }> }>('/services/barbers', {
@@ -506,10 +551,10 @@ export const workflowApi = {
 
   // Get available workflow actions
   getAvailableActions: (id: number) =>
-    request<{ 
-      success: boolean; 
-      data: { 
-        current_status: string; 
+    request<{
+      success: boolean;
+      data: {
+        current_status: string;
         available_actions: Array<{
           to_state: string;
           requires_note: boolean;
@@ -522,8 +567,8 @@ export const workflowApi = {
 
   // Check pending change requests
   checkPendingChangeRequests: (id: number) =>
-    request<{ 
-      success: boolean; 
+    request<{
+      success: boolean;
       data: {
         requiresChanges: boolean;
         latestRequest: any | null;
@@ -870,6 +915,16 @@ export const ratingsApi = {
   getAllAdminRatings: (params?: { service_id?: number; rating?: number; search?: string; limit?: number; offset?: number }) =>
     request<AdminRatingsResponse>('/services/admin/ratings', { params }),
 
+  // Admin: Delete / moderate a rating
+  deleteAdminRating: (ratingId: number) =>
+    request<{ success: boolean; message: string }>(`/services/admin/ratings/${ratingId}`, {
+      method: 'DELETE',
+    }),
+
+  // Customer: Get all ratings submitted by the current user
+  getAllMyRatings: () =>
+    request<{ success: boolean; data: Array<{ id: number; service_id: number; rating: number; review_text?: string }> }>('/services/ratings/my'),
+
   // Customer: Submit rating & review for a service
   rateService: (serviceId: number, rating: number, reviewText?: string) =>
     request<{ success: boolean; message: string }>(`/services/${serviceId}/rate`, {
@@ -888,4 +943,4 @@ export const ratingsApi = {
   // Public: Get rating summary (average & star counts) for a service
   getRatingsSummary: (serviceId: number) =>
     request<{ success: boolean; data: any }>(`/services/${serviceId}/ratings/summary`),
-};
+};

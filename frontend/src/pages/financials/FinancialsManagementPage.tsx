@@ -23,6 +23,7 @@ import {
   getFinancialSummary
 } from '../../services/apiService';
 import { useBranch } from '../../context/BranchContext';
+import PaginationBar from '../../components/ui/PaginationBar';
 
 const FinancialsManagementPage: React.FC = () => {
   const { branches, selectedBranchId } = useBranch();
@@ -32,6 +33,9 @@ const FinancialsManagementPage: React.FC = () => {
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [commissions, setCommissions] = useState<BarberCommission[]>([]);
   const [loading, setLoading] = useState(false);
+  const [paymentsPage, setPaymentsPage] = useState(1);
+  const [commissionsPage, setCommissionsPage] = useState(1);
+  const ITEMS_PER_PAGE = 10;
 
   // Modals
   const [isRecordPaymentModalOpen, setIsRecordPaymentModalOpen] = useState(false);
@@ -257,6 +261,7 @@ const FinancialsManagementPage: React.FC = () => {
 
       {/* Tab: Customer Payments */}
       {activeTab === 'payments' && (
+        <>
         <div className="glass-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
@@ -272,7 +277,9 @@ const FinancialsManagementPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
-                {payments.map((p) => (
+                {payments
+                  .slice((paymentsPage - 1) * ITEMS_PER_PAGE, paymentsPage * ITEMS_PER_PAGE)
+                  .map((p) => (
                   <tr key={p.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
                     <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
                       {new Date(p.created_at).toLocaleString()}
@@ -310,10 +317,19 @@ const FinancialsManagementPage: React.FC = () => {
             </table>
           </div>
         </div>
+        <PaginationBar
+          currentPage={paymentsPage}
+          totalPages={Math.max(1, Math.ceil(payments.length / ITEMS_PER_PAGE))}
+          totalItems={payments.length}
+          itemsPerPage={ITEMS_PER_PAGE}
+          onPageChange={setPaymentsPage}
+        />
+        </>
       )}
 
       {/* Tab: Barber Commissions */}
       {activeTab === 'commissions' && (
+        <>
         <div className="glass-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
@@ -330,7 +346,9 @@ const FinancialsManagementPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
-                {commissions.map((c) => (
+                {commissions
+                  .slice((commissionsPage - 1) * ITEMS_PER_PAGE, commissionsPage * ITEMS_PER_PAGE)
+                  .map((c) => (
                   <tr key={c.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
                     <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
                       {new Date(c.created_at).toLocaleDateString()}
@@ -386,6 +404,14 @@ const FinancialsManagementPage: React.FC = () => {
             </table>
           </div>
         </div>
+        <PaginationBar
+          currentPage={commissionsPage}
+          totalPages={Math.max(1, Math.ceil(commissions.length / ITEMS_PER_PAGE))}
+          totalItems={commissions.length}
+          itemsPerPage={ITEMS_PER_PAGE}
+          onPageChange={setCommissionsPage}
+        />
+        </>
       )}
 
       {/* Modal: Record Payment */}

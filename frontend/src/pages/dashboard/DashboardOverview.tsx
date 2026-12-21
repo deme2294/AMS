@@ -258,13 +258,13 @@ const DashboardOverview: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Welcome Hero Banner */}
-      <div className="glass-card p-6 md:p-8 rounded-3xl relative overflow-hidden bg-gradient-to-r from-indigo-900/90 via-slate-900/95 to-slate-900 text-white border border-indigo-500/20 shadow-xl">
-        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-1/3 -mb-8 w-48 h-48 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div className="p-6 md:p-8 rounded-3xl relative overflow-hidden bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-800 dark:from-emerald-900 dark:via-emerald-950 dark:to-teal-950 text-white border border-emerald-500/25 shadow-xl">
+        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-0 left-1/3 -mb-8 w-48 h-48 bg-teal-400/15 rounded-full blur-2xl pointer-events-none"></div>
         
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-3">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               Live Operations
             </div>
@@ -283,9 +283,9 @@ const DashboardOverview: React.FC = () => {
           <div className="flex items-center gap-3">
             <button
               onClick={handleRefresh}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold backdrop-blur-md border border-white/10 active:scale-95 transition-all shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold backdrop-blur-md border border-white/15 active:scale-95 transition-all shadow-sm"
             >
-              <svg className="h-4 w-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-4 w-4 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
               <span>Refresh</span>
@@ -293,7 +293,7 @@ const DashboardOverview: React.FC = () => {
             {(isAdmin || isManager) && (
               <button
                 onClick={handleExport}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 active:scale-95 transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-sm font-semibold shadow-lg shadow-emerald-500/25 active:scale-95 transition-all"
               >
                 <svg className="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -314,19 +314,19 @@ const DashboardOverview: React.FC = () => {
       {/* Quick Actions - Role Based */}
       <div>
         <h2 className="text-base font-heading font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-          <span className="w-1.5 h-4 bg-indigo-600 rounded-full"></span>
+          <span className="w-1.5 h-4 bg-[#047857] rounded-full"></span>
           Quick Actions
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {/* Admin/Manager/Receptionist: Review Bookings */}
           {(isAdmin || isManager || isReceptionist) && (
             <Link to={`/${rolePrefix}/services/review`} className="glass-card-hover p-5 flex flex-col items-center justify-center text-center group">
-              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-[#047857] group-hover:text-white transition-all shadow-sm">
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                 </svg>
               </div>
-              <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Review Bookings</span>
+              <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#047857] dark:group-hover:text-[#10B981] transition-colors">Review Bookings</span>
             </Link>
           )}
 
@@ -344,12 +344,12 @@ const DashboardOverview: React.FC = () => {
 
           {/* All: View Services */}
           <Link to={`/${rolePrefix}/services`} className="glass-card-hover p-5 flex flex-col items-center justify-center text-center group">
-            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-[#F5E6B3]/50 dark:bg-[#D4AF37]/15 text-[#A88724] dark:text-[#F5E6B3] flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-[#D4AF37] group-hover:text-[#022C22] transition-all shadow-sm">
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
               </svg>
             </div>
-            <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">All Services</span>
+            <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#A88724] dark:group-hover:text-[#F5E6B3] transition-colors">All Services</span>
           </Link>
 
           {/* Admin/Manager: View Analytics */}
@@ -370,12 +370,12 @@ const DashboardOverview: React.FC = () => {
       {shouldLoadGeneralStats && dashboardStats && (
       <div>
         <h2 className="text-base font-heading font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-          <span className="w-1.5 h-4 bg-blue-600 rounded-full"></span>
+          <span className="w-1.5 h-4 bg-[#047857] rounded-full"></span>
           Key Metrics
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
           {/* Users Card */}
-          <div className="glass-card-hover p-5 relative overflow-hidden border-t-2 border-t-blue-500">
+          <div className="glass-card-hover p-5 relative overflow-hidden border-t-2 border-t-[#047857]">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Users</p>
@@ -488,7 +488,7 @@ const DashboardOverview: React.FC = () => {
                   <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Bookings</p>
                   <p className="text-3xl font-heading font-black text-slate-900 dark:text-white mt-1.5 tracking-tight">{serviceStats.total || 0}</p>
                 </div>
-                <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-inner">
+                <div className="w-12 h-12 rounded-2xl bg-[#059669]/10 text-[#047857] dark:text-[#10B981] flex items-center justify-center shadow-inner">
                   <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                   </svg>
@@ -601,7 +601,7 @@ const DashboardOverview: React.FC = () => {
         <div className="glass-card p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <svg className="h-5 w-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-5 w-5 text-[#059669]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
               Complaints Status Distribution
@@ -647,7 +647,7 @@ const DashboardOverview: React.FC = () => {
         <div className="glass-card p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <svg className="h-5 w-5 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-5 w-5 text-[#D4AF37]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
               </svg>
               Complaints by Category
@@ -658,12 +658,12 @@ const DashboardOverview: React.FC = () => {
               const maxCount = Math.max(...complaintAnalytics.categoryBreakdown.map(c => c.count));
               const percentage = maxCount > 0 ? ((category.count / maxCount) * 100).toFixed(1) : 0;
               const categoryGradients = [
-                'from-indigo-500 to-indigo-600',
-                'from-purple-500 to-purple-600',
-                'from-pink-500 to-pink-600',
-                'from-blue-500 to-blue-600',
-                'from-teal-500 to-teal-600',
-                'from-emerald-500 to-emerald-600'
+                'from-[#047857] to-[#064E3B]',
+                'from-[#D4AF37] to-[#A88724]',
+                'from-emerald-500 to-emerald-700',
+                'from-teal-500 to-teal-700',
+                'from-amber-500 to-amber-600',
+                'from-[#064E3B] to-[#022C22]'
               ];
               const gradient = categoryGradients[index % categoryGradients.length];
               return (
@@ -768,12 +768,12 @@ const DashboardOverview: React.FC = () => {
       <div className="glass-card overflow-hidden mb-8">
         <div className="p-5 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
           <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <svg className="h-5 w-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-5 w-5 text-[#059669]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             Recent Complaints
           </h3>
-          <Link to={`/${rolePrefix}/complaints`} className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+          <Link to={`/${rolePrefix}/complaints`} className="text-xs font-semibold text-[#047857] dark:text-[#10B981] hover:underline">
             View All &rarr;
           </Link>
         </div>

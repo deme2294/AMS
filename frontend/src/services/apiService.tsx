@@ -1690,6 +1690,10 @@ export interface Complaint {
   is_public?: boolean;
   category_name?: string;
   category_icon?: string;
+  service_price?: number;
+  service_discount_price?: number | null;
+  service_duration_minutes?: number;
+  resolution_notes?: string;
   comments?: ComplaintComment[];
   history?: ComplaintHistory[];
   attachments?: ComplaintAttachment[];
@@ -1791,9 +1795,15 @@ export const updateComplaintStatus = async (
     priority?: string;
     assigned_to_user_id?: number;
     resolution_notes?: string;
+    notify_customer?: boolean;
   }
 ): Promise<any> => {
   return request(`/complaints/${id}`, { method: 'PUT', data });
+};
+
+export const getMyComplaints = async (): Promise<Complaint[]> => {
+  const response = await request<{ success: boolean; data: Complaint[] }>('/complaints/my-complaints', { method: 'GET' });
+  return response.data || [];
 };
 
 export const addComplaintComment = async (id: number, message: string): Promise<any> => {
@@ -1912,10 +1922,15 @@ export const submitComplaintResponse = async (token: string, responseText: strin
 };
 
 // Submit admin response to complaint sender
-export const submitAdminResponse = async (complaintId: number, adminResponse: string) => {
-  const response = await request<{ success: boolean; message: string }>(`/complaints/${complaintId}/admin-response`, {
+export const submitAdminResponse = async (
+  complaintId: number,
+  adminResponse: string,
+  status = 'Resolved',
+  sendEmail = true
+) => {
+  const response = await request<{ success: boolean; message: string; notification_sent?: boolean }>(`/complaints/${complaintId}/admin-response`, {
     method: 'POST',
-    data: { admin_response: adminResponse }
+    data: { admin_response: adminResponse, status, send_email: sendEmail }
   });
   return response;
 };

@@ -859,3 +859,117 @@
 [data-theme='dark'] .rs-notice-icon {
   color: #34d399;
 }
+
+/* ========================================================
+   MOBILE RESPONSIVE BOUNDARIES (<= 640px & <= 380px)
+   ======================================================== */
+@media (max-width: 640px) {
+  .rs-page-container {
+    overflow-x: hidden;
+  }
+
+  .rs-navbar-inner {
+    padding: 0.65rem 0.75rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .rs-back-link {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.5rem;
+    gap: 0.35rem;
+  }
+
+  .rs-content-wrapper {
+    padding: 1.25rem 0.75rem 2.5rem;
+    box-sizing: border-box;
+  }
+
+  .rs-title-area h1 {
+    font-size: 1.35rem;
+    flex-wrap: wrap;
+  }
+
+  .rs-title-area p {
+    font-size: 0.85rem;
+  }
+
+  .rs-card-header {
+    padding: 0.9rem 1rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .rs-card-body {
+    padding: 1rem;
+  }
+
+  .rs-notice-edit-mode {
+    padding: 0.75rem 0.875rem;
+    gap: 0.625rem;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+
+  .rs-star-box {
+    padding: 1.25rem 0.75rem;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .rs-star-prompt {
+    font-size: 0.68rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .rs-star-row {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    gap: 0.45rem;
+    padding: 0.35rem 0.25rem;
+    box-sizing: border-box;
+  }
+
+  .rs-star-icon {
+    font-size: clamp(1.45rem, 8.5vw, 2rem);
+  }
+
+  .rs-rating-score-badge {
+    margin-top: 1rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 1rem;
+  }
+
+  .rs-rating-descriptor {
+    font-size: 0.85rem;
+  }
+
+  .rs-toast-banner {
+    min-width: 0;
+    width: calc(100vw - 1.5rem);
+    max-width: calc(100vw - 1.5rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .rs-content-wrapper {
+    padding: 1rem 0.5rem 2rem;
+  }
+
+  .rs-card-body {
+    padding: 0.85rem;
+  }
+
+  .rs-star-box {
+    padding: 1rem 0.5rem;
+  }
+
+  .rs-star-row {
+    gap: 0.25rem;
+  }
+
+  .rs-star-icon {
+    font-size: clamp(1.25rem, 8vw, 1.65rem);
+  }
+}

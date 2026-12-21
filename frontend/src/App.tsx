@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
+import { ConfigProvider, theme as antdTheme } from 'antd';
 import { initializeTheme } from './services/themeService';
 import { useTranslation } from 'react-i18next';
 
@@ -40,6 +41,21 @@ const AppContent: React.FC = () => {
     const { i18n } = useTranslation();
     const { isAuthenticated, isLoading: authLoading } = useAuth();
     const [settingsLoading, setSettingsLoading] = useState(true);
+    const [isDarkMode, setIsDarkMode] = useState<boolean>(() =>
+        typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+    );
+
+    useEffect(() => {
+        const syncTheme = () => {
+            setIsDarkMode(document.documentElement.classList.contains('dark'));
+        };
+        window.addEventListener('ams-theme-change', syncTheme);
+        window.addEventListener('storage', syncTheme);
+        return () => {
+            window.removeEventListener('ams-theme-change', syncTheme);
+            window.removeEventListener('storage', syncTheme);
+        };
+    }, []);
 
     // Sync HTML lang attribute with current language
     useEffect(() => {
@@ -67,14 +83,25 @@ const AppContent: React.FC = () => {
     }
 
     return (
-        <>
+        <ConfigProvider
+            theme={{
+                algorithm: isDarkMode ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
+                token: {
+                    colorPrimary: '#047857',
+                    colorInfo: '#059669',
+                    colorSuccess: '#10B981',
+                    colorLink: isDarkMode ? '#34d399' : '#047857',
+                    colorLinkHover: isDarkMode ? '#6ee7b7' : '#064E3B',
+                    borderRadius: 10,
+                },
+            }}
+        >
             {isAuthenticated ? (
                 <MainLayout>
                     <Routes>
                         {/* Un-prefixed redirects to role-prefixed equivalents */}
                         <Route path="/panal" element={<RoleRedirect to={(p) => `/${p}/dashboard/overview`} />} />
                         <Route path="/customer/dashboard" element={<RoleRedirect to={(p) => `/${p}/dashboard/overview`} />} />
-                        <Route path="/customer/dashboard/overview" element={<RoleRedirect to={(p) => `/${p}/dashboard/overview`} />} />
                         <Route path="/dashboard/overview" element={<RoleRedirect to={(p) => `/${p}/dashboard/overview`} />} />
                         <Route path="/dashboard/analytics" element={<RoleRedirect to={(p) => `/${p}/dashboard/analytics`} />} />
 
@@ -134,7 +161,7 @@ const AppContent: React.FC = () => {
                     <Route path="/*" element={<StandaloneRouter />} />
                 </Routes>
             )}
-        </>
+        </ConfigProvider>
     );
 };
 

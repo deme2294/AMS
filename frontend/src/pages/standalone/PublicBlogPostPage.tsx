@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowLeftIcon,
   CalendarIcon,
@@ -12,6 +13,7 @@ import {
 import { getPublicPostBySlug, BlogPost } from '../../services/apiService';
 
 const PublicBlogPostPage: React.FC = () => {
+  const { t } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const [post, setPost] = useState<BlogPost | null>(null);
@@ -39,16 +41,31 @@ const PublicBlogPostPage: React.FC = () => {
     }
   };
 
+  const getCategoryLabel = (category?: string) => {
+    switch (category) {
+      case 'Hair Care & Styling':
+        return t('blog_page.categories.hair_care_styling');
+      case 'Trends & Grooming':
+        return t('blog_page.categories.trends_grooming');
+      case 'Hair & Scalp Health':
+        return t('blog_page.categories.hair_scalp_health');
+      case 'Beard Care':
+        return t('blog_page.categories.beard_care');
+      default:
+        return category || t('blog_page.categories.default');
+    }
+  };
+
   if (loading) {
-    return <div className="max-w-3xl mx-auto py-20 text-center text-xs text-slate-400">Loading article...</div>;
+    return <div className="max-w-3xl mx-auto py-20 text-center text-xs text-slate-400">{t('blog_page.post.loading')}</div>;
   }
 
   if (!post) {
     return (
       <div className="max-w-md mx-auto py-20 text-center space-y-4">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">Article Not Found</h2>
-        <p className="text-xs text-slate-500">The article you are looking for may have been moved or unpublished.</p>
-        <Link to="/blog" className="btn-modern-primary text-xs py-2 px-4 inline-block">Return to Blog</Link>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">{t('blog_page.post.not_found_title')}</h2>
+        <p className="text-xs text-slate-500">{t('blog_page.post.not_found_description')}</p>
+        <Link to="/blog" className="btn-modern-primary text-xs py-2 px-4 inline-block">{t('blog_page.post.return_to_blog')}</Link>
       </div>
     );
   }
@@ -58,20 +75,20 @@ const PublicBlogPostPage: React.FC = () => {
       {/* Back button */}
       <button
         onClick={() => navigate(-1)}
-        className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+        className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-[#047857] dark:hover:text-[#10B981] transition-colors"
       >
         <ArrowLeftIcon className="w-4 h-4" />
-        <span>Back to Articles</span>
+        <span>{t('blog_page.post.back_to_articles')}</span>
       </button>
 
       {/* Article Header */}
       <header className="space-y-4">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60">
-            {post.category || 'Grooming Guide'}
+          <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#ECFDF5] dark:bg-[#064E3B]/70 text-[#047857] dark:text-[#10B981] border border-[#A7F3D0] dark:border-[#064E3B]/60">
+            {getCategoryLabel(post.category)}
           </span>
           <span className="text-xs text-slate-400">•</span>
-          <span className="text-xs text-slate-500 font-medium">{new Date(post.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+          <span className="text-xs text-slate-500 font-medium">{new Date(post.created_at).toLocaleDateString()}</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
@@ -83,8 +100,8 @@ const PublicBlogPostPage: React.FC = () => {
             {post.author_name.charAt(0)}
           </div>
           <div>
-            <div className="font-bold text-slate-900 dark:text-white">Written by {post.author_name}</div>
-            <div className="text-[10px] text-slate-400">Master Grooming Specialist • 4 min read</div>
+            <div className="font-bold text-slate-900 dark:text-white">{t('blog_page.post.written_by', { author: post.author_name })}</div>
+            <div className="text-[10px] text-slate-400">{t('blog_page.post.author_meta')}</div>
           </div>
         </div>
       </header>
@@ -121,14 +138,14 @@ const PublicBlogPostPage: React.FC = () => {
       {/* Bottom Booking Banner */}
       <div className="p-8 rounded-3xl bg-slate-900 text-white shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-slate-800">
         <div>
-          <h3 className="text-xl font-black">Experience this style in person</h3>
-          <p className="text-xs text-slate-400 mt-1">Book your haircut or hot towel treatment with our master barbers today.</p>
+          <h3 className="text-xl font-black">{t('blog_page.post.bottom_cta_title')}</h3>
+          <p className="text-xs text-slate-400 mt-1">{t('blog_page.post.bottom_cta_subtitle')}</p>
         </div>
         <Link
           to="/services"
-          className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 font-bold text-xs uppercase tracking-wider shadow-lg shadow-indigo-500/25 whitespace-nowrap"
+          className="px-6 py-3 rounded-2xl bg-[#047857] hover:bg-[#064E3B] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#059669]/25 whitespace-nowrap"
         >
-          Book Appointment
+          {t('blog_page.post.bottom_cta_button')}
         </Link>
       </div>
     </div>

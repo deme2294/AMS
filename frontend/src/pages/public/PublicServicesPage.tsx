@@ -7,9 +7,12 @@ import {
   FaPhone, FaEnvelope, FaFacebookF, FaTwitter, FaInstagram
 } from 'react-icons/fa';
 import { Alert, Spinner } from 'react-bootstrap';
-import { publicServiceApi } from '../../services/serviceService';
+import { useTranslation } from 'react-i18next';
+import { publicServiceApi, getLocalizedServiceDescription } from '../../services/serviceService';
+import PaginationBar from '../../components/ui/PaginationBar';
 
 const PublicServicesPage: React.FC = () => {
+  const { i18n } = useTranslation();
   const navigate = useNavigate();
   const [services, setServices] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
@@ -19,6 +22,8 @@ const PublicServicesPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedBarber, setSelectedBarber] = useState<string>('all');
   const [sortBy, setSortBy] = useState<string>('latest'); // latest, price-low, price-high, name
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 6;
 
   useEffect(() => {
     fetchInitialData();
@@ -83,7 +88,7 @@ const PublicServicesPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
             <div className="flex items-center space-x-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-[#064E3B] border border-[#D4AF37]/40 rounded-lg flex items-center justify-center">
                 <FaCut className="text-white text-lg" />
               </div>
               <div>
@@ -188,7 +193,9 @@ const PublicServicesPage: React.FC = () => {
               </p>
             </div>
           ) : (
-            sortedServices.map((service) => (
+            sortedServices
+              .slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE)
+              .map((service) => (
               <motion.div
                 key={service.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -218,7 +225,7 @@ const PublicServicesPage: React.FC = () => {
                     </div>
                   </div>
                   <p className="text-sm text-gray-600 mb-3 line-clamp-2">
-                    {service.description || 'No description available'}
+                    {getLocalizedServiceDescription(service, i18n.language, 'No description available')}
                   </p>
                   <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
                     <span className="flex items-center gap-1">
@@ -236,7 +243,7 @@ const PublicServicesPage: React.FC = () => {
                   </div>
                   <button
                     onClick={() => navigate(`/services/book/${service.id}`)}
-                    className="w-full py-2 px-4 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+                    className="w-full py-2 px-4 bg-[#047857] text-white font-semibold rounded-lg hover:bg-[#064E3B] transition-colors"
                   >
                     Book Now
                   </button>
@@ -246,14 +253,16 @@ const PublicServicesPage: React.FC = () => {
           )}
         </div>
 
-        {/* Load More Button (if implementing pagination) */}
-        <div className="mt-8 text-center">
-          <button
-            className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
-          >
-            Load More Services
-          </button>
-        </div>
+        <PaginationBar
+          currentPage={currentPage}
+          totalPages={Math.max(1, Math.ceil(sortedServices.length / ITEMS_PER_PAGE))}
+          totalItems={sortedServices.length}
+          itemsPerPage={ITEMS_PER_PAGE}
+          onPageChange={(page) => {
+            setCurrentPage(page);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
       </div>
 
       {/* Footer */}
