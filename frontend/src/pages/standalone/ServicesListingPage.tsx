@@ -86,7 +86,11 @@ const ServicesListingPage: React.FC = () => {
 
   const handleBookNow = (serviceId: number) => {
     localStorage.setItem('selectedServiceId', serviceId.toString());
-    navigate(isAuthenticated ? `/${rolePrefix}/services/book/${serviceId}` : `/services/book/${serviceId}`);
+    if (!isAuthenticated) {
+      navigate('/login', { state: { from: `/services/book/${serviceId}` } });
+      return;
+    }
+    navigate(`/${rolePrefix}/services/book/${serviceId}`);
   };
 
   return (
@@ -174,7 +178,7 @@ const ServicesListingPage: React.FC = () => {
               <p className="text-slate-500 dark:text-slate-400 text-sm">{t('public_homepage.no_services_hint')}</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
               {paginatedServices.map((service, idx) => (
                 <motion.div
                   key={service.id}
@@ -263,18 +267,18 @@ const ServicesListingPage: React.FC = () => {
 
                     {/* Action Buttons */}
                     <div className="flex flex-col gap-2">
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="flex flex-wrap gap-2">
                         <button
                           onClick={() => navigate(isAuthenticated ? `/${rolePrefix}/services/${service.id}` : `/services/${service.id}`)}
-                          className="w-full py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 border border-emerald-200/90 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white shadow-sm"
+                          className="flex-1 min-w-[115px] whitespace-nowrap py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 border border-emerald-200/90 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white shadow-sm"
                         >
-                          <FaEye className="text-sm" />
+                          <FaEye className="text-sm shrink-0" />
                           <span>{t('public_homepage.view_details')}</span>
                         </button>
                         <button
                           onClick={() => handleBookNow(service.id)}
                           disabled={!service.is_available}
-                          className={`w-full py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-1.5 transition-all shadow-md text-xs uppercase tracking-wider ${
+                          className={`flex-1 min-w-[115px] whitespace-nowrap py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-1.5 transition-all shadow-md text-xs uppercase tracking-wider ${
                             service.is_available 
                               ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-600/20' 
                               : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'

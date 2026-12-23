@@ -35,7 +35,7 @@ const MarketingCampaignsPage: React.FC = () => {
   const [promoCode, setPromoCode] = useState('RECONNECT20');
   const [discountPercent, setDiscountPercent] = useState(20);
   const [messageTemplate, setMessageTemplate] = useState(
-    'Hello {customer_name}! We miss you at Barbershop Pro. Book your next grooming session this week with code {promo_code} and receive {discount} off!'
+    'Hello {customer_name}! We miss you at Salon Management System. Book your next salon & spa session this week with code {promo_code} and receive {discount} off!'
   );
   const [savingCampaign, setSavingCampaign] = useState(false);
   const [executingId, setExecutingId] = useState<number | null>(null);
@@ -245,7 +245,7 @@ const MarketingCampaignsPage: React.FC = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 mb-1">Target Segment</label>
                   <select
@@ -274,7 +274,7 @@ const MarketingCampaignsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
                   <label className="block text-[11px] font-bold text-slate-500 mb-1">Promo Code</label>
                   <input

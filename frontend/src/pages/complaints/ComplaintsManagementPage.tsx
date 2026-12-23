@@ -547,15 +547,25 @@ const ComplaintsManagementPage: React.FC = () => {
 
         {/* Secondary Filter Controls */}
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 mb-6">
-          <form onSubmit={handleSearchSubmit} className="flex-1 max-w-md">
-            <Input
+          <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-md w-full">
+            <SearchOutlined className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <input
+              type="text"
               placeholder="Search reference #, customer name, email, or issue..."
-              prefix={<SearchOutlined className="text-slate-400" />}
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              allowClear
-              className="input-modern"
+              className="input-modern pl-10 pr-9"
             />
+            {searchText && (
+              <button
+                type="button"
+                onClick={() => setSearchText('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                aria-label="Clear search"
+              >
+                ✕
+              </button>
+            )}
           </form>
 
           <div className="flex flex-wrap items-center gap-2.5">

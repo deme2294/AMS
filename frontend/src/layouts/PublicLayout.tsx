@@ -1,13 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  FaHome, FaCut, FaSignInAlt, FaUserPlus, FaBars, FaTimes, FaUser, FaSignOutAlt, FaArrowLeft, FaExclamationCircle, FaNewspaper
+  FaHome, FaCut, FaSignInAlt, FaUserPlus, FaBars, FaTimes, FaUser, FaSignOutAlt, FaArrowLeft, FaExclamationCircle, FaNewspaper,
+  FaInstagram, FaTelegramPlane, FaWhatsapp, FaInfoCircle, FaImages
 } from 'react-icons/fa';
 import { useAuth } from '../components/Auth/AuthContext';
 import ThemeToggle from '../components/ThemeToggle';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import { useTranslation } from 'react-i18next';
+import { publicServiceApi, ServiceCategory } from '../services/serviceService';
 
 interface PublicLayoutProps {
   children: React.ReactNode;
@@ -19,10 +21,25 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
   const { isAuthenticated, logout } = useAuth();
   const { t } = useTranslation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [footerCategories, setFooterCategories] = useState<ServiceCategory[]>([]);
+
+  useEffect(() => {
+    let mounted = true;
+    publicServiceApi.getCategories().then((res) => {
+      if (mounted && res?.success && Array.isArray(res.data)) {
+        setFooterCategories(res.data.slice(0, 4));
+      }
+    }).catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const navItems = [
     { label: t('public_nav.home'), shortLabel: t('public_nav.home'), path: '/', icon: <FaHome /> },
     { label: t('public_nav.services'), shortLabel: t('public_nav.services'), path: '/services', icon: <FaCut /> },
+    { label: t('public_nav.about', 'About Us'), shortLabel: t('public_nav.about', 'About'), path: '/about', icon: <FaInfoCircle /> },
+    { label: t('public_nav.gallery', 'Gallery'), shortLabel: t('public_nav.gallery', 'Gallery'), path: '/gallery', icon: <FaImages /> },
     { label: t('public_nav.blog'), shortLabel: t('public_nav.blog'), path: '/blog', icon: <FaNewspaper /> },
     { label: t('public_nav.feedback'), shortLabel: t('public_nav.feedback'), path: '/complaints', icon: <FaExclamationCircle /> },
   ];
@@ -115,7 +132,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 </div>
                 <div className="public-nav-brand-text flex flex-col min-w-0">
                   <span className="public-nav-brand-title font-heading font-black text-xs sm:text-base text-slate-900 dark:text-white tracking-wide sm:tracking-wider leading-none uppercase truncate">
-                    BarberShop <span className="text-emerald-600 dark:text-emerald-400">Pro</span>
+                    Salon <span className="text-emerald-600 dark:text-emerald-400">Management</span>
                   </span>
                   <span className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 hidden 2xl:block uppercase tracking-[0.16em] font-bold whitespace-nowrap">
                     {t('app_header.management_platform')}
@@ -330,24 +347,190 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
           {children}
         </div>
 
-        {/* SHARED PROFESSIONAL COPYRIGHT FOOTER */}
-        <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-950/60 backdrop-blur-md py-6 text-center text-xs text-slate-500 dark:text-slate-400 w-full mt-auto relative z-10 transition-colors duration-300">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-2">
-              <FaCut className="text-indigo-600 dark:text-indigo-400" />
-              <span>{t('public_nav.footer')}</span>
+        {/* 4-COLUMN SALON MANAGEMENT SYSTEM FOOTER */}
+        <footer className="bg-[#064E3B] dark:bg-[#022C22] text-emerald-50/90 border-t border-[#D4AF37]/25 w-full mt-auto relative z-10 transition-colors duration-300">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+              {/* Column 1: Brand & Tagline */}
+              <div className="space-y-3.5 min-w-0">
+                <Link to="/" className="inline-flex items-center gap-2.5 decoration-none group">
+                  <div className="w-9 h-9 rounded-xl bg-white/15 border border-[#D4AF37]/40 text-[#F5E6B3] flex items-center justify-center shrink-0">
+                    <FaCut className="text-base" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="font-heading font-black text-base text-white tracking-wide leading-tight">
+                      Salon Management
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#F5E6B3]">
+                      {t('app_header.management_platform')}
+                    </span>
+                  </div>
+                </Link>
+                <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed max-w-xs">
+                  {t('public_nav.footer_tagline')}
+                </p>
+              </div>
+
+              {/* Column 2: Quick Links */}
+              <div className="min-w-0">
+                <h4 className="text-sm font-bold text-white tracking-wide mb-3.5">
+                  {t('public_nav.quick_links')}
+                </h4>
+                <ul className="space-y-2 text-xs sm:text-sm list-none p-0 m-0">
+                  <li>
+                    <Link to="/" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                      {t('public_nav.home')}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/services" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                      {t('public_nav.services')}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/about" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                      {t('public_nav.about', 'About Us')}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/gallery" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                      {t('public_nav.gallery', 'Gallery')}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/blog" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                      {t('public_nav.blog')}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/complaints" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                      {t('public_nav.feedback')}
+                    </Link>
+                  </li>
+                  {!isAuthenticated && (
+                    <li>
+                      <Link to="/login" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                        {t('public_nav.sign_in')}
+                      </Link>
+                    </li>
+                  )}
+                </ul>
+              </div>
+
+              {/* Column 3: Our Services */}
+              <div className="min-w-0">
+                <h4 className="text-sm font-bold text-white tracking-wide mb-3.5">
+                  {t('public_nav.our_services_heading')}
+                </h4>
+                <ul className="space-y-2 text-xs sm:text-sm list-none p-0 m-0">
+                  {footerCategories.length > 0 ? (
+                    footerCategories.map((cat) => (
+                      <li key={cat.id}>
+                        <Link
+                          to="/services"
+                          className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors"
+                        >
+                          {cat.category_name}
+                        </Link>
+                      </li>
+                    ))
+                  ) : (
+                    <>
+                      <li>
+                        <Link to="/services" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                          Hair Styling & Care
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/services" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                          Luxury Facials & Skincare
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/services" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                          Pedicure & Manicure
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/services" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                          Spa & Body Treatments
+                        </Link>
+                      </li>
+                    </>
+                  )}
+                </ul>
+              </div>
+
+              {/* Column 4: Contact Us */}
+              <div className="min-w-0 space-y-2.5">
+                <h4 className="text-sm font-bold text-white tracking-wide mb-3.5">
+                  {t('public_nav.contact_us')}
+                </h4>
+                <p className="text-xs sm:text-sm text-emerald-100/85 m-0">
+                  <span className="font-semibold text-white">{t('public_nav.phone_label')}</span>{' '}
+                  <a href="tel:+251986591922" className="text-emerald-100/85 hover:text-[#F5E6B3] decoration-none transition-colors">
+                    0986591922
+                  </a>
+                </p>
+                <p className="text-xs sm:text-sm text-emerald-100/85 m-0 break-all">
+                  <span className="font-semibold text-white">{t('public_nav.email_label')}</span>{' '}
+                  <a href="mailto:demshuterefe94@gmail.com" className="text-emerald-100/85 hover:text-[#F5E6B3] decoration-none transition-colors">
+                    demshuterefe94@gmail.com
+                  </a>
+                </p>
+                <p className="text-xs sm:text-sm text-emerald-100/85 m-0">
+                  <span className="font-semibold text-white">{t('public_nav.address_label')}</span> {t('public_nav.address_value')}
+                </p>
+
+                <div className="flex items-center gap-2.5 pt-2">
+                  <a
+                    href="https://ig.me/m/demshu12"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat on Instagram (@demshu12)"
+                    title="Chat on Instagram (@demshu12)"
+                    className="w-9 h-9 rounded-full bg-white/15 hover:bg-[#D4AF37] text-white hover:text-[#022C22] flex items-center justify-center transition-all"
+                  >
+                    <FaInstagram className="text-sm" />
+                  </a>
+                  <a
+                    href={`https://t.me/All_isfake?text=${encodeURIComponent('Hello! I would like to inquire about Salon Management System services and appointments.')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat on Telegram (@All_isfake)"
+                    title="Chat on Telegram (@All_isfake)"
+                    className="w-9 h-9 rounded-full bg-white/15 hover:bg-[#D4AF37] text-white hover:text-[#022C22] flex items-center justify-center transition-all"
+                  >
+                    <FaTelegramPlane className="text-sm" />
+                  </a>
+                  <a
+                    href={`https://wa.me/251986591922?text=${encodeURIComponent('Hello! I would like to inquire about Salon Management System services and appointments.')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat on WhatsApp (0986591922)"
+                    title="Chat on WhatsApp (0986591922)"
+                    className="w-9 h-9 rounded-full bg-white/15 hover:bg-[#D4AF37] text-white hover:text-[#022C22] flex items-center justify-center transition-all"
+                  >
+                    <FaWhatsapp className="text-sm" />
+                  </a>
+                </div>
+              </div>
             </div>
-            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-              <Link to="/" className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200 decoration-none transition-colors">{t('public_nav.privacy')}</Link>
-              <Link to="/" className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200 decoration-none transition-colors">{t('public_nav.terms')}</Link>
-              <a
-                href="http://192.168.1.130:5005/complaint-form"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200 decoration-none transition-colors"
-              >
-                {t('public_nav.support')}
-              </a>
+
+            {/* Bottom Copyright Bar */}
+            <div className="mt-8 pt-6 border-t border-white/15 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-emerald-100/75">
+              <span>{t('public_nav.footer')}</span>
+              <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+                <Link to="/" className="text-emerald-100/75 hover:text-[#F5E6B3] decoration-none transition-colors">
+                  {t('public_nav.privacy')}
+                </Link>
+                <Link to="/" className="text-emerald-100/75 hover:text-[#F5E6B3] decoration-none transition-colors">
+                  {t('public_nav.terms')}
+                </Link>
+                <Link to="/complaints" className="text-emerald-100/75 hover:text-[#F5E6B3] decoration-none transition-colors">
+                  {t('public_nav.support')}
+                </Link>
+              </div>
             </div>
           </div>
         </footer>

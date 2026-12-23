@@ -366,6 +366,10 @@ app.use("/api/reminders", require("./routes/reminderRoutes.js"));
 app.use("/api/marketing", require("./routes/marketingRoutes.js"));
 app.use("/api/blog", require("./routes/blogRoutes.js"));
 app.use("/blog", require("./routes/blogRoutes.js"));
+app.use("/api/about-us", require("./routes/aboutUsRoutes.js"));
+app.use("/api/homepage-hero", require("./routes/homepageHeroRoutes.js"));
+app.use("/api/gallery", require("./routes/galleryRoutes.js"));
+app.use("/api/telegram", require("./routes/telegramRoutes.js"));
 app.use("/api/packages", require("./routes/packageRoutes.js"));
 app.use("/packages", require("./routes/packageRoutes.js"));
 
@@ -672,6 +676,10 @@ console.log("✅ Appointment reminder scheduler started");
 // Multi-Channel WhatsApp / SMS / Email Automated Reminders Daemon
 const { startReminderDaemon } = require('./services/reminderDaemon');
 startReminderDaemon(300000); // Scans every 5 minutes
+
+// Interactive Telegram Admin Control Bot (@salon94bot)
+const { startTelegramBotController } = require('./services/telegramBotController');
+startTelegramBotController();
 
 // (end of file)
 

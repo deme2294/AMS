@@ -12,7 +12,7 @@ import PaginationBar from '../../components/ui/PaginationBar';
 import { publicServiceApi, ratingsApi, bookingApi, Service, ServiceCategory, getLocalizedServiceDescription } from '../../services/serviceService';
 
 const CustomerServicesPage: React.FC = () => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
   const [services, setServices] = useState<Service[]>([]);
@@ -158,8 +158,8 @@ const CustomerServicesPage: React.FC = () => {
         }));
         setRatingSuccessMsg(
           isEdit
-            ? 'Your rating & review have been updated!'
-            : 'Thank you! Your verified rating & review have been submitted.'
+            ? t('customer_services.rating_updated')
+            : t('customer_services.rating_submitted')
         );
         setTimeout(async () => {
           handleCloseRatingModal();
@@ -167,10 +167,10 @@ const CustomerServicesPage: React.FC = () => {
           await fetchData();
         }, 1500);
       } else {
-        setRatingErrorMsg(res.message || 'Failed to submit review');
+        setRatingErrorMsg(res.message || t('customer_services.rating_submit_failed'));
       }
     } catch (err: any) {
-      setRatingErrorMsg(err?.message || 'An error occurred while submitting your review.');
+      setRatingErrorMsg(err?.message || t('customer_services.rating_error'));
     } finally {
       setSubmittingRating(false);
     }
@@ -207,7 +207,7 @@ const CustomerServicesPage: React.FC = () => {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <Spinner animation="border" variant="primary" />
-          <p className="mt-4 text-gray-500 dark:text-gray-400">Loading beauty & spa catalog...</p>
+          <p className="mt-4 text-gray-500 dark:text-gray-400">{t('customer_services.loading_catalog')}</p>
         </div>
       </div>
     );
@@ -227,27 +227,27 @@ const CustomerServicesPage: React.FC = () => {
 
         <div className="relative z-10 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F5E6B3] text-xs font-semibold uppercase tracking-wider mb-4">
-            <FaGem className="text-[#D4AF37] text-xs" /> Luxe Beauty Salon & Spa Sanctuary
+            <FaGem className="text-[#D4AF37] text-xs" /> {t('customer_services.hero_badge')}
           </div>
           <h1 className="text-3xl md:text-5xl font-heading font-black tracking-tight mb-4 leading-tight">
-            Indulge in Premium <span className="text-[#F5E6B3]">Beauty & Wellness</span>
+            {t('customer_services.hero_title_1')} <span className="text-[#F5E6B3]">{t('customer_services.hero_title_2')}</span>
           </h1>
           <p className="text-emerald-100/90 text-sm md:text-base leading-relaxed mb-6 max-w-2xl">
-            Explore our curated menu of bespoke hair styling, medical facials, luxury nail artistry, bridal makeup, and rejuvenating body spa rituals. Book online and join the live queue effortlessly.
+            {t('customer_services.hero_desc')}
           </p>
 
           <div className="flex flex-wrap gap-4 text-xs font-medium text-emerald-50">
             <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15">
               <span className="w-2 h-2 rounded-full bg-emerald-300"></span>
-              Verified Top Stylists & Therapists
+              {t('customer_services.pill_stylists')}
             </div>
             <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15">
               <span className="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
-              Live Salon Queue Tracking
+              {t('customer_services.pill_queue')}
             </div>
             <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15">
               <span className="w-2 h-2 rounded-full bg-[#F5E6B3]"></span>
-              Authentic Customer Reviews
+              {t('customer_services.pill_reviews')}
             </div>
           </div>
         </div>
@@ -266,7 +266,7 @@ const CustomerServicesPage: React.FC = () => {
             <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
-              placeholder="Search treatments, hair styling, facials, spa massages..."
+              placeholder={t('customer_services.search_placeholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-10 py-3 text-sm bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-[#047857]/30 focus:border-[#047857] outline-none transition-all"
@@ -290,7 +290,7 @@ const CustomerServicesPage: React.FC = () => {
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#ECFDF5] hover:text-[#047857] dark:hover:bg-slate-700'
             }`}
           >
-            <FaStar className="text-xs" /> Featured Only
+            <FaStar className="text-xs" /> {t('customer_services.featured_only')}
           </button>
         </div>
 
@@ -304,7 +304,7 @@ const CustomerServicesPage: React.FC = () => {
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#ECFDF5] hover:text-[#047857] dark:hover:bg-slate-700'
             }`}
           >
-            All Services ({services.length})
+            {t('customer_services.all_services', { count: services.length })}
           </button>
 
           {categories.map((cat) => {
@@ -336,7 +336,7 @@ const CustomerServicesPage: React.FC = () => {
       {/* Results Count Header */}
       <div className="flex items-center justify-between px-1">
         <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-          Showing <span className="text-slate-900 dark:text-white font-bold">{filteredServices.length}</span> curated beauty service{filteredServices.length !== 1 ? 's' : ''}
+          {t('customer_services.showing_count', { count: filteredServices.length })}
         </p>
       </div>
 
@@ -350,12 +350,12 @@ const CustomerServicesPage: React.FC = () => {
           <div className="w-16 h-16 mx-auto rounded-2xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-400 flex items-center justify-center mb-4">
             <FaSpa className="text-2xl" />
           </div>
-          <h3 className="text-lg font-heading font-bold text-slate-800 dark:text-slate-200 mb-1">No services found</h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Try adjusting your search query or choosing another category</p>
+          <h3 className="text-lg font-heading font-bold text-slate-800 dark:text-slate-200 mb-1">{t('customer_services.no_services')}</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{t('customer_services.no_services_hint')}</p>
         </motion.div>
       ) : (
         <>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
           <AnimatePresence>
             {paginatedServices.map((service, index) => {
               const ratingAvg = Number(service.rating_avg || 0);
@@ -395,41 +395,44 @@ const CustomerServicesPage: React.FC = () => {
                     {/* Dark gradient overlay at bottom */}
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20" />
 
-                    {/* Featured Ribbon */}
-                    {service.is_featured && (
-                      <div className="absolute top-3 left-3 px-3 py-1 bg-[#D4AF37] text-[#022C22] text-[10px] font-extrabold uppercase tracking-wider rounded-full flex items-center gap-1 shadow-md shadow-[#D4AF37]/30">
-                        <FaStar /> Featured
+                    {/* Top Row: Featured Ribbon + Price Tag (non-overlapping flex) */}
+                    <div className="absolute top-3 inset-x-3 flex items-start justify-between gap-2 z-10">
+                      <div className="min-w-0">
+                        {service.is_featured && (
+                          <div className="px-2.5 py-1 bg-[#D4AF37] text-[#022C22] text-[10px] font-extrabold uppercase tracking-wider rounded-full inline-flex items-center gap-1 shadow-md shadow-[#D4AF37]/30 whitespace-nowrap">
+                            <FaStar className="shrink-0" /> <span>{t('customer_services.featured')}</span>
+                          </div>
+                        )}
                       </div>
-                    )}
+
+                      <div className="px-3 py-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-xl shadow-lg border border-white/20 text-right shrink-0">
+                        {service.discount_price ? (
+                          <div className="flex items-center gap-1.5 whitespace-nowrap">
+                            <span className="text-[11px] text-slate-400 line-through">{service.price} ETB</span>
+                            <span className="text-xs sm:text-sm font-heading font-black text-[#047857] dark:text-emerald-400">{service.discount_price} ETB</span>
+                          </div>
+                        ) : (
+                          <span className="text-xs sm:text-sm font-heading font-black text-[#047857] dark:text-emerald-400 whitespace-nowrap">{service.price} ETB</span>
+                        )}
+                      </div>
+                    </div>
 
                     {/* Category Tag */}
                     {service.category_name && (
-                      <div className="absolute bottom-3 left-3 px-3 py-1 bg-[#022C22]/75 backdrop-blur-md text-white text-xs font-bold rounded-xl border border-white/20 flex items-center gap-1.5">
-                        <FaTag className="text-[10px] text-[#D4AF37]" />
-                        {service.category_name}
+                      <div className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] px-3 py-1 bg-[#022C22]/75 backdrop-blur-md text-white text-xs font-bold rounded-xl border border-white/20 flex items-center gap-1.5">
+                        <FaTag className="text-[10px] text-[#D4AF37] shrink-0" />
+                        <span className="truncate">{service.category_name}</span>
                       </div>
                     )}
-
-                    {/* Price Tag */}
-                    <div className="absolute top-3 right-3 px-3.5 py-1.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-lg border border-white/20 text-right">
-                      {service.discount_price ? (
-                        <div>
-                          <span className="text-xs text-slate-400 line-through mr-1.5">{service.price} ETB</span>
-                          <span className="text-sm font-heading font-black text-[#047857] dark:text-emerald-400">{service.discount_price} ETB</span>
-                        </div>
-                      ) : (
-                        <span className="text-sm font-heading font-black text-[#047857] dark:text-emerald-400">{service.price} ETB</span>
-                      )}
-                    </div>
                   </div>
 
                   {/* Service Body */}
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
                       {/* Rating Line */}
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-1.5">
-                          <div className="flex text-amber-400 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                          <div className="flex text-amber-400 text-xs shrink-0">
                             {[1, 2, 3, 4, 5].map((star) => (
                               <FaStar
                                 key={star}
@@ -437,16 +440,16 @@ const CustomerServicesPage: React.FC = () => {
                               />
                             ))}
                           </div>
-                          <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                            {ratingAvg > 0 ? ratingAvg.toFixed(1) : 'New'}
+                          <span className="text-xs font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                            {ratingAvg > 0 ? ratingAvg.toFixed(1) : t('customer_services.new_label')}
                           </span>
-                          <span className="text-[11px] text-slate-400">
-                            ({ratingCount} review{ratingCount !== 1 ? 's' : ''})
+                          <span className="text-[11px] text-slate-400 whitespace-nowrap">
+                            {t('customer_services.reviews_count', { count: ratingCount })}
                           </span>
                         </div>
 
                         {service.service_type && (
-                          <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                          <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 whitespace-nowrap shrink-0">
                             {service.service_type.replace('_', ' ')}
                           </span>
                         )}
@@ -463,41 +466,42 @@ const CustomerServicesPage: React.FC = () => {
                       )}
 
                       <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                        {getLocalizedServiceDescription(service, i18n.language, 'Premium beauty care tailored to your unique elegance and well-being.')}
+                        {getLocalizedServiceDescription(service, i18n.language, t('customer_services.default_desc'))}
                       </p>
                     </div>
 
                     <div>
                       {/* Meta duration info */}
                       <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-                        <span className="flex items-center gap-1.5 font-medium">
-                          <FaClock className="text-[#047857] dark:text-emerald-400" />
-                          Duration: <strong className="text-slate-800 dark:text-slate-200">{formatDuration(service.duration_minutes)}</strong>
+                        <span className="flex items-center gap-1.5 font-medium whitespace-nowrap">
+                          <FaClock className="text-[#047857] dark:text-emerald-400 shrink-0" />
+                          <span>{t('customer_services.duration_label')}</span>
+                          <strong className="text-slate-800 dark:text-slate-200">{formatDuration(service.duration_minutes)}</strong>
                         </span>
                       </div>
 
                       {/* Action Buttons: View, Rate/Edit Rating, and Book/Edit Booking */}
                       <div className="space-y-2">
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="flex flex-wrap gap-2">
                           <button
                             onClick={() => handleViewService(service.id)}
-                            className="py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 bg-[#ECFDF5] dark:bg-emerald-950/50 hover:bg-[#D1FAE5] dark:hover:bg-emerald-900/60 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 transition-all active:scale-95"
-                            title="View full service details, reviews & specs"
+                            className="flex-1 min-w-[115px] py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap bg-[#ECFDF5] dark:bg-emerald-950/50 hover:bg-[#D1FAE5] dark:hover:bg-emerald-900/60 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 transition-all active:scale-95"
+                            title={t('customer_services.view_details_tooltip')}
                           >
-                            <FaEye className="text-xs" /> View Details
+                            <FaEye className="text-xs shrink-0" /> {t('customer_services.view_details')}
                           </button>
 
                           <button
                             onClick={() => handleOpenRatingModal(service)}
-                            className={`py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border transition-all active:scale-95 ${
+                            className={`flex-1 min-w-[115px] py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap border transition-all active:scale-95 ${
                               myRatingsMap[service.id]
                                 ? 'bg-[#F5E6B3]/50 dark:bg-[#D4AF37]/15 text-[#A88724] dark:text-[#F5E6B3] border-[#D4AF37]/50 hover:bg-[#F5E6B3]/80'
                                 : 'bg-slate-50 dark:bg-slate-800 hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/40 text-slate-700 dark:text-slate-200 hover:text-[#047857] dark:hover:text-emerald-300 border-slate-200 dark:border-slate-700'
                             }`}
-                            title={myRatingsMap[service.id] ? 'Update your existing rating & review' : 'Share your review & rating for this service'}
+                            title={myRatingsMap[service.id] ? t('customer_services.update_rating_tooltip') : t('customer_services.rate_service_tooltip')}
                           >
-                            <FaComments className={`text-xs ${myRatingsMap[service.id] ? 'text-[#A88724] dark:text-[#D4AF37]' : 'text-[#047857] dark:text-emerald-400'}`} />
-                            {myRatingsMap[service.id] ? 'Update Rating' : 'Rate Service'}
+                            <FaComments className={`text-xs shrink-0 ${myRatingsMap[service.id] ? 'text-[#A88724] dark:text-[#D4AF37]' : 'text-[#047857] dark:text-emerald-400'}`} />
+                            {myRatingsMap[service.id] ? t('customer_services.update_rating') : t('customer_services.rate_service')}
                           </button>
                         </div>
 
@@ -513,11 +517,11 @@ const CustomerServicesPage: React.FC = () => {
                           }`}
                         >
                           {!service.is_available ? (
-                            'Unavailable'
+                            t('customer_services.unavailable')
                           ) : activeBookingsByService[service.id] ? (
-                            <><FaEdit className="text-xs" /> Edit Active Booking</>
+                            <><FaEdit className="text-xs" /> {t('customer_services.edit_booking')}</>
                           ) : (
-                            <>Book Now <FaChevronRight className="text-[10px]" /></>
+                            <>{t('customer_services.book_now')} <FaChevronRight className="text-[10px]" /></>
                           )}
                         </button>
                       </div>
@@ -557,7 +561,7 @@ const CustomerServicesPage: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-heading font-bold text-base text-slate-900 dark:text-white leading-tight">
-                  {ratingModalService && myRatingsMap[ratingModalService.id] ? 'Update Service Rating' : 'Rate Beauty Service'}
+                  {ratingModalService && myRatingsMap[ratingModalService.id] ? t('customer_services.modal_update_title') : t('customer_services.modal_rate_title')}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   {ratingModalService?.service_name}
@@ -577,7 +581,7 @@ const CustomerServicesPage: React.FC = () => {
               <div className="w-14 h-14 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-3">
                 <FaCheck className="text-xl" />
               </div>
-              <h4 className="font-heading font-bold text-slate-900 dark:text-white text-base mb-1">Review Submitted!</h4>
+              <h4 className="font-heading font-bold text-slate-900 dark:text-white text-base mb-1">{t('customer_services.review_submitted_title')}</h4>
               <p className="text-xs text-slate-500 dark:text-slate-400">{ratingSuccessMsg}</p>
             </div>
           ) : (
@@ -591,7 +595,7 @@ const CustomerServicesPage: React.FC = () => {
               {/* Star Rating Picker */}
               <div className="text-center py-1">
                 <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
-                  Select Your Rating
+                  {t('customer_services.select_rating')}
                 </label>
                 <div className="flex items-center justify-center gap-1.5">
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -614,20 +618,20 @@ const CustomerServicesPage: React.FC = () => {
                   ))}
                 </div>
                 <p className="text-xs font-bold text-amber-500 mt-2">
-                  {hoverRating || userRating} out of 5 stars
+                  {t('customer_services.stars_out_of_5', { rating: hoverRating || userRating })}
                 </p>
               </div>
 
               {/* Review Comment */}
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Your Feedback (Optional)
+                  {t('customer_services.feedback_label')}
                 </label>
                 <textarea
                   rows={3}
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
-                  placeholder="Share details of your experience, the stylist's skill, ambiance, and results..."
+                  placeholder={t('customer_services.feedback_placeholder')}
                   className="w-full p-2.5 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-[#047857]/25 focus:border-[#047857] outline-none transition-all resize-none"
                 />
               </div>
@@ -639,7 +643,7 @@ const CustomerServicesPage: React.FC = () => {
                   onClick={handleCloseRatingModal}
                   className="flex-1 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
                 >
-                  Cancel
+                  {t('customer_services.cancel')}
                 </button>
                 <button
                   type="submit"
@@ -648,12 +652,12 @@ const CustomerServicesPage: React.FC = () => {
                 >
                   {submittingRating ? (
                     <>
-                      <Spinner animation="border" size="sm" /> Saving...
+                      <Spinner animation="border" size="sm" /> {t('customer_services.saving')}
                     </>
                   ) : ratingModalService && myRatingsMap[ratingModalService.id] ? (
-                    'Update Review'
+                    t('customer_services.update_review')
                   ) : (
-                    'Submit Review'
+                    t('customer_services.submit_review')
                   )}
                 </button>
               </div>

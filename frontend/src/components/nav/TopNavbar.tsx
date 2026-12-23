@@ -279,7 +279,7 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) =
         {/* Brand Text */}
         <div className="flex items-center gap-2 pl-2 border-l border-gray-200 dark:border-gray-700 h-6">
           <span className="text-sm font-black text-gray-800 dark:text-white tracking-tighter uppercase whitespace-nowrap">
-            BMS <span className="text-blue-600">WEBSITE</span>
+            SALON <span className="text-blue-600">PORTAL</span>
           </span>
         </div>
       </div>

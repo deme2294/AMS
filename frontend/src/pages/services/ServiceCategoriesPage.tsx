@@ -220,7 +220,7 @@ const ServiceCategoriesPage: React.FC = () => {
         }, 1200);
       }
     } catch (error: any) {
-      setFormError(error.message || 'An error occurred');
+      setFormError(error.message || t('categories_page.operation_failed'));
     } finally {
       setSubmitting(false);
     }
@@ -235,18 +235,18 @@ const ServiceCategoriesPage: React.FC = () => {
       });
       setCategories(prev => prev.map(c => c.id === cat.id ? { ...c, status: newStatus } : c));
     } catch (err: any) {
-      alert(err.message || 'Failed to toggle status');
+      alert(err.message || t('categories_page.toggle_failed'));
     }
   };
 
   const handleDelete = async (id: number, categoryName?: string) => {
     const nameStr = categoryName ? ` "${categoryName}"` : "";
-    if (confirm(`Are you sure you want to delete category${nameStr}? All linked services may lose category assignment.`)) {
+    if (confirm(t('categories_page.confirm_delete', { name: nameStr }))) {
       try {
         await serviceCategoryApi.delete(id);
         fetchCategories();
       } catch (error: any) {
-        alert(error.message || 'Failed to delete category');
+        alert(error.message || t('categories_page.delete_failed'));
       }
     }
   };

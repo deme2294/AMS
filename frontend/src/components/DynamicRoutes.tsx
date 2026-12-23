@@ -49,6 +49,13 @@ import FinancialsManagementPage from "../pages/financials/FinancialsManagementPa
 import POSBillingPage from "../pages/financials/POSBillingPage";
 import AppointmentCalendarPage from "../pages/services/AppointmentCalendarPage";
 import MarketingCampaignsPage from "../pages/marketing/MarketingCampaignsPage";
+import AdminAboutUsPage from "../pages/admin/AdminAboutUsPage";
+import AdminHomepageHeroPage from "../pages/admin/AdminHomepageHeroPage";
+import AdminGalleryPage from "../pages/admin/AdminGalleryPage";
+import AdminTelegramBotPage from "../pages/admin/AdminTelegramBotPage";
+import CustomerTelegramBotPage from "../pages/customer/CustomerTelegramBotPage";
+import PublicAboutUsPage from "../pages/standalone/PublicAboutUsPage";
+import PublicGalleryPage from "../pages/standalone/PublicGalleryPage";
 
 // ─────────────────────────────────────────────────────────
 // Route Configuration Map
@@ -69,6 +76,10 @@ const routeConfig: Record<string, React.ComponentType<any>> = {
     '/pos':                  POSBillingPage,
     '/calendar':             AppointmentCalendarPage,
     '/marketing':            MarketingCampaignsPage,
+    '/about-us':             AdminAboutUsPage,
+    '/homepage-hero':        AdminHomepageHeroPage,
+    '/gallery':              AdminGalleryPage,
+    '/telegram-bot':         AdminTelegramBotPage,
 
     // Complaints Management
     '/complaints':           ComplaintsManagementPage,
@@ -111,6 +122,7 @@ const ROLE_PERMISSIONS: Record<number, string[]> = {
         '/users/manage-employees', '/users/roles', '/users/permissions', '/permissions',
         '/customer/services',
         '/rate-services', '/rate-service/:id',
+        '/telegram-bot',
     ],
     [ROLES.MANAGER]: [
         '/dashboard/overview', '/dashboard/analytics',
@@ -142,6 +154,7 @@ const ROLE_PERMISSIONS: Record<number, string[]> = {
         '/customer/services',
         '/complaints',
         '/rate-services', '/rate-service/:id',
+        '/telegram-bot',
     ],
 };
 
@@ -381,6 +394,17 @@ const DynamicRoutes: React.FC = () => {
             />
             <Route path={`/${rolePrefix}/complaints/manage`} element={<ComplaintsManagementPage />} />
             <Route path={`/${rolePrefix}/complaints/analytics`} element={<ComplaintAnalyticsPage />} />
+            <Route path={`/${rolePrefix}/about-us`} element={<AdminAboutUsPage />} />
+            <Route path={`/${rolePrefix}/homepage-hero`} element={<AdminHomepageHeroPage />} />
+            <Route path={`/${rolePrefix}/gallery`} element={<AdminGalleryPage />} />
+            {roleId === ROLES.ADMIN && (
+                <Route path={`/${rolePrefix}/telegram-bot`} element={<AdminTelegramBotPage />} />
+            )}
+            {roleId === ROLES.CUSTOMER && (
+                <Route path={`/${rolePrefix}/telegram-bot`} element={<CustomerTelegramBotPage />} />
+            )}
+            <Route path="/about" element={<PublicAboutUsPage />} />
+            <Route path="/gallery" element={<PublicGalleryPage />} />
 
             {/* Access Denied Fallback */}
             <Route

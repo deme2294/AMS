@@ -32,7 +32,7 @@ const PublicBlogPostPage: React.FC = () => {
       if (res.success && res.post) {
         setPost(res.post);
         // SEO Dynamic Headers
-        document.title = `${res.post.seo_meta_title || res.post.title} | Barbershop Pro`;
+        document.title = `${res.post.seo_meta_title || res.post.title} | Salon Management System`;
       }
     } catch (err) {
       console.warn('[BLOG] Error fetching article:', err);

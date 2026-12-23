@@ -1,5 +1,26 @@
 const db = require('../models/db');
+const jwt = require('jsonwebtoken');
 const { sendEmail } = require('../services/emailService');
+const {
+  notifyAdminOfNewComplaint,
+  notifyBarberAssignment,
+} = require('../services/bookingNotificationService');
+
+let complaintsSchemaChecked = false;
+const ensureComplaintsSchema = async () => {
+  if (complaintsSchemaChecked) return;
+  try {
+    await db.promise().query('ALTER TABLE complaints MODIFY COLUMN user_id int(11) NULL DEFAULT NULL');
+    try {
+      await db.promise().query('ALTER TABLE complaints DROP FOREIGN KEY fk_complaint_cat');
+    } catch {
+      // FK already dropped or not present
+    }
+    complaintsSchemaChecked = true;
+  } catch (err) {
+    console.warn('Complaints schema check note:', err.message);
+  }
+};
 
 /**
  * Notify customer via email when complaint status or response is updated
@@ -101,6 +122,8 @@ const getPublicCategories = async (req, res) => {
  */
 const submitPublicComplaint = async (req, res) => {
   try {
+    await ensureComplaintsSchema();
+
     const {
       name,
       email,
@@ -130,9 +153,19 @@ const submitPublicComplaint = async (req, res) => {
     const referenceNumber = generateReferenceNumber();
     const typeVal = complaint_type || 'services';
     const priorityVal = priority || 'Medium';
-    const catId = category_id ? parseInt(category_id, 10) : null;
-    const svcId = service_id ? parseInt(service_id, 10) : null;
-    const userId = req.user ? req.user.user_id : null;
+    const catId = category_id && !Number.isNaN(parseInt(category_id, 10)) ? parseInt(category_id, 10) : null;
+    const svcId = service_id && !Number.isNaN(parseInt(service_id, 10)) ? parseInt(service_id, 10) : null;
+
+    let userId = req.user ? req.user.user_id : null;
+    if (!userId && req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
+      try {
+        const token = req.headers.authorization.split(' ')[1];
+        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+        userId = decoded.user_id || decoded.id || null;
+      } catch {
+        // Optional auth on public endpoint: ignore invalid/expired token
+      }
+    }
 
     const [result] = await db.promise().query(
       `INSERT INTO complaints (
@@ -209,6 +242,17 @@ const submitPublicComplaint = async (req, res) => {
     } catch (mailErr) {
       console.warn('Email confirmation note (non-critical):', mailErr.message);
     }
+
+    notifyAdminOfNewComplaint({
+      reference_number: referenceNumber,
+      title: title.trim(),
+      complaint_type: typeVal,
+      priority: priorityVal,
+      name: name.trim(),
+      email: email ? email.trim() : null,
+      phone: phone_number ? phone_number.trim() : null,
+      description: description.trim(),
+    }).catch((err) => console.warn('Telegram complaint notify warning:', err?.message || err));
 
     return res.status(201).json({
       success: true,
@@ -545,6 +589,24 @@ const updateComplaintStatus = async (req, res) => {
       );
     }
 
+    if (newAssignee && String(newAssignee) !== String(complaint.assigned_to_user_id || '')) {
+      try {
+        const [barberRows] = await db.promise().query(
+          "SELECT COALESCE(NULLIF(TRIM(CONCAT(COALESCE(fname,''), ' ', COALESCE(lname,''))), ''), username, email) AS barber_name FROM users WHERE user_id = ? LIMIT 1",
+          [newAssignee]
+        );
+        notifyBarberAssignment({
+          type: 'Complaint / Feedback',
+          reference_number: complaint.reference_number,
+          title: complaint.title,
+          barber_name: barberRows[0]?.barber_name || `Staff #${newAssignee}`,
+          customer_name: complaint.name,
+        }).catch(() => {});
+      } catch {
+        // non-critical
+      }
+    }
+
     let notificationSent = false;
     if (notify_customer && (oldStatus !== newStatus || (resolution_notes && resolution_notes.trim()))) {
       notificationSent = await notifyCustomerComplaintUpdate({
@@ -678,6 +740,17 @@ const addComplaintComment = async (req, res) => {
       [id, userId, message.trim(), is_internal ? 1 : 0]
     );
 
+    notifyAdminOfNewComplaint({
+      reference_number: referenceNumber,
+      title: title.trim(),
+      complaint_type: typeVal,
+      priority: priorityVal,
+      name: name.trim(),
+      email: email ? email.trim() : null,
+      phone: phone_number ? phone_number.trim() : null,
+      description: description.trim(),
+    }).catch((err) => console.warn('Telegram complaint notify warning:', err?.message || err));
+
     return res.status(201).json({
       success: true,
       message: 'Comment added successfully',
@@ -698,6 +771,14 @@ const addComplaintComment = async (req, res) => {
  */
 const getComplaintStats = async (req, res) => {
   try {
+    const roleId = Number(req.user?.role_id);
+    const userId = req.user?.user_id || req.user?.id || null;
+
+    // Barbers only see stats for complaints explicitly assigned to them by Admin
+    const isBarber = roleId === 2;
+    const whereClause = isBarber ? 'WHERE assigned_to_user_id = ?' : '';
+    const params = isBarber ? [userId] : [];
+
     const [rows] = await db.promise().query(`
       SELECT 
         COUNT(*) as total,
@@ -709,7 +790,8 @@ const getComplaintStats = async (req, res) => {
         SUM(CASE WHEN priority = 'Medium' THEN 1 ELSE 0 END) as mediumPriority,
         SUM(CASE WHEN priority = 'Low' THEN 1 ELSE 0 END) as lowPriority
       FROM complaints
-    `);
+      ${whereClause}
+    `, params);
 
     const stats = rows[0] || {};
     return res.status(200).json({
@@ -740,26 +822,37 @@ const getComplaintStats = async (req, res) => {
  */
 const getComplaintAnalytics = async (req, res) => {
   try {
+    const roleId = Number(req.user?.role_id);
+    const userId = req.user?.user_id || req.user?.id || null;
+
+    // Barbers only see analytics for complaints assigned to them by Admin
+    const isBarber = roleId === 2;
+    const whereClause = isBarber ? 'WHERE c.assigned_to_user_id = ?' : '';
+    const params = isBarber ? [userId] : [];
+
     // Status breakdown
     const [statusRows] = await db.promise().query(`
-      SELECT status, COUNT(*) as count 
-      FROM complaints 
-      GROUP BY status
-    `);
+      SELECT c.status, COUNT(*) as count 
+      FROM complaints c
+      ${whereClause}
+      GROUP BY c.status
+    `, params);
 
     // Priority breakdown
     const [priorityRows] = await db.promise().query(`
-      SELECT priority, COUNT(*) as count 
-      FROM complaints 
-      GROUP BY priority
-    `);
+      SELECT c.priority, COUNT(*) as count 
+      FROM complaints c
+      ${whereClause}
+      GROUP BY c.priority
+    `, params);
 
     // Type breakdown
     const [typeRows] = await db.promise().query(`
-      SELECT complaint_type, COUNT(*) as count 
-      FROM complaints 
-      GROUP BY complaint_type
-    `);
+      SELECT c.complaint_type, COUNT(*) as count 
+      FROM complaints c
+      ${whereClause}
+      GROUP BY c.complaint_type
+    `, params);
 
     // Category breakdown
     const [catRows] = await db.promise().query(`
@@ -768,25 +861,31 @@ const getComplaintAnalytics = async (req, res) => {
         COUNT(c.complaint_id) as count 
       FROM complaints c
       LEFT JOIN complaint_categories cat ON c.category_id = cat.category_id
+      ${whereClause}
       GROUP BY cat.category_name
-    `);
+    `, params);
 
     // Recent complaints
     const [recentRows] = await db.promise().query(`
-      SELECT complaint_id, reference_number, title, name, status, priority, created_at 
-      FROM complaints 
-      ORDER BY created_at DESC 
+      SELECT c.complaint_id, c.reference_number, c.title, c.name, c.status, c.priority, c.created_at 
+      FROM complaints c
+      ${whereClause}
+      ORDER BY c.created_at DESC 
       LIMIT 6
-    `);
+    `, params);
+
+    const total = (statusRows || []).reduce((sum, r) => sum + Number(r.count || 0), 0);
 
     return res.status(200).json({
       success: true,
       data: {
+        total,
         statusDistribution: statusRows || [],
         statusBreakdown: statusRows || [],
         priorityDistribution: priorityRows || [],
         priorityBreakdown: priorityRows || [],
         typeDistribution: typeRows || [],
+        typeBreakdown: typeRows || [],
         categoryBreakdown: catRows || [],
         recentComplaints: recentRows || []
       }

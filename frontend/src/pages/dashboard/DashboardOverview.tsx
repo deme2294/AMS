@@ -207,7 +207,7 @@ const DashboardOverview: React.FC = () => {
           <div className="h-8 bg-slate-200 dark:bg-slate-700 rounded-xl animate-pulse w-64 mb-2"></div>
           <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded-xl animate-pulse w-48"></div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 mb-8">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="glass-card p-6">
               <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded-lg animate-pulse w-24 mb-4"></div>
@@ -317,16 +317,16 @@ const DashboardOverview: React.FC = () => {
           <span className="w-1.5 h-4 bg-[#047857] rounded-full"></span>
           Quick Actions
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           {/* Admin/Manager/Receptionist: Review Bookings */}
           {(isAdmin || isManager || isReceptionist) && (
             <Link to={`/${rolePrefix}/services/review`} className="glass-card-hover p-5 flex flex-col items-center justify-center text-center group">
-              <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-[#047857] group-hover:text-white transition-all shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-sky-600 group-hover:text-white transition-all shadow-sm">
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                 </svg>
               </div>
-              <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#047857] dark:group-hover:text-[#10B981] transition-colors">Review Bookings</span>
+              <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">Review Bookings</span>
             </Link>
           )}
 
@@ -355,12 +355,12 @@ const DashboardOverview: React.FC = () => {
           {/* Admin/Manager: View Analytics */}
           {(isAdmin || isManager) && (
             <Link to={`/${rolePrefix}/dashboard/analytics`} className="glass-card-hover p-5 flex flex-col items-center justify-center text-center group">
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-amber-600 group-hover:text-white transition-all shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-sm">
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
               </div>
-              <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Analytics</span>
+              <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Analytics</span>
             </Link>
           )}
         </div>
@@ -373,7 +373,7 @@ const DashboardOverview: React.FC = () => {
           <span className="w-1.5 h-4 bg-[#047857] rounded-full"></span>
           Key Metrics
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-8">
           {/* Users Card */}
           <div className="glass-card-hover p-5 relative overflow-hidden border-t-2 border-t-[#047857]">
             <div className="flex items-center justify-between">
@@ -480,7 +480,7 @@ const DashboardOverview: React.FC = () => {
             <span className="w-1.5 h-4 bg-emerald-600 rounded-full"></span>
             Booking Performance
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
             {/* Total Bookings */}
             <div className="glass-card-hover p-5 border-t-2 border-t-indigo-500">
               <div className="flex items-center justify-between">
@@ -555,7 +555,7 @@ const DashboardOverview: React.FC = () => {
           </div>
 
           {/* Additional Stats Row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 mt-5">
             <div className="glass-card p-5 flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -934,7 +934,7 @@ const DashboardOverview: React.FC = () => {
       </div>
 
       {/* Additional Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
         <div className="glass-card-hover p-5 border-l-4 border-l-emerald-500">
           <div className="flex items-center justify-between">
             <div>

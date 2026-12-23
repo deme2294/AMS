@@ -14,6 +14,7 @@ import {
   ShareIcon,
   ArrowPathIcon
 } from '@heroicons/react/24/outline';
+import { useTranslation } from 'react-i18next';
 import {
   getServiceBookings,
   getServices,
@@ -25,6 +26,7 @@ import {
 import { useBranch } from '../../context/BranchContext';
 
 const AppointmentCalendarPage: React.FC = () => {
+  const { t } = useTranslation();
   const { currentBranch, selectedBranchId, branches } = useBranch();
 
   // View mode
@@ -182,10 +184,10 @@ const AppointmentCalendarPage: React.FC = () => {
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                Appointment Calendar & Master Schedule
+                {t('calendar_page.title')}
               </h1>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Visual timeline, stylist assignments, conflict prevention & daily schedules
+                {t('calendar_page.subtitle')}
               </p>
             </div>
           </div>
@@ -205,7 +207,7 @@ const AppointmentCalendarPage: React.FC = () => {
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-900'
                 }`}
               >
-                {mode}
+                {t(`calendar_page.mode_${mode}`)}
               </button>
             ))}
           </div>
@@ -215,7 +217,7 @@ const AppointmentCalendarPage: React.FC = () => {
             <button
               onClick={handlePrev}
               className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition-all"
-              aria-label="Previous Period"
+              aria-label={t('calendar_page.prev_period')}
             >
               <ChevronLeftIcon className="w-4 h-4" />
             </button>
@@ -223,12 +225,12 @@ const AppointmentCalendarPage: React.FC = () => {
               onClick={handleToday}
               className="px-2.5 py-1 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 rounded-xl transition-all"
             >
-              Today
+              {t('calendar_page.today')}
             </button>
             <button
               onClick={handleNext}
               className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition-all"
-              aria-label="Next Period"
+              aria-label={t('calendar_page.next_period')}
             >
               <ChevronRightIcon className="w-4 h-4" />
             </button>
@@ -246,7 +248,7 @@ const AppointmentCalendarPage: React.FC = () => {
           <div className="flex items-center gap-1.5">
             <BuildingStorefrontIcon className="w-4 h-4 text-indigo-500" />
             <span className="font-bold text-slate-700 dark:text-slate-300">
-              {currentBranch?.branch_name || 'All Locations Scope'}
+              {currentBranch?.branch_name || t('calendar_page.all_locations')}
             </span>
           </div>
 
@@ -258,7 +260,7 @@ const AppointmentCalendarPage: React.FC = () => {
               onChange={(e) => setSelectedBarberId(e.target.value)}
               className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold"
             >
-              <option value="all">All Stylists ({barbers.length})</option>
+              <option value="all">{t('calendar_page.all_stylists', { count: barbers.length })}</option>
               {barbers.map((b: any) => (
                 <option key={b.employee_id || b.id} value={b.employee_id || b.id}>
                   {b.name || `${b.fname || ''} ${b.lname || ''}`}
@@ -275,7 +277,7 @@ const AppointmentCalendarPage: React.FC = () => {
               onChange={(e) => setSelectedServiceId(e.target.value)}
               className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold"
             >
-              <option value="all">All Services ({services.length})</option>
+              <option value="all">{t('calendar_page.all_services', { count: services.length })}</option>
               {services.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.service_name}
@@ -286,13 +288,14 @@ const AppointmentCalendarPage: React.FC = () => {
         </div>
 
         <div className="text-slate-500 font-bold">
-          Showing {filteredBookings.length} appointments
+          {t('calendar_page.showing_appointments', { count: filteredBookings.length })}
         </div>
       </div>
 
       {/* Week View Grid */}
       {viewMode === 'week' && (
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-x-auto">
+          <div className="min-w-[680px]">
           <div className="grid grid-cols-7 border-b border-slate-200 dark:border-slate-800 text-center font-bold">
             {weekDays.map((d, i) => {
               const isToday = d.toDateString() === new Date().toDateString();
@@ -323,7 +326,7 @@ const AppointmentCalendarPage: React.FC = () => {
                 >
                   {dayBookings.length === 0 ? (
                     <div className="text-center py-10 text-[10px] text-slate-400">
-                      No bookings
+                      {t('calendar_page.no_bookings')}
                     </div>
                   ) : (
                     dayBookings.map((b: any) => (
@@ -349,12 +352,14 @@ const AppointmentCalendarPage: React.FC = () => {
               );
             })}
           </div>
+          </div>
         </div>
       )}
 
       {/* Month View Grid */}
       {viewMode === 'month' && (
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-x-auto">
+          <div className="min-w-[680px]">
           <div className="grid grid-cols-7 border-b border-slate-200 dark:border-slate-800 text-center font-bold text-xs text-slate-400 py-3">
             {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(name => (
               <div key={name}>{name}</div>
@@ -399,13 +404,14 @@ const AppointmentCalendarPage: React.FC = () => {
                     ))}
                     {dayBookings.length > 2 && (
                       <div className="text-[9px] text-slate-400 font-bold text-center">
-                        +{dayBookings.length - 2} more
+                        {t('calendar_page.more_count', { count: dayBookings.length - 2 })}
                       </div>
                     )}
                   </div>
                 </div>
               );
             })}
+          </div>
           </div>
         </div>
       )}
@@ -414,7 +420,7 @@ const AppointmentCalendarPage: React.FC = () => {
       {viewMode === 'day' && (
         <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl p-5 space-y-4">
           <h3 className="text-base font-black text-slate-900 dark:text-white">
-            Hourly Schedule for {currentDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+            {t('calendar_page.hourly_schedule_for', { date: currentDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) })}
           </h3>
 
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -432,7 +438,7 @@ const AppointmentCalendarPage: React.FC = () => {
                   </div>
                   <div className="flex-1 flex flex-wrap gap-2">
                     {hourBookings.length === 0 ? (
-                      <span className="text-xs text-slate-300 dark:text-slate-700 italic pt-1">Open Slot</span>
+                      <span className="text-xs text-slate-300 dark:text-slate-700 italic pt-1">{t('calendar_page.open_slot')}</span>
                     ) : (
                       hourBookings.map((b: any) => (
                         <div
@@ -446,7 +452,7 @@ const AppointmentCalendarPage: React.FC = () => {
                             <span className="font-black">{b.service_name}</span>
                           </div>
                           <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
-                            Customer: {b.customer_name || `${b.fname || ''} ${b.lname || ''}`} | Stylist: {b.barber_name || 'Assigned'}
+                            {t('calendar_page.customer_label')} {b.customer_name || `${b.fname || ''} ${b.lname || ''}`} | {t('calendar_page.stylist_label')} {b.barber_name || t('calendar_page.assigned')}
                           </div>
                         </div>
                       ))
@@ -482,30 +488,30 @@ const AppointmentCalendarPage: React.FC = () => {
 
             <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
               <div className="flex justify-between">
-                <span className="text-slate-400 font-bold">Booking Ref:</span>
+                <span className="text-slate-400 font-bold">{t('calendar_page.booking_ref')}</span>
                 <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">
                   {(selectedBooking as any).booking_reference || `BK-${selectedBooking.id}`}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400 font-bold">Date & Time:</span>
+                <span className="text-slate-400 font-bold">{t('calendar_page.date_time')}</span>
                 <span className="font-bold">
-                  {selectedBooking.appointment_date} at {(selectedBooking.appointment_time || '').slice(0, 5)}
+                  {selectedBooking.appointment_date} {t('calendar_page.at')} {(selectedBooking.appointment_time || '').slice(0, 5)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400 font-bold">Assigned Stylist:</span>
-                <span className="font-bold">{(selectedBooking as any).barber_name || 'Senior Barber'}</span>
+                <span className="text-slate-400 font-bold">{t('calendar_page.assigned_stylist')}</span>
+                <span className="font-bold">{(selectedBooking as any).barber_name || t('calendar_page.senior_barber')}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400 font-bold">Client:</span>
+                <span className="text-slate-400 font-bold">{t('calendar_page.client_label')}</span>
                 <span className="font-bold">
-                  {(selectedBooking as any).customer_name || `${(selectedBooking as any).fname || ''} ${(selectedBooking as any).lname || ''}` || 'Registered Guest'}
+                  {(selectedBooking as any).customer_name || `${(selectedBooking as any).fname || ''} ${(selectedBooking as any).lname || ''}` || t('calendar_page.registered_guest')}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400 font-bold">Client Phone:</span>
-                <span>{(selectedBooking as any).phone || 'Not on file'}</span>
+                <span className="text-slate-400 font-bold">{t('calendar_page.client_phone')}</span>
+                <span>{(selectedBooking as any).phone || t('calendar_page.not_on_file')}</span>
               </div>
             </div>
 
@@ -515,21 +521,21 @@ const AppointmentCalendarPage: React.FC = () => {
                 onClick={() => {
                   const phone = (selectedBooking as any).phone || '';
                   if (phone) {
-                    const text = `Hello ${(selectedBooking as any).fname || 'Guest'}, your appointment for ${(selectedBooking as any).service_name} at Barbershop Pro is confirmed on ${selectedBooking.appointment_date} at ${(selectedBooking.appointment_time || '').slice(0, 5)}. Ref: ${(selectedBooking as any).booking_reference || selectedBooking.id}.`;
+                    const text = `Hello ${(selectedBooking as any).fname || 'Guest'}, your appointment for ${(selectedBooking as any).service_name} at Salon Management System is confirmed on ${selectedBooking.appointment_date} at ${(selectedBooking.appointment_time || '').slice(0, 5)}. Ref: ${(selectedBooking as any).booking_reference || selectedBooking.id}.`;
                     window.open(`https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(text)}`, '_blank');
                   }
                 }}
                 className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm"
               >
                 <ShareIcon className="w-4 h-4" />
-                <span>WhatsApp Notification</span>
+                <span>{t('calendar_page.whatsapp_notification')}</span>
               </button>
 
               <button
                 onClick={() => setSelectedBooking(null)}
                 className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs"
               >
-                Close
+                {t('calendar_page.close')}
               </button>
             </div>
           </div>

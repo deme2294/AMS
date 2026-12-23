@@ -390,6 +390,10 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
               { title: 'Material & Inventory', path: '/admin/inventory' },
               { title: 'Financials & Revenue', path: '/admin/financials' },
               { title: 'Marketing & Retention', path: '/admin/marketing' },
+              { title: 'About Us Page', path: '/admin/about-us' },
+              { title: 'Homepage Hero', path: '/admin/homepage-hero' },
+              { title: 'Gallery', path: '/admin/gallery' },
+              { title: 'Telegram Bot', path: '/admin/telegram-bot' },
             ]
           }
         },
@@ -511,6 +515,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             items: [
               { title: 'Rate Service', path: `/${rolePrefix}/rate-services` },
               { title: 'Feedback & Complaints', path: `/${rolePrefix}/complaints` },
+              { title: 'Telegram Bot', path: '/customer/telegram-bot' },
             ]
           }
         },
@@ -815,7 +820,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
           {isSidebarOpen && (
             <div className="flex flex-col">
               <span className="font-heading font-black text-lg tracking-tight text-white leading-none">
-                BMS <span className="text-emerald-400 font-extrabold text-sm tracking-widest uppercase">{t('app_header.portal')}</span>
+                SMS <span className="text-emerald-400 font-extrabold text-sm tracking-widest uppercase">{t('app_header.portal')}</span>
               </span>
               <span className="text-[10px] text-emerald-200/70 uppercase tracking-wider font-semibold mt-1">
                 {t('app_header.barber_management')}

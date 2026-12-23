@@ -211,9 +211,31 @@ const createAvailabilitySlot = async (req, res) => {
 };
 
 
+// Automatically remove expired unbooked availability slots whose date/time has passed
+const cleanupExpiredUnbookedSlots = async () => {
+    try {
+        await con.promise().query(`
+            DELETE FROM availability_slots
+            WHERE (
+                available_date < CURDATE()
+                OR (available_date = CURDATE() AND start_time <= CURTIME())
+            )
+            AND COALESCE(current_bookings, 0) = 0
+            AND NOT EXISTS (
+                SELECT 1
+                FROM service_bookings sb
+                WHERE sb.availability_slot_id = availability_slots.id
+            )
+        `);
+    } catch (err) {
+        console.warn('cleanupExpiredUnbookedSlots note:', err.message);
+    }
+};
+
 // List availability slots
 const listAvailabilitySlots = async (req, res) => {
     try {
+        await cleanupExpiredUnbookedSlots();
         const { service_id, barber_id, date, slot_status } = req.query;
 
         let query = `
@@ -434,6 +456,7 @@ const getBarbersForAvailability = async (req, res) => {
 // Get available slots for a service on a given date (public)
 const getAvailableSlotsForBooking = async (req, res) => {
     try {
+        await cleanupExpiredUnbookedSlots();
         const { service_id, barber_id, date } = req.query;
 
         if (!service_id || !date) {
@@ -470,6 +493,7 @@ const getAvailableSlotsForBooking = async (req, res) => {
             WHERE service_id = ?
               AND available_date = ?
               AND slot_status = 'available'
+              AND (available_date > CURDATE() OR (available_date = CURDATE() AND start_time > CURTIME()))
         `;
         
         const params = [service_id, date];
@@ -519,6 +543,7 @@ module.exports = {
     deleteAvailabilitySlot,
     getBarbersForAvailability,
     getAvailableSlotsForBooking,
+    cleanupExpiredUnbookedSlots,
     SLOT_STATUSES,
     validateSlotStatus,
     checkOverlap

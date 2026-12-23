@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaCalendarAlt, FaClock, FaUser, FaPhone, FaEnvelope, FaCheckCircle,
   FaArrowLeft, FaCut, FaStickyNote, FaStar, FaShieldAlt,
-  FaCheck, FaCopy, FaUserTie, FaMagic, FaCheckDouble
+  FaCheck, FaCopy, FaUserTie, FaMagic, FaCheckDouble, FaTelegramPlane
 } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../components/Auth/AuthContext';
@@ -54,6 +54,7 @@ const ServiceBookingPage: React.FC = () => {
   });
 
   const [createdRef, setCreatedRef] = useState<string | null>(null);
+  const [telegramNotifyUrl, setTelegramNotifyUrl] = useState<string | null>(null);
 
   // Allow guests to view service & slots; prompt for login when booking
   const handleAuthRedirect = () => {
@@ -178,6 +179,15 @@ const ServiceBookingPage: React.FC = () => {
     }
   }, [isAuthenticated, user]);
 
+  const filterFutureSlots = (slots: string[], dateStr: string) => {
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    if (dateStr < todayStr) return [];
+    if (dateStr > todayStr) return slots;
+    const nowHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    return slots.filter((slot) => slot.slice(0, 5) > nowHHMM);
+  };
+
   // Fetch available slots when date or barber changes
   useEffect(() => {
     const fetchSlots = async () => {
@@ -191,7 +201,9 @@ const ServiceBookingPage: React.FC = () => {
           selectedBarber || undefined
         );
         if (res.success && res.data) {
-          setAvailableSlots(res.data.available_slots || []);
+          const filtered = filterFutureSlots(res.data.available_slots || [], selectedDate);
+          setAvailableSlots(filtered);
+          setSelectedSlot((prev) => (prev && !filtered.includes(prev) ? '' : prev));
         } else {
           setAvailableSlots([]);
         }
@@ -263,7 +275,22 @@ const ServiceBookingPage: React.FC = () => {
         : await bookingApi.createBooking(payload);
 
       if (res.success) {
-        setCreatedRef(res.data?.reference_number || createdRef || null);
+        const refCode = res.data?.reference_number || createdRef || null;
+        setCreatedRef(refCode);
+        const fallbackTgText = [
+          editBookingId ? '🔄 Booking Updated' : '📅 New Customer Booking',
+          `Ref: ${refCode || 'Pending'}`,
+          `Service: ${service?.service_name || `#${targetSvcId}`}`,
+          `Date: ${selectedDate}`,
+          `Time: ${selectedSlot}`,
+          `Customer: ${formData.customer_name}`,
+          `Phone: ${formData.customer_phone}`,
+        ].join('\n');
+        setTelegramNotifyUrl(
+          res.data?.telegram_notify_url ||
+            `https://t.me/All_isfake?text=${encodeURIComponent(fallbackTgText)}`
+        );
+        window.dispatchEvent(new Event('ams-notifications-refresh'));
         setSuccess(true);
       } else {
         setError(res.message || 'Booking submission failed. Please try again.');
@@ -429,6 +456,17 @@ const ServiceBookingPage: React.FC = () => {
               <FaCheckDouble />
               <span>Track Live Queue Status</span>
             </button>
+            {telegramNotifyUrl && (
+              <a
+                href={telegramNotifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 px-4 bg-[#0088cc] hover:bg-[#0077b5] text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm decoration-none"
+              >
+                <FaTelegramPlane className="text-sm" />
+                <span>Send Booking to Telegram (@All_isfake)</span>
+              </a>
+            )}
             <button
               onClick={() => {
                 const prefix = getRolePrefix(user);

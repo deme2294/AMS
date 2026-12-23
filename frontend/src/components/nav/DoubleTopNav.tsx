@@ -13,7 +13,7 @@ const DoubleTopNav: React.FC = () => {
           <a className="navbar-brand me-1 me-sm-3" href="index.html">
             <div className="d-flex align-items-center">
               <img className="me-2" src="/assets/img/icons/spot-illustrations/falcon.png" alt="" width="40" />
-              <span className="font-sans-serif text-primary">BMS WEBSITE</span>
+              <span className="font-sans-serif text-primary">SALON PORTAL</span>
             </div>
           </a>
           <ul className="navbar-nav align-items-center d-none d-lg-block">

@@ -14,7 +14,7 @@ import { publicServiceApi, Service, bookingApi, getLocalizedServiceDescription }
 import { BACKEND_URL } from '../../services/apiService';
 
 const ServiceDetailsPage: React.FC = () => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -61,7 +61,7 @@ const ServiceDetailsPage: React.FC = () => {
 
   const handleBookNow = () => {
     if (!user) {
-      navigate('/login', { state: { from: `/services/${id}` } });
+      navigate('/login', { state: { from: `/services/book/${id}` } });
       return;
     }
     navigate(`/${rolePrefix}/services/book/${id}`);
@@ -78,7 +78,7 @@ const ServiceDetailsPage: React.FC = () => {
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
-    alert('Link copied to clipboard!');
+    alert(t('service_catalog.link_copied'));
   };
 
   const formatDuration = (minutes: number) => {
@@ -107,7 +107,7 @@ const ServiceDetailsPage: React.FC = () => {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <Spinner animation="border" variant="primary" />
-          <p className="mt-4 text-gray-500 dark:text-gray-400">Loading service details...</p>
+          <p className="mt-4 text-gray-500 dark:text-gray-400">{t('service_catalog.loading_details_page')}</p>
         </div>
       </div>
     );
@@ -116,12 +116,12 @@ const ServiceDetailsPage: React.FC = () => {
   if (!service) {
     return (
       <div className="text-center py-16">
-        <h3 className="text-2xl font-bold text-gray-700 dark:text-gray-300 mb-4">Service Not Found</h3>
+        <h3 className="text-2xl font-bold text-gray-700 dark:text-gray-300 mb-4">{t('service_catalog.service_not_found')}</h3>
         <button
           onClick={() => navigate(user ? `/${rolePrefix}/services` : '/services')}
           className="btn btn-primary"
         >
-          Back to Services
+          {t('service_catalog.back_to_services')}
         </button>
       </div>
     );
@@ -137,7 +137,7 @@ const ServiceDetailsPage: React.FC = () => {
         className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-6 group"
       >
         <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" />
-        Back to Services
+        {t('service_catalog.back_to_services')}
       </motion.button>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

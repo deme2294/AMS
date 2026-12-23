@@ -31,17 +31,18 @@ router.get('/my-complaints', verifyToken, complaintController.getMyComplaints);
 // 2. ADMIN & MANAGER MANAGEMENT ENDPOINTS
 // ==========================================
 
-// Analytics & Stats
+// Analytics & Stats (Admin, Manager, Receptionist, and assigned Barbers only — not Customers)
 router.get(
   '/stats',
   verifyToken,
+  restrictTo([ROLES.ADMIN, ROLES.MANAGER, ROLES.RECEPTIONIST, ROLES.BARBER]),
   complaintController.getComplaintStats
 );
 
 router.get(
   '/analytics',
   verifyToken,
-  restrictTo([ROLES.ADMIN, ROLES.MANAGER, ROLES.RECEPTIONIST]),
+  restrictTo([ROLES.ADMIN, ROLES.MANAGER, ROLES.RECEPTIONIST, ROLES.BARBER]),
   complaintController.getComplaintAnalytics
 );
 

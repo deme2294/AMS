@@ -5,6 +5,7 @@ import { serviceApi, bookingApi } from '../../services/serviceService';
 import { availabilityApi } from '../../services/availabilityService';
 import { FaPlus, FaEdit, FaTrash, FaTimes, FaArrowLeft } from 'react-icons/fa';
 import { useAuth } from '../../components/Auth/AuthContext';
+import { useTranslation } from 'react-i18next';
 
 export type AvailabilitySlot = {
   id: number;
@@ -41,6 +42,7 @@ export type AvailabilitySlot = {
 type Barber = { id: number; full_name: string };
 
 const AvailabilityManagementPage: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
 
@@ -196,7 +198,7 @@ const AvailabilityManagementPage: React.FC = () => {
       const start24 = to24hTime(formData.start_hour, formData.start_minute, formData.start_ampm);
       const end24 = to24hTime(formData.end_hour, formData.end_minute, formData.end_ampm);
       if (!start24 || !end24) {
-        setFormError('Start time and end time are required');
+        setFormError(t('availability_page.err_times_required'));
         return;
       }
 
@@ -206,12 +208,12 @@ const AvailabilityManagementPage: React.FC = () => {
       const endMinutes = eh * 60 + em;
 
       if (endMinutes <= startMinutes) {
-        setFormError('End time must be later than start time');
+        setFormError(t('availability_page.err_end_after_start'));
         return;
       }
 
       if (endMinutes < startMinutes + 30) {
-        setFormError('End time must be at least 30 minutes after start time');
+        setFormError(t('availability_page.err_min_duration'));
         return;
       }
 
@@ -224,10 +226,10 @@ const AvailabilityManagementPage: React.FC = () => {
           if (startMinutes < nowMinutes) {
             const h24 = now.getHours();
             const m = now.getMinutes();
-            const ampm = h24 >= 12 ? 'PM' : 'AM';
+            const ampm = h24 >= 12 ? t('availability_page.pm') : t('availability_page.am');
             const h12 = ((h24 + 11) % 12) + 1;
             const mm = String(m).padStart(2, '0');
-            setFormError(`Start time must be later than the current time (${h12}:${mm} ${ampm})`);
+            setFormError(t('availability_page.err_future_time', { time: `${h12}:${mm} ${ampm}` }));
             return;
           }
         }
@@ -251,7 +253,7 @@ const AvailabilityManagementPage: React.FC = () => {
       });
 
       if (mode === 'create' && sameKeyExists) {
-        setFormError('This availability slot already exists for the selected service/barber and time range');
+        setFormError(t('availability_page.err_duplicate_slot'));
         return;
       }
 
@@ -268,7 +270,7 @@ const AvailabilityManagementPage: React.FC = () => {
           );
         });
         if (otherDuplicateExists) {
-          setFormError('Another availability slot already exists for the selected time range');
+          setFormError(t('availability_page.err_other_duplicate'));
           return;
         }
       }
@@ -300,11 +302,9 @@ const AvailabilityManagementPage: React.FC = () => {
           setSlots((prev) =>
             prev.map((s) => (s.id === updatedSlot.id ? { ...s, ...updatedSlot } : s))
           );
-          setSuccessMessage(
-            `✅ Availability slot updated successfully and saved to the database!`
-          );
+          setSuccessMessage(t('availability_page.msg_slot_updated'));
         } else if (!wasEditing) {
-          setSuccessMessage(`✅ New availability slot created successfully!`);
+          setSuccessMessage(t('availability_page.msg_slot_created'));
         }
       }
 
@@ -315,7 +315,7 @@ const AvailabilityManagementPage: React.FC = () => {
       // even if server-side logic/joins affect the result ordering.
       await loadSlots();
     } catch (err: any) {
-      setFormError(err.message || 'Failed to save availability');
+      setFormError(err.message || t('availability_page.err_save_failed'));
     } finally {
       setSubmitting(false);
     }
@@ -362,7 +362,7 @@ const AvailabilityManagementPage: React.FC = () => {
     const slotInfo = slot.barber_name
       ? `for "${slot.barber_name}" on ${slot.available_date} (${slot.start_time.substring(0, 5)} - ${slot.end_time.substring(0, 5)})`
       : `on ${slot.available_date} (${slot.start_time.substring(0, 5)} - ${slot.end_time.substring(0, 5)})`;
-    if (!confirm(`Are you sure you want to delete the availability slot ${slotInfo}?`)) return;
+    if (!confirm(t('availability_page.confirm_delete', { info: slotInfo }))) return;
     setSubmitting(true);
     setFormError(null);
     try {
@@ -370,7 +370,7 @@ const AvailabilityManagementPage: React.FC = () => {
       await loadSlots();
       resetForm();
     } catch (err: any) {
-      setFormError(err.message || 'Failed to delete');
+      setFormError(err.message || t('availability_page.err_delete_failed'));
     } finally {
       setSubmitting(false);
     }
@@ -400,20 +400,20 @@ const AvailabilityManagementPage: React.FC = () => {
 
   return (
     <div className="container-fluid py-6 max-w-[1600px] mx-auto animate-fade-in">
-      <div className="d-flex justify-content-between align-items-center mb-5 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5 pb-3 border-b border-slate-200 dark:border-slate-800">
         <div>
           <button
             onClick={() => navigate(-1)}
             className="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1.5 mb-2 rounded-xl"
-            title="Go back to previous page"
+            title={t('availability_page.back')}
           >
-            <FaArrowLeft /> Back
+            <FaArrowLeft /> {t('availability_page.back')}
           </button>
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Availability Management</h2>
-          <p className="text-slate-500 dark:text-slate-400 mt-1 mb-0">Set up, adjust, and monitor barber availability slot configurations</p>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{t('availability_page.title')}</h2>
+          <p className="text-slate-500 dark:text-slate-400 mt-1 mb-0 text-sm">{t('availability_page.subtitle')}</p>
         </div>
-        <button className="btn btn-outline-secondary rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-300 dark:border-slate-700 font-semibold px-4 py-2" onClick={resetForm} disabled={submitting}>
-          <FaTimes className="me-2" /> Reset Form
+        <button className="btn btn-outline-secondary rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-300 dark:border-slate-700 font-semibold px-4 py-2 shrink-0" onClick={resetForm} disabled={submitting}>
+          <FaTimes className="me-2" /> {t('availability_page.reset_form')}
         </button>
       </div>
 
@@ -429,7 +429,7 @@ const AvailabilityManagementPage: React.FC = () => {
         >
           <span style={{ fontSize: '1.3rem' }}>✅</span>
           <div>
-            <strong style={{ display: 'block', marginBottom: 2 }}>Saved to Database</strong>
+            <strong style={{ display: 'block', marginBottom: 2 }}>{t('availability_page.saved_to_db')}</strong>
             <span style={{ fontSize: '0.92rem' }}>{successMessage.replace('✅ ', '')}</span>
           </div>
           <button
@@ -449,12 +449,12 @@ const AvailabilityManagementPage: React.FC = () => {
         {/* Left Side: Form and Filters */}
         <div className="col-lg-4">
           <div className="card border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 rounded-3xl shadow-sm p-4 sticky-top" style={{ top: '90px' }}>
-            <h6 className="fw-bold text-slate-800 dark:text-slate-100 mb-3 uppercase tracking-wider text-xs">Filters & Parameters</h6>
+            <h6 className="fw-bold text-slate-800 dark:text-slate-100 mb-3 uppercase tracking-wider text-xs">{t('availability_page.filters_parameters')}</h6>
 
             <Form.Group className="mb-3">
-              <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">1. Service Type</Form.Label>
+              <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">{t('availability_page.service_type')}</Form.Label>
               <Form.Select value={serviceId} onChange={(e) => setServiceId(e.target.value)} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2.5 font-medium cursor-pointer">
-                <option value="">Select service...</option>
+                <option value="">{t('availability_page.select_service')}</option>
                 {services.map((s) => (
                   <option key={s.id} value={s.id}>{s.service_name}</option>
                 ))}
@@ -462,9 +462,9 @@ const AvailabilityManagementPage: React.FC = () => {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">2. Barber Assignment (Optional)</Form.Label>
+              <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">{t('availability_page.barber_assignment')}</Form.Label>
               <Form.Select value={barberId} onChange={(e) => setBarberId(e.target.value)} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2.5 font-medium cursor-pointer">
-                <option value="">Global (Any Barber)</option>
+                <option value="">{t('availability_page.global_any_barber')}</option>
                 {barbers.map((b) => (
                   <option key={b.id} value={b.id}>{b.full_name}</option>
                 ))}
@@ -472,17 +472,17 @@ const AvailabilityManagementPage: React.FC = () => {
             </Form.Group>
 
             <Form.Group className="mb-4">
-              <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">3. Slot Date</Form.Label>
+              <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">{t('availability_page.slot_date')}</Form.Label>
               <Form.Control type="date" value={date} onChange={(e) => setDate(e.target.value)} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2.5 font-medium" />
             </Form.Group>
 
             <hr className="my-4 border-slate-200 dark:border-slate-700" />
 
-            <h6 className="fw-bold text-slate-800 dark:text-slate-100 mb-3 uppercase tracking-wider text-xs">{mode === 'create' ? 'Create Availability Slot' : 'Edit Availability Slot'}</h6>
+            <h6 className="fw-bold text-slate-800 dark:text-slate-100 mb-3 uppercase tracking-wider text-xs">{mode === 'create' ? t('availability_page.create_slot') : t('availability_page.edit_slot')}</h6>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <Form.Group className="mb-3">
-                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">Start Time</Form.Label>
+                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">{t('availability_page.start_time')}</Form.Label>
                 <div className="d-flex gap-2">
                   <Form.Control
                     type="number"
@@ -505,14 +505,14 @@ const AvailabilityManagementPage: React.FC = () => {
                     required
                   />
                   <Form.Select name="start_ampm" value={formData.start_ampm} onChange={handleChange} style={{ width: 110 }} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 cursor-pointer">
-                    <option value="AM">AM</option>
-                    <option value="PM">PM</option>
+                    <option value="AM">{t('availability_page.am')}</option>
+                    <option value="PM">{t('availability_page.pm')}</option>
                   </Form.Select>
                 </div>
               </Form.Group>
 
               <Form.Group className="mb-3">
-                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">End Time</Form.Label>
+                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">{t('availability_page.end_time')}</Form.Label>
                 <div className="d-flex gap-2">
                   <Form.Control
                     type="number"
@@ -535,29 +535,29 @@ const AvailabilityManagementPage: React.FC = () => {
                     required
                   />
                   <Form.Select name="end_ampm" value={formData.end_ampm} onChange={handleChange} style={{ width: 110 }} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 cursor-pointer">
-                    <option value="AM">AM</option>
-                    <option value="PM">PM</option>
+                    <option value="AM">{t('availability_page.am')}</option>
+                    <option value="PM">{t('availability_page.pm')}</option>
                   </Form.Select>
                 </div>
               </Form.Group>
 
               <Form.Group className="mb-3">
-                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">Max Booking Capacity</Form.Label>
+                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">{t('availability_page.max_capacity')}</Form.Label>
                 <Form.Control type="number" min={1} name="max_bookings" value={formData.max_bookings} onChange={handleChange} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2.5 font-medium" required />
               </Form.Group>
 
               <Form.Group className="mb-4">
-                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">Status</Form.Label>
+                <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">{t('availability_page.status')}</Form.Label>
                 <Form.Select name="slot_status" value={formData.slot_status} onChange={handleChange} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2.5 font-medium cursor-pointer">
-                  <option value="available">Available</option>
-                  <option value="closed">Closed</option>
-                  <option value="paused">Paused</option>
-                  <option value="booked">Booked</option>
+                  <option value="available">{t('availability_page.status_available')}</option>
+                  <option value="closed">{t('availability_page.status_closed')}</option>
+                  <option value="paused">{t('availability_page.status_paused')}</option>
+                  <option value="booked">{t('availability_page.status_booked')}</option>
                 </Form.Select>
               </Form.Group>
 
-              <button className="btn btn-primary w-100 rounded-xl py-3 fw-bold tracking-tight shadow-md hover:shadow-lg transition-all" disabled={submitting || !serviceId || Number(formData.max_bookings) < 1}>
-                {submitting ? <Spinner animation="border" size="sm" /> : (mode === 'create' ? <><FaPlus className="me-2" /> Add Slot</> : <><FaEdit className="me-2" /> Update Slot</>)}
+              <button className="btn w-100 rounded-xl py-3 fw-bold tracking-tight shadow-md hover:shadow-lg transition-all text-white bg-[#047857] hover:bg-[#064E3B] border-0" disabled={submitting || !serviceId || Number(formData.max_bookings) < 1}>
+                {submitting ? <Spinner animation="border" size="sm" /> : (mode === 'create' ? <><FaPlus className="me-2" /> {t('availability_page.add_slot')}</> : <><FaEdit className="me-2" /> {t('availability_page.update_slot')}</>)}
               </button>
             </form>
           </div>
@@ -566,28 +566,28 @@ const AvailabilityManagementPage: React.FC = () => {
         {/* Right Side: Slots List Table */}
         <div className="col-lg-8">
           <div className="card border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 rounded-3xl shadow-sm p-4 min-h-[600px]">
-            <h6 className="fw-bold text-slate-800 dark:text-slate-100 mb-4 uppercase tracking-wider text-xs">Active Slots Schedule</h6>
+            <h6 className="fw-bold text-slate-800 dark:text-slate-100 mb-4 uppercase tracking-wider text-xs">{t('availability_page.active_slots_schedule')}</h6>
             {!serviceId ? (
               <div className="flex flex-col items-center justify-center h-[400px] text-center">
                 <div className="bg-slate-100 dark:bg-slate-750 p-4 rounded-full mb-3">
                   <FaPlus className="text-3xl text-slate-400" />
                 </div>
-                <h5 className="font-bold text-slate-800 dark:text-slate-200 mb-1">Select a Service Type</h5>
-                <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm">Pick a service from the left dropdown filter to review the current active availability slot configurations.</p>
+                <h5 className="font-bold text-slate-800 dark:text-slate-200 mb-1">{t('availability_page.select_service_prompt_title')}</h5>
+                <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm">{t('availability_page.select_service_prompt_desc')}</p>
               </div>
             ) : slots.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-[400px] text-center">
                 <div className="bg-slate-100 dark:bg-slate-750 p-4 rounded-full mb-3">
                   <FaTimes className="text-3xl text-slate-400" />
                 </div>
-                <h5 className="font-bold text-slate-800 dark:text-slate-200 mb-1">No Configured Slots Found</h5>
-                <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm">No availability slots configured on the selected date for this service type. Use the slot creator on the left to add one.</p>
+                <h5 className="font-bold text-slate-800 dark:text-slate-200 mb-1">{t('availability_page.no_slots_title')}</h5>
+                <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm">{t('availability_page.no_slots_desc')}</p>
               </div>
             ) : (
               <div className="table-responsive rounded-2xl border border-slate-200/80 dark:border-slate-700/80 overflow-hidden">
                 <table className="table table-hover align-middle mb-0">
                   <thead className="bg-slate-100/80 dark:bg-slate-750 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
-                    <tr><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">Start Time</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">End Time</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">Service Type</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">Assigned Barber</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">Capacity</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">Slot Status</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-end" style={{ width: '120px' }}>Actions</th></tr>
+                    <tr><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_start_time')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_end_time')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_service_type')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_assigned_barber')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_capacity')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_slot_status')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-end" style={{ width: '120px' }}>{t('availability_page.col_actions')}</th></tr>
                   </thead>
                   <tbody>
                     {slots.map((s) => (
@@ -596,7 +596,7 @@ const AvailabilityManagementPage: React.FC = () => {
                               {s.barber_name || `Barber #${s.barber_id}`}
                             </span>
                           ) : (
-                            <span className="badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-400 rounded-lg px-2.5 py-1.5 font-semibold text-xs border border-slate-200/40">Global (Any Barber)</span>
+                            <span className="badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-400 rounded-lg px-2.5 py-1.5 font-semibold text-xs border border-slate-200/40">{t('availability_page.global_any_barber')}</span>
                           )}</td><td className="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-300">{s.max_bookings}</td><td className="py-3.5 px-4"><span
                             className={`badge rounded-lg px-2.5 py-1.5 font-bold text-[10px] uppercase border ${
                               s.slot_status === 'available'
@@ -608,12 +608,12 @@ const AvailabilityManagementPage: React.FC = () => {
                                     : 'bg-slate-100 text-slate-800 dark:bg-slate-950/20 dark:text-slate-400 border-slate-200/40'
                             }`}
                           >
-                            {s.slot_status}
+                            {t(`availability_page.status_${s.slot_status}`, { defaultValue: s.slot_status })}
                           </span></td><td className="py-3.5 px-4 text-end"><div className="d-flex gap-2 justify-content-end">
-                            <button className="btn btn-sm btn-outline-primary rounded-lg p-2 flex items-center justify-center hover:bg-primary hover:text-white border-slate-200 dark:border-slate-800" onClick={() => handleEdit(s)} disabled={submitting} title="Edit Availability Slot">
+                            <button className="btn btn-sm btn-outline-primary rounded-lg p-2 flex items-center justify-center hover:bg-primary hover:text-white border-slate-200 dark:border-slate-800" onClick={() => handleEdit(s)} disabled={submitting} title={t('availability_page.edit_tooltip')}>
                               <FaEdit />
                             </button>
-                            <button className="btn btn-sm btn-outline-danger rounded-lg p-2 flex items-center justify-center hover:bg-danger hover:text-white border-slate-200 dark:border-slate-800" onClick={() => handleDelete(s)} disabled={submitting} title="Delete Availability Slot">
+                            <button className="btn btn-sm btn-outline-danger rounded-lg p-2 flex items-center justify-center hover:bg-danger hover:text-white border-slate-200 dark:border-slate-800" onClick={() => handleDelete(s)} disabled={submitting} title={t('availability_page.delete_tooltip')}>
                               <FaTrash />
                             </button>
                           </div></td></tr>

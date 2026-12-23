@@ -476,7 +476,7 @@ const LoginPage: React.FC = () => {
                                         <SparklesIcon className="h-5 w-5" />
                                     </div>
                                     <div className="text-left">
-                                        <p className="text-sm font-black tracking-wide text-slate-900 dark:text-white">BarberShop Pro</p>
+                                        <p className="text-sm font-black tracking-wide text-slate-900 dark:text-white">Salon Management System</p>
                                         <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{t('login_page.brand_description')}</p>
                                     </div>
                                 </div>

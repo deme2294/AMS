@@ -70,7 +70,7 @@ const EditServicePage: React.FC = () => {
         setFormError(null);
 
         const id = Number(serviceId);
-        if (!id) throw new Error('Invalid service ID');
+        if (!id) throw new Error(t('service_catalog.invalid_service_id'));
 
         const [svcResp, catResp, barResp] = await Promise.all([
           serviceApi.getById(id),
@@ -78,7 +78,7 @@ const EditServicePage: React.FC = () => {
           bookingApi.getBarbers(),
         ]);
 
-        if (!svcResp.success) throw new Error('Failed to load service details');
+        if (!svcResp.success) throw new Error(t('service_catalog.load_details_failed'));
         if (catResp.success) setCategories(catResp.data);
         if (barResp.success) setBarbers(barResp.data);
 
@@ -113,7 +113,7 @@ const EditServicePage: React.FC = () => {
           setImagePreview(fixImageUrl(svc.service_image) || null);
         }
       } catch (err: any) {
-        setFormError(err.message || 'Failed to load service');
+        setFormError(err.message || t('service_catalog.load_service_failed'));
       } finally {
         setLoading(false);
       }
@@ -210,14 +210,14 @@ const EditServicePage: React.FC = () => {
       }
 
       const resp = await serviceApi.update(service.id, payload);
-      if (!resp.success) throw new Error(resp.message || 'Failed to update service');
+      if (!resp.success) throw new Error(resp.message || t('service_catalog.update_service_failed'));
 
       setFormSuccess(true);
       setTimeout(() => {
         navigate('/admin/services');
       }, 1200);
     } catch (err: any) {
-      setFormError(err?.message || 'Failed to update service');
+      setFormError(err?.message || t('service_catalog.update_service_failed'));
     } finally {
       setSaving(false);
     }
@@ -494,8 +494,8 @@ const EditServicePage: React.FC = () => {
 
                 {pricingSavings && (
                   <div className="mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
-                    <span>🎉 Active Special Offer Applied:</span>
-                    <span>Save {pricingSavings.amount} ETB ({pricingSavings.percent}% off standard price)</span>
+                    <span>🎉 {t('service_catalog.special_offer_applied')}</span>
+                    <span>{t('service_catalog.special_offer_savings', { amount: pricingSavings.amount, percent: pricingSavings.percent })}</span>
                   </div>
                 )}
               </div>

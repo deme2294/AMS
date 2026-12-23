@@ -15,6 +15,7 @@ import {
 import { Bar, Line, Pie, Doughnut } from 'react-chartjs-2';
 import {
   analyticsApi,
+  publicServiceApi,
   ServiceStats,
   DailyBooking,
   MonthlyBooking,
@@ -84,6 +85,7 @@ const DashboardAnalytics: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [priceTier, setPriceTier] = useState<PriceTier>('all');
   const [chartForm, setChartForm] = useState<ChartForm>('all');
+  const [allCategoryOptions, setAllCategoryOptions] = useState<string[]>([]);
 
   useEffect(() => {
     const syncTheme = () => {
@@ -98,13 +100,28 @@ const DashboardAnalytics: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    loadAnalyticsData();
+    publicServiceApi.getCategories()
+      .then((res) => {
+        if (res.success && Array.isArray(res.data)) {
+          setAllCategoryOptions(res.data.map((c) => c.category_name).filter(Boolean));
+        }
+      })
+      .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    loadAnalyticsData();
+  }, [selectedCategory, priceTier]);
 
   const loadAnalyticsData = async () => {
     try {
       setLoading(true);
       setError(null);
+
+      const filters = {
+        category: selectedCategory !== 'all' ? selectedCategory : undefined,
+        price_tier: priceTier !== 'all' ? priceTier : undefined,
+      };
 
       const [
         statsRes,
@@ -116,14 +133,14 @@ const DashboardAnalytics: React.FC = () => {
         statusRes,
         revenueRes,
       ] = await Promise.all([
-        analyticsApi.getServiceStats(),
-        analyticsApi.getDailyBookings(30),
-        analyticsApi.getMonthlyBookings(12),
-        analyticsApi.getCategoryBreakdown(),
-        analyticsApi.getServiceBreakdown(),
-        analyticsApi.getBarberPerformance(),
-        analyticsApi.getStatusDistribution(),
-        analyticsApi.getRevenueStats(),
+        analyticsApi.getServiceStats(filters),
+        analyticsApi.getDailyBookings(30, filters),
+        analyticsApi.getMonthlyBookings(12, filters),
+        analyticsApi.getCategoryBreakdown(filters),
+        analyticsApi.getServiceBreakdown(filters),
+        analyticsApi.getBarberPerformance(filters),
+        analyticsApi.getStatusDistribution(filters),
+        analyticsApi.getRevenueStats(filters),
       ]);
 
       if (statsRes.success) setServiceStats(statsRes.data);
@@ -220,9 +237,9 @@ const DashboardAnalytics: React.FC = () => {
     return weeks;
   }, [dailyBookings]);
 
-  // Unique category list for filter dropdown
+  // Unique category list for filter dropdown (preserves all options even when one category is selected)
   const availableCategories = useMemo(() => {
-    const names = new Set<string>();
+    const names = new Set<string>(allCategoryOptions);
     categoryBreakdown.forEach((c) => {
       if (c.category) names.add(c.category);
     });
@@ -230,7 +247,7 @@ const DashboardAnalytics: React.FC = () => {
       if (s.category) names.add(s.category);
     });
     return Array.from(names);
-  }, [categoryBreakdown, serviceBreakdown]);
+  }, [allCategoryOptions, categoryBreakdown, serviceBreakdown]);
 
   // Filtered services by Category & Price Tier
   const filteredServices = useMemo(() => {
@@ -913,69 +930,36 @@ const DashboardAnalytics: React.FC = () => {
       {/* Categories & Prices Tab */}
       {activeTab === 'services' && (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {(chartForm === 'all' || chartForm === 'curve') && (
             <div className="glass-card p-6">
               <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">
-                Bookings by Category (Donut)
+                Category Demand & Completion Curve
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Share by service category</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                Smooth trend comparing total booked vs completed services across categories
+              </p>
               <div className="h-72">
-                <Doughnut
+                <Line
                   data={{
                     labels: filteredCategories.map((c) => c.category || 'Uncategorized'),
                     datasets: [
                       {
-                        label: 'Bookings',
-                        data: filteredCategories.map((c) => c.total_bookings || 0),
-                        backgroundColor: EMERALD_PALETTE,
-                        borderWidth: 2,
-                        borderColor: isDarkMode ? '#0f172a' : '#ffffff',
+                        label: 'Total Booked',
+                        data: filteredCategories.map((c) => Number(c.total_bookings || 0)),
+                        borderColor: '#0284C7',
+                        backgroundColor: 'rgba(2, 132, 199, 0.14)',
+                        fill: true,
+                        tension: 0.42,
+                        pointRadius: 5,
                       },
-                    ],
-                  }}
-                  options={radialOptions}
-                />
-              </div>
-            </div>
-
-            <div className="glass-card p-6">
-              <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">
-                Price Tier Share (Pie)
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Bookings across Budget, Standard & Premium tiers</p>
-              <div className="h-72">
-                <Pie
-                  data={{
-                    labels: priceTierStats.map((t) => t.label),
-                    datasets: [
                       {
-                        data: priceTierStats.map((t) => t.bookings),
-                        backgroundColor: ['#10B981', '#047857', '#F59E0B'],
-                        borderWidth: 2,
-                        borderColor: isDarkMode ? '#0f172a' : '#ffffff',
-                      },
-                    ],
-                  }}
-                  options={radialOptions}
-                />
-              </div>
-            </div>
-
-            <div className="glass-card p-6">
-              <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">
-                Revenue by Price Tier (Bar)
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Estimated income (ETB) by price tier</p>
-              <div className="h-72">
-                <Bar
-                  data={{
-                    labels: priceTierStats.map((t) => t.label.split(' ')[0]),
-                    datasets: [
-                      {
-                        label: 'Estimated Income (ETB)',
-                        data: priceTierStats.map((t) => Math.round(t.revenue)),
-                        backgroundColor: ['#10B981', '#047857', '#0D9488'],
-                        borderRadius: 6,
+                        label: 'Completed',
+                        data: filteredCategories.map((c) => Number(c.completed || 0)),
+                        borderColor: '#047857',
+                        backgroundColor: 'rgba(4, 120, 87, 0.18)',
+                        fill: true,
+                        tension: 0.42,
+                        pointRadius: 5,
                       },
                     ],
                   }}
@@ -983,6 +967,84 @@ const DashboardAnalytics: React.FC = () => {
                 />
               </div>
             </div>
+          )}
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {(chartForm === 'all' || chartForm === 'pie') && (
+              <>
+                <div className="glass-card p-6">
+                  <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">
+                    Bookings by Category (Donut)
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Share by service category</p>
+                  <div className="h-72">
+                    <Doughnut
+                      data={{
+                        labels: filteredCategories.map((c) => c.category || 'Uncategorized'),
+                        datasets: [
+                          {
+                            label: 'Bookings',
+                            data: filteredCategories.map((c) => c.total_bookings || 0),
+                            backgroundColor: EMERALD_PALETTE,
+                            borderWidth: 2,
+                            borderColor: isDarkMode ? '#0f172a' : '#ffffff',
+                          },
+                        ],
+                      }}
+                      options={radialOptions}
+                    />
+                  </div>
+                </div>
+
+                <div className="glass-card p-6">
+                  <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">
+                    Price Tier Share (Pie)
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Bookings across Budget, Standard & Premium tiers</p>
+                  <div className="h-72">
+                    <Pie
+                      data={{
+                        labels: priceTierStats.map((t) => t.label),
+                        datasets: [
+                          {
+                            data: priceTierStats.map((t) => t.bookings),
+                            backgroundColor: ['#10B981', '#047857', '#F59E0B'],
+                            borderWidth: 2,
+                            borderColor: isDarkMode ? '#0f172a' : '#ffffff',
+                          },
+                        ],
+                      }}
+                      options={radialOptions}
+                    />
+                  </div>
+                </div>
+              </>
+            )}
+
+            {(chartForm === 'all' || chartForm === 'bar') && (
+              <div className={`glass-card p-6 ${chartForm === 'bar' ? 'lg:col-span-3' : ''}`}>
+                <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">
+                  Revenue by Price Tier (Bar)
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Estimated income (ETB) by price tier</p>
+                <div className="h-72">
+                  <Bar
+                    data={{
+                      labels: priceTierStats.map((t) => t.label.split(' ')[0]),
+                      datasets: [
+                        {
+                          label: 'Estimated Income (ETB)',
+                          data: priceTierStats.map((t) => Math.round(t.revenue)),
+                          backgroundColor: ['#10B981', '#047857', '#0D9488'],
+                          borderRadius: 6,
+                        },
+                      ],
+                    }}
+                    options={cartesianOptions}
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="glass-card p-6">
@@ -1026,8 +1088,47 @@ const DashboardAnalytics: React.FC = () => {
         <div className="space-y-6">
           {barberPerformance.length > 0 && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {(chartForm === 'all' || chartForm === 'curve') && (
+                <div className={`glass-card p-6 ${chartForm === 'curve' ? 'lg:col-span-2' : 'lg:col-span-2'}`}>
+                  <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">
+                    Barber Workload & Completion Curve
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                    Smooth comparison of assigned vs completed bookings per specialist
+                  </p>
+                  <div className="h-72">
+                    <Line
+                      data={{
+                        labels: barberPerformance.map((b) => b.barber_name),
+                        datasets: [
+                          {
+                            label: 'Total Assigned',
+                            data: barberPerformance.map((b) => Number(b.total_bookings || 0)),
+                            borderColor: '#0284C7',
+                            backgroundColor: 'rgba(2, 132, 199, 0.14)',
+                            fill: true,
+                            tension: 0.42,
+                            pointRadius: 5,
+                          },
+                          {
+                            label: 'Completed',
+                            data: barberPerformance.map((b) => Number(b.completed_bookings || 0)),
+                            borderColor: '#047857',
+                            backgroundColor: 'rgba(4, 120, 87, 0.18)',
+                            fill: true,
+                            tension: 0.42,
+                            pointRadius: 5,
+                          },
+                        ],
+                      }}
+                      options={cartesianOptions}
+                    />
+                  </div>
+                </div>
+              )}
+
               {(chartForm === 'all' || chartForm === 'bar') && (
-                <div className="glass-card p-6">
+                <div className={`glass-card p-6 ${chartForm === 'bar' ? 'lg:col-span-2' : ''}`}>
                   <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-4">
                     Barber Workload & Completion (Bar Graph)
                   </h3>
@@ -1038,7 +1139,7 @@ const DashboardAnalytics: React.FC = () => {
               )}
 
               {(chartForm === 'all' || chartForm === 'pie') && (
-                <div className="glass-card p-6">
+                <div className={`glass-card p-6 ${chartForm === 'pie' ? 'lg:col-span-2' : ''}`}>
                   <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-4">
                     Completed Bookings Share by Barber (Pie)
                   </h3>

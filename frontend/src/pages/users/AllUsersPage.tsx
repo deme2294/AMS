@@ -140,6 +140,10 @@ const AllUsersPage: React.FC = () => {
   // Quick Status Toggle
   const handleStatusChange = async (targetUser: User) => {
     const nextStatus = Number(targetUser.status) === 1 ? 0 : 1;
+    if (currentUser && Number(currentUser.user_id) === Number(targetUser.user_id) && nextStatus === 0) {
+      showToast('You cannot deactivate your own account.', 'error');
+      return;
+    }
     try {
       await changeUserStatus(targetUser.user_id, nextStatus);
       setUsers(prev => prev.map(u => (u.user_id === targetUser.user_id ? { ...u, status: nextStatus } : u)));
@@ -683,12 +687,21 @@ const AllUsersPage: React.FC = () => {
                               {/* Active switch */}
                               <button
                                 onClick={() => handleStatusChange(u)}
+                                disabled={Boolean(isSelf)}
                                 className={`relative inline-flex h-6 w-11 items-center rounded-full transition-all focus:outline-none flex-shrink-0 ${
+                                  isSelf ? 'opacity-50 cursor-not-allowed' : ''
+                                } ${
                                   Number(u.status) === 1
                                     ? 'bg-emerald-500 shadow-sm shadow-emerald-500/20'
                                     : 'bg-slate-200 dark:bg-slate-700'
                                 }`}
-                                title={Number(u.status) === 1 ? 'Click to deactivate' : 'Click to activate'}
+                                title={
+                                  isSelf
+                                    ? 'You cannot deactivate your own account'
+                                    : Number(u.status) === 1
+                                    ? 'Click to deactivate'
+                                    : 'Click to activate'
+                                }
                               >
                                 <span
                                   className={`inline-block h-4 w-4 transform rounded-full bg-white transition-all shadow-sm ${
@@ -1127,25 +1140,31 @@ const AllUsersPage: React.FC = () => {
                 </label>
                 <select
                   value={formData.status}
+                  disabled={Boolean(editingUser && currentUser && Number(editingUser.user_id) === Number(currentUser.user_id))}
                   onChange={e => setFormData({ ...formData, status: e.target.value })}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#047857]/25 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <option value="1">Active Account</option>
                   <option value="0">Inactive / Suspended</option>
                 </select>
+                {editingUser && currentUser && Number(editingUser.user_id) === Number(currentUser.user_id) && (
+                  <p className="text-[11px] text-amber-600 dark:text-amber-400 mt-1 font-semibold">
+                    You cannot deactivate your own account.
+                  </p>
+                )}
               </div>
             </div>
 
             {/* Password */}
             <div>
-              <div className="flex justify-between items-center mb-1.5">
+              <div className="flex flex-wrap justify-between items-center gap-2 mb-1.5">
                 <label className="block text-xs font-black uppercase tracking-wider text-slate-500">
                   {editingUser ? 'Password (Leave blank to keep current)' : 'Password'} {!editingUser && <span className="text-rose-500">*</span>}
                 </label>
                 <button
                   type="button"
                   onClick={handleGeneratePassword}
-                  className="text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded-lg"
+                  className="text-[10px] font-black uppercase tracking-wider text-[#047857] dark:text-emerald-300 bg-[#ECFDF5] dark:bg-emerald-950/50 border border-[#A7F3D0] dark:border-emerald-800/60 hover:bg-[#D1FAE5] px-2.5 py-1 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   Generate Strong
                 </button>
@@ -1170,20 +1189,18 @@ const AllUsersPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-6 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3 bg-slate-50/30 dark:bg-slate-800/10">
+          <div className="p-5 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3 bg-slate-50/40 dark:bg-slate-800/20">
             <button
               type="button"
               onClick={() => setShowUserModal(false)}
-              className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-500 hover:bg-slate-100"
+              className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className={`px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white shadow-md transition-all flex items-center gap-2 ${
-                editingUser ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'
-              }`}
+              className="px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#047857] hover:bg-[#064E3B] shadow-md shadow-[#047857]/25 transition-all flex items-center gap-2"
             >
               {submitting && <Spinner animation="border" size="sm" />}
               <span>{editingUser ? 'Save Changes' : 'Create User'}</span>

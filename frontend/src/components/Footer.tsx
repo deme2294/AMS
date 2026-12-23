@@ -11,7 +11,7 @@ const Footer: React.FC = () => {
 
         {/* Copyright & Brand */}
         <div className="text-sm text-gray-500 dark:text-gray-400 font-medium">
-          &copy; {currentYear} <a href="" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">BMS </a>. All rights reserved.
+          &copy; {currentYear} <a href="" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">Salon Management System</a>. All rights reserved.
         </div>
 
         {/* Developer / Love note */}

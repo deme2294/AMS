@@ -187,8 +187,13 @@ const updateUser = async (req, res) => {
     ];
 
     if (status !== undefined) {
+      const nextStatusVal = status == 1 || status === '1' ? '1' : '0';
+      if (req.user && Number(req.user.user_id) === Number(user_id) && nextStatusVal === '0') {
+        await connection.rollback();
+        return res.status(400).json({ success: false, message: "You cannot deactivate your own account." });
+      }
       updateUserSql += ", status = ?";
-      queryParams.push(status == 1 || status === '1' ? '1' : '0');
+      queryParams.push(nextStatusVal);
     }
 
     if (password && password.trim() !== "") {
@@ -332,6 +337,10 @@ const changeUserStatus = async (req, res) => {
 
   if (status != 0 && status != 1) {
     return res.status(400).json({ message: "Invalid status. Use 0 for inactive and 1 for active." });
+  }
+
+  if (req.user && Number(req.user.user_id) === Number(user_id) && Number(status) === 0) {
+    return res.status(400).json({ success: false, message: "You cannot deactivate your own account." });
   }
 
   try {

@@ -243,7 +243,7 @@ const CustomerDashboard: React.FC = () => {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
         {[
           { id: 'overview', label: 'Overview', icon: FaCalendarCheck },
           { id: 'services', label: 'Browse Services', icon: FaCut },
@@ -256,16 +256,16 @@ const CustomerDashboard: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap shrink-0 transition-all ${
                 isActive
                   ? 'bg-[#047857] text-white shadow-md'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/40'
               }`}
             >
-              <Icon className="text-base" />
+              <Icon className="text-base shrink-0" />
               <span>{tab.label}</span>
               {tab.badge !== undefined && tab.badge > 0 && (
-                <span className={`px-2 py-0.5 text-xs rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-[#D1FAE5] text-[#064E3B] dark:bg-emerald-900/50 dark:text-emerald-300'}`}>
+                <span className={`px-2 py-0.5 text-xs rounded-full shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-[#D1FAE5] text-[#064E3B] dark:bg-emerald-900/50 dark:text-emerald-300'}`}>
                   {tab.badge}
                 </span>
               )}
@@ -278,18 +278,18 @@ const CustomerDashboard: React.FC = () => {
       {activeTab === 'overview' && (
         <div className="space-y-6">
           {/* Quick Stats Grid (Booked Services & Support Overview) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-[#047857] shadow-sm"
+              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-sky-600 shadow-sm min-w-0"
             >
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Booked Services</p>
                   <p className="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">{bookings.length}</p>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-400 flex items-center justify-center">
+                <div className="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
                   <FaCalendarAlt className="text-xl" />
                 </div>
               </div>
@@ -299,14 +299,14 @@ const CustomerDashboard: React.FC = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.06 }}
-              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-[#D4AF37] shadow-sm"
+              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-[#D4AF37] shadow-sm min-w-0"
             >
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Active / Upcoming</p>
                   <p className="text-3xl font-extrabold text-[#A88724] dark:text-[#F5E6B3] mt-1">{activeBookings.length}</p>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-[#F5E6B3]/50 dark:bg-[#D4AF37]/15 text-[#A88724] dark:text-[#F5E6B3] flex items-center justify-center">
+                <div className="w-11 h-11 rounded-xl bg-[#F5E6B3]/50 dark:bg-[#D4AF37]/15 text-[#A88724] dark:text-[#F5E6B3] flex items-center justify-center shrink-0">
                   <FaClock className="text-xl" />
                 </div>
               </div>
@@ -316,16 +316,16 @@ const CustomerDashboard: React.FC = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.12 }}
-              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-emerald-500 shadow-sm"
+              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-emerald-500 shadow-sm min-w-0"
             >
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Completed</p>
                   <p className="text-3xl font-extrabold text-[#047857] dark:text-emerald-400 mt-1">
                     {bookings.filter((b) => String(b.status).toLowerCase() === 'completed').length}
                   </p>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <FaCheckCircle className="text-xl" />
                 </div>
               </div>
@@ -335,19 +335,19 @@ const CustomerDashboard: React.FC = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.18 }}
-              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-[#064E3B] shadow-sm"
+              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-indigo-600 shadow-sm min-w-0"
             >
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Total Spent / Value</p>
-                  <p className="text-2xl font-extrabold text-[#047857] dark:text-emerald-400 mt-1">
+                  <p className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1 whitespace-nowrap">
                     {customerAnalytics.totalValue.toLocaleString()} <span className="text-xs font-bold">ETB</span>
                   </p>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                     {customerAnalytics.completionRate}% completed ({myComplaints.length} issues)
                   </p>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-[#D4AF37] flex items-center justify-center">
+                <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                   <FaMoneyBillWave className="text-xl" />
                 </div>
               </div>
@@ -626,7 +626,7 @@ const CustomerDashboard: React.FC = () => {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
               {services.slice(0, 3).map((service) => (
                 <div key={service.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#047857] dark:hover:border-emerald-500 transition-all flex flex-col justify-between">
                   <div>
@@ -679,7 +679,7 @@ const CustomerDashboard: React.FC = () => {
             </div>
           ) : (
             <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
               {filteredServices
                 .slice((servicesPage - 1) * SERVICES_PER_PAGE, servicesPage * SERVICES_PER_PAGE)
                 .map((service) => (

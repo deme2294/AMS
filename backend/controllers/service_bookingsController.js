@@ -3,6 +3,10 @@
 
 const con = require("../models/db");
 const { generateReferenceNumber } = require("./queueController");
+const {
+    notifyAdminOfNewBooking,
+    buildTelegramShareUrl,
+} = require("../services/bookingNotificationService");
 
 const bookingSelect = `
     SELECT
@@ -306,10 +310,18 @@ const createBooking = async (req, res) => {
         const booking = await getBookingById(result.insertId);
         await safeSyncBookingReview(booking, { review_status: "pending" });
 
+        const telegram_notify_url = buildTelegramShareUrl(booking);
+        notifyAdminOfNewBooking(booking).catch((err) =>
+            console.warn("Async booking notification error:", err?.message || err)
+        );
+
         return res.status(201).json({
             success: true,
             message: "Booking created successfully and sent for review",
-            data: booking
+            data: {
+                ...booking,
+                telegram_notify_url,
+            },
         });
     } catch (error) {
         console.error("Error creating service booking:", error);

@@ -225,10 +225,11 @@ const ServicesPage: React.FC = () => {
         service_name: service.service_name,
         status: newStatus
       });
-      showToast(`Service status updated to ${newStatus}`, "success");
+      const statusLabel = newStatus === 'active' ? t('service_catalog.active') : t('service_catalog.inactive');
+      showToast(t('service_catalog.status_updated_to', { status: statusLabel }), "success");
       setServices(prev => prev.map(s => s.id === service.id ? { ...s, status: newStatus } : s));
     } catch (err: any) {
-      showToast(err.message || "Failed to update status", "danger");
+      showToast(err.message || t('service_catalog.status_update_failed'), "danger");
     }
   };
 
@@ -279,7 +280,7 @@ const ServicesPage: React.FC = () => {
       setShowPackageModal(false);
       fetchPackages();
     } catch (err: any) {
-      showToast(err.message || "Failed to save package", "danger");
+      showToast(err.message || t('service_catalog.package_save_failed'), "danger");
     } finally {
       setPackageSubmitting(false);
     }
@@ -287,13 +288,13 @@ const ServicesPage: React.FC = () => {
 
   const handleDeletePackage = async (id: number, packageName?: string) => {
     const nameStr = packageName ? ` "${packageName}"` : "";
-    if (confirm(`Are you sure you want to delete the service package${nameStr}?`)) {
+    if (confirm(t('service_catalog.confirm_delete_package', { name: nameStr }))) {
       try {
         await servicePackageApi.delete(id);
-        showToast(`Package${nameStr} deleted successfully`, "success");
+        showToast(t('service_catalog.package_deleted', { name: nameStr }), "success");
         fetchPackages();
       } catch (err: any) {
-        showToast(err.message || "Failed to delete package", "danger");
+        showToast(err.message || t('service_catalog.package_delete_failed'), "danger");
       }
     }
   };
@@ -472,7 +473,7 @@ const ServicesPage: React.FC = () => {
   const handleResetForm = () => {
     if (
       confirm(
-        "Are you sure you want to reset the form? All unsaved changes will be lost.",
+        t('service_catalog.confirm_reset_form'),
       )
     ) {
       resetForm();
@@ -493,19 +494,19 @@ const ServicesPage: React.FC = () => {
       setViewingService(prev => prev && prev.id === id ? { ...prev, is_available: !currentStatus } : prev);
       fetchServices();
     } catch (error: any) {
-      showToast(error.message || "Failed to update status", "danger");
+      showToast(error.message || t('service_catalog.status_update_failed'), "danger");
     }
   };
 
   const handleDelete = async (id: number, serviceName?: string) => {
     const nameStr = serviceName ? ` "${serviceName}"` : "";
-    if (confirm(`Are you sure you want to delete the service${nameStr}?`)) {
+    if (confirm(t('service_catalog.confirm_delete_service', { name: nameStr }))) {
       try {
         await serviceApi.delete(id);
         showToast(t("service_catalog.service_deleted", { name: serviceName ? ` "${serviceName}"` : "" }), "success");
         fetchServices();
       } catch (error: any) {
-        showToast(error.message || "Failed to delete service", "danger");
+        showToast(error.message || t('service_catalog.service_delete_failed'), "danger");
       }
     }
   };
@@ -1234,7 +1235,7 @@ const ServicesPage: React.FC = () => {
                       </div>
                     </div>
                     <p className="text-slate-600 dark:text-slate-300 text-sm mb-3 mt-2 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800/80">
-                      "{review.review_text || 'No comment provided by customer.'}"
+                      "{review.review_text || t('service_catalog.no_comment_provided')}"
                     </p>
                     <div className="d-flex justify-content-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                       <button
@@ -1242,12 +1243,12 @@ const ServicesPage: React.FC = () => {
                         onClick={() => navigate(`/admin/services/edit/${review.service_id}`)}
                         className="px-3 py-1 rounded-lg text-xs font-semibold bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 hover:bg-[#D1FAE5] transition-colors border border-[#A7F3D0] dark:border-emerald-800/60"
                       >
-                        Manage Service
+                        {t('service_catalog.manage_service')}
                       </button>
                       <button
                         type="button"
                         onClick={async () => {
-                          if (!window.confirm('Delete this customer rating?')) return;
+                          if (!window.confirm(t('service_catalog.confirm_delete_rating'))) return;
                           try {
                             const res = await ratingsApi.deleteAdminRating(review.id);
                             if (res.success) {
@@ -1260,7 +1261,7 @@ const ServicesPage: React.FC = () => {
                         }}
                         className="px-3 py-1 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition-colors border border-rose-200 dark:border-rose-800/60"
                       >
-                        Remove
+                        {t('service_catalog.remove')}
                       </button>
                     </div>
                   </div>
@@ -1272,31 +1273,31 @@ const ServicesPage: React.FC = () => {
       )}
 
       {/* Service Package Create/Edit Modal */}
-      <Modal show={showPackageModal} onHide={() => setShowPackageModal(false)} centered size="lg">
-        <Form onSubmit={handleCreateOrUpdatePackage}>
-          <Modal.Header closeButton className="bg-primary text-white">
-            <Modal.Title className="d-flex align-items-center">
-              <FaBox className="me-2" />
-              {editingPackage ? 'Edit Service Package' : 'Add New Service Package'}
+      <Modal show={showPackageModal} onHide={() => setShowPackageModal(false)} centered size="lg" className="service-modal-modern">
+        <Form onSubmit={handleCreateOrUpdatePackage} className="service-modal-form">
+          <Modal.Header closeButton className="service-modal-header">
+            <Modal.Title className="d-flex align-items-center gap-2">
+              <FaBox />
+              {editingPackage ? t('service_catalog.edit_package') : t('service_catalog.add_new_package')}
             </Modal.Title>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body className="service-modal-body">
             <div className="row g-3">
               <div className="col-md-6">
                 <Form.Group>
-                  <Form.Label>Package Name *</Form.Label>
+                  <Form.Label>{t('service_catalog.package_name_label')}</Form.Label>
                   <Form.Control
                     type="text"
                     required
                     value={packageFormData.package_name}
                     onChange={(e) => setPackageFormData({ ...packageFormData, package_name: e.target.value })}
-                    placeholder="e.g., Deluxe Grooming Combo"
+                    placeholder={t('service_catalog.package_name_placeholder')}
                   />
                 </Form.Group>
               </div>
               <div className="col-md-6">
                 <Form.Group>
-                  <Form.Label>Price (ETB) *</Form.Label>
+                  <Form.Label>{t('service_catalog.package_price_label')}</Form.Label>
                   <Form.Control
                     type="number"
                     step="0.01"
@@ -1309,19 +1310,19 @@ const ServicesPage: React.FC = () => {
               </div>
               <div className="col-md-6">
                 <Form.Group>
-                  <Form.Label>Discount Price (ETB)</Form.Label>
+                  <Form.Label>{t('service_catalog.package_discount_label')}</Form.Label>
                   <Form.Control
                     type="number"
                     step="0.01"
                     value={packageFormData.discount_price}
                     onChange={(e) => setPackageFormData({ ...packageFormData, discount_price: e.target.value })}
-                    placeholder="Optional promotional price"
+                    placeholder={t('service_catalog.package_discount_placeholder')}
                   />
                 </Form.Group>
               </div>
               <div className="col-md-6">
                 <Form.Group>
-                  <Form.Label>Total Duration (Minutes)</Form.Label>
+                  <Form.Label>{t('service_catalog.package_duration_label')}</Form.Label>
                   <Form.Control
                     type="number"
                     value={packageFormData.duration_minutes}
@@ -1331,30 +1332,30 @@ const ServicesPage: React.FC = () => {
               </div>
               <div className="col-md-12">
                 <Form.Group>
-                  <Form.Label>Included Services (comma-separated)</Form.Label>
+                  <Form.Label>{t('service_catalog.package_included_label')}</Form.Label>
                   <Form.Control
                     type="text"
                     value={packageFormData.included_services}
                     onChange={(e) => setPackageFormData({ ...packageFormData, included_services: e.target.value })}
-                    placeholder="Haircut, Beard Trim, Face Wash, Head Massage"
+                    placeholder={t('service_catalog.package_included_placeholder')}
                   />
                 </Form.Group>
               </div>
               <div className="col-md-12">
                 <Form.Group>
-                  <Form.Label>Description</Form.Label>
+                  <Form.Label>{t('service_catalog.package_desc_label')}</Form.Label>
                   <Form.Control
                     as="textarea"
                     rows={3}
                     value={packageFormData.description}
                     onChange={(e) => setPackageFormData({ ...packageFormData, description: e.target.value })}
-                    placeholder="Detailed package description..."
+                    placeholder={t('service_catalog.package_desc_placeholder')}
                   />
                 </Form.Group>
               </div>
               <div className="col-md-6">
                 <Form.Group>
-                  <Form.Label>Package Image</Form.Label>
+                  <Form.Label>{t('service_catalog.package_image_label')}</Form.Label>
                   <Form.Control
                     type="file"
                     accept="image/*"
@@ -1364,13 +1365,13 @@ const ServicesPage: React.FC = () => {
               </div>
               <div className="col-md-3">
                 <Form.Group>
-                  <Form.Label>Status</Form.Label>
+                  <Form.Label>{t('service_catalog.status')}</Form.Label>
                   <Form.Select
                     value={packageFormData.status}
                     onChange={(e: any) => setPackageFormData({ ...packageFormData, status: e.target.value })}
                   >
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
+                    <option value="active">{t('service_catalog.active')}</option>
+                    <option value="inactive">{t('service_catalog.inactive')}</option>
                   </Form.Select>
                 </Form.Group>
               </div>
@@ -1378,17 +1379,17 @@ const ServicesPage: React.FC = () => {
                 <Form.Check
                   type="checkbox"
                   id="pkg-featured"
-                  label="Featured Package"
+                  label={t('service_catalog.package_featured_label')}
                   checked={packageFormData.is_featured}
                   onChange={(e) => setPackageFormData({ ...packageFormData, is_featured: e.target.checked })}
                 />
               </div>
             </div>
           </Modal.Body>
-          <Modal.Footer>
-            <button type="button" className="btn btn-secondary" onClick={() => setShowPackageModal(false)}>Cancel</button>
-            <button type="submit" className="btn btn-primary" disabled={packageSubmitting}>
-              {packageSubmitting ? 'Saving...' : 'Save Package'}
+          <Modal.Footer className="service-modal-footer justify-content-end">
+            <button type="button" className="btn btn-outline-secondary rounded-xl px-4 font-semibold" onClick={() => setShowPackageModal(false)}>{t('service_catalog.service_form.cancel')}</button>
+            <button type="submit" className="btn text-white rounded-xl px-4 font-semibold bg-[#047857] hover:bg-[#064E3B] border-0" disabled={packageSubmitting}>
+              {packageSubmitting ? t('service_catalog.service_form.saving') : t('service_catalog.save_package')}
             </button>
           </Modal.Footer>
         </Form>
@@ -1400,45 +1401,30 @@ const ServicesPage: React.FC = () => {
         onHide={closeModal}
         centered
         size="xl"
-        scrollable
         backdrop="static"
         keyboard={true}
+        className="service-modal-modern"
       >
 
-        <Form onSubmit={handleSubmit}>
-          <Modal.Header closeButton className="bg-primary text-white">
-            <Modal.Title className="d-flex align-items-center">
+        <Form onSubmit={handleSubmit} className="service-modal-form">
+          <Modal.Header closeButton className="service-modal-header">
+            <Modal.Title className="d-flex align-items-center gap-2">
               {editingService ? (
                 <>
-                  <FaEdit className="me-2" /> {t("service_catalog.edit")}
+                  <FaEdit /> {t("service_catalog.edit")}
                 </>
               ) : (
                 <>
-                  <FaPlus className="me-2" /> {t("service_catalog.add_service")}
+                  <FaPlus /> {t("service_catalog.add_service")}
                 </>
               )}
             </Modal.Title>
           </Modal.Header>
-          <Modal.Body
-            className="services-edit-modal-body"
-            style={{
-              paddingRight: "15px",
-              scrollbarWidth: "thin",
-              scrollbarColor: "#0d6efd #f1f1f1",
-              maxHeight: "70vh",
-              overflowY: "auto",
-            }}
-          >
-            <style>{`
-              .services-edit-modal-body::-webkit-scrollbar { width: 10px; }
-              .services-edit-modal-body::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 5px; }
-              .services-edit-modal-body::-webkit-scrollbar-thumb { background: #0d6efd; border-radius: 5px; }
-              .services-edit-modal-body::-webkit-scrollbar-thumb:hover { background: #0b5ed7; }
-            `}</style>
+          <Modal.Body className="service-modal-body">
 
-            {formError && <div className="alert alert-danger">{formError}</div>}
+            {formError && <div className="alert alert-danger rounded-xl text-sm">{formError}</div>}
             {formSuccess && (
-              <div className="alert alert-success">
+              <div className="alert alert-success rounded-xl text-sm">
                 <strong>{t("common.success", "Success!")}</strong>{" "}
                 {editingService
                   ? t("service_catalog.update_success")
@@ -1446,256 +1432,281 @@ const ServicesPage: React.FC = () => {
               </div>
             )}
 
-            <div className="row g-4">
+            <div className="row g-3">
               {/* Left Column - Basic Info */}
-              <div className="col-md-8">
-                <h6 className="fw-bold mb-3">
-                  <FaCut className="me-2 text-primary" />
-                  {t("service_catalog.service_form.basic_information")}
-                </h6>
-
-                <Form.Group className="mb-3">
-                  <Form.Label>{t("service_catalog.service_form.name")} *</Form.Label>
-                  <Form.Control
-                    type="text"
-                    name="service_name"
-                    value={formData.service_name}
-                    onChange={handleInputChange}
-                    placeholder={t("service_catalog.service_form.name_placeholder")}
-                    required
-                  />
-                </Form.Group>
-
-                <Form.Group className="mb-3">
-                  <Form.Label>{t("service_catalog.category")} *</Form.Label>
-                  <Form.Select
-                    name="category_id"
-                    value={formData.category_id}
-                    onChange={handleInputChange}
-                    required
-                  >
-                    <option value="">{t("service_catalog.service_form.select_category")}</option>
-                    {categories.map((cat) => (
-                      <option key={cat.id} value={cat.id}>
-                        {cat.category_name}
-                      </option>
-                    ))}
-                  </Form.Select>
-                </Form.Group>
-
-                <Form.Group className="mb-3">
-                  <Form.Label>{t("service_catalog.service_form.assigned_barber")}</Form.Label>
-                  <Form.Select
-                    name="barber_id"
-                    value={formData.barber_id}
-                    onChange={handleInputChange}
-                  >
-                    <option value="">{t("service_catalog.service_form.unassigned")}</option>
-                    {barbers.map((barber) => (
-                      <option key={barber.id} value={barber.id}>
-                        {barber.full_name}
-                      </option>
-                    ))}
-                  </Form.Select>
-                  <small className="text-muted">
-                    {t("service_catalog.service_form.barber_hint")}
-                  </small>
-                </Form.Group>
-
-                <Form.Group className="mb-3">
-                  <Form.Label>{t("service_catalog.service_form.short_teaser")}</Form.Label>
-                  <Form.Control
-                    type="text"
-                    name="short_description"
-                    value={formData.short_description}
-                    onChange={handleInputChange}
-                    placeholder={t("service_catalog.service_form.teaser_placeholder")}
-                  />
-                </Form.Group>
-
-                <Form.Group className="mb-3">
-                  <Form.Label>{t("service_catalog.service_form.description")}</Form.Label>
-                  <Form.Control
-                    as="textarea"
-                    rows={3}
-                    name="description"
-                    value={formData.description}
-                    onChange={handleInputChange}
-                    placeholder={t("service_catalog.service_form.description_placeholder")}
-                  />
-                </Form.Group>
-
-                <div className="p-3 rounded-3 bg-light dark:bg-slate-900/40 border mb-3">
-                  <p className="text-muted small mb-2">{t("service_catalog.service_form.localized_descriptions_hint")}</p>
-                  <Form.Group className="mb-2">
-                    <Form.Label className="small fw-semibold">{t("service_catalog.service_form.description_am")}</Form.Label>
-                    <Form.Control
-                      as="textarea"
-                      rows={2}
-                      name="description_am"
-                      value={formData.description_am}
-                      onChange={handleInputChange}
-                      placeholder={t("service_catalog.service_form.description_am_placeholder")}
-                    />
-                  </Form.Group>
-                  <Form.Group className="mb-2">
-                    <Form.Label className="small fw-semibold">{t("service_catalog.service_form.description_om")}</Form.Label>
-                    <Form.Control
-                      as="textarea"
-                      rows={2}
-                      name="description_om"
-                      value={formData.description_om}
-                      onChange={handleInputChange}
-                      placeholder={t("service_catalog.service_form.description_om_placeholder")}
-                    />
-                  </Form.Group>
-                  <Form.Group className="mb-0">
-                    <Form.Label className="small fw-semibold">{t("service_catalog.service_form.description_ti")}</Form.Label>
-                    <Form.Control
-                      as="textarea"
-                      rows={2}
-                      name="description_ti"
-                      value={formData.description_ti}
-                      onChange={handleInputChange}
-                      placeholder={t("service_catalog.service_form.description_ti_placeholder")}
-                    />
-                  </Form.Group>
-                </div>
-
-                <hr />
-                <h6 className="fw-bold mb-3">{t("service_catalog.service_form.pricing")}</h6>
-
-                <div className="row g-3">
-                  <div className="col-md-6">
-                    <Form.Group className="mb-3">
-                      <Form.Label>{t("service_catalog.service_form.price_etb")} *</Form.Label>
-                      <Form.Control
-                        type="number"
-                        name="price"
-                        value={formData.price}
-                        onChange={handleInputChange}
-                        min="0"
-                        step="0.01"
-                        required
-                      />
-                    </Form.Group>
+              <div className="col-12 col-lg-8">
+                <div className="service-modal-section">
+                  <div className="service-modal-section-title">
+                    <FaCut className="text-[#047857] dark:text-emerald-400" />
+                    <span>{t("service_catalog.service_form.basic_information")}</span>
                   </div>
-                  <div className="col-md-6">
-                    <Form.Group className="mb-3">
-                      <Form.Label>{t("service_catalog.service_form.discount_price")}</Form.Label>
-                      <Form.Control
-                        type="number"
-                        name="discount_price"
-                        value={formData.discount_price}
-                        onChange={handleInputChange}
-                        min="0"
-                        step="0.01"
-                      />
-                    </Form.Group>
+
+                  <div className="row g-3">
+                    <div className="col-12 col-md-6">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.name")} *</Form.Label>
+                        <Form.Control
+                          type="text"
+                          name="service_name"
+                          value={formData.service_name}
+                          onChange={handleInputChange}
+                          placeholder={t("service_catalog.service_form.name_placeholder")}
+                          required
+                        />
+                      </Form.Group>
+                    </div>
+                    <div className="col-12 col-md-6">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.category")} *</Form.Label>
+                        <Form.Select
+                          name="category_id"
+                          value={formData.category_id}
+                          onChange={handleInputChange}
+                          required
+                        >
+                          <option value="">{t("service_catalog.service_form.select_category")}</option>
+                          {categories.map((cat) => (
+                            <option key={cat.id} value={cat.id}>
+                              {cat.category_name}
+                            </option>
+                          ))}
+                        </Form.Select>
+                      </Form.Group>
+                    </div>
+                    <div className="col-12 col-md-6">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.assigned_barber")}</Form.Label>
+                        <Form.Select
+                          name="barber_id"
+                          value={formData.barber_id}
+                          onChange={handleInputChange}
+                        >
+                          <option value="">{t("service_catalog.service_form.unassigned")}</option>
+                          {barbers.map((barber) => (
+                            <option key={barber.id} value={barber.id}>
+                              {barber.full_name}
+                            </option>
+                          ))}
+                        </Form.Select>
+                        <small className="text-muted d-block mt-1">
+                          {t("service_catalog.service_form.barber_hint")}
+                        </small>
+                      </Form.Group>
+                    </div>
+                    <div className="col-12 col-md-6">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.short_teaser")}</Form.Label>
+                        <Form.Control
+                          type="text"
+                          name="short_description"
+                          value={formData.short_description}
+                          onChange={handleInputChange}
+                          placeholder={t("service_catalog.service_form.teaser_placeholder")}
+                        />
+                      </Form.Group>
+                    </div>
+                    <div className="col-12">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.description")}</Form.Label>
+                        <Form.Control
+                          as="textarea"
+                          rows={2}
+                          name="description"
+                          value={formData.description}
+                          onChange={handleInputChange}
+                          placeholder={t("service_catalog.service_form.description_placeholder")}
+                        />
+                      </Form.Group>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-700/80">
+                    <p className="text-muted small mb-2 fw-semibold">{t("service_catalog.service_form.localized_descriptions_hint")}</p>
+                    <div className="row g-3">
+                      <div className="col-12">
+                        <Form.Group>
+                          <Form.Label className="small fw-semibold">{t("service_catalog.service_form.description_am")}</Form.Label>
+                          <Form.Control
+                            as="textarea"
+                            rows={2}
+                            name="description_am"
+                            value={formData.description_am}
+                            onChange={handleInputChange}
+                            placeholder={t("service_catalog.service_form.description_am_placeholder")}
+                          />
+                        </Form.Group>
+                      </div>
+                      <div className="col-12">
+                        <Form.Group>
+                          <Form.Label className="small fw-semibold">{t("service_catalog.service_form.description_om")}</Form.Label>
+                          <Form.Control
+                            as="textarea"
+                            rows={2}
+                            name="description_om"
+                            value={formData.description_om}
+                            onChange={handleInputChange}
+                            placeholder={t("service_catalog.service_form.description_om_placeholder")}
+                          />
+                        </Form.Group>
+                      </div>
+                      <div className="col-12">
+                        <Form.Group>
+                          <Form.Label className="small fw-semibold">{t("service_catalog.service_form.description_ti")}</Form.Label>
+                          <Form.Control
+                            as="textarea"
+                            rows={2}
+                            name="description_ti"
+                            value={formData.description_ti}
+                            onChange={handleInputChange}
+                            placeholder={t("service_catalog.service_form.description_ti_placeholder")}
+                          />
+                        </Form.Group>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <hr />
-                <h6 className="fw-bold mb-3">{t("service_catalog.service_form.timing")}</h6>
-
-                <div className="row g-3">
-                  <div className="col-md-4">
-                    <Form.Group className="mb-3">
-                      <Form.Label>{t("service_catalog.service_form.duration")} *</Form.Label>
-                      <Form.Control
-                        type="number"
-                        name="duration_minutes"
-                        value={formData.duration_minutes}
-                        onChange={handleNumberChange}
-                        min="5"
-                        required
-                      />
-                    </Form.Group>
+                <div className="service-modal-section">
+                  <div className="service-modal-section-title">
+                    <FaMoneyBillWave className="text-[#047857] dark:text-emerald-400" />
+                    <span>{t("service_catalog.service_form.pricing")}</span>
                   </div>
-                  <div className="col-md-4">
-                    <Form.Group className="mb-3">
-                      <Form.Label>{t("service_catalog.service_form.preparation")}</Form.Label>
-                      <Form.Control
-                        type="number"
-                        name="preparation_time"
-                        value={formData.preparation_time}
-                        onChange={handleNumberChange}
-                        min="0"
-                      />
-                    </Form.Group>
-                  </div>
-                  <div className="col-md-4">
-                    <Form.Group className="mb-3">
-                      <Form.Label>{t("service_catalog.service_form.cleanup")}</Form.Label>
-                      <Form.Control
-                        type="number"
-                        name="cleanup_time"
-                        value={formData.cleanup_time}
-                        onChange={handleNumberChange}
-                        min="0"
-                      />
-                    </Form.Group>
-                  </div>
-                  <div className="col-md-4">
-                    <Form.Group className="mb-3">
-                      <Form.Label>{t("service_catalog.service_form.buffer")}</Form.Label>
-                      <Form.Control
-                        type="number"
-                        name="booking_buffer_time"
-                        value={formData.booking_buffer_time}
-                        onChange={handleNumberChange}
-                        min="0"
-                      />
-                    </Form.Group>
-                  </div>
-                  <div className="col-md-4">
-                    <Form.Group className="mb-3">
-                      <Form.Label>{t("service_catalog.service_form.max_customers")}</Form.Label>
-                      <Form.Control
-                        type="number"
-                        name="max_customers_per_slot"
-                        value={formData.max_customers_per_slot}
-                        onChange={handleNumberChange}
-                        min="1"
-                      />
-                    </Form.Group>
+                  <div className="row g-3">
+                    <div className="col-12 col-sm-6">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.price_etb")} *</Form.Label>
+                        <Form.Control
+                          type="number"
+                          name="price"
+                          value={formData.price}
+                          onChange={handleInputChange}
+                          min="0"
+                          step="0.01"
+                          required
+                        />
+                      </Form.Group>
+                    </div>
+                    <div className="col-12 col-sm-6">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.discount_price")}</Form.Label>
+                        <Form.Control
+                          type="number"
+                          name="discount_price"
+                          value={formData.discount_price}
+                          onChange={handleInputChange}
+                          min="0"
+                          step="0.01"
+                        />
+                      </Form.Group>
+                    </div>
                   </div>
                 </div>
 
-                <hr />
-                <h6 className="fw-bold mb-3">{t("service_catalog.service_form.options")}</h6>
+                <div className="service-modal-section">
+                  <div className="service-modal-section-title">
+                    <FaClock className="text-[#047857] dark:text-emerald-400" />
+                    <span>{t("service_catalog.service_form.timing")}</span>
+                  </div>
+                  <div className="row g-3 align-items-end">
+                    <div className="col-12 col-sm-6 col-md-4">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.duration")} *</Form.Label>
+                        <Form.Control
+                          type="number"
+                          name="duration_minutes"
+                          value={formData.duration_minutes}
+                          onChange={handleNumberChange}
+                          min="5"
+                          required
+                        />
+                      </Form.Group>
+                    </div>
+                    <div className="col-12 col-sm-6 col-md-4">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.preparation")}</Form.Label>
+                        <Form.Control
+                          type="number"
+                          name="preparation_time"
+                          value={formData.preparation_time}
+                          onChange={handleNumberChange}
+                          min="0"
+                        />
+                      </Form.Group>
+                    </div>
+                    <div className="col-12 col-sm-6 col-md-4">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.cleanup")}</Form.Label>
+                        <Form.Control
+                          type="number"
+                          name="cleanup_time"
+                          value={formData.cleanup_time}
+                          onChange={handleNumberChange}
+                          min="0"
+                        />
+                      </Form.Group>
+                    </div>
+                    <div className="col-12 col-sm-6">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.buffer")}</Form.Label>
+                        <Form.Control
+                          type="number"
+                          name="booking_buffer_time"
+                          value={formData.booking_buffer_time}
+                          onChange={handleNumberChange}
+                          min="0"
+                        />
+                      </Form.Group>
+                    </div>
+                    <div className="col-12 col-md-6">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.max_customers")}</Form.Label>
+                        <Form.Control
+                          type="number"
+                          name="max_customers_per_slot"
+                          value={formData.max_customers_per_slot}
+                          onChange={handleNumberChange}
+                          min="1"
+                        />
+                      </Form.Group>
+                    </div>
+                  </div>
+                </div>
 
-                <div className="row g-3">
-                  <div className="col-md-4">
-                    <Form.Group className="mb-3">
-                      <Form.Label>{t("service_catalog.service_form.service_type")}</Form.Label>
-                      <Form.Select
-                        name="service_type"
-                        value={formData.service_type}
-                        onChange={handleInputChange}
-                      >
-                        <option value="standard">{t("service_catalog.service_form.standard")}</option>
-                        <option value="combo">{t("service_catalog.service_form.combo")}</option>
-                        <option value="home_service">{t("service_catalog.service_form.home_service")}</option>
-                        <option value="vip">{t("service_catalog.service_form.vip")}</option>
-                      </Form.Select>
-                    </Form.Group>
+                <div className="service-modal-section mb-lg-0">
+                  <div className="service-modal-section-title">
+                    <FaStar className="text-[#D4AF37]" />
+                    <span>{t("service_catalog.service_form.options")}</span>
                   </div>
-                  <div className="col-md-4">
-                    <Form.Group className="mb-3">
-                      <Form.Label>{t("service_catalog.status")}</Form.Label>
-                      <Form.Select
-                        name="status"
-                        value={formData.status}
-                        onChange={handleInputChange}
-                      >
-                        <option value="active">{t("service_catalog.active")}</option>
-                        <option value="inactive">{t("service_catalog.inactive")}</option>
-                      </Form.Select>
-                    </Form.Group>
-                  </div>
-                  <div className="col-md-4">
-                    <Form.Group className="mb-3 d-flex align-items-center justify-content-start h-100 pt-4">
+                  <div className="row g-3 align-items-center">
+                    <div className="col-12 col-sm-6">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.service_form.service_type")}</Form.Label>
+                        <Form.Select
+                          name="service_type"
+                          value={formData.service_type}
+                          onChange={handleInputChange}
+                        >
+                          <option value="standard">{t("service_catalog.service_form.standard")}</option>
+                          <option value="combo">{t("service_catalog.service_form.combo")}</option>
+                          <option value="home_service">{t("service_catalog.service_form.home_service")}</option>
+                          <option value="vip">{t("service_catalog.service_form.vip")}</option>
+                        </Form.Select>
+                      </Form.Group>
+                    </div>
+                    <div className="col-12 col-sm-6">
+                      <Form.Group>
+                        <Form.Label>{t("service_catalog.status")}</Form.Label>
+                        <Form.Select
+                          name="status"
+                          value={formData.status}
+                          onChange={handleInputChange}
+                        >
+                          <option value="active">{t("service_catalog.active")}</option>
+                          <option value="inactive">{t("service_catalog.inactive")}</option>
+                        </Form.Select>
+                      </Form.Group>
+                    </div>
+                    <div className="col-12 col-sm-6 pt-1">
                       <Form.Check
                         type="checkbox"
                         id="is_featured"
@@ -1703,119 +1714,136 @@ const ServicesPage: React.FC = () => {
                         checked={formData.is_featured}
                         onChange={handleInputChange}
                         label={
-                          <>
-                            <FaStar className="me-2 text-warning" />
+                          <span className="fw-semibold small">
+                            <FaStar className="me-1.5 text-warning" />
                             {t("service_catalog.service_form.featured_service")}
-                          </>
+                          </span>
                         }
                       />
-                    </Form.Group>
-                  </div>
-                  <div className="col-md-4">
-                    <Form.Group className="mb-3 d-flex align-items-center justify-content-start h-100 pt-4">
+                    </div>
+                    <div className="col-12 col-sm-6 pt-1">
                       <Form.Check
                         type="checkbox"
                         id="is_available"
                         name="is_available"
                         checked={formData.is_available}
                         onChange={handleInputChange}
-                        label={t("service_catalog.service_form.available_for_booking")}
+                        label={
+                          <span className="fw-semibold small">
+                            {t("service_catalog.service_form.available_for_booking")}
+                          </span>
+                        }
                       />
-                    </Form.Group>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Right Column - Media */}
-              <div className="col-md-4">
-                <h6 className="fw-bold mb-3">{t("service_catalog.service_form.media")}</h6>
+              <div className="col-12 col-lg-4">
+                <div className="service-modal-section mb-0">
+                  <div>
+                    <div className="service-modal-section-title">
+                      <FaImage className="text-[#047857] dark:text-emerald-400" />
+                      <span>{t("service_catalog.service_form.media")}</span>
+                    </div>
 
-                <Form.Group className="mb-3">
-                  <Form.Label>{t("service_catalog.service_form.service_image")}</Form.Label>
-                  <div className="border rounded p-3 text-center">
-                    {imagePreview ? (
-                      <div className="position-relative">
-                        <img
-                          src={imagePreview}
-                          alt={t("service_catalog.service_form.preview")}
-                          className="img-fluid rounded"
-                          style={{ maxHeight: "200px" }}
-                        />
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-danger position-absolute top-0 end-0 m-1"
-                          onClick={() => setImagePreview(null)}
-                        >
-                          <FaTimes />
-                        </button>
+                    <Form.Group className="mb-3">
+                      <Form.Label>{t("service_catalog.service_form.service_image")}</Form.Label>
+                      <div className="service-upload-zone">
+                        {imagePreview ? (
+                          <div className="position-relative mb-2">
+                            <img
+                              src={imagePreview}
+                              alt={t("service_catalog.service_form.preview")}
+                              className="img-fluid rounded-xl shadow-sm w-100"
+                              style={{ maxHeight: "180px", objectFit: "cover" }}
+                            />
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-danger position-absolute top-0 end-0 m-2 rounded-circle p-1"
+                              onClick={() => {
+                                setImagePreview(null);
+                                setImageFile(null);
+                              }}
+                              title={t("service_catalog.service_form.remove_image")}
+                            >
+                              <FaTimes />
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="py-3">
+                            <FaImage className="fs-2 text-[#047857] dark:text-emerald-400 mb-2" />
+                            <p className="text-muted small mb-0 fw-medium">
+                              {t("service_catalog.service_form.upload_image")}
+                            </p>
+                          </div>
+                        )}
+                        <label className="btn btn-sm mt-2 px-3 py-1.5 rounded-lg fw-semibold text-white bg-[#047857] hover:bg-[#064E3B] cursor-pointer d-inline-flex align-items-center gap-1.5">
+                          <FaImage className="text-xs" />
+                          <span>{t("service_catalog.service_form.upload_image")}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handleImageChange}
+                            className="d-none"
+                          />
+                        </label>
+                        <small className="text-muted d-block mt-2">
+                          {t("service_catalog.service_form.image_recommendation")}
+                        </small>
                       </div>
-                    ) : (
-                      <div className="py-4">
-                        <FaImage className="fa-2x text-muted mb-2" />
-                        <p className="text-muted small mb-0">
-                          {t("service_catalog.service_form.upload_image")}
-                        </p>
-                      </div>
-                    )}
-                    <Form.Control
-                      type="file"
-                      accept="image/*"
-                      onChange={handleImageChange}
-                      className="mt-2"
-                    />
-                    <small className="text-muted d-block mt-1">
-                      {t("service_catalog.service_form.image_recommendation")}
-                    </small>
+                    </Form.Group>
+
+                    <Form.Group className="mb-3">
+                      <Form.Label>{t("service_catalog.service_form.service_icon")}</Form.Label>
+                      <Form.Control
+                        type="text"
+                        name="service_icon"
+                        value={formData.service_icon}
+                        onChange={handleInputChange}
+                        placeholder={t("service_catalog.service_form.icon_placeholder")}
+                      />
+                      <small className="text-muted d-block mt-1">
+                        {t("service_catalog.service_form.icon_hint")}
+                      </small>
+                    </Form.Group>
+
+                    <Form.Group className="mb-3">
+                      <Form.Label>{t("service_catalog.service_form.banner_url")}</Form.Label>
+                      <Form.Control
+                        type="text"
+                        name="banner_image"
+                        value={formData.banner_image}
+                        onChange={handleInputChange}
+                        placeholder={t("service_catalog.service_form.banner_placeholder")}
+                      />
+                      <small className="text-muted d-block mt-1">
+                        {t("service_catalog.service_form.banner_hint")}
+                      </small>
+                    </Form.Group>
                   </div>
-                </Form.Group>
 
-                <Form.Group className="mb-3">
-                  <Form.Label>{t("service_catalog.service_form.service_icon")}</Form.Label>
-                  <Form.Control
-                    type="text"
-                    name="service_icon"
-                    value={formData.service_icon}
-                    onChange={handleInputChange}
-                    placeholder={t("service_catalog.service_form.icon_placeholder")}
-                  />
-                  <small className="text-muted">
-                    {t("service_catalog.service_form.icon_hint")}
-                  </small>
-                </Form.Group>
-
-                <Form.Group className="mb-3">
-                  <Form.Label>{t("service_catalog.service_form.banner_url")}</Form.Label>
-                  <Form.Control
-                    type="text"
-                    name="banner_image"
-                    value={formData.banner_image}
-                    onChange={handleInputChange}
-                    placeholder={t("service_catalog.service_form.banner_placeholder")}
-                  />
-                  <small className="text-muted">
-                    {t("service_catalog.service_form.banner_hint")}
-                  </small>
-                </Form.Group>
-
-                <div className="alert alert-info small">
-                  <strong>{t("common.note", "Note:")}</strong> {t("service_catalog.service_form.active_service_note")}
+                  <div className="mt-3 p-3 rounded-xl bg-[#ECFDF5] dark:bg-emerald-950/40 border border-[#A7F3D0] dark:border-emerald-800/60 text-xs text-[#064E3B] dark:text-emerald-200">
+                    <strong>{t("common.note", "Note:")}</strong> {t("service_catalog.service_form.active_service_note")}
+                  </div>
                 </div>
               </div>
             </div>
           </Modal.Body>
-          <Modal.Footer className="justify-content-between bg-light border-top">
-            <div>
+          <Modal.Footer className="service-modal-footer justify-content-between flex-wrap">
+            <div className="d-flex align-items-center gap-2">
               <button
                 type="button"
-                className="btn btn-outline-secondary me-2"
+                className="btn btn-outline-secondary rounded-xl px-3 py-2 text-sm fw-semibold d-inline-flex align-items-center gap-1.5"
                 onClick={handleResetForm}
                 disabled={submitting || formSuccess}
               >
-                <FaTimes className="me-1" /> {t("service_catalog.service_form.reset")}
+                <FaTimes /> {t("service_catalog.service_form.reset")}
               </button>
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-light border rounded-xl px-3 py-2 text-sm fw-semibold"
                 onClick={handleCancel}
                 disabled={submitting}
               >
@@ -1824,24 +1852,24 @@ const ServicesPage: React.FC = () => {
             </div>
             <button
               type="submit"
-              className="btn btn-primary btn-lg px-4"
+              className="btn text-white rounded-xl px-4 py-2 fw-bold bg-[#047857] hover:bg-[#064E3B] border-0 shadow-sm d-inline-flex align-items-center justify-content-center gap-2"
               disabled={submitting || formSuccess}
-              style={{ minWidth: "180px" }}
+              style={{ minWidth: "170px" }}
             >
               {submitting ? (
                 <>
-                  <Spinner animation="border" size="sm" className="me-2" />{" "}
+                  <Spinner animation="border" size="sm" />{" "}
                   {t("service_catalog.service_form.saving")}
                 </>
               ) : (
                 <>
                   {editingService ? (
                     <>
-                      <FaEdit className="me-2" /> {t("service_catalog.service_form.update")}
+                      <FaEdit /> {t("service_catalog.service_form.update")}
                     </>
                   ) : (
                     <>
-                      <FaPlus className="me-2" /> {t("service_catalog.service_form.submit")}
+                      <FaPlus /> {t("service_catalog.service_form.submit")}
                     </>
                   )}
                 </>

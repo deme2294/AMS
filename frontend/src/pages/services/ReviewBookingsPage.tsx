@@ -4,6 +4,7 @@ import {
   FaCalendarAlt, FaClock, FaUser, FaPhone, FaEnvelope, 
   FaCheck, FaTimes, FaUndo, FaSearch, FaSpinner, FaCommentAlt, FaTags, FaEdit 
 } from 'react-icons/fa';
+import { useTranslation } from 'react-i18next';
 import { bookingApi, workflowApi } from '../../services/serviceService';
 import PaginationBar from '../../components/ui/PaginationBar';
 import { useBranch } from '../../context/BranchContext';
@@ -29,6 +30,7 @@ interface Booking {
 }
 
 const ReviewBookingsPage: React.FC = () => {
+  const { t } = useTranslation();
   const { selectedBranchId, currentBranch } = useBranch();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
@@ -66,7 +68,7 @@ const ReviewBookingsPage: React.FC = () => {
   const handleQuickAccept = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!quickRef.trim()) {
-      setQuickError('Please enter a valid reference number');
+      setQuickError(t('review_bookings.err_invalid_ref'));
       return;
     }
     setQuickLoading(true);
@@ -75,15 +77,15 @@ const ReviewBookingsPage: React.FC = () => {
     try {
       const res = await bookingApi.approveBookingByReference(quickRef.trim());
       if (res.success) {
-        setQuickSuccess(`Successfully approved booking ${quickRef.trim()} and accepted into live queue!`);
+        setQuickSuccess(t('review_bookings.quick_success', { ref: quickRef.trim() }));
         setQuickRef('');
         await fetchBookings();
         setTimeout(() => setQuickSuccess(null), 6000);
       } else {
-        setQuickError(res.message || 'Failed to approve booking by reference');
+        setQuickError(res.message || t('review_bookings.err_quick_accept'));
       }
     } catch (err: any) {
-      setQuickError(err.message || 'An error occurred during reference approval');
+      setQuickError(err.message || t('review_bookings.err_quick_accept_generic'));
     } finally {
       setQuickLoading(false);
     }
@@ -97,10 +99,10 @@ const ReviewBookingsPage: React.FC = () => {
       if (res.success) {
         setBookings(res.data);
       } else {
-        setError('Failed to fetch bookings');
+        setError(t('review_bookings.err_fetch'));
       }
     } catch (err: any) {
-      setError(err.message || 'An error occurred while loading bookings');
+      setError(err.message || t('review_bookings.err_load'));
     } finally {
       setLoading(false);
     }
@@ -120,17 +122,17 @@ const ReviewBookingsPage: React.FC = () => {
         const q = res.data?.queue;
         setApprovalFeedback({
           id,
-          message: res.message || 'Booking approved successfully and dispatched to live queue!',
+          message: res.message || t('review_bookings.approved_success'),
           ticket: q?.ticket_number || res.data?.reference_number,
           queuePosition: q?.queue_position,
           waitTime: q?.estimated_wait_time,
         });
         setTimeout(() => setApprovalFeedback(null), 8000);
       } else {
-        alert(res.message || 'Failed to approve booking');
+        alert(res.message || t('review_bookings.err_approve'));
       }
     } catch (err: any) {
-      alert(err.message || 'An error occurred during approval');
+      alert(err.message || t('review_bookings.err_approve_generic'));
     } finally {
       setActionLoadingId(null);
     }
@@ -143,7 +145,7 @@ const ReviewBookingsPage: React.FC = () => {
 
   const handleReject = async (id: number) => {
     if (!rejectionReason.trim()) {
-      alert('Please specify a rejection reason');
+      alert(t('review_bookings.err_rejection_reason'));
       return;
     }
     
@@ -159,10 +161,10 @@ const ReviewBookingsPage: React.FC = () => {
         } : b));
         setRejectingId(null);
       } else {
-        alert(res.message || 'Failed to reject booking');
+        alert(res.message || t('review_bookings.err_reject'));
       }
     } catch (err: any) {
-      alert(err.message || 'An error occurred during rejection');
+      alert(err.message || t('review_bookings.err_reject_generic'));
     } finally {
       setActionLoadingId(null);
     }
@@ -176,7 +178,7 @@ const ReviewBookingsPage: React.FC = () => {
 
   const handleRequestChanges = async (id: number) => {
     if (!changeRequests.trim()) {
-      alert('Please specify what changes are needed');
+      alert(t('review_bookings.err_changes_needed'));
       return;
     }
     
@@ -191,10 +193,10 @@ const ReviewBookingsPage: React.FC = () => {
         } : b));
         setRequestingChangesId(null);
       } else {
-        alert(res.message || 'Failed to request changes');
+        alert(res.message || t('review_bookings.err_request_changes'));
       }
     } catch (err: any) {
-      alert(err.message || 'An error occurred while requesting changes');
+      alert(err.message || t('review_bookings.err_request_changes_generic'));
     } finally {
       setActionLoadingId(null);
     }
@@ -231,11 +233,11 @@ const ReviewBookingsPage: React.FC = () => {
           <div className="flex items-center gap-2 mb-1.5">
             <span className="w-2 h-5 bg-[#047857] rounded-full"></span>
             <h1 className="text-3xl font-heading font-black tracking-tight text-slate-900 dark:text-white">
-              Review Bookings
+              {t('review_bookings.title')}
             </h1>
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Approve pending client appointments and send them directly into the live salon queue.
+            {t('review_bookings.subtitle')}
           </p>
         </div>
         
@@ -244,7 +246,7 @@ const ReviewBookingsPage: React.FC = () => {
           <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
-            placeholder="Search by customer name, ref..."
+            placeholder={t('review_bookings.search_placeholder')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="input-modern pl-10"
@@ -263,8 +265,8 @@ const ReviewBookingsPage: React.FC = () => {
             <FaCheck className="text-sm" />
           </div>
           <div>
-            <h3 className="font-heading font-bold text-slate-900 dark:text-white text-sm">Quick Accept by Reference Number</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Scan or enter the customer's reference code to instantly admit them into the live queue.</p>
+            <h3 className="font-heading font-bold text-slate-900 dark:text-white text-sm">{t('review_bookings.quick_accept_title')}</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{t('review_bookings.quick_accept_desc')}</p>
           </div>
         </div>
 
@@ -272,7 +274,7 @@ const ReviewBookingsPage: React.FC = () => {
           <div className="relative flex-1">
             <input
               type="text"
-              placeholder="e.g. BRB-2026-0001"
+              placeholder={t('review_bookings.quick_accept_placeholder')}
               value={quickRef}
               onChange={(e) => {
                 setQuickRef(e.target.value);
@@ -289,11 +291,11 @@ const ReviewBookingsPage: React.FC = () => {
           >
             {quickLoading ? (
               <>
-                <FaSpinner className="animate-spin" /> Accepting...
+                <FaSpinner className="animate-spin" /> {t('review_bookings.accepting')}
               </>
             ) : (
               <>
-                <FaCheck /> Accept into Queue
+                <FaCheck /> {t('review_bookings.accept_into_queue')}
               </>
             )}
           </button>
@@ -331,17 +333,17 @@ const ReviewBookingsPage: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-3 mt-1 text-xs text-slate-600 dark:text-slate-300 font-medium">
                   {approvalFeedback.ticket && (
                     <span className="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-lg border border-emerald-300/40">
-                      Ticket: <strong>{approvalFeedback.ticket}</strong>
+                      {t('review_bookings.ticket_label')} <strong>{approvalFeedback.ticket}</strong>
                     </span>
                   )}
                   {approvalFeedback.queuePosition !== undefined && (
                     <span className="bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded-lg border border-indigo-300/40">
-                      Queue Position: <strong>#{approvalFeedback.queuePosition}</strong>
+                      {t('review_bookings.queue_position_label')} <strong>#{approvalFeedback.queuePosition}</strong>
                     </span>
                   )}
                   {approvalFeedback.waitTime !== undefined && (
                     <span className="bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-lg border border-amber-300/40">
-                      Est. Wait: <strong>{approvalFeedback.waitTime} mins</strong>
+                      {t('review_bookings.est_wait_label')} <strong>{approvalFeedback.waitTime} {t('review_bookings.mins_unit')}</strong>
                     </span>
                   )}
                 </div>
@@ -351,7 +353,7 @@ const ReviewBookingsPage: React.FC = () => {
               onClick={() => setApprovalFeedback(null)}
               className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors self-end sm:self-center"
             >
-              Dismiss
+              {t('review_bookings.dismiss')}
             </button>
           </motion.div>
         )}
@@ -367,7 +369,7 @@ const ReviewBookingsPage: React.FC = () => {
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
-          Pending ({bookings.filter(b => b.approval_status === 'waiting').length})
+          {t('review_bookings.tab_pending', { count: bookings.filter(b => b.approval_status === 'waiting').length })}
         </button>
         
         <button
@@ -378,7 +380,7 @@ const ReviewBookingsPage: React.FC = () => {
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
-          Approved ({bookings.filter(b => b.approval_status === 'approved').length})
+          {t('review_bookings.tab_approved', { count: bookings.filter(b => b.approval_status === 'approved').length })}
         </button>
         
         <button
@@ -389,7 +391,7 @@ const ReviewBookingsPage: React.FC = () => {
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
-          Rejected ({bookings.filter(b => b.approval_status === 'rejected').length})
+          {t('review_bookings.tab_rejected', { count: bookings.filter(b => b.approval_status === 'rejected').length })}
         </button>
         
         <button
@@ -400,7 +402,7 @@ const ReviewBookingsPage: React.FC = () => {
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
-          Changes ({bookings.filter(b => b.approval_status === 'changes_requested').length})
+          {t('review_bookings.tab_changes', { count: bookings.filter(b => b.approval_status === 'changes_requested').length })}
         </button>
       </div>
 
@@ -408,7 +410,7 @@ const ReviewBookingsPage: React.FC = () => {
       {loading ? (
         <div className="flex flex-col items-center justify-center py-20 glass-card">
           <FaSpinner className="animate-spin text-4xl text-indigo-600 mb-4" />
-          <p className="text-slate-500 dark:text-slate-400 font-medium text-sm">Fetching active bookings list...</p>
+          <p className="text-slate-500 dark:text-slate-400 font-medium text-sm">{t('review_bookings.loading')}</p>
         </div>
       ) : error ? (
         <div className="p-8 bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/30 rounded-2xl text-center">
@@ -417,13 +419,13 @@ const ReviewBookingsPage: React.FC = () => {
             onClick={fetchBookings}
             className="btn-modern-secondary mt-4 text-xs"
           >
-            Retry
+            {t('review_bookings.retry')}
           </button>
         </div>
       ) : filteredBookings.length === 0 ? (
         <div className="py-20 text-center glass-card">
-          <p className="text-slate-800 dark:text-slate-200 font-heading font-bold text-base">No appointments found matching this tab.</p>
-          <p className="text-slate-400 text-xs mt-1">Select another tab or try searching for another name!</p>
+          <p className="text-slate-800 dark:text-slate-200 font-heading font-bold text-base">{t('review_bookings.empty_title')}</p>
+          <p className="text-slate-400 text-xs mt-1">{t('review_bookings.empty_hint')}</p>
         </div>
       ) : (
         <>
@@ -505,7 +507,7 @@ const ReviewBookingsPage: React.FC = () => {
                   {activeTab === 'rejected' && booking.rejection_reason && (
                     <div className="text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/20 p-2.5 rounded-xl border border-rose-200 dark:border-rose-900/40 flex gap-2">
                       <FaTimes className="text-rose-500 mt-0.5 shrink-0" />
-                      <p><span className="font-bold">Reason:</span> {booking.rejection_reason}</p>
+                      <p><span className="font-bold">{t('review_bookings.reason_label')}</span> {booking.rejection_reason}</p>
                     </div>
                   )}
 
@@ -513,7 +515,7 @@ const ReviewBookingsPage: React.FC = () => {
                   {activeTab === 'changes_requested' && booking.approval_note && (
                     <div className="text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/20 p-2.5 rounded-xl border border-amber-200 dark:border-amber-900/40 flex gap-2">
                       <FaEdit className="text-amber-500 mt-0.5 shrink-0" />
-                      <p><span className="font-bold">Requested:</span> {booking.approval_note}</p>
+                      <p><span className="font-bold">{t('review_bookings.requested_label')}</span> {booking.approval_note}</p>
                     </div>
                   )}
                 </div>
@@ -525,7 +527,7 @@ const ReviewBookingsPage: React.FC = () => {
                       <div className="space-y-3">
                         <input
                           type="text"
-                          placeholder="Rejection reason..."
+                          placeholder={t('review_bookings.rejection_placeholder')}
                           value={rejectionReason}
                           onChange={(e) => setRejectionReason(e.target.value)}
                           className="input-modern text-xs"
@@ -540,28 +542,28 @@ const ReviewBookingsPage: React.FC = () => {
                             {actionLoadingId === booking.id ? (
                               <FaSpinner className="animate-spin" />
                             ) : (
-                              <>Confirm Reject</>
+                              <>{t('review_bookings.confirm_reject')}</>
                             )}
                           </button>
                           <button
                             onClick={() => setRejectingId(null)}
                             className="btn-modern-secondary px-3 py-2 text-xs"
                           >
-                            Cancel
+                            {t('review_bookings.cancel')}
                           </button>
                         </div>
                       </div>
                     ) : requestingChangesId === booking.id ? (
                       <div className="space-y-3">
                         <textarea
-                          placeholder="What changes are needed? (visible to customer)"
+                          placeholder={t('review_bookings.changes_placeholder')}
                           value={changeRequests}
                           onChange={(e) => setChangeRequests(e.target.value)}
                           className="input-modern text-xs min-h-[70px]"
                           required
                         />
                         <textarea
-                          placeholder="Internal note (optional, staff only)"
+                          placeholder={t('review_bookings.internal_note_placeholder')}
                           value={internalNote}
                           onChange={(e) => setInternalNote(e.target.value)}
                           className="input-modern text-xs"
@@ -575,14 +577,14 @@ const ReviewBookingsPage: React.FC = () => {
                             {actionLoadingId === booking.id ? (
                               <FaSpinner className="animate-spin" />
                             ) : (
-                              <>Send Request</>
+                              <>{t('review_bookings.send_request')}</>
                             )}
                           </button>
                           <button
                             onClick={() => setRequestingChangesId(null)}
                             className="btn-modern-secondary px-3 py-2 text-xs"
                           >
-                            Cancel
+                            {t('review_bookings.cancel')}
                           </button>
                         </div>
                       </div>
@@ -597,7 +599,7 @@ const ReviewBookingsPage: React.FC = () => {
                             <FaSpinner className="animate-spin" />
                           ) : (
                             <>
-                              <FaCheck /> Approve
+                              <FaCheck /> {t('review_bookings.approve')}
                             </>
                           )}
                         </button>
@@ -607,7 +609,7 @@ const ReviewBookingsPage: React.FC = () => {
                           disabled={actionLoadingId !== null}
                           className="btn-modern-secondary py-2 px-3 text-xs"
                         >
-                          <FaEdit className="text-amber-500" /> Changes
+                          <FaEdit className="text-amber-500" /> {t('review_bookings.changes')}
                         </button>
                         
                         <button
@@ -615,14 +617,14 @@ const ReviewBookingsPage: React.FC = () => {
                           disabled={actionLoadingId !== null}
                           className="btn-modern-secondary py-2 px-3 text-xs hover:border-rose-300 dark:hover:border-rose-800"
                         >
-                          <FaTimes className="text-rose-500" /> Reject
+                          <FaTimes className="text-rose-500" /> {t('review_bookings.reject')}
                         </button>
                       </div>
                     )
                   ) : (
                     <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
                       <FaTags />
-                      <span>Status marked as: <span className="font-bold text-slate-800 dark:text-slate-200 capitalize">{booking.approval_status}</span></span>
+                      <span>{t('review_bookings.status_marked_as')} <span className="font-bold text-slate-800 dark:text-slate-200 capitalize">{booking.approval_status}</span></span>
                     </div>
                   )}
                 </div>

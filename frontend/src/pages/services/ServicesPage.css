@@ -577,3 +577,186 @@
   color: #ffffff;
 }
 
+/* ========================================================
+   MODERN ADD / EDIT SERVICE & PACKAGE MODAL
+   ======================================================== */
+
+.service-modal-modern .modal-content {
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(2, 44, 34, 0.25);
+  background: #f8faf9;
+}
+
+.dark .service-modal-modern .modal-content {
+  border-color: #1e293b;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.service-modal-modern .service-modal-form {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2.5rem);
+  overflow: hidden;
+}
+
+.service-modal-modern .service-modal-header {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #064E3B 0%, #047857 100%);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  padding: 1rem 1.25rem;
+}
+
+.service-modal-modern .service-modal-header .modal-title {
+  font-weight: 800;
+  font-size: 1.075rem;
+  letter-spacing: -0.01em;
+}
+
+.service-modal-modern .service-modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+  opacity: 0.85;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.service-modal-modern .service-modal-header .btn-close:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.service-modal-modern .service-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1.25rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #10B981 transparent;
+}
+
+.service-modal-modern .row > * {
+  min-width: 0;
+}
+
+.service-modal-modern .service-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.service-modal-modern .service-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.service-modal-modern .service-modal-body::-webkit-scrollbar-thumb {
+  background: rgba(4, 120, 87, 0.35);
+  border-radius: 9999px;
+}
+
+.service-modal-modern .service-modal-body::-webkit-scrollbar-thumb:hover {
+  background: #047857;
+}
+
+.service-modal-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.125rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.dark .service-modal-section {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.service-modal-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #064E3B;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dark .service-modal-section-title {
+  color: #6ee7b7;
+  border-bottom-color: #334155;
+}
+
+.service-modal-modern .form-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.35rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.dark .service-modal-modern .form-label {
+  color: #cbd5e1;
+}
+
+.service-modal-modern .form-control,
+.service-modal-modern .form-select {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid #cbd5e1;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dark .service-modal-modern .form-control,
+.dark .service-modal-modern .form-select {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.service-modal-modern .form-control:focus,
+.service-modal-modern .form-select:focus {
+  border-color: #047857;
+  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.15);
+}
+
+.service-modal-modern .service-modal-footer {
+  flex-shrink: 0;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 0.875rem 1.25rem;
+  gap: 0.75rem;
+}
+
+.dark .service-modal-modern .service-modal-footer {
+  background: #1e293b;
+  border-top-color: #334155;
+}
+
+.service-upload-zone {
+  border: 1.5px dashed #a7f3d0;
+  border-radius: 0.875rem;
+  padding: 1rem;
+  text-align: center;
+  background: #ecfdf5;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.dark .service-upload-zone {
+  border-color: #065f46;
+  background: rgba(6, 78, 59, 0.25);
+}
+
+.service-upload-zone:hover {
+  border-color: #047857;
+}
+
+

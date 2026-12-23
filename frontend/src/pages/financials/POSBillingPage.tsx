@@ -476,7 +476,7 @@ const POSBillingPage: React.FC = () => {
           </div>
 
           {/* Customer Inputs */}
-          <div className="grid grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <div>
               <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Guest Name</label>
               <div className="relative">
@@ -687,7 +687,7 @@ const POSBillingPage: React.FC = () => {
               <div className="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center font-black text-xl mb-2">
                 ✓
               </div>
-              <h3 className="text-lg font-black uppercase tracking-wider">Barbershop Pro</h3>
+              <h3 className="text-lg font-black uppercase tracking-wider">Salon Management System</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">Official POS Transaction Receipt</p>
               <div className="text-xs font-mono font-bold mt-1 text-indigo-600 dark:text-indigo-400">
                 {completedOrder.invoice_number}
@@ -724,7 +724,7 @@ const POSBillingPage: React.FC = () => {
 
               <button
                 onClick={() => {
-                  const shareText = `💈 Receipt for ${completedOrder.invoice_number} at Barbershop Pro.\nTotal: ${completedOrder.total_amount} ETB. Thank you!`;
+                  const shareText = `✨ Receipt for ${completedOrder.invoice_number} at Salon Management System.\nTotal: ${completedOrder.total_amount} ETB. Thank you!`;
                   window.open(`https://wa.me/${(completedOrder.customer_phone || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(shareText)}`, '_blank');
                 }}
                 className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20"

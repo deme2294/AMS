@@ -363,18 +363,27 @@ const ManageIdCardPersonsPage: React.FC = () => {
                     <Card className="shadow-sm border-0 bg-white dark:bg-slate-800 transition-colors duration-300">
                         <Card.Header className="bg-white dark:bg-slate-800 border-bottom dark:border-slate-700 py-3 d-flex justify-content-between align-items-center">
                             <h6 className="m-0 font-weight-bold text-primary">Registered Persons ({persons.length})</h6>
-                            <div className="d-flex gap-3">
-                                <InputGroup size="sm" style={{ width: '300px' }}>
-                                    <InputGroup.Text className="bg-slate-50 dark:bg-slate-700 border-dark-soft dark:border-slate-600 dark:text-slate-300">
-                                        <i className="fas fa-search"></i>
-                                    </InputGroup.Text>
-                                    <Form.Control
+                            <div className="d-flex flex-wrap align-items-center gap-3 w-full sm:w-auto">
+                                <div className="relative w-full sm:w-72">
+                                    <i className="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                                    <input
+                                        type="text"
                                         placeholder="Search by name, ID, or email..."
                                         value={searchTerm}
                                         onChange={e => setSearchTerm(e.target.value)}
-                                        className="bg-white dark:bg-slate-700 border-dark-soft dark:border-slate-600 dark:text-white dark:placeholder-slate-400"
+                                        className="input-modern pl-9 pr-8 py-1.5 text-xs"
                                     />
-                                </InputGroup>
+                                    {searchTerm && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setSearchTerm('')}
+                                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                                            aria-label="Clear search"
+                                        >
+                                            ✕
+                                        </button>
+                                    )}
+                                </div>
                                 {selectedPersons.length > 0 && (
                                     <Button variant="success" size="sm" onClick={handleGenerateIds} className="animate-pulse">
                                         <i className="fas fa-id-card me-2"></i> Generate IDs ({selectedPersons.length})

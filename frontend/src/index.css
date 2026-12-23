@@ -59,6 +59,18 @@
     overflow-x: clip;
   }
 
+  @media (max-width: 1024px) {
+    html {
+      font-size: 112%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    html {
+      font-size: 100%;
+    }
+  }
+
   body {
     @apply min-h-screen font-sans text-[#1F2937] dark:text-[#F8FAFC] bg-[#F8FAF9] dark:bg-[#0B1713] transition-colors duration-300;
     overflow-x: clip;
@@ -1169,8 +1181,44 @@ html[data-bs-theme="dark"] .ant-modal-title {
   min-width: 0;
 }
 
-#root :where(h1, h2, h3, h4, h5, h6, p, li, label, td, th) {
+#root select {
+  padding-right: 2.25rem !important;
+  text-overflow: ellipsis;
+}
+
+#root :where(input, select, textarea):focus {
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14) !important;
+}
+
+/* Prevent double border on Ant Design Inputs that have prefix/suffix icons */
+.ant-input-affix-wrapper .ant-input,
+.ant-input-affix-wrapper .ant-input:focus {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background: transparent !important;
+}
+
+#root :where(h1, h2, h3, h4, h5, h6, p, li, label, td, th, span, a, blockquote) {
   overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Prevent long service names, category names, and sentences from overlapping inside flex/grid cards */
+#root :where(.glass-card, .glass-card-hover, .glass-panel, .card) {
+  min-width: 0;
+}
+
+#root :where(.flex, .grid) > * {
+  min-width: 0;
+}
+
+#root :where(.badge, .badge-modern) {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
 }
 
 #root :where(.table-responsive, .responsive-table-container) {
@@ -1182,6 +1230,14 @@ html[data-bs-theme="dark"] .ant-modal-title {
 .modal-dialog {
   max-width: min(480px, calc(100vw - 1.5rem));
   margin: 0.75rem auto;
+}
+
+.modal-dialog.max-w-lg {
+  max-width: min(560px, calc(100vw - 1.5rem));
+}
+
+.modal-dialog.max-w-xl {
+  max-width: min(680px, calc(100vw - 1.5rem));
 }
 
 .modal-dialog.modal-sm {
@@ -1204,6 +1260,14 @@ html[data-bs-theme="dark"] .ant-modal-title {
   max-height: calc(100dvh - 1.5rem);
   overflow: hidden;
   border-radius: 1.25rem;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 24px 48px -12px rgba(2, 44, 34, 0.18) !important;
+}
+
+.dark .modal-content {
+  border-color: #1E3A2F !important;
+  background-color: #14251D !important;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55) !important;
 }
 
 .modal-body {
@@ -1227,10 +1291,10 @@ html[data-bs-theme="dark"] .ant-modal-title {
    RESPONSIVE MOBILE ENHANCEMENTS
    ======================================================== */
 @media (max-width: 768px) {
-  /* Allow oversized content to remain reachable rather than clipping it. */
   html, body {
-    overflow-x: auto;
+    overflow-x: clip;
     width: 100%;
+    max-width: 100vw;
   }
 
   /* Responsive tables */
@@ -1238,6 +1302,11 @@ html[data-bs-theme="dark"] .ant-modal-title {
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-dialog {
+    max-width: calc(100vw - 1rem) !important;
+    margin: 0.5rem auto;
   }
 
   /* Ensure touch friendly minimum sizes */
@@ -1301,5 +1370,31 @@ html[data-bs-theme="dark"] .ant-modal-title {
 @media (min-width: 1920px) {
   .public-nav-container {
     max-width: none;
+  }
+}
+
+/* Global Responsive Safeguards across all pages, sections, and modals */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.glass-card,
+.glass-card-hover {
+  min-width: 0;
+}
+
+.table-responsive,
+.services-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  .modal-dialog {
+    margin: 0.5rem;
+    max-width: calc(100vw - 1rem);
   }
 }

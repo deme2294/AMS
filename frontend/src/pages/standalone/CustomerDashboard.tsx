@@ -114,7 +114,7 @@ const CustomerDashboard: React.FC = () => {
               <div className="bg-blue-600 p-2 rounded-lg">
                 <FaCut className="text-white text-xl" />
               </div>
-              <span className="text-xl font-bold text-gray-900">BarberShop Pro</span>
+              <span className="text-xl font-bold text-gray-900">Salon Management System</span>
             </div>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2 text-gray-600">

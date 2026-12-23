@@ -4,6 +4,7 @@ import {
   FaUser, FaClock, FaSpinner, FaChevronRight, FaPlay, 
   FaCheckDouble, FaUsers, FaUserClock, FaCheckCircle, FaUserCheck 
 } from 'react-icons/fa';
+import { useTranslation } from 'react-i18next';
 import { queueApi, QueueEntry } from '../../services/serviceService';
 import PaginationBar from '../../components/ui/PaginationBar';
 import { useBranch } from '../../context/BranchContext';
@@ -17,6 +18,7 @@ interface QueueStats {
 }
 
 const QueueManagementPage: React.FC = () => {
+  const { t } = useTranslation();
   const { branches, selectedBranchId, currentBranch } = useBranch();
   const [queues, setQueues] = useState<QueueEntry[]>([]);
   const [stats, setStats] = useState<QueueStats>({
@@ -44,7 +46,7 @@ const QueueManagementPage: React.FC = () => {
       if (queuesRes.success) {
         setQueues(queuesRes.data);
       } else {
-        setError('Failed to fetch active queue entries');
+        setError(t('queue_page.err_fetch'));
       }
 
       if (statsRes.success && statsRes.data) {
@@ -58,7 +60,7 @@ const QueueManagementPage: React.FC = () => {
         });
       }
     } catch (err: any) {
-      setError(err.message || 'An error occurred while loading queue data');
+      setError(err.message || t('queue_page.err_load'));
     } finally {
       setLoading(false);
     }
@@ -79,10 +81,10 @@ const QueueManagementPage: React.FC = () => {
         // Reload all data to ensure position and status are fully aligned
         await fetchData();
       } else {
-        alert(res.message || 'No customers waiting in queue');
+        alert(res.message || t('queue_page.err_no_waiting'));
       }
     } catch (err: any) {
-      alert(err.message || 'An error occurred while calling next customer');
+      alert(err.message || t('queue_page.err_call_next'));
     } finally {
       setActionLoading(false);
     }
@@ -95,10 +97,10 @@ const QueueManagementPage: React.FC = () => {
       if (res.success) {
         await fetchData();
       } else {
-        alert(res.message || 'Failed to update queue status');
+        alert(res.message || t('queue_page.err_update_status'));
       }
     } catch (err: any) {
-      alert(err.message || 'An error occurred while updating status');
+      alert(err.message || t('queue_page.err_updating_status'));
     } finally {
       setActionLoading(false);
     }
@@ -125,14 +127,14 @@ const QueueManagementPage: React.FC = () => {
           <div className="flex items-center gap-2 mb-1.5 flex-wrap">
             <span className="w-2 h-5 bg-[#047857] rounded-full"></span>
             <h1 className="text-3xl font-heading font-black tracking-tight text-slate-900 dark:text-white">
-              Queue Management Board
+              {t('queue_page.title')}
             </h1>
             <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-[#F5E6B3] border border-[#D1FAE5] dark:border-[#D4AF37]/30">
-              {selectedBranchId === 'all' ? 'All Branches (HQ)' : (currentBranch?.branch_name || 'Active Branch')}
+              {selectedBranchId === 'all' ? t('queue_page.all_branches') : (currentBranch?.branch_name || t('queue_page.active_branch'))}
             </span>
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Real-time salon queue workflow. Monitor waiting clients, serve the next customer, and update service stages.
+            {t('queue_page.subtitle')}
           </p>
         </div>
         
@@ -149,18 +151,18 @@ const QueueManagementPage: React.FC = () => {
           ) : (
             <FaPlay className="text-xs" />
           )}
-          <span>Call Next Customer</span>
+          <span>{t('queue_page.call_next')}</span>
         </button>
       </div>
 
       {/* Live Metrics Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
         <div className="glass-card-hover p-5 flex items-center gap-4 border-l-4 border-l-blue-500">
           <div className="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 shadow-inner">
             <FaUserClock className="text-xl" />
           </div>
           <div>
-            <p className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Waiting</p>
+            <p className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">{t('queue_page.waiting')}</p>
             <h4 className="text-3xl font-heading font-black mt-1 text-slate-900 dark:text-white">{stats.waiting_count}</h4>
           </div>
         </div>
@@ -170,7 +172,7 @@ const QueueManagementPage: React.FC = () => {
             <FaSpinner className="text-xl animate-spin" />
           </div>
           <div>
-            <p className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Serving</p>
+            <p className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">{t('queue_page.serving')}</p>
             <h4 className="text-3xl font-heading font-black mt-1 text-amber-600 dark:text-amber-400">{stats.serving_count}</h4>
           </div>
         </div>
@@ -180,7 +182,7 @@ const QueueManagementPage: React.FC = () => {
             <FaCheckCircle className="text-xl" />
           </div>
           <div>
-            <p className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Completed</p>
+            <p className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">{t('queue_page.completed')}</p>
             <h4 className="text-3xl font-heading font-black mt-1 text-emerald-600 dark:text-emerald-400">{stats.completed_count}</h4>
           </div>
         </div>
@@ -190,8 +192,8 @@ const QueueManagementPage: React.FC = () => {
             <FaClock className="text-xl" />
           </div>
           <div>
-            <p className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Avg Wait</p>
-            <h4 className="text-3xl font-heading font-black mt-1 text-slate-900 dark:text-white">{stats.avg_wait_time} <span className="text-sm font-normal text-slate-400">min</span></h4>
+            <p className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">{t('queue_page.avg_wait')}</p>
+            <h4 className="text-3xl font-heading font-black mt-1 text-slate-900 dark:text-white">{stats.avg_wait_time} <span className="text-sm font-normal text-slate-400">{t('queue_page.min_unit')}</span></h4>
           </div>
         </div>
       </div>
@@ -200,7 +202,7 @@ const QueueManagementPage: React.FC = () => {
       {loading && queues.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 glass-card">
           <FaSpinner className="animate-spin text-4xl text-indigo-600 mb-4" />
-          <p className="text-slate-500 dark:text-slate-400 font-medium text-sm">Synchronizing live queue board...</p>
+          <p className="text-slate-500 dark:text-slate-400 font-medium text-sm">{t('queue_page.syncing')}</p>
         </div>
       ) : error ? (
         <div className="p-8 bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/30 rounded-2xl text-center">
@@ -209,7 +211,7 @@ const QueueManagementPage: React.FC = () => {
             onClick={fetchData}
             className="btn-modern-secondary mt-4 text-xs"
           >
-            Reload Board
+            {t('queue_page.reload_board')}
           </button>
         </div>
       ) : queues.length === 0 ? (
@@ -217,14 +219,14 @@ const QueueManagementPage: React.FC = () => {
           <div className="w-16 h-16 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-4">
             <FaUsers className="text-3xl" />
           </div>
-          <p className="text-slate-800 dark:text-slate-200 text-base font-heading font-bold">No active customers in the queue.</p>
-          <p className="text-slate-400 text-xs mt-1 max-w-sm mx-auto">Submit or approve client bookings to populate the queue board.</p>
+          <p className="text-slate-800 dark:text-slate-200 text-base font-heading font-bold">{t('queue_page.empty_title')}</p>
+          <p className="text-slate-400 text-xs mt-1 max-w-sm mx-auto">{t('queue_page.empty_hint')}</p>
         </div>
       ) : (
         <div className="space-y-4">
           <h2 className="text-base font-heading font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
             <span className="w-1.5 h-4 bg-[#047857] rounded-full"></span>
-            Active Queue Flow
+            {t('queue_page.active_flow')}
           </h2>
           
           <div className="space-y-3">
@@ -280,7 +282,7 @@ const QueueManagementPage: React.FC = () => {
                         </div>
                         
                         <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-medium">
-                          {entry.service_name} • <span className="text-slate-400 dark:text-slate-500">{entry.barber_name || 'Global (Any Barber)'}</span>
+                          {entry.service_name} • <span className="text-slate-400 dark:text-slate-500">{entry.barber_name || t('queue_page.any_barber')}</span>
                         </p>
                       </div>
                     </div>
@@ -289,11 +291,11 @@ const QueueManagementPage: React.FC = () => {
                     <div className="flex items-center gap-5 text-xs text-slate-500 dark:text-slate-400">
                       <div className="flex items-center gap-1.5 font-medium">
                         <FaClock className="text-indigo-500" />
-                        <span>Slot: {formatTime(entry.appointment_time)}</span>
+                        <span>{t('queue_page.slot_label')} {formatTime(entry.appointment_time)}</span>
                       </div>
                       <div className="flex items-center gap-1.5 font-medium">
                         <FaClock className="text-amber-500" />
-                        <span>Est. Wait: {entry.estimated_wait_time} min</span>
+                        <span>{t('queue_page.est_wait_label')} {entry.estimated_wait_time} {t('queue_page.min_unit')}</span>
                       </div>
                     </div>
 
@@ -308,7 +310,7 @@ const QueueManagementPage: React.FC = () => {
                               className="flex-1 md:flex-none px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20 active:scale-95 transition-all"
                             >
                               <FaPlay className="text-[10px]" />
-                              <span>Start Service</span>
+                              <span>{t('queue_page.start_service')}</span>
                             </button>
                           )}
                           
@@ -318,7 +320,7 @@ const QueueManagementPage: React.FC = () => {
                             className="flex-1 md:flex-none px-4 py-2 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20 active:scale-95 transition-all"
                           >
                             <FaCheckDouble className="text-[10px]" />
-                            <span>Done</span>
+                            <span>{t('queue_page.done')}</span>
                           </button>
                         </>
                       )}
@@ -326,7 +328,7 @@ const QueueManagementPage: React.FC = () => {
                       {isCompleted && (
                         <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
                           <FaCheckCircle className="text-emerald-500" />
-                          Completed
+                          {t('queue_page.completed')}
                         </span>
                       )}
                     </div>

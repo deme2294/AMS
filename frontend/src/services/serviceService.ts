@@ -834,48 +834,65 @@ export interface RevenueStats {
   total: number;
 }
 
+export interface AnalyticsFilterParams {
+  category?: string;
+  price_tier?: string;
+}
+
 export const analyticsApi = {
   // Core service/booking statistics
-  getServiceStats: () =>
-    request<{ success: boolean; data: ServiceStats }>('/service-analytics/service-stats'),
+  getServiceStats: (filters?: AnalyticsFilterParams) =>
+    request<{ success: boolean; data: ServiceStats }>('/service-analytics/service-stats', {
+      params: filters,
+    }),
 
   // Daily bookings (last 30 days by default)
-  getDailyBookings: (days?: number) =>
+  getDailyBookings: (days?: number, filters?: AnalyticsFilterParams) =>
     request<{ success: boolean; data: DailyBooking[] }>('/service-analytics/daily-bookings', {
-      params: { days },
+      params: { days, ...filters },
     }),
 
   // Monthly bookings (last 12 months by default)
-  getMonthlyBookings: (months?: number) =>
+  getMonthlyBookings: (months?: number, filters?: AnalyticsFilterParams) =>
     request<{ success: boolean; data: MonthlyBooking[] }>('/service-analytics/monthly-bookings', {
-      params: { months },
+      params: { months, ...filters },
     }),
 
   // Category breakdown
-  getCategoryBreakdown: () =>
-    request<{ success: boolean; data: CategoryBreakdown[] }>('/service-analytics/category-breakdown'),
+  getCategoryBreakdown: (filters?: AnalyticsFilterParams) =>
+    request<{ success: boolean; data: CategoryBreakdown[] }>('/service-analytics/category-breakdown', {
+      params: filters,
+    }),
 
   // Service breakdown (popular services)
-  getServiceBreakdown: () =>
-    request<{ success: boolean; data: ServiceBreakdown[] }>('/service-analytics/service-breakdown'),
+  getServiceBreakdown: (filters?: AnalyticsFilterParams) =>
+    request<{ success: boolean; data: ServiceBreakdown[] }>('/service-analytics/service-breakdown', {
+      params: filters,
+    }),
 
   // Barber performance
-  getBarberPerformance: () =>
-    request<{ success: boolean; data: BarberPerformance[] }>('/service-analytics/barber-performance'),
+  getBarberPerformance: (filters?: AnalyticsFilterParams) =>
+    request<{ success: boolean; data: BarberPerformance[] }>('/service-analytics/barber-performance', {
+      params: filters,
+    }),
 
   // Status distribution
-  getStatusDistribution: () =>
-    request<{ success: boolean; data: StatusDistribution }>('/service-analytics/status-distribution'),
+  getStatusDistribution: (filters?: AnalyticsFilterParams) =>
+    request<{ success: boolean; data: StatusDistribution }>('/service-analytics/status-distribution', {
+      params: filters,
+    }),
 
   // Recent bookings
-  getRecentBookings: (limit?: number) =>
+  getRecentBookings: (limit?: number, filters?: AnalyticsFilterParams) =>
     request<{ success: boolean; data: any[] }>('/service-analytics/recent-bookings', {
-      params: { limit },
+      params: { limit, ...filters },
     }),
 
   // Revenue statistics
-  getRevenueStats: () =>
-    request<{ success: boolean; data: RevenueStats }>('/service-analytics/revenue'),
+  getRevenueStats: (filters?: AnalyticsFilterParams) =>
+    request<{ success: boolean; data: RevenueStats }>('/service-analytics/revenue', {
+      params: filters,
+    }),
 };
 
 // -------------------------

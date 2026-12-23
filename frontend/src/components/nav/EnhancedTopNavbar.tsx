@@ -78,8 +78,13 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
       return;
     }
     fetchNotifications();
-    const interval = setInterval(fetchNotifications, 60000); // Refresh every minute
-    return () => clearInterval(interval);
+    const interval = setInterval(fetchNotifications, 20000); // Refresh every 20 seconds
+    const handleRefresh = () => fetchNotifications();
+    window.addEventListener('ams-notifications-refresh', handleRefresh);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('ams-notifications-refresh', handleRefresh);
+    };
   }, [user]);
 
   // Hydrate persisted user theme preferences from backend when authenticated
@@ -138,8 +143,15 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
 
   const fetchNotifications = async () => {
     if (!user) return;
+    const roleVal = (user as any).role_id ?? (user as any).role_name ?? (user as any).role;
+    const isCustomerRole = Number((user as any).role_id) === 3 || String((user as any).role_name || (user as any).role || '').toLowerCase() === 'customer';
+    if (isCustomerRole) {
+      setNotifications([]);
+      setNotificationStats({ total: 0, unread: 0, complaints: 0, contacts: 0, inquiries: 0, system: 0 });
+      return;
+    }
     try {
-      const notifs = await getAllNotifications();
+      const notifs = await getAllNotifications(roleVal);
       const stats: NotificationStats = {
         total: notifs.length,
         unread: notifs.filter(n => !n.isRead).length,
@@ -189,6 +201,8 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
 
   const getNotificationIcon = (type: string) => {
     switch (type) {
+      case 'booking':
+        return <BellAlertIcon className="w-4 h-4 text-[#047857]" />;
       case 'complaint':
         return <ExclamationTriangleIcon className="w-4 h-4 text-red-500" />;
       case 'contact':
@@ -211,9 +225,9 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
 
   return (
     <>
-      <div className="w-full min-w-0 flex items-center justify-between gap-2 px-2.5 sm:px-4 lg:px-6 py-2 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+      <div className="w-full min-w-0 flex flex-wrap items-center justify-between gap-2 px-2 sm:px-4 lg:px-6 py-2 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
         {/* Left Side: Toggle & Brand */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-shrink-0">
           {/* Professional Sidebar Toggle Button */}
           <button
             onClick={toggleSidebar}
@@ -360,7 +374,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
         </div>
 
         {/* Right Side: Action Icons, Theme Control & Profile */}
-        <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0 ml-auto">
           <LanguageSwitcher />
 
           {/* Full Screen Toggle (desktop/tablet only) */}
@@ -494,7 +508,9 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
             )}
           </div>
 
-          {/* Notifications */}
+          {/* Notifications (Admin, Manager, Receptionist, and assigned Barbers only — hidden from Customers) */}
+          {Number((user as any)?.role_id) !== 3 &&
+            String((user as any)?.role_name || (user as any)?.role || '').toLowerCase() !== 'customer' && (
           <div className="relative" ref={notificationsRef}>
             <button
               onClick={() => setOpenDropdown(openDropdown === 'notifications' ? null : 'notifications')}
@@ -558,6 +574,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
               </div>
             )}
           </div>
+          )}
 
           {/* Profile */}
           <div className="relative pl-1.5 sm:pl-2 ml-0.5 sm:ml-1 border-l border-slate-200 dark:border-slate-800" ref={profileRef}>

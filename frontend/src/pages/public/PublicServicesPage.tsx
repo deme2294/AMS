@@ -8,12 +8,15 @@ import {
 } from 'react-icons/fa';
 import { Alert, Spinner } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../components/Auth/AuthContext';
+import { getRolePrefix } from '../../utils/roles';
 import { publicServiceApi, getLocalizedServiceDescription } from '../../services/serviceService';
 import PaginationBar from '../../components/ui/PaginationBar';
 
 const PublicServicesPage: React.FC = () => {
   const { i18n } = useTranslation();
   const navigate = useNavigate();
+  const { isAuthenticated, user } = useAuth();
   const [services, setServices] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
   const [barbers, setBarbers] = useState<any[]>([]);
@@ -183,9 +186,9 @@ const PublicServicesPage: React.FC = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
           {sortedServices.length === 0 ? (
-            <div className="col-span-3 text-center py-12">
+            <div className="col-span-full text-center py-12">
               <FaCut className="text-6xl text-gray-300 mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-gray-700 mb-2">No services found</h3>
               <p className="text-gray-500">
@@ -227,8 +230,8 @@ const PublicServicesPage: React.FC = () => {
                   <p className="text-sm text-gray-600 mb-3 line-clamp-2">
                     {getLocalizedServiceDescription(service, i18n.language, 'No description available')}
                   </p>
-                  <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
-                    <span className="flex items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500 mb-4">
+                    <span className="flex items-center gap-1 whitespace-nowrap">
                       <FaClock />
                       {formatDuration(service.duration_minutes)}
                     </span>
@@ -242,7 +245,13 @@ const PublicServicesPage: React.FC = () => {
                     </span>
                   </div>
                   <button
-                    onClick={() => navigate(`/services/book/${service.id}`)}
+                    onClick={() => {
+                      if (!isAuthenticated) {
+                        navigate('/login', { state: { from: `/services/book/${service.id}` } });
+                        return;
+                      }
+                      navigate(`/${getRolePrefix(user)}/services/book/${service.id}`);
+                    }}
                     className="w-full py-2 px-4 bg-[#047857] text-white font-semibold rounded-lg hover:bg-[#064E3B] transition-colors"
                   >
                     Book Now

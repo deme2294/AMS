@@ -3,6 +3,11 @@
 
 const con = require("../models/db");
 const { generateReferenceNumber } = require("./queueController");
+const {
+    notifyAdminOfNewBooking,
+    notifyAdminOfNewRating,
+    buildTelegramShareUrl,
+} = require("../services/bookingNotificationService");
 
 // Ensure localized description columns exist on services (idempotent)
 let serviceDescColsEnsured = false;
@@ -1129,6 +1134,8 @@ const getBarbers = async (req, res) => {
 // Get available time slots for a service on a given date (from persistent admin/barber availability)
 const getAvailableSlots = async (req, res) => {
     try {
+        const { cleanupExpiredUnbookedSlots } = require('./availabilityController');
+        await cleanupExpiredUnbookedSlots();
         const { service_id, barber_id, date } = req.query;
 
         if (!service_id || !date) {
@@ -1170,6 +1177,7 @@ const getAvailableSlots = async (req, res) => {
             WHERE aus.service_id = ?
               AND aus.available_date = ?
               AND aus.slot_status IN ('available','open')
+              AND (aus.available_date > CURDATE() OR (aus.available_date = CURDATE() AND aus.start_time > CURTIME()))
         `;
 
         const params = [service_id, date];
@@ -1231,6 +1239,18 @@ const createBooking = async (req, res) => {
             });
         }
 
+        // Prevent booking a slot in the past
+        const now = new Date();
+        const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const nowHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const normalizedTime = String(time_slot).slice(0, 5);
+        if (booking_date < todayStr || (booking_date === todayStr && normalizedTime <= nowHHMM)) {
+            return res.status(400).json({
+                success: false,
+                message: "Selected time has already passed. Please choose a future appointment slot."
+            });
+        }
+
 
 
 
@@ -1273,6 +1293,7 @@ const createBooking = async (req, res) => {
               AND aus.available_date = ?
               AND aus.start_time = ?
               AND aus.slot_status IN ('available','open')
+              AND (aus.available_date > CURDATE() OR (aus.available_date = CURDATE() AND aus.start_time > CURTIME()))
         `;
 
 
@@ -1461,10 +1482,19 @@ const createBooking = async (req, res) => {
             [bookingId]
         );
 
+        const createdBooking = newBooking[0];
+        const telegram_notify_url = buildTelegramShareUrl(createdBooking);
+        notifyAdminOfNewBooking(createdBooking).catch((err) =>
+            console.warn("Async booking notification error:", err?.message || err)
+        );
+
         return res.status(201).json({
             success: true,
             message: "Booking created successfully",
-            data: newBooking[0]
+            data: {
+                ...createdBooking,
+                telegram_notify_url,
+            }
         });
     } catch (error) {
         console.error("Error creating booking:", error);
@@ -2180,6 +2210,24 @@ const submitServiceRating = async (req, res) => {
             console.warn('[submitServiceRating] avg sync warning:', syncErr.message);
         }
 
+        try {
+            const [svcInfo] = await con.promise().query("SELECT service_name FROM services WHERE id = ? LIMIT 1", [id]);
+            const [usrInfo] = await con.promise().query(
+                "SELECT COALESCE(NULLIF(TRIM(CONCAT(COALESCE(fname,''), ' ', COALESCE(lname,''))), ''), username, email) AS customer_name FROM users WHERE user_id = ? LIMIT 1",
+                [user_id]
+            );
+            notifyAdminOfNewRating({
+                service_id: Number(id),
+                service_name: svcInfo[0]?.service_name || `Service #${id}`,
+                rating: parsedRating,
+                review_text: review_text || null,
+                customer_name: usrInfo[0]?.customer_name || req.user?.username || 'Customer',
+                isUpdate,
+            }).catch((err) => console.warn('[submitServiceRating] Telegram notify warning:', err.message));
+        } catch (nErr) {
+            console.warn('[submitServiceRating] notify lookup warning:', nErr.message);
+        }
+
         return res.status(200).json({
             success: true,
             isUpdate,
@@ -2397,10 +2445,19 @@ const updateBooking = async (req, res) => {
             [id]
         );
 
+        const updatedBooking = updatedRows[0];
+        const telegram_notify_url = buildTelegramShareUrl(updatedBooking, { isUpdate: true });
+        notifyAdminOfNewBooking(updatedBooking, { isUpdate: true }).catch((err) =>
+            console.warn("Async booking update notification error:", err?.message || err)
+        );
+
         return res.status(200).json({
             success: true,
             message: "Booking updated successfully",
-            data: updatedRows[0]
+            data: {
+                ...updatedBooking,
+                telegram_notify_url,
+            }
         });
     } catch (error) {
         console.error("Error updating booking:", error);

@@ -36,6 +36,7 @@ import {
   InfoCircleOutlined,
 } from '@ant-design/icons';
 import type { UploadFile } from 'antd/es/upload/interface';
+import { useTranslation } from 'react-i18next';
 import categoryService, { ServiceCategory, CategoryFormData } from '../../services/categoryService';
 import { fixImageUrl } from '../../services/apiService';
 import { useAuth } from '../../components/Auth/AuthContext';
@@ -54,6 +55,7 @@ export const getCategoryImageUrl = (img?: string | null): string => {
 };
 
 const CategoriesManagement: React.FC = () => {
+  const { t } = useTranslation();
   const { isAdmin, isManager } = useAuth();
   const canManage = Boolean(isAdmin || isManager);
 
@@ -80,7 +82,7 @@ const CategoriesManagement: React.FC = () => {
       const data = await categoryService.getAllCategories();
       setCategories(data || []);
     } catch (error: any) {
-      const errMsg = error.response?.data?.message || error.message || 'Failed to load categories';
+      const errMsg = error.response?.data?.message || error.message || t('categories_page.load_failed');
       message.error(errMsg);
     } finally {
       setLoading(false);
@@ -89,7 +91,7 @@ const CategoriesManagement: React.FC = () => {
 
   const handleOpenModal = (category?: ServiceCategory) => {
     if (!canManage) {
-      message.warning('Access denied: Only Administrators and Managers can modify categories.');
+      message.warning(t('categories_page.access_denied_modify'));
       return;
     }
 
@@ -156,7 +158,7 @@ const CategoriesManagement: React.FC = () => {
 
   const handleSubmit = async (values: CategoryFormData) => {
     if (!canManage) {
-      message.error('Access denied: You do not have permission to perform this action.');
+      message.error(t('categories_page.access_denied_action'));
       return;
     }
 
@@ -164,15 +166,15 @@ const CategoriesManagement: React.FC = () => {
       setSubmitting(true);
       if (editingCategory) {
         await categoryService.updateCategory(editingCategory.id, values, imageFile);
-        message.success(`Category "${values.category_name}" updated successfully`);
+        message.success(t('categories_page.updated_named', { name: values.category_name }));
       } else {
         await categoryService.createCategory(values, imageFile);
-        message.success(`Category "${values.category_name}" created successfully`);
+        message.success(t('categories_page.created_named', { name: values.category_name }));
       }
       handleCloseModal();
       await loadCategories();
     } catch (error: any) {
-      const errMsg = error.response?.data?.message || error.message || 'Operation failed';
+      const errMsg = error.response?.data?.message || error.message || t('categories_page.operation_failed');
       message.error(errMsg);
     } finally {
       setSubmitting(false);
@@ -181,32 +183,33 @@ const CategoriesManagement: React.FC = () => {
 
   const handleDelete = async (id: number) => {
     if (!canManage) {
-      message.error('Access denied: You do not have permission to delete categories.');
+      message.error(t('categories_page.access_denied_delete'));
       return;
     }
 
     try {
       await categoryService.deleteCategory(id);
-      message.success('Category deleted successfully');
+      message.success(t('categories_page.deleted_success'));
       await loadCategories();
     } catch (error: any) {
-      const errMsg = error.response?.data?.message || error.message || 'Failed to delete category';
+      const errMsg = error.response?.data?.message || error.message || t('categories_page.delete_failed');
       message.error(errMsg);
     }
   };
 
   const handleToggleStatus = async (id: number) => {
     if (!canManage) {
-      message.warning('Access denied: Only Admins and Managers can toggle category status.');
+      message.warning(t('categories_page.access_denied_toggle'));
       return;
     }
 
     try {
       const res = await categoryService.toggleCategoryStatus(id);
-      message.success(`Category status updated to ${res?.status || 'new status'}`);
+      const statusText = res?.status === 'active' ? t('categories_page.active') : res?.status === 'inactive' ? t('categories_page.inactive') : (res?.status || '');
+      message.success(t('categories_page.status_updated', { status: statusText }));
       await loadCategories();
     } catch (error: any) {
-      const errMsg = error.response?.data?.message || error.message || 'Failed to update status';
+      const errMsg = error.response?.data?.message || error.message || t('categories_page.toggle_failed');
       message.error(errMsg);
     }
   };
@@ -229,7 +232,7 @@ const CategoriesManagement: React.FC = () => {
 
   const columns = [
     {
-      title: 'ID',
+      title: t('categories_page.col_id'),
       dataIndex: 'id',
       key: 'id',
       width: 75,
@@ -238,7 +241,7 @@ const CategoriesManagement: React.FC = () => {
       ),
     },
     {
-      title: 'Image',
+      title: t('categories_page.col_image'),
       dataIndex: 'image',
       key: 'image',
       width: 90,
@@ -252,7 +255,7 @@ const CategoriesManagement: React.FC = () => {
               <div
                 className="relative group cursor-pointer"
                 onClick={() => handleViewCategory(record)}
-                title="Click to view category details"
+                title={t('categories_page.click_view_details')}
               >
                 <img
                   src={imageSrc}
@@ -271,7 +274,7 @@ const CategoriesManagement: React.FC = () => {
                 className="w-12 h-12 rounded-xl flex items-center justify-center text-white text-lg shadow-sm cursor-pointer hover:opacity-90 transition-opacity"
                 style={{ backgroundColor: record.color || '#6366f1' }}
                 onClick={() => handleViewCategory(record)}
-                title="Click to view category details"
+                title={t('categories_page.click_view_details')}
               >
                 {isFaIcon ? (
                   <i className={record.icon}></i>
@@ -285,7 +288,7 @@ const CategoriesManagement: React.FC = () => {
       },
     },
     {
-      title: 'Category Name',
+      title: t('categories_page.col_name'),
       dataIndex: 'category_name',
       key: 'category_name',
       sorter: (a: ServiceCategory, b: ServiceCategory) =>
@@ -294,7 +297,7 @@ const CategoriesManagement: React.FC = () => {
         <div
           className="cursor-pointer group"
           onClick={() => handleViewCategory(record)}
-          title="Click to view category details"
+          title={t('categories_page.click_view_details')}
         >
           <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
             <span>{text}</span>
@@ -316,7 +319,7 @@ const CategoriesManagement: React.FC = () => {
       ),
     },
     {
-      title: 'Description',
+      title: t('categories_page.col_description'),
       dataIndex: 'description',
       key: 'description',
       ellipsis: true,
@@ -325,7 +328,7 @@ const CategoriesManagement: React.FC = () => {
       ),
     },
     {
-      title: 'Order',
+      title: t('categories_page.col_order'),
       dataIndex: 'sort_order',
       key: 'sort_order',
       width: 90,
@@ -337,7 +340,7 @@ const CategoriesManagement: React.FC = () => {
       ),
     },
     {
-      title: 'Status',
+      title: t('categories_page.col_status'),
       dataIndex: 'status',
       key: 'status',
       width: 120,
@@ -353,15 +356,15 @@ const CategoriesManagement: React.FC = () => {
                 ? 'badge-emerald text-emerald-700 dark:text-emerald-300'
                 : 'badge-rose text-rose-700 dark:text-rose-300'
             }`}
-            title={canManage ? 'Click to toggle status' : 'Status managed by Admin/Manager'}
+            title={canManage ? t('categories_page.click_toggle_status') : t('categories_page.status_managed_hint')}
           >
             {isActive ? (
               <>
-                <CheckCircleOutlined className="text-xs" /> Active
+                <CheckCircleOutlined className="text-xs" /> {t('categories_page.active')}
               </>
             ) : (
               <>
-                <CloseCircleOutlined className="text-xs" /> Inactive
+                <CloseCircleOutlined className="text-xs" /> {t('categories_page.inactive')}
               </>
             )}
           </span>
@@ -369,12 +372,12 @@ const CategoriesManagement: React.FC = () => {
       },
     },
     {
-      title: 'Actions',
+      title: t('categories_page.col_actions'),
       key: 'actions',
       width: 140,
       render: (_: any, record: ServiceCategory) => (
         <Space size="small">
-          <Tooltip title="View Category Details">
+          <Tooltip title={t('categories_page.view_details')}>
             <Button
               type="text"
               icon={<EyeOutlined className="text-blue-600 dark:text-blue-400" />}
@@ -384,7 +387,7 @@ const CategoriesManagement: React.FC = () => {
           </Tooltip>
           {canManage ? (
             <>
-              <Tooltip title="Edit Category">
+              <Tooltip title={t('categories_page.edit_category')}>
                 <Button
                   type="text"
                   icon={<EditOutlined className="text-indigo-600 dark:text-indigo-400" />}
@@ -393,22 +396,22 @@ const CategoriesManagement: React.FC = () => {
                 />
               </Tooltip>
               <Popconfirm
-                title="Delete Category"
-                description="Are you sure you want to delete this category? If it has linked services, deletion will be blocked."
+                title={t('categories_page.delete')}
+                description={t('categories_page.delete_confirm_desc')}
                 onConfirm={() => handleDelete(record.id)}
-                okText="Yes, Delete"
-                cancelText="Cancel"
+                okText={t('categories_page.yes_delete')}
+                cancelText={t('categories_page.cancel')}
                 okButtonProps={{ danger: true }}
               >
-                <Tooltip title="Delete Category">
+                <Tooltip title={t('categories_page.delete')}>
                   <Button type="text" danger icon={<DeleteOutlined />} className="rounded-lg" />
                 </Tooltip>
               </Popconfirm>
             </>
           ) : (
-            <Tooltip title="Requires Admin or Manager permissions to modify">
+            <Tooltip title={t('categories_page.requires_permission')}>
               <span className="text-xs text-slate-400 inline-flex items-center gap-1">
-                <LockOutlined className="text-xs" /> View only
+                <LockOutlined className="text-xs" /> {t('categories_page.view_only')}
               </span>
             </Tooltip>
           )}
@@ -424,19 +427,19 @@ const CategoriesManagement: React.FC = () => {
         <div>
           <div className="flex items-center gap-3">
             <h1 className="text-2xl sm:text-3xl font-heading font-black text-slate-900 dark:text-white tracking-tight">
-              Service Categories
+              {t('categories_page.title')}
             </h1>
             <span className="badge-indigo text-xs py-1 px-3">
-              {categories.length} Categories
+              {t('categories_page.categories_count', { count: categories.length })}
             </span>
             {!canManage && (
               <span className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border border-amber-200/50 dark:border-amber-800/40">
-                <LockOutlined className="text-xs" /> View Only
+                <LockOutlined className="text-xs" /> {t('categories_page.view_only')}
               </span>
             )}
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Organize catalog categories, icons, brand colors, images, and sequence for bookings.
+            {t('categories_page.mgmt_subtitle')}
           </p>
         </div>
 
@@ -448,16 +451,16 @@ const CategoriesManagement: React.FC = () => {
               onClick={() => handleOpenModal()}
               className="btn-modern-primary !h-10 !px-5 !rounded-xl !border-0 flex items-center gap-1.5"
             >
-              Add Category
+              {t('categories_page.add_category')}
             </Button>
           ) : (
-            <Tooltip title="Only Admins and Managers can create categories">
+            <Tooltip title={t('categories_page.only_admin_create')}>
               <Button
                 disabled
                 icon={<LockOutlined />}
                 className="!h-10 !px-5 !rounded-xl flex items-center gap-1.5"
               >
-                Add Category
+                {t('categories_page.add_category')}
               </Button>
             </Tooltip>
           )}
@@ -465,34 +468,45 @@ const CategoriesManagement: React.FC = () => {
       </div>
 
       <Card className="glass-card !border-slate-200/80 dark:!border-slate-700/80 !shadow-sm overflow-hidden">
-        <div className="mb-5 flex items-center justify-between gap-4">
-          <div className="max-w-md w-full">
-            <Input
-              placeholder="Search categories by name or description..."
-              prefix={<SearchOutlined className="text-slate-400" />}
+        <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="relative max-w-md w-full">
+            <SearchOutlined className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <input
+              type="text"
+              placeholder={t('categories_page.search')}
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              allowClear
-              className="input-modern"
+              className="input-modern pl-10 pr-9"
             />
+            {searchText && (
+              <button
+                type="button"
+                onClick={() => setSearchText('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                aria-label={t('categories_page.clear_search')}
+              >
+                ✕
+              </button>
+            )}
           </div>
-          <div className="text-xs text-slate-400">
-            Showing {filteredCategories.length} of {categories.length}
+          <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+            {t('categories_page.showing_of', { shown: filteredCategories.length, total: categories.length })}
           </div>
         </div>
 
         <Spin spinning={loading}>
           {filteredCategories.length === 0 ? (
-            <Empty description="No categories found" />
+            <Empty description={t('categories_page.empty')} />
           ) : (
             <Table
               columns={columns}
               dataSource={filteredCategories}
               rowKey="id"
+              scroll={{ x: 'max-content' }}
               pagination={{
                 pageSize: 10,
                 showSizeChanger: true,
-                showTotal: (total) => `Total ${total} categories`,
+                showTotal: (total) => t('categories_page.total_categories', { total }),
               }}
             />
           )}
@@ -505,7 +519,7 @@ const CategoriesManagement: React.FC = () => {
           <div className="flex items-center justify-between pr-6">
             <div className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
               <AppstoreOutlined className="text-indigo-500" />
-              <span>Category Details</span>
+              <span>{t('categories_page.details_title')}</span>
             </div>
             {viewingCategory && (
               <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">
@@ -524,7 +538,7 @@ const CategoriesManagement: React.FC = () => {
             <div>
               {canManage && viewingCategory && (
                 <span className="text-xs text-slate-400">
-                  Click Edit to modify this category
+                  {t('categories_page.click_edit_hint')}
                 </span>
               )}
             </div>
@@ -536,7 +550,7 @@ const CategoriesManagement: React.FC = () => {
                 }}
                 className="rounded-xl"
               >
-                Close
+                {t('categories_page.close')}
               </Button>
               {canManage && viewingCategory && (
                 <Button
@@ -550,7 +564,7 @@ const CategoriesManagement: React.FC = () => {
                   }}
                   className="btn-modern-primary !rounded-xl !border-0"
                 >
-                  Edit Category
+                  {t('categories_page.edit_category')}
                 </Button>
               )}
             </Space>
@@ -567,7 +581,7 @@ const CategoriesManagement: React.FC = () => {
                 <div
                   className="relative group cursor-pointer shrink-0"
                   onClick={() => setPreviewImage(getCategoryImageUrl(viewingCategory.image))}
-                  title="Click to view full image"
+                  title={t('categories_page.click_full_image')}
                 >
                   <img
                     src={getCategoryImageUrl(viewingCategory.image)}
@@ -605,11 +619,11 @@ const CategoriesManagement: React.FC = () => {
                   >
                     {viewingCategory.status === 'active' ? (
                       <>
-                        <CheckCircleOutlined className="text-[10px]" /> Active
+                        <CheckCircleOutlined className="text-[10px]" /> {t('categories_page.active')}
                       </>
                     ) : (
                       <>
-                        <CloseCircleOutlined className="text-[10px]" /> Inactive
+                        <CloseCircleOutlined className="text-[10px]" /> {t('categories_page.inactive')}
                       </>
                     )}
                   </span>
@@ -626,7 +640,7 @@ const CategoriesManagement: React.FC = () => {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
-                  Accent Color
+                  {t('categories_page.accent_color')}
                 </span>
                 <div className="flex items-center gap-2">
                   <span
@@ -641,7 +655,7 @@ const CategoriesManagement: React.FC = () => {
 
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
-                  Display Order
+                  {t('categories_page.display_order')}
                 </span>
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
                   <OrderedListOutlined className="text-slate-400" />
@@ -651,10 +665,10 @@ const CategoriesManagement: React.FC = () => {
 
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
-                  Icon Identifier
+                  {t('categories_page.icon_identifier')}
                 </span>
                 <div className="text-xs font-mono font-medium text-slate-700 dark:text-slate-200 truncate">
-                  {viewingCategory.icon || 'Default'}
+                  {viewingCategory.icon || t('categories_page.default_label')}
                 </div>
               </div>
             </div>
@@ -662,11 +676,11 @@ const CategoriesManagement: React.FC = () => {
             {/* Full Description Section */}
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
-                <InfoCircleOutlined /> Full Description
+                <InfoCircleOutlined /> {t('categories_page.full_description')}
               </span>
               <p className="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line mb-0">
                 {viewingCategory.description || (
-                  <span className="text-slate-400 italic">No description provided for this category.</span>
+                  <span className="text-slate-400 italic">{t('categories_page.no_description')}</span>
                 )}
               </p>
             </div>
@@ -676,11 +690,11 @@ const CategoriesManagement: React.FC = () => {
               <div className="flex items-center justify-between text-xs text-slate-400 px-1 pt-1 border-t border-slate-100 dark:border-slate-800">
                 {viewingCategory.created_at && (
                   <span className="flex items-center gap-1">
-                    <CalendarOutlined /> Created: {new Date(viewingCategory.created_at).toLocaleDateString()}
+                    <CalendarOutlined /> {t('categories_page.created_label')} {new Date(viewingCategory.created_at).toLocaleDateString()}
                   </span>
                 )}
                 {viewingCategory.updated_at && (
-                  <span>Updated: {new Date(viewingCategory.updated_at).toLocaleDateString()}</span>
+                  <span>{t('categories_page.updated_label')} {new Date(viewingCategory.updated_at).toLocaleDateString()}</span>
                 )}
               </div>
             )}
@@ -692,7 +706,7 @@ const CategoriesManagement: React.FC = () => {
       <Modal
         title={
           <div className="text-lg font-bold text-slate-900 dark:text-white">
-            {editingCategory ? `Edit: ${editingCategory.category_name}` : 'Add New Category'}
+            {editingCategory ? t('categories_page.edit_prefix', { name: editingCategory.category_name }) : t('categories_page.add')}
           </div>
         }
         open={isModalOpen}
@@ -714,28 +728,28 @@ const CategoriesManagement: React.FC = () => {
         >
           <Form.Item
             name="category_name"
-            label={<span className="font-semibold text-slate-700 dark:text-slate-300">Category Name</span>}
+            label={<span className="font-semibold text-slate-700 dark:text-slate-300">{t('categories_page.name')}</span>}
             rules={[
-              { required: true, message: 'Please enter category name' },
-              { min: 3, message: 'Category name must be at least 3 characters' },
+              { required: true, message: t('categories_page.name_required') },
+              { min: 3, message: t('categories_page.name_min') },
             ]}
           >
-            <Input placeholder="e.g., Hair Styling, Beard Grooming" className="input-modern" />
+            <Input placeholder={t('categories_page.name_example')} className="input-modern" />
           </Form.Item>
 
           <Form.Item
             name="description"
-            label={<span className="font-semibold text-slate-700 dark:text-slate-300">Description</span>}
+            label={<span className="font-semibold text-slate-700 dark:text-slate-300">{t('categories_page.description')}</span>}
           >
             <Input.TextArea
               rows={3}
-              placeholder="Brief description of the services included in this category"
+              placeholder={t('categories_page.desc_example')}
               className="input-modern"
             />
           </Form.Item>
 
           <Form.Item
-            label={<span className="font-semibold text-slate-700 dark:text-slate-300">Category Image</span>}
+            label={<span className="font-semibold text-slate-700 dark:text-slate-300">{t('categories_page.category_image')}</span>}
           >
             <Upload
               listType="picture-card"
@@ -753,12 +767,12 @@ const CategoriesManagement: React.FC = () => {
               {fileList.length === 0 && (
                 <div className="flex flex-col items-center justify-center p-3 text-slate-500">
                   <UploadOutlined className="text-lg mb-1" />
-                  <div className="text-xs">Upload Image</div>
+                  <div className="text-xs">{t('categories_page.upload_image')}</div>
                 </div>
               )}
             </Upload>
             <div className="text-xs text-slate-400 mt-1">
-              Supports JPG, PNG, WebP up to 5MB. Uploading a new image replaces the previous one.
+              {t('categories_page.upload_hint')}
             </div>
           </Form.Item>
 
@@ -766,15 +780,15 @@ const CategoriesManagement: React.FC = () => {
             <Col span={12}>
               <Form.Item
                 name="icon"
-                label={<span className="font-semibold text-slate-700 dark:text-slate-300">Icon / Emoji</span>}
+                label={<span className="font-semibold text-slate-700 dark:text-slate-300">{t('categories_page.icon_emoji')}</span>}
               >
-                <Input placeholder="e.g., fa-solid fa-scissors or ✂️" className="input-modern" />
+                <Input placeholder={t('categories_page.icon_example')} className="input-modern" />
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item
                 name="color"
-                label={<span className="font-semibold text-slate-700 dark:text-slate-300">Accent Color</span>}
+                label={<span className="font-semibold text-slate-700 dark:text-slate-300">{t('categories_page.accent_color')}</span>}
               >
                 <Input
                   type="color"
@@ -789,8 +803,8 @@ const CategoriesManagement: React.FC = () => {
             <Col span={12}>
               <Form.Item
                 name="sort_order"
-                label={<span className="font-semibold text-slate-700 dark:text-slate-300">Display Order</span>}
-                rules={[{ required: true, message: 'Please enter sort order' }]}
+                label={<span className="font-semibold text-slate-700 dark:text-slate-300">{t('categories_page.display_order')}</span>}
+                rules={[{ required: true, message: t('categories_page.order_required') }]}
               >
                 <Input type="number" min={0} className="input-modern" />
               </Form.Item>
@@ -798,13 +812,13 @@ const CategoriesManagement: React.FC = () => {
             <Col span={12}>
               <Form.Item
                 name="status"
-                label={<span className="font-semibold text-slate-700 dark:text-slate-300">Status</span>}
+                label={<span className="font-semibold text-slate-700 dark:text-slate-300">{t('categories_page.col_status')}</span>}
                 rules={[{ required: true }]}
               >
                 <Select
                   options={[
-                    { value: 'active', label: 'Active' },
-                    { value: 'inactive', label: 'Inactive' },
+                    { value: 'active', label: t('categories_page.active') },
+                    { value: 'inactive', label: t('categories_page.inactive') },
                   ]}
                   className="w-full"
                 />
@@ -815,7 +829,7 @@ const CategoriesManagement: React.FC = () => {
           <Form.Item className="!mb-0 !mt-6 text-right">
             <Space>
               <Button onClick={handleCloseModal} className="rounded-xl">
-                Cancel
+                {t('categories_page.cancel')}
               </Button>
               <Button
                 type="primary"
@@ -823,7 +837,7 @@ const CategoriesManagement: React.FC = () => {
                 loading={submitting}
                 className="btn-modern-primary !rounded-xl !border-0"
               >
-                {editingCategory ? 'Update Category' : 'Create Category'}
+                {editingCategory ? t('categories_page.update') : t('categories_page.create')}
               </Button>
             </Space>
           </Form.Item>

@@ -35,6 +35,12 @@ import { useAuth } from '../../components/Auth/AuthContext';
 import { getRolePrefix } from '../../utils/roles';
 import { useTranslation } from 'react-i18next';
 import StarRatingSummary from '../../components/StarRatingSummary';
+import {
+  homepageHeroApi,
+  HeroBannerSlide,
+  DEFAULT_HERO_SLIDES,
+  resolveHeroImageUrl,
+} from '../../services/homepageHeroService';
 
 const PAGE_SIZE_OPTIONS = [3, 6, 9, 12];
 
@@ -42,6 +48,8 @@ const PublicHomepage: React.FC = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const { isAuthenticated, user } = useAuth();
+  const [heroSlides, setHeroSlides] = useState<HeroBannerSlide[]>(DEFAULT_HERO_SLIDES);
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
   const [services, setServices] = useState<Service[]>([]);
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
   const [loading, setLoading] = useState(true);
@@ -127,9 +135,12 @@ const PublicHomepage: React.FC = () => {
 
   const handleBookNow = (serviceId: number) => {
     localStorage.setItem('selectedServiceId', serviceId.toString());
+    if (!isAuthenticated) {
+      navigate('/login', { state: { from: `/services/book/${serviceId}` } });
+      return;
+    }
     const rolePrefix = getRolePrefix(user);
-    const targetUrl = isAuthenticated ? `/${rolePrefix}/services/book/${serviceId}` : `/services/book/${serviceId}`;
-    navigate(targetUrl);
+    navigate(`/${rolePrefix}/services/book/${serviceId}`);
   };
 
   const getServiceShareUrl = (serviceId: number) =>
@@ -206,17 +217,61 @@ const PublicHomepage: React.FC = () => {
   };
 
   const handleRateService = (serviceId: number) => {
-    navigate(`/rate-service/${serviceId}`);
+    if (!isAuthenticated) {
+      navigate('/login', { state: { from: `/rate-service/${serviceId}` } });
+      return;
+    }
+    const rolePrefix = getRolePrefix(user);
+    navigate(`/${rolePrefix}/rate-service/${serviceId}`);
   };
+
+  useEffect(() => {
+    homepageHeroApi
+      .getPublic()
+      .then((res) => {
+        if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
+          setHeroSlides(res.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (heroSlides.length <= 1) return;
+    const timer = setInterval(() => {
+      setHeroSlideIdx((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [heroSlides.length]);
 
   return (
     <div className="min-w-0 bg-transparent text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300">
 
-      {/* HERO SECTION - Beautifully Tailored for Both Light & Dark Themes */}
-      <section className="relative min-w-0 overflow-hidden bg-gradient-to-br from-emerald-700 via-emerald-800 to-teal-800 dark:from-emerald-950 dark:via-[#062c22] dark:to-slate-950 border border-emerald-400/30 dark:border-emerald-800/70 rounded-3xl md:rounded-[2.5rem] p-4 sm:p-6 md:p-14 mb-8 md:mb-12 shadow-2xl shadow-emerald-500/20 dark:shadow-emerald-950/40 text-white transition-all duration-300">
+      {/* HERO SECTION - Animated Modern Salon Background Photos */}
+      <section className="relative min-w-0 overflow-hidden bg-[#022C22] border border-emerald-400/30 dark:border-emerald-800/70 rounded-3xl md:rounded-[2.5rem] p-4 sm:p-6 md:p-14 mb-8 md:mb-12 shadow-2xl shadow-emerald-500/20 dark:shadow-emerald-950/40 text-white transition-all duration-300">
+        {/* Animated Salon Photo Slideshow with Ken Burns Motion */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <AnimatePresence mode="sync">
+            {heroSlides[heroSlideIdx] && (
+              <motion.img
+                key={heroSlides[heroSlideIdx].image_url}
+                src={resolveHeroImageUrl(heroSlides[heroSlideIdx].image_url)}
+                alt={heroSlides[heroSlideIdx].title || 'Modern Salon'}
+                initial={{ opacity: 0, scale: 1.08 }}
+                animate={{ opacity: 1, scale: 1.0 }}
+                exit={{ opacity: 0 }}
+                transition={{ opacity: { duration: 1.1 }, scale: { duration: 6, ease: 'easeOut' } }}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            )}
+          </AnimatePresence>
+          {/* Rich Emerald & Dark Gradient Overlay for Crisp Text Legibility */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#022C22]/85 via-[#064E3B]/75 to-[#047857]/70 dark:from-[#022C22]/90 dark:via-[#062c22]/85 dark:to-slate-950/85" />
+        </div>
+
         {/* Atmospheric Lighting Blobs */}
-        <div className="absolute top-0 right-0 -mt-16 -mr-16 w-96 h-96 bg-white/10 dark:bg-emerald-500/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 -mb-16 -ml-16 w-96 h-96 bg-teal-400/15 dark:bg-teal-600/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 -mt-16 -mr-16 w-96 h-96 bg-white/10 dark:bg-emerald-500/20 rounded-full blur-3xl pointer-events-none z-0" />
+        <div className="absolute bottom-0 left-0 -mb-16 -ml-16 w-96 h-96 bg-teal-400/15 dark:bg-teal-600/15 rounded-full blur-3xl pointer-events-none z-0" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center py-4 md:py-6">
           {/* Top Pill Badge */}
@@ -287,6 +342,22 @@ const PublicHomepage: React.FC = () => {
               <span>{t('public_homepage.modern_studio')}</span>
             </div>
           </div>
+
+          {heroSlides.length > 1 && (
+            <div className="mt-6 flex items-center justify-center gap-2">
+              {heroSlides.map((s, idx) => (
+                <button
+                  key={s.id || idx}
+                  type="button"
+                  onClick={() => setHeroSlideIdx(idx)}
+                  aria-label={`View salon background ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    idx === heroSlideIdx ? 'w-7 bg-[#F5E6B3]' : 'w-2 bg-white/40 hover:bg-white/75'
+                  }`}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -389,7 +460,7 @@ const PublicHomepage: React.FC = () => {
                   <p className="text-slate-500 dark:text-slate-400 text-sm">{t('public_homepage.no_services_hint')}</p>
                 </div>
               ) : (
-                <div id="services-grid" className="grid min-w-0 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <div id="services-grid" className="grid min-w-0 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
                   {paginatedServices.map((service, idx) => (
                     <motion.div
                       key={service.id}
