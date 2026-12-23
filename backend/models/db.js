@@ -25,31 +25,81 @@ require('dotenv').config({ path: envPath });
 console.log(`📡 Environment: ${process.env.NODE_ENV || 'development'}`);
 console.log(`📡 Loading DB config from: ${envPath}`);
 
+const dbHost = process.env.DB_HOST === 'localhost' ? '127.0.0.1' : (process.env.DB_HOST || '127.0.0.1');
+const useSsl =
+  String(process.env.DB_SSL || '').toLowerCase() === 'true' ||
+  dbHost.includes('tidbcloud.com');
+
+const resolveCaPath = () => {
+  const candidates = [
+    process.env.DB_SSL_CA,
+    path.resolve(__dirname, '..', 'certs', 'isrgrootx1.pem'),
+  ].filter(Boolean);
+  for (const p of candidates) {
+    const resolved = path.isAbsolute(p) ? p : path.resolve(__dirname, '..', p);
+    if (fs.existsSync(resolved)) return resolved;
+  }
+  return null;
+};
+
+const caPath = useSsl ? resolveCaPath() : null;
+
 const dbConfig = {
-  host: process.env.DB_HOST === 'localhost' ? '127.0.0.1' : (process.env.DB_HOST || '127.0.0.1'),
+  host: dbHost,
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'db_barber',
   port: parseInt(process.env.DB_PORT || "3306", 10),
+  ...(useSsl
+    ? {
+        ssl: {
+          minVersion: 'TLSv1.2',
+          rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false',
+          ...(caPath ? { ca: fs.readFileSync(caPath) } : {}),
+        },
+      }
+    : {}),
 };
 
 const pool = mysql.createPool({
   connectionLimit: 10,
   connectTimeout: 30000,
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 10000,
   charset: 'utf8mb4',
   ...dbConfig
 });
 
+const ensureDatabaseExists = async () => {
+  const { database, ...connWithoutDb } = dbConfig;
+  const conn = mysql.createConnection({
+    connectTimeout: 30000,
+    charset: 'utf8mb4',
+    ...connWithoutDb,
+  });
+  await conn.promise().query(`CREATE DATABASE IF NOT EXISTS \`${database}\``);
+  await conn.promise().end();
+};
+
 const connectWithRetry = (retries = 3, delay = 1000) => {
-  pool.getConnection((err, connection) => {
+  pool.getConnection(async (err, connection) => {
     if (err) {
+      if (err.code === 'ER_BAD_DB_ERROR') {
+        try {
+          console.log(`🛠️ Database "${dbConfig.database}" not found — creating automatically...`);
+          await ensureDatabaseExists();
+          return connectWithRetry(retries, delay);
+        } catch (createErr) {
+          console.error(`❌ Failed to create database "${dbConfig.database}":`, createErr.message);
+        }
+      }
       console.error(`❌ Database connection failed (attempt ${4 - retries}/${3}):`, err.message);
-      console.error('Config:', dbConfig);
+      console.error('Config:', { ...dbConfig, password: dbConfig.password ? '***' : '' });
       if (retries > 0) {
         setTimeout(() => connectWithRetry(retries - 1, delay * 2), delay);
       }
     } else {
-      console.log('✅ Database connected successfully');
+      console.log(`✅ Database connected successfully (${dbConfig.host}:${dbConfig.port}/${dbConfig.database})`);
       connection.release();
       initializeDatabase();
     }
@@ -707,7 +757,7 @@ const initializeDatabase = async () => {
            WHERE table_schema = ? AND table_name = ? AND column_name = ?`,
           [dbConfig.database, table.name, col.name]
         );
-        
+
         if (rows[0].cnt === 0) {
           await pool.promise().query(`ALTER TABLE \`${table.name}\` ADD COLUMN \`${col.name}\` ${col.definition}`);
           console.log(`  ➕ Added missing column: ${table.name}.${col.name}`);
