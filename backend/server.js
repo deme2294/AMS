@@ -61,6 +61,10 @@ app.disable('x-powered-by'); // Primary way to remove Express header
 app.use(cookieParser());
 
 // --- 1. PROPER CORS SETUP (Consolidated & Strict) ---
+const envOrigins = [process.env.FRONTEND_URL, process.env.WEBSITE_URL]
+  .filter(Boolean)
+  .map((u) => String(u).trim().replace(/\/+$/, ''));
+
 const allowedOrigins = [
   "https://admin.ethiopianitpark.et",
   "https://ethiopianitpark.et",
@@ -76,6 +80,7 @@ const allowedOrigins = [
   "http://192.168.1.114:5173",
   "http://localhost:3001",
   "http://localhost:3002",
+  ...envOrigins,
 ];
 
 app.use(cors({
@@ -85,8 +90,9 @@ app.use(cors({
 
     const isLocalhost = /^http:\/\/localhost(:\d+)?$/.test(origin) || /^http:\/\/127\.0\.0\.1(:\d+)?$/.test(origin);
     const isOfficialDomain = /(^|\.)ethiopianitpark\.et$/.test(origin) || /(^|\.)startechaigroup\.com$/.test(origin);
+    const isCloudPreview = /\.(onrender\.com|vercel\.app|netlify\.app)$/i.test(origin);
 
-    if (isLocalhost || isOfficialDomain) {
+    if (isLocalhost || isOfficialDomain || isCloudPreview) {
       return callback(null, true);
     }
 
@@ -577,10 +583,12 @@ const PORT_START = parseInt(process.env.PORT_START) || parseInt(process.env.PORT
 (async () => {
   const MAX_START_ATTEMPTS = 50;
 
-  // Clean up stale node processes on the preferred port before starting
-  const cleaned = await killProcessOnPort(PORT_START);
-  if (cleaned) {
-    console.log(`🧹 Cleaned up stale process on port ${PORT_START}`);
+  // Clean up stale node processes on the preferred port before starting (local dev only)
+  if (!process.env.RENDER && process.env.NODE_ENV !== 'production') {
+    const cleaned = await killProcessOnPort(PORT_START);
+    if (cleaned) {
+      console.log(`🧹 Cleaned up stale process on port ${PORT_START}`);
+    }
   }
 
   for (let i = 0; i < MAX_START_ATTEMPTS; i++) {
