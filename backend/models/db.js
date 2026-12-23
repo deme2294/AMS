@@ -744,8 +744,16 @@ const initializeDatabase = async () => {
 
   for (const table of tableDefinitions) {
     try {
-      await pool.promise().query(table.create);
-      console.log(`✅ Ensured table exists: ${table.name}`);
+      const [existsRows] = await pool.promise().query(
+        `SELECT COUNT(*) as cnt FROM information_schema.tables WHERE table_schema = ? AND table_name = ?`,
+        [dbConfig.database, table.name]
+      );
+      if (Number(existsRows[0]?.cnt || 0) === 0) {
+        await pool.promise().query(table.create);
+        console.log(`✅ Created table: ${table.name}`);
+      } else {
+        console.log(`✅ Ensured table exists: ${table.name}`);
+      }
     } catch (err) {
       console.error(`❌ Failed to ensure table ${table.name}:`, err.message);
     }
