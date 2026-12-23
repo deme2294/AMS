@@ -526,7 +526,7 @@ const AllUsersPage: React.FC = () => {
                 setCurrentPage(1);
               }}
               placeholder="Search by username, full name, email, phone..."
-              className="w-full pl-10 pr-4 py-2.5 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-800 dark:text-slate-100"
+              className="w-full pl-10 pr-4 py-2.5 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 text-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -538,7 +538,7 @@ const AllUsersPage: React.FC = () => {
                 setRoleFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500/20"
+              className="px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
             >
               <option value="all">All Roles ({roles.length})</option>
               {roles.map(r => (
@@ -555,7 +555,7 @@ const AllUsersPage: React.FC = () => {
                 setStatusFilter(e.target.value as any);
                 setCurrentPage(1);
               }}
-              className="px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500/20"
+              className="px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
             >
               <option value="all">All Statuses</option>
               <option value="active">Active Only</option>
@@ -571,7 +571,7 @@ const AllUsersPage: React.FC = () => {
                   setDepartmentFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
               >
                 <option value="all">All Departments</option>
                 {departments.map(d => (
@@ -692,7 +692,7 @@ const AllUsersPage: React.FC = () => {
                                   isSelf ? 'opacity-50 cursor-not-allowed' : ''
                                 } ${
                                   Number(u.status) === 1
-                                    ? 'bg-emerald-500 shadow-sm shadow-emerald-500/20'
+                                    ? 'bg-emerald-500 shadow-sm shadow-[#7C3AED]/20'
                                     : 'bg-slate-200 dark:bg-slate-700'
                                 }`}
                                 title={
@@ -735,7 +735,7 @@ const AllUsersPage: React.FC = () => {
                               {/* Assign Role quick action */}
                               <button
                                 onClick={() => handleOpenRoleAssign(u)}
-                                className="px-2.5 py-1.5 bg-[#ECFDF5] dark:bg-indigo-900/20 text-[#047857] dark:text-[#10B981] rounded-xl hover:bg-[#D1FAE5] transition-all border border-[#A7F3D0]/50 dark:border-[#064E3B]/30 flex items-center gap-1.5"
+                                className="px-2.5 py-1.5 bg-[#F5F3FF] dark:bg-indigo-900/20 text-[#7C3AED] dark:text-[#10B981] rounded-xl hover:bg-[#EDE9FE] transition-all border border-[#DDD6FE]/50 dark:border-[#4C1D95]/30 flex items-center gap-1.5"
                                 title="Assign Role"
                               >
                                 <FaUserTag className="text-[10px]" />
@@ -908,7 +908,7 @@ const AllUsersPage: React.FC = () => {
       >
         <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#D1FAE5] text-[#047857] dark:bg-[#064E3B]/40 flex items-center justify-center text-lg">
+            <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#7C3AED] dark:bg-[#4C1D95]/40 flex items-center justify-center text-lg">
               <FaExchangeAlt />
             </div>
             <div>
@@ -954,8 +954,8 @@ const AllUsersPage: React.FC = () => {
             </div>
 
             {targetRoleId && (
-              <div className="p-3.5 rounded-2xl bg-[#ECFDF5]/50 dark:bg-[#064E3B]/20 border border-indigo-100 dark:border-indigo-900/30 text-xs text-slate-600 dark:text-slate-300">
-                <span className="font-bold text-[#047857] dark:text-[#10B981]">Role Scope:</span>{' '}
+              <div className="p-3.5 rounded-2xl bg-[#F5F3FF]/50 dark:bg-[#4C1D95]/20 border border-indigo-100 dark:border-indigo-900/30 text-xs text-slate-600 dark:text-slate-300">
+                <span className="font-bold text-[#7C3AED] dark:text-[#10B981]">Role Scope:</span>{' '}
                 {roles.find(r => String(r.role_id) === String(targetRoleId))?.description ||
                   'Custom access rights defined by dynamic permissions matrix.'}
               </div>
@@ -973,7 +973,7 @@ const AllUsersPage: React.FC = () => {
             <button
               type="submit"
               disabled={roleAssigning}
-              className="px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#047857] hover:bg-[#064E3B] shadow-md transition-all flex items-center gap-2"
+              className="px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#7C3AED] hover:bg-[#4C1D95] shadow-md transition-all flex items-center gap-2"
             >
               {roleAssigning && <Spinner animation="border" size="sm" />}
               <span>Apply Role Assignment</span>
@@ -994,7 +994,7 @@ const AllUsersPage: React.FC = () => {
           <div className="flex items-center gap-3">
             <div
               className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                editingUser ? 'bg-amber-100 text-amber-600' : 'bg-[#ECFDF5] text-[#047857] dark:bg-emerald-950/50 dark:text-emerald-400'
+                editingUser ? 'bg-amber-100 text-amber-600' : 'bg-[#F5F3FF] text-[#7C3AED] dark:bg-emerald-950/50 dark:text-emerald-400'
               }`}
             >
               {editingUser ? <FaEdit /> : <FaUserPlus />}
@@ -1032,7 +1032,7 @@ const AllUsersPage: React.FC = () => {
                   value={formData.fname}
                   onChange={e => setFormData({ ...formData, fname: e.target.value })}
                   placeholder="e.g. Dawit"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
                 />
               </div>
               <div>
@@ -1045,7 +1045,7 @@ const AllUsersPage: React.FC = () => {
                   value={formData.lname}
                   onChange={e => setFormData({ ...formData, lname: e.target.value })}
                   placeholder="e.g. Bekele"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
                 />
               </div>
             </div>
@@ -1062,7 +1062,7 @@ const AllUsersPage: React.FC = () => {
                   value={formData.user_name}
                   onChange={e => setFormData({ ...formData, user_name: e.target.value })}
                   placeholder="e.g. dawit.bekele"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold font-mono text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold font-mono text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
                 />
               </div>
               <div>
@@ -1075,7 +1075,7 @@ const AllUsersPage: React.FC = () => {
                   value={formData.email}
                   onChange={e => setFormData({ ...formData, email: e.target.value })}
                   placeholder="dawit@ams.com"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
                 />
               </div>
             </div>
@@ -1091,7 +1091,7 @@ const AllUsersPage: React.FC = () => {
                   value={formData.phone}
                   onChange={e => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="0911000000 or +251 9..."
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
                 />
               </div>
               <div>
@@ -1101,7 +1101,7 @@ const AllUsersPage: React.FC = () => {
                 <select
                   value={formData.department_id}
                   onChange={e => setFormData({ ...formData, department_id: e.target.value })}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
                 >
                   <option value="">No Department / General</option>
                   {departments.map(d => (
@@ -1123,7 +1123,7 @@ const AllUsersPage: React.FC = () => {
                   required
                   value={formData.role_id}
                   onChange={e => setFormData({ ...formData, role_id: e.target.value })}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
                 >
                   <option value="">-- Choose Role --</option>
                   {roles.map(r => (
@@ -1142,7 +1142,7 @@ const AllUsersPage: React.FC = () => {
                   value={formData.status}
                   disabled={Boolean(editingUser && currentUser && Number(editingUser.user_id) === Number(currentUser.user_id))}
                   onChange={e => setFormData({ ...formData, status: e.target.value })}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#047857]/25 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/25 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <option value="1">Active Account</option>
                   <option value="0">Inactive / Suspended</option>
@@ -1164,7 +1164,7 @@ const AllUsersPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleGeneratePassword}
-                  className="text-[10px] font-black uppercase tracking-wider text-[#047857] dark:text-emerald-300 bg-[#ECFDF5] dark:bg-emerald-950/50 border border-[#A7F3D0] dark:border-emerald-800/60 hover:bg-[#D1FAE5] px-2.5 py-1 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="text-[10px] font-black uppercase tracking-wider text-[#7C3AED] dark:text-emerald-300 bg-[#F5F3FF] dark:bg-emerald-950/50 border border-[#DDD6FE] dark:border-emerald-800/60 hover:bg-[#EDE9FE] px-2.5 py-1 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   Generate Strong
                 </button>
@@ -1176,7 +1176,7 @@ const AllUsersPage: React.FC = () => {
                   value={formData.password}
                   onChange={e => setFormData({ ...formData, password: e.target.value })}
                   placeholder={editingUser ? '••••••••' : 'Min 8 chars, 1 uppercase, 1 number, 1 symbol'}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-mono text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20 pr-10"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-mono text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/20 pr-10"
                 />
                 <button
                   type="button"
@@ -1200,7 +1200,7 @@ const AllUsersPage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#047857] hover:bg-[#064E3B] shadow-md shadow-[#047857]/25 transition-all flex items-center gap-2"
+              className="px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#7C3AED] hover:bg-[#4C1D95] shadow-md shadow-[#7C3AED]/25 transition-all flex items-center gap-2"
             >
               {submitting && <Spinner animation="border" size="sm" />}
               <span>{editingUser ? 'Save Changes' : 'Create User'}</span>
@@ -1259,7 +1259,7 @@ const AllUsersPage: React.FC = () => {
       >
         <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#ECFDF5] text-[#047857] dark:bg-emerald-950/50 dark:text-emerald-400 flex items-center justify-center text-base">
+            <div className="w-9 h-9 rounded-xl bg-[#F5F3FF] text-[#7C3AED] dark:bg-emerald-950/50 dark:text-emerald-400 flex items-center justify-center text-base">
               <FaShieldAlt />
             </div>
             <div>

@@ -248,7 +248,7 @@ const PublicHomepage: React.FC = () => {
     <div className="min-w-0 bg-transparent text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300">
 
       {/* HERO SECTION - Animated Modern Salon Background Photos */}
-      <section className="relative min-w-0 overflow-hidden bg-[#022C22] border border-emerald-400/30 dark:border-emerald-800/70 rounded-3xl md:rounded-[2.5rem] p-4 sm:p-6 md:p-14 mb-8 md:mb-12 shadow-2xl shadow-emerald-500/20 dark:shadow-emerald-950/40 text-white transition-all duration-300">
+      <section className="relative min-w-0 overflow-hidden bg-[#4C1D95] border border-emerald-400/30 dark:border-emerald-800/70 rounded-3xl md:rounded-[2.5rem] p-4 sm:p-6 md:p-14 mb-8 md:mb-12 shadow-2xl shadow-[#7C3AED]/20 dark:shadow-emerald-950/40 text-white transition-all duration-300">
         {/* Animated Salon Photo Slideshow with Ken Burns Motion */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <AnimatePresence mode="sync">
@@ -266,7 +266,7 @@ const PublicHomepage: React.FC = () => {
             )}
           </AnimatePresence>
           {/* Rich Emerald & Dark Gradient Overlay for Crisp Text Legibility */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#022C22]/85 via-[#064E3B]/75 to-[#047857]/70 dark:from-[#022C22]/90 dark:via-[#062c22]/85 dark:to-slate-950/85" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#4C1D95]/85 via-[#4C1D95]/75 to-[#7C3AED]/70 dark:from-[#4C1D95]/90 dark:via-[#062c22]/85 dark:to-slate-950/85" />
         </div>
 
         {/* Atmospheric Lighting Blobs */}
@@ -278,7 +278,7 @@ const PublicHomepage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/15 dark:bg-[#064E3B]/70 border border-white/25 dark:border-[#047857]/30 backdrop-blur-md text-center text-white dark:text-indigo-200 text-[10px] sm:text-xs font-black uppercase tracking-wider mb-6 shadow-sm"
+            className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/15 dark:bg-[#4C1D95]/70 border border-white/25 dark:border-[#7C3AED]/30 backdrop-blur-md text-center text-white dark:text-indigo-200 text-[10px] sm:text-xs font-black uppercase tracking-wider mb-6 shadow-sm"
           >
             <FaCut className="text-amber-300 dark:text-amber-400" />
             <span>{t('public_homepage.hero_badge')}</span>
@@ -313,7 +313,7 @@ const PublicHomepage: React.FC = () => {
             {!isAuthenticated && (
               <button
                 onClick={handleRegister}
-                className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#047857] hover:bg-slate-50 font-bold rounded-xl shadow-xl shadow-black/15 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 text-sm uppercase tracking-wider"
+                className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#7C3AED] hover:bg-slate-50 font-bold rounded-xl shadow-xl shadow-black/15 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 text-sm uppercase tracking-wider"
               >
                 <FaUserPlus />
                 <span>{t('public_homepage.create_account')}</span>
@@ -352,7 +352,7 @@ const PublicHomepage: React.FC = () => {
                   onClick={() => setHeroSlideIdx(idx)}
                   aria-label={`View salon background ${idx + 1}`}
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    idx === heroSlideIdx ? 'w-7 bg-[#F5E6B3]' : 'w-2 bg-white/40 hover:bg-white/75'
+                    idx === heroSlideIdx ? 'w-7 bg-[#EDE9FE]' : 'w-2 bg-white/40 hover:bg-white/75'
                   }`}
                 />
               ))}
@@ -367,7 +367,7 @@ const PublicHomepage: React.FC = () => {
 
           {/* Section Header */}
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF5] dark:bg-[#064E3B]/60 text-[#047857] dark:text-[#10B981] border border-[#A7F3D0]/80 dark:border-[#047857]/30 text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F3FF] dark:bg-[#4C1D95]/60 text-[#7C3AED] dark:text-[#10B981] border border-[#DDD6FE]/80 dark:border-[#7C3AED]/30 text-xs font-bold uppercase tracking-wider mb-2">
               <FaMagic className="text-amber-500 text-[11px]" />
               <span>{t('public_homepage.curated_treatments')}</span>
             </div>
@@ -390,7 +390,7 @@ const PublicHomepage: React.FC = () => {
                   placeholder={t('public_homepage.search_placeholder')}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full min-w-0 pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30 focus:border-[#047857] dark:focus:border-[#10B981] transition-all text-sm font-medium"
+                  className="w-full min-w-0 pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30 focus:border-[#7C3AED] dark:focus:border-[#10B981] transition-all text-sm font-medium"
                 />
               </div>
 
@@ -398,7 +398,7 @@ const PublicHomepage: React.FC = () => {
               <select
                 value={selectedCategory || ''}
                 onChange={(e) => setSelectedCategory(e.target.value ? Number(e.target.value) : null)}
-                className="min-w-0 w-full md:flex-1 px-4 py-2.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-700 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30 focus:border-[#047857] transition-all cursor-pointer text-sm font-semibold"
+                className="min-w-0 w-full md:flex-1 px-4 py-2.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-700 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30 focus:border-[#7C3AED] transition-all cursor-pointer text-sm font-semibold"
               >
                 <option value="">{t('service_catalog.all_categories')}</option>
                 {categories.map(cat => (
@@ -444,7 +444,7 @@ const PublicHomepage: React.FC = () => {
                         setItemsPerPage(Number(event.target.value));
                         setCurrentPage(1);
                       }}
-                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-semibold text-slate-800 outline-none transition focus:border-[#047857] focus:ring-2 focus:ring-[#10B981]/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-semibold text-slate-800 outline-none transition focus:border-[#7C3AED] focus:ring-2 focus:ring-[#10B981]/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     >
                       {PAGE_SIZE_OPTIONS.map(pageSize => (
                         <option key={pageSize} value={pageSize}>{pageSize}</option>
@@ -467,7 +467,7 @@ const PublicHomepage: React.FC = () => {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: idx * 0.04 }}
-                      className="group bg-white dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/90 rounded-2xl overflow-hidden hover:border-[#10B981]/60 dark:hover:border-[#047857]/50 hover:shadow-xl hover:shadow-[#059669]/10 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
+                      className="group bg-white dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/90 rounded-2xl overflow-hidden hover:border-[#10B981]/60 dark:hover:border-[#7C3AED]/50 hover:shadow-xl hover:shadow-[#6D28D9]/10 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
                     >
                       {/* Service Image Section */}
                       <div
@@ -495,7 +495,7 @@ const PublicHomepage: React.FC = () => {
                         {/* Quick View Overlay on Image Hover */}
                         <div className="absolute inset-0 bg-slate-950/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
                           <span className="px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-900 dark:text-white text-xs font-bold flex items-center gap-1.5 shadow-lg backdrop-blur-sm">
-                            <FaEye className="text-[#047857] dark:text-[#10B981]" /> {t('public_homepage.quick_view')}
+                            <FaEye className="text-[#7C3AED] dark:text-[#10B981]" /> {t('public_homepage.quick_view')}
                           </span>
                         </div>
 
@@ -509,7 +509,7 @@ const PublicHomepage: React.FC = () => {
                         {/* Availability Pill */}
                         <div className="absolute bottom-3 left-3 z-10">
                           <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider backdrop-blur-md shadow-sm ${service.is_available
-                              ? 'bg-emerald-600 text-white'
+                              ? 'bg-[#7C3AED] text-white'
                               : 'bg-rose-600 text-white'
                             }`}>
                             {service.is_available ? t('service_catalog.available') : t('public_homepage.booked_out')}
@@ -522,12 +522,12 @@ const PublicHomepage: React.FC = () => {
                         <div className="flex min-w-0 justify-between items-start mb-2.5 gap-2">
                           <h3
                             onClick={() => setViewingService(service)}
-                            className="min-w-0 break-words text-lg font-heading font-black text-slate-900 dark:text-white tracking-tight group-hover:text-[#047857] dark:group-hover:text-[#10B981] transition-colors cursor-pointer"
+                            className="min-w-0 break-words text-lg font-heading font-black text-slate-900 dark:text-white tracking-tight group-hover:text-[#7C3AED] dark:group-hover:text-[#10B981] transition-colors cursor-pointer"
                             title="Click to view full service details"
                           >
                             {service.service_name}
                           </h3>
-                          <span className="max-w-[45%] whitespace-normal break-words text-right text-[11px] font-bold text-[#047857] dark:text-[#A7F3D0] bg-[#ECFDF5] dark:bg-[#064E3B]/60 border border-indigo-100 dark:border-[#047857]/30 px-2.5 py-1 rounded-lg flex-shrink-0">
+                          <span className="max-w-[45%] whitespace-normal break-words text-right text-[11px] font-bold text-[#7C3AED] dark:text-[#DDD6FE] bg-[#F5F3FF] dark:bg-[#4C1D95]/60 border border-indigo-100 dark:border-[#7C3AED]/30 px-2.5 py-1 rounded-lg flex-shrink-0">
                             {service.category_name || t('public_homepage.general')}
                           </span>
                         </div>
@@ -547,7 +547,7 @@ const PublicHomepage: React.FC = () => {
                                 </span>
                               </div>
                             ) : (
-                              <span className="text-2xl font-heading font-black text-[#047857] dark:text-[#10B981]">
+                              <span className="text-2xl font-heading font-black text-[#7C3AED] dark:text-[#10B981]">
                                 {service.price} <span className="text-xs font-bold text-slate-500">ETB</span>
                               </span>
                             )}
@@ -562,7 +562,7 @@ const PublicHomepage: React.FC = () => {
                           </div>
 
                           <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 px-2.5 py-1.5 rounded-lg font-semibold">
-                            <FaClock className="text-[#047857] dark:text-[#10B981]" />
+                            <FaClock className="text-[#7C3AED] dark:text-[#10B981]" />
                             <span>{formatDuration(service.duration_minutes)}</span>
                           </div>
                         </div>
@@ -573,7 +573,7 @@ const PublicHomepage: React.FC = () => {
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <button
                               onClick={() => setViewingService(service)}
-                              className="w-full py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 border border-emerald-200/90 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white hover:border-emerald-600 shadow-sm active:scale-95"
+                              className="w-full py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 border border-emerald-200/90 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-[#7C3AED] hover:text-white dark:hover:bg-[#7C3AED] dark:hover:text-white hover:border-emerald-600 shadow-sm active:scale-95"
                               title="View complete details, duration & features of this service"
                             >
                               <FaEye className="text-sm" />
@@ -595,7 +595,7 @@ const PublicHomepage: React.FC = () => {
                             onClick={() => handleBookNow(service.id)}
                             disabled={!service.is_available}
                             className={`w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all shadow-md text-sm uppercase tracking-wider ${service.is_available
-                                ? 'bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-600/20 hover:shadow-emerald-600/30 hover:scale-[1.01] active:scale-[0.98]'
+                                ? 'bg-gradient-to-r from-[#7C3AED] via-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white shadow-[#7C3AED]/20 hover:shadow-[#7C3AED]/30 hover:scale-[1.01] active:scale-[0.98]'
                                 : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed border border-transparent'
                               }`}
                           >
@@ -619,7 +619,7 @@ const PublicHomepage: React.FC = () => {
                     onClick={() => setCurrentPage(page => page - 1)}
                     disabled={currentPage === 1}
                     aria-label={t('public_homepage.previous')}
-                    className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white sm:gap-2 sm:px-5 sm:py-3 sm:text-sm"
+                    className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs font-bold text-emerald-700 transition hover:bg-[#7C3AED] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-[#7C3AED] dark:hover:text-white sm:gap-2 sm:px-5 sm:py-3 sm:text-sm"
                   >
                     <FaChevronLeft aria-hidden="true" />
                     {t('public_homepage.previous')}
@@ -632,7 +632,7 @@ const PublicHomepage: React.FC = () => {
                     onClick={() => setCurrentPage(page => page + 1)}
                     disabled={currentPage === totalPages}
                     aria-label={t('public_homepage.next')}
-                    className="inline-flex w-fit items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-3.5 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:from-emerald-500 hover:to-teal-500 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
+                    className="inline-flex w-fit items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] px-3.5 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#7C3AED]/20 transition hover:from-[#8B5CF6] hover:to-[#7C3AED] disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
                   >
                     {t('public_homepage.next')}
                     <FaChevronRight aria-hidden="true" />
@@ -692,7 +692,7 @@ const PublicHomepage: React.FC = () => {
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-indigo-900/60 via-purple-900/40 to-slate-950">
                     <FaCut className="text-4xl sm:text-5xl text-[#10B981]/50 mb-1" />
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#A7F3D0]/70">Salon Service Profile</span>
+                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#DDD6FE]/70">Salon Service Profile</span>
                   </div>
                 )}
 
@@ -702,7 +702,7 @@ const PublicHomepage: React.FC = () => {
                 {/* Top Left Badges */}
                 <div className="absolute top-2.5 left-3 right-28 z-20 flex flex-wrap items-center gap-1.5 sm:top-3 sm:left-4 sm:right-auto sm:gap-2">
                   {viewingService.category_name && (
-                    <span className="max-w-full break-words px-2.5 py-0.5 sm:px-3 sm:py-1 bg-[#047857]/95 backdrop-blur-md text-white text-[10px] sm:text-xs font-bold rounded-full shadow-md">
+                    <span className="max-w-full break-words px-2.5 py-0.5 sm:px-3 sm:py-1 bg-[#7C3AED]/95 backdrop-blur-md text-white text-[10px] sm:text-xs font-bold rounded-full shadow-md">
                       {viewingService.category_name}
                     </span>
                   )}
@@ -757,7 +757,7 @@ const PublicHomepage: React.FC = () => {
                     {modalSize === 'fullscreen' ? (
                       <FaCompress className="text-[11px] sm:text-xs text-amber-300" />
                     ) : modalSize === 'expanded' ? (
-                      <FaExpand className="text-[11px] sm:text-xs text-[#A7F3D0]" />
+                      <FaExpand className="text-[11px] sm:text-xs text-[#DDD6FE]" />
                     ) : (
                       <FaExpand className="text-[11px] sm:text-xs" />
                     )}
@@ -787,7 +787,7 @@ const PublicHomepage: React.FC = () => {
                         {viewingService.is_available ? 'Available for Booking' : 'Currently Unavailable'}
                       </span>
                       <span className="text-white/80 text-xs hidden sm:inline-flex items-center gap-1 font-medium bg-black/40 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/10">
-                        <FaClock className="text-[#A7F3D0] text-[11px]" />
+                        <FaClock className="text-[#DDD6FE] text-[11px]" />
                         {formatDuration(viewingService.duration_minutes)}
                       </span>
                     </div>
@@ -827,7 +827,7 @@ const PublicHomepage: React.FC = () => {
                               </span>
                             </>
                           ) : (
-                            <span className="text-2xl sm:text-3xl font-heading font-black text-[#047857] dark:text-[#10B981]">
+                            <span className="text-2xl sm:text-3xl font-heading font-black text-[#7C3AED] dark:text-[#10B981]">
                               {viewingService.price} <span className="text-xs font-bold text-slate-400">ETB</span>
                             </span>
                           )}
@@ -870,8 +870,8 @@ const PublicHomepage: React.FC = () => {
                       </div>
 
                       {/* Multi-Branch Availability Card */}
-                      <div className="p-3.5 rounded-2xl bg-[#ECFDF5]/60 dark:bg-[#064E3B]/30 border border-[#A7F3D0]/70 dark:border-[#064E3B]/60 flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-xl bg-[#047857]/10 dark:bg-indigo-400/20 text-[#047857] dark:text-[#10B981] flex items-center justify-center shrink-0">
+                      <div className="p-3.5 rounded-2xl bg-[#F5F3FF]/60 dark:bg-[#4C1D95]/30 border border-[#DDD6FE]/70 dark:border-[#4C1D95]/60 flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-xl bg-[#7C3AED]/10 dark:bg-indigo-400/20 text-[#7C3AED] dark:text-[#10B981] flex items-center justify-center shrink-0">
                           <FaBuilding className="text-sm" />
                         </div>
                         <div className="text-xs min-w-0">
@@ -886,7 +886,7 @@ const PublicHomepage: React.FC = () => {
                       {/* Specs Grid - No Truncation, Full Responsiveness */}
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                         <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
-                          <div className="flex items-center gap-1.5 text-xs text-[#047857] dark:text-[#10B981] font-bold mb-1">
+                          <div className="flex items-center gap-1.5 text-xs text-[#7C3AED] dark:text-[#10B981] font-bold mb-1">
                             <FaClock /> Duration
                           </div>
                           <div className="text-sm font-black text-slate-800 dark:text-white">
@@ -924,7 +924,7 @@ const PublicHomepage: React.FC = () => {
 
                       {/* Short Description Quote */}
                       {viewingService.short_description && (
-                        <div className="p-3.5 rounded-xl bg-[#ECFDF5]/70 dark:bg-[#064E3B]/40 border-l-4 border-[#047857] text-xs sm:text-sm font-medium text-indigo-950 dark:text-indigo-200 italic">
+                        <div className="p-3.5 rounded-xl bg-[#F5F3FF]/70 dark:bg-[#4C1D95]/40 border-l-4 border-[#7C3AED] text-xs sm:text-sm font-medium text-indigo-950 dark:text-indigo-200 italic">
                           "{viewingService.short_description}"
                         </div>
                       )}
@@ -967,7 +967,7 @@ const PublicHomepage: React.FC = () => {
                               </span>
                             </>
                           ) : (
-                            <span className="text-2xl sm:text-3xl font-heading font-black text-[#047857] dark:text-[#10B981]">
+                            <span className="text-2xl sm:text-3xl font-heading font-black text-[#7C3AED] dark:text-[#10B981]">
                               {viewingService.price} <span className="text-xs font-bold text-slate-400">ETB</span>
                             </span>
                           )}
@@ -988,7 +988,7 @@ const PublicHomepage: React.FC = () => {
                     {/* Specs Grid - No Truncation, Clean Responsive Columns */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                       <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
-                        <div className="flex items-center gap-1.5 text-xs text-[#047857] dark:text-[#10B981] font-bold mb-1">
+                        <div className="flex items-center gap-1.5 text-xs text-[#7C3AED] dark:text-[#10B981] font-bold mb-1">
                           <FaClock /> Duration
                         </div>
                         <div className="text-sm font-black text-slate-800 dark:text-white">
@@ -1027,15 +1027,15 @@ const PublicHomepage: React.FC = () => {
                     {/* Multi-Branch Salon Availability Info */}
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-1 text-xs sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-center gap-2">
-                        <FaBuilding className="text-[#059669]" />
+                        <FaBuilding className="text-[#6D28D9]" />
                         <span className="font-semibold text-slate-600 dark:text-slate-300">Multi-Branch Access:</span>
                       </div>
-                      <span className="font-bold text-[#047857] dark:text-[#10B981]">Available across all active branches</span>
+                      <span className="font-bold text-[#7C3AED] dark:text-[#10B981]">Available across all active branches</span>
                     </div>
 
                     {/* Short Description Quote if available */}
                     {viewingService.short_description && (
-                      <div className="p-3.5 rounded-xl bg-[#ECFDF5]/70 dark:bg-[#064E3B]/40 border-l-4 border-[#047857] text-xs sm:text-sm font-medium text-indigo-950 dark:text-indigo-200 italic">
+                      <div className="p-3.5 rounded-xl bg-[#F5F3FF]/70 dark:bg-[#4C1D95]/40 border-l-4 border-[#7C3AED] text-xs sm:text-sm font-medium text-indigo-950 dark:text-indigo-200 italic">
                         "{viewingService.short_description}"
                       </div>
                     )}
@@ -1116,7 +1116,7 @@ const PublicHomepage: React.FC = () => {
                     disabled={!viewingService.is_available}
                     className={`col-span-2 w-full sm:col-span-1 sm:w-auto sm:ml-auto px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 sm:gap-2 shadow-lg transition-all ${
                       viewingService.is_available
-                        ? 'bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-600/30 active:scale-95 cursor-pointer ring-2 ring-emerald-400/20'
+                        ? 'bg-gradient-to-r from-[#7C3AED] via-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white shadow-[#7C3AED]/30 active:scale-95 cursor-pointer ring-2 ring-[#A78BFA]/25'
                         : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
                     }`}
                   >
@@ -1138,7 +1138,7 @@ const PublicHomepage: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <h4 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
-                          <FaShareAlt className="text-[#059669]" />
+                          <FaShareAlt className="text-[#6D28D9]" />
                           <span>{t('public_homepage.share_service')}</span>
                         </h4>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -1167,7 +1167,7 @@ const PublicHomepage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleSocialShare('whatsapp', viewingService)}
-                        className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition-all active:scale-95"
+                        className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-500 hover:bg-[#7C3AED] text-white text-xs font-bold shadow-sm transition-all active:scale-95"
                       >
                         <FaWhatsapp className="text-base" />
                         <span>{t('public_homepage.share_whatsapp')}</span>

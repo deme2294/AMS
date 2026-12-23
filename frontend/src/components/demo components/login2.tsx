@@ -130,7 +130,7 @@ const LoginPage = () => {
             <div className="flex items-center space-x-4 mb-8">
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl blur-lg opacity-60 animate-pulse"></div>
-                <div className="relative w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-700 rounded-2xl flex items-center justify-center shadow-2xl">
+                <div className="relative w-16 h-16 bg-gradient-to-br from-[#7C3AED] to-purple-700 rounded-2xl flex items-center justify-center shadow-2xl">
                   <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                   </svg>
@@ -307,7 +307,7 @@ const LoginPage = () => {
                       onChange={handleChange}
                       onFocus={() => setIsFormFocused(true)}
                       onBlur={() => setIsFormFocused(false)}
-                      className="w-full pl-12 pr-4 py-4 bg-slate-800/50 border border-slate-600/50 focus:border-blue-500/50 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full pl-12 pr-4 py-4 bg-slate-800/50 border border-slate-600/50 focus:border-[#7C3AED]/50 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="Enter your email address"
                       autoComplete="username"
                       disabled={isLoading}
@@ -335,7 +335,7 @@ const LoginPage = () => {
                       onChange={handleChange}
                       onFocus={() => setIsFormFocused(true)}
                       onBlur={() => setIsFormFocused(false)}
-                      className="w-full pl-12 pr-12 py-4 bg-slate-800/50 border border-slate-600/50 focus:border-blue-500/50 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full pl-12 pr-12 py-4 bg-slate-800/50 border border-slate-600/50 focus:border-[#7C3AED]/50 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="Enter your password"
                       autoComplete="current-password"
                       disabled={isLoading}
@@ -365,7 +365,7 @@ const LoginPage = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-4 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-4 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-[#7C3AED] to-purple-600 hover:from-[#6D28D9] hover:to-purple-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isLoading ? (
                     <div className="flex items-center justify-center space-x-2">

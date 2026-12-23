@@ -258,20 +258,20 @@ const DashboardOverview: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Welcome Hero Banner */}
-      <div className="p-6 md:p-8 rounded-3xl relative overflow-hidden bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-800 dark:from-emerald-900 dark:via-emerald-950 dark:to-teal-950 text-white border border-emerald-500/25 shadow-xl">
-        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-1/3 -mb-8 w-48 h-48 bg-teal-400/15 rounded-full blur-2xl pointer-events-none"></div>
+      <div className="p-5 sm:p-6 md:p-8 rounded-3xl relative overflow-hidden bg-gradient-to-r from-[#7C3AED] via-[#6D28D9] to-[#5B21B6] dark:from-[#5B21B6] dark:via-[#4C1D95] dark:to-[#2E1065] text-white border border-[#A78BFA]/30 shadow-xl">
+        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-[#C084FC]/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-0 left-1/3 -mb-8 w-48 h-48 bg-[#A78BFA]/20 rounded-full blur-2xl pointer-events-none"></div>
         
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-3">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#EDE9FE] text-xs font-semibold uppercase tracking-wider mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#EDE9FE] animate-pulse"></span>
               Live Operations
             </div>
-            <h1 className="text-2xl md:text-4xl font-heading font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-heading font-extrabold text-white tracking-tight break-words">
               Welcome back, {user?.name}!
             </h1>
-            <p className="text-slate-300 text-sm md:text-base mt-2 max-w-xl">
+            <p className="text-[#EDE9FE]/90 text-sm md:text-base mt-2 max-w-xl">
               {isAdmin && 'System Administration & Full Operational Control Center.'}
               {isManager && 'Branch Analytics, Booking Approvals & Queue Overview.'}
               {isBarber && 'Your Service Schedule, Assigned Queue & Performance.'}
@@ -280,12 +280,12 @@ const DashboardOverview: React.FC = () => {
             </p>
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={handleRefresh}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold backdrop-blur-md border border-white/15 active:scale-95 transition-all shadow-sm"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-semibold backdrop-blur-md border border-white/20 active:scale-95 transition-all shadow-sm whitespace-nowrap"
             >
-              <svg className="h-4 w-4 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-4 w-4 text-[#EDE9FE] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
               <span>Refresh</span>
@@ -293,9 +293,9 @@ const DashboardOverview: React.FC = () => {
             {(isAdmin || isManager) && (
               <button
                 onClick={handleExport}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-sm font-semibold shadow-lg shadow-emerald-500/25 active:scale-95 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#5B21B6] hover:bg-[#F5F3FF] text-sm font-bold shadow-lg shadow-black/15 active:scale-95 transition-all whitespace-nowrap"
               >
-                <svg className="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
                 <span>Export Data</span>
@@ -305,7 +305,7 @@ const DashboardOverview: React.FC = () => {
         </div>
 
         {lastRefresh && (
-          <p className="text-[11px] text-slate-400 mt-4">
+          <p className="text-[11px] text-[#EDE9FE]/75 mt-4 relative z-10">
             Last synchronized: {lastRefresh.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
           </p>
         )}
@@ -314,10 +314,10 @@ const DashboardOverview: React.FC = () => {
       {/* Quick Actions - Role Based */}
       <div>
         <h2 className="text-base font-heading font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-          <span className="w-1.5 h-4 bg-[#047857] rounded-full"></span>
+          <span className="w-1.5 h-4 bg-[#7C3AED] rounded-full"></span>
           Quick Actions
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {/* Admin/Manager/Receptionist: Review Bookings */}
           {(isAdmin || isManager || isReceptionist) && (
             <Link to={`/${rolePrefix}/services/review`} className="glass-card-hover p-5 flex flex-col items-center justify-center text-center group">
@@ -333,7 +333,7 @@ const DashboardOverview: React.FC = () => {
           {/* Admin/Manager/Receptionist/Barber: Manage Queue */}
           {(isAdmin || isManager || isReceptionist || isBarber) && (
             <Link to={`/${rolePrefix}/services/queue`} className="glass-card-hover p-5 flex flex-col items-center justify-center text-center group">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-[#7C3AED] group-hover:text-white transition-all shadow-sm">
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
@@ -344,12 +344,12 @@ const DashboardOverview: React.FC = () => {
 
           {/* All: View Services */}
           <Link to={`/${rolePrefix}/services`} className="glass-card-hover p-5 flex flex-col items-center justify-center text-center group">
-            <div className="w-12 h-12 rounded-2xl bg-[#F5E6B3]/50 dark:bg-[#D4AF37]/15 text-[#A88724] dark:text-[#F5E6B3] flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-[#D4AF37] group-hover:text-[#022C22] transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-[#EDE9FE]/50 dark:bg-[#A78BFA]/15 text-[#5B21B6] dark:text-[#EDE9FE] flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-[#A78BFA] group-hover:text-[#4C1D95] transition-all shadow-sm">
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
               </svg>
             </div>
-            <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#A88724] dark:group-hover:text-[#F5E6B3] transition-colors">All Services</span>
+            <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#5B21B6] dark:group-hover:text-[#EDE9FE] transition-colors">All Services</span>
           </Link>
 
           {/* Admin/Manager: View Analytics */}
@@ -370,12 +370,12 @@ const DashboardOverview: React.FC = () => {
       {shouldLoadGeneralStats && dashboardStats && (
       <div>
         <h2 className="text-base font-heading font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-          <span className="w-1.5 h-4 bg-[#047857] rounded-full"></span>
+          <span className="w-1.5 h-4 bg-[#7C3AED] rounded-full"></span>
           Key Metrics
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-8">
           {/* Users Card */}
-          <div className="glass-card-hover p-5 relative overflow-hidden border-t-2 border-t-[#047857]">
+          <div className="glass-card-hover p-5 relative overflow-hidden border-t-2 border-t-[#7C3AED]">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Users</p>
@@ -477,7 +477,7 @@ const DashboardOverview: React.FC = () => {
       {shouldLoadServiceStats && serviceStats && (
         <div className="mb-8">
           <h2 className="text-base font-heading font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-            <span className="w-1.5 h-4 bg-emerald-600 rounded-full"></span>
+            <span className="w-1.5 h-4 bg-[#7C3AED] rounded-full"></span>
             Booking Performance
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
@@ -488,7 +488,7 @@ const DashboardOverview: React.FC = () => {
                   <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Bookings</p>
                   <p className="text-3xl font-heading font-black text-slate-900 dark:text-white mt-1.5 tracking-tight">{serviceStats.total || 0}</p>
                 </div>
-                <div className="w-12 h-12 rounded-2xl bg-[#059669]/10 text-[#047857] dark:text-[#10B981] flex items-center justify-center shadow-inner">
+                <div className="w-12 h-12 rounded-2xl bg-[#6D28D9]/10 text-[#7C3AED] dark:text-[#10B981] flex items-center justify-center shadow-inner">
                   <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                   </svg>
@@ -601,7 +601,7 @@ const DashboardOverview: React.FC = () => {
         <div className="glass-card p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <svg className="h-5 w-5 text-[#059669]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-5 w-5 text-[#6D28D9]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
               Complaints Status Distribution
@@ -618,7 +618,7 @@ const DashboardOverview: React.FC = () => {
                   'Resolved': { bg: 'from-emerald-400 to-emerald-600', text: 'text-emerald-600 dark:text-emerald-400' },
                   'Closed': { bg: 'from-slate-400 to-slate-600', text: 'text-slate-600 dark:text-slate-400' },
                   'Approved': { bg: 'from-purple-400 to-purple-600', text: 'text-purple-600 dark:text-purple-400' },
-                  'Assigned': { bg: 'from-teal-400 to-teal-600', text: 'text-teal-600 dark:text-teal-400' }
+                  'Assigned': { bg: 'from-teal-400 to-[#6D28D9]', text: 'text-teal-600 dark:text-teal-400' }
                 };
                 const color = colors[status.status] || { bg: 'from-slate-400 to-slate-500', text: 'text-slate-600' };
                 const percentage = complaintAnalytics.total > 0 ? ((status.count / complaintAnalytics.total) * 100).toFixed(1) : 0;
@@ -647,7 +647,7 @@ const DashboardOverview: React.FC = () => {
         <div className="glass-card p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <svg className="h-5 w-5 text-[#D4AF37]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-5 w-5 text-[#A78BFA]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
               </svg>
               Complaints by Category
@@ -658,12 +658,12 @@ const DashboardOverview: React.FC = () => {
               const maxCount = Math.max(...complaintAnalytics.categoryBreakdown.map(c => c.count));
               const percentage = maxCount > 0 ? ((category.count / maxCount) * 100).toFixed(1) : 0;
               const categoryGradients = [
-                'from-[#047857] to-[#064E3B]',
-                'from-[#D4AF37] to-[#A88724]',
-                'from-emerald-500 to-emerald-700',
+                'from-[#7C3AED] to-[#4C1D95]',
+                'from-[#A78BFA] to-[#5B21B6]',
+                'from-[#8B5CF6] to-emerald-700',
                 'from-teal-500 to-teal-700',
                 'from-amber-500 to-amber-600',
-                'from-[#064E3B] to-[#022C22]'
+                'from-[#4C1D95] to-[#4C1D95]'
               ];
               const gradient = categoryGradients[index % categoryGradients.length];
               return (
@@ -748,7 +748,7 @@ const DashboardOverview: React.FC = () => {
                   </div>
                   <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
                     <div 
-                      className="bg-gradient-to-r from-teal-400 to-teal-600 h-2.5 rounded-full transition-all duration-700 ease-out" 
+                      className="bg-gradient-to-r from-teal-400 to-[#6D28D9] h-2.5 rounded-full transition-all duration-700 ease-out" 
                       style={{ width: `${percentage}%` }}
                     ></div>
                   </div>
@@ -768,12 +768,12 @@ const DashboardOverview: React.FC = () => {
       <div className="glass-card overflow-hidden mb-8">
         <div className="p-5 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
           <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <svg className="h-5 w-5 text-[#059669]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-5 w-5 text-[#6D28D9]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             Recent Complaints
           </h3>
-          <Link to={`/${rolePrefix}/complaints`} className="text-xs font-semibold text-[#047857] dark:text-[#10B981] hover:underline">
+          <Link to={`/${rolePrefix}/complaints`} className="text-xs font-semibold text-[#7C3AED] dark:text-[#10B981] hover:underline">
             View All &rarr;
           </Link>
         </div>

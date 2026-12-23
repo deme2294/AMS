@@ -23,9 +23,9 @@ interface ComplaintAnalytics {
 const statusColors: Record<string, string> = {
   Pending: 'bg-amber-500',
   'In Progress': 'bg-sky-500',
-  Resolved: 'bg-[#047857]',
+  Resolved: 'bg-[#7C3AED]',
   Closed: 'bg-slate-500',
-  Approved: 'bg-[#D4AF37]',
+  Approved: 'bg-[#A78BFA]',
   Assigned: 'bg-teal-500',
 };
 
@@ -33,7 +33,7 @@ const priorityColors: Record<string, string> = {
   High: 'bg-rose-500',
   Critical: 'bg-rose-600',
   Medium: 'bg-amber-500',
-  Low: 'bg-[#047857]',
+  Low: 'bg-[#7C3AED]',
 };
 
 const ComplaintAnalyticsPage: React.FC = () => {
@@ -77,7 +77,7 @@ const ComplaintAnalyticsPage: React.FC = () => {
   if (isCustomer) {
     return (
       <div className="max-w-3xl mx-auto p-6">
-        <div className="bg-white dark:bg-[#14251D] border border-[#E5E7EB] dark:border-[#1E3A2F] rounded-2xl p-8 text-center shadow-sm">
+        <div className="bg-white dark:bg-[#1E293B] border border-[#E5E7EB] dark:border-[#334155] rounded-2xl p-8 text-center shadow-sm">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
             Staff & Admin Analytics Only
           </h2>
@@ -87,7 +87,7 @@ const ComplaintAnalyticsPage: React.FC = () => {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               to="/customer/complaints"
-              className="px-5 py-2.5 bg-[#047857] hover:bg-[#064E3B] text-white text-sm font-semibold rounded-xl transition-colors"
+              className="px-5 py-2.5 bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-sm font-semibold rounded-xl transition-colors"
             >
               My Complaints
             </Link>
@@ -112,7 +112,7 @@ const ComplaintAnalyticsPage: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-white dark:bg-[#14251D] rounded-2xl shadow-sm p-5 border border-[#E5E7EB] dark:border-[#1E3A2F]">
+            <div key={i} className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-sm p-5 border border-[#E5E7EB] dark:border-[#334155]">
               <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded animate-pulse w-24 mb-4"></div>
               <div className="h-8 bg-slate-200 dark:bg-slate-800 rounded animate-pulse w-16"></div>
             </div>
@@ -133,7 +133,7 @@ const ComplaintAnalyticsPage: React.FC = () => {
           <p className="text-sm text-rose-600 dark:text-rose-400 mb-5">{error}</p>
           <button
             onClick={loadAnalytics}
-            className="px-5 py-2.5 bg-[#047857] hover:bg-[#064E3B] text-white text-sm font-semibold rounded-xl transition-colors inline-flex items-center"
+            className="px-5 py-2.5 bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-sm font-semibold rounded-xl transition-colors inline-flex items-center"
           >
             Try Again
           </button>
@@ -157,7 +157,7 @@ const ComplaintAnalyticsPage: React.FC = () => {
               Complaint Analytics
             </h1>
             {isBarber && (
-              <span className="px-2.5 py-0.5 text-xs font-bold rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 whitespace-nowrap">
+              <span className="px-2.5 py-0.5 text-xs font-bold rounded-full bg-[#F5F3FF] dark:bg-emerald-950/60 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-800/60 whitespace-nowrap">
                 Assigned to Me
               </span>
             )}
@@ -172,16 +172,16 @@ const ComplaintAnalyticsPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             onClick={loadAnalytics}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-[#14251D] rounded-xl shadow-sm border border-[#E5E7EB] dark:border-[#1E3A2F] hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/40 text-sm font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-[#1E293B] rounded-xl shadow-sm border border-[#E5E7EB] dark:border-[#334155] hover:bg-[#F5F3FF] dark:hover:bg-emerald-950/40 text-sm font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap transition-colors"
           >
-            <svg className="h-4 w-4 text-[#047857] dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-4 w-4 text-[#7C3AED] dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
             <span>Refresh</span>
           </button>
           <Link
             to={`/${rolePrefix}/dashboard/overview`}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#047857] hover:bg-[#064E3B] rounded-xl shadow-sm text-sm font-semibold text-white whitespace-nowrap transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#7C3AED] hover:bg-[#4C1D95] rounded-xl shadow-sm text-sm font-semibold text-white whitespace-nowrap transition-colors"
           >
             <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2v8a2 2 0 002 2h10a2 2 0 002-2V10l2 2" />
@@ -193,7 +193,7 @@ const ComplaintAnalyticsPage: React.FC = () => {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
-        <div className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-[#047857] shadow-sm min-w-0">
+        <div className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] border-t-2 border-t-[#7C3AED] shadow-sm min-w-0">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -201,7 +201,7 @@ const ComplaintAnalyticsPage: React.FC = () => {
               </p>
               <p className="text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">{totalCount}</p>
             </div>
-            <div className="w-11 h-11 rounded-xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-[#F5F3FF] dark:bg-emerald-950/60 text-[#7C3AED] dark:text-emerald-400 flex items-center justify-center shrink-0">
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
@@ -209,15 +209,15 @@ const ComplaintAnalyticsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-[#D4AF37] shadow-sm min-w-0">
+        <div className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] border-t-2 border-t-[#A78BFA] shadow-sm min-w-0">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Pending
               </p>
-              <p className="text-3xl font-extrabold text-[#A88724] dark:text-[#F5E6B3] mt-1.5">{pendingCount}</p>
+              <p className="text-3xl font-extrabold text-[#5B21B6] dark:text-[#EDE9FE] mt-1.5">{pendingCount}</p>
             </div>
-            <div className="w-11 h-11 rounded-xl bg-[#F5E6B3]/50 dark:bg-[#D4AF37]/15 text-[#A88724] dark:text-[#F5E6B3] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-[#EDE9FE]/50 dark:bg-[#A78BFA]/15 text-[#5B21B6] dark:text-[#EDE9FE] flex items-center justify-center shrink-0">
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
@@ -225,7 +225,7 @@ const ComplaintAnalyticsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-sky-600 shadow-sm min-w-0">
+        <div className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] border-t-2 border-t-sky-600 shadow-sm min-w-0">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -241,13 +241,13 @@ const ComplaintAnalyticsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-emerald-500 shadow-sm min-w-0">
+        <div className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] border-t-2 border-t-emerald-500 shadow-sm min-w-0">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Resolved
               </p>
-              <p className="text-3xl font-extrabold text-[#047857] dark:text-emerald-400 mt-1.5">{resolvedCount}</p>
+              <p className="text-3xl font-extrabold text-[#7C3AED] dark:text-emerald-400 mt-1.5">{resolvedCount}</p>
             </div>
             <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -260,9 +260,9 @@ const ComplaintAnalyticsPage: React.FC = () => {
 
       {/* Breakdown Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-        <div className="bg-white dark:bg-[#14251D] rounded-2xl shadow-sm p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#1E3A2F]">
+        <div className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-sm p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#334155]">
           <h3 className="text-base font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2">
-            <svg className="h-5 w-5 text-[#047857] dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-5 w-5 text-[#7C3AED] dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
             <span>Complaints by Status</span>
@@ -293,9 +293,9 @@ const ComplaintAnalyticsPage: React.FC = () => {
           )}
         </div>
 
-        <div className="bg-white dark:bg-[#14251D] rounded-2xl shadow-sm p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#1E3A2F]">
+        <div className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-sm p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#334155]">
           <h3 className="text-base font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2">
-            <svg className="h-5 w-5 text-[#047857] dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-5 w-5 text-[#7C3AED] dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
             </svg>
             <span>Complaints by Category</span>
@@ -306,9 +306,9 @@ const ComplaintAnalyticsPage: React.FC = () => {
                 const maxCount = Math.max(...analytics.categoryBreakdown.map((c) => c.count));
                 const percentage = maxCount > 0 ? ((category.count / maxCount) * 100).toFixed(1) : '0.0';
                 const categoryColors = [
-                  'bg-[#047857]',
-                  'bg-[#059669]',
-                  'bg-[#D4AF37]',
+                  'bg-[#7C3AED]',
+                  'bg-[#6D28D9]',
+                  'bg-[#A78BFA]',
                   'bg-sky-500',
                   'bg-teal-500',
                   'bg-emerald-400',
@@ -335,9 +335,9 @@ const ComplaintAnalyticsPage: React.FC = () => {
           )}
         </div>
 
-        <div className="bg-white dark:bg-[#14251D] rounded-2xl shadow-sm p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#1E3A2F]">
+        <div className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-sm p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#334155]">
           <h3 className="text-base font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2">
-            <svg className="h-5 w-5 text-[#D4AF37] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-5 w-5 text-[#A78BFA] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
             <span>Complaints by Priority</span>
@@ -368,9 +368,9 @@ const ComplaintAnalyticsPage: React.FC = () => {
           )}
         </div>
 
-        <div className="bg-white dark:bg-[#14251D] rounded-2xl shadow-sm p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#1E3A2F]">
+        <div className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-sm p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#334155]">
           <h3 className="text-base font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2">
-            <svg className="h-5 w-5 text-[#047857] dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-5 w-5 text-[#7C3AED] dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
             </svg>
             <span>Complaints by Type</span>
@@ -387,7 +387,7 @@ const ComplaintAnalyticsPage: React.FC = () => {
                     </div>
                     <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
                       <div
-                        className="bg-[#059669] h-2.5 rounded-full transition-all duration-500 ease-out"
+                        className="bg-[#6D28D9] h-2.5 rounded-full transition-all duration-500 ease-out"
                         style={{ width: `${percentage}%` }}
                       ></div>
                     </div>
@@ -402,16 +402,16 @@ const ComplaintAnalyticsPage: React.FC = () => {
       </div>
 
       {/* Recent Complaints Table */}
-      <div className="bg-white dark:bg-[#14251D] rounded-2xl shadow-sm p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#1E3A2F]">
+      <div className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-sm p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#334155]">
         <h3 className="text-base font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2">
-          <svg className="h-5 w-5 text-[#047857] dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="h-5 w-5 text-[#7C3AED] dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <span>Recent Complaints</span>
         </h3>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-[#E5E7EB] dark:divide-[#1E3A2F]">
-            <thead className="bg-slate-50 dark:bg-[#0B1713]">
+          <table className="min-w-full divide-y divide-[#E5E7EB] dark:divide-[#334155]">
+            <thead className="bg-slate-50 dark:bg-[#0F172A]">
               <tr>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider whitespace-nowrap">Title</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider whitespace-nowrap">Status</th>
@@ -419,14 +419,14 @@ const ComplaintAnalyticsPage: React.FC = () => {
                 <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider whitespace-nowrap">Date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E7EB] dark:divide-[#1E3A2F]">
+            <tbody className="divide-y divide-[#E5E7EB] dark:divide-[#334155]">
               {analytics?.recentComplaints?.slice(0, 10).map((complaint) => (
-                <tr key={complaint.complaint_id} className="hover:bg-[#ECFDF5]/60 dark:hover:bg-emerald-950/30 transition-colors">
+                <tr key={complaint.complaint_id} className="hover:bg-[#F5F3FF]/60 dark:hover:bg-emerald-950/30 transition-colors">
                   <td className="px-4 py-3.5 whitespace-nowrap text-sm text-slate-900 dark:text-white font-medium">
                     {complaint.title}
                   </td>
                   <td className="px-4 py-3.5 whitespace-nowrap">
-                    <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60">
+                    <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[#F5F3FF] dark:bg-emerald-950/60 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-800/60">
                       {complaint.status}
                     </span>
                   </td>

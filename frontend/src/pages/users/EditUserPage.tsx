@@ -95,7 +95,7 @@ const EditUserPage: React.FC = () => {
         </div>
         <input
           type={type} name={name} value={value} placeholder={placeholder} disabled={disabled} onChange={handleChange}
-          className={`w-full pl-14 pr-6 py-4 rounded-[1.8rem] text-sm font-bold transition-all ${disabled ? 'bg-slate-50 dark:bg-slate-800/20 text-slate-300 border-none opacity-60' : 'bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 text-slate-800 dark:text-white'}`}
+          className={`w-full pl-14 pr-6 py-4 rounded-[1.8rem] text-sm font-bold transition-all ${disabled ? 'bg-slate-50 dark:bg-slate-800/20 text-slate-300 border-none opacity-60' : 'bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 focus:ring-4 focus:ring-[#7C3AED]/10 focus:border-[#7C3AED] text-slate-800 dark:text-white'}`}
         />
       </div>
     </div>
@@ -122,9 +122,9 @@ const EditUserPage: React.FC = () => {
       <div className="max-w-2xl mx-auto space-y-5">
         <button
           onClick={() => navigate('/users/all')}
-          className="flex items-center gap-2.5 text-slate-400 hover:text-[#047857] transition-all font-black uppercase tracking-[0.2em] text-[10px] group"
+          className="flex items-center gap-2.5 text-slate-400 hover:text-[#7C3AED] transition-all font-black uppercase tracking-[0.2em] text-[10px] group"
         >
-          <div className="w-8 h-8 rounded-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-center shadow-sm group-hover:-translate-x-1 group-hover:bg-[#047857] group-hover:text-white transition-all">
+          <div className="w-8 h-8 rounded-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-center shadow-sm group-hover:-translate-x-1 group-hover:bg-[#7C3AED] group-hover:text-white transition-all">
             <FaArrowLeft />
           </div>
           {t('users_page.back_to_dashboard')}
@@ -172,7 +172,7 @@ const EditUserPage: React.FC = () => {
                             </div>
                             <input
                                 type={showPassword ? "text" : "password"} name="password" value={formData.password} onChange={handleChange} placeholder="••••••••••••"
-                                className="w-full pl-14 pr-14 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[1.8rem] text-sm font-bold tracking-widest font-mono focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all text-slate-800 dark:text-white"
+                                className="w-full pl-14 pr-14 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[1.8rem] text-sm font-bold tracking-widest font-mono focus:ring-4 focus:ring-[#7C3AED]/10 focus:border-[#7C3AED] transition-all text-slate-800 dark:text-white"
                             />
                             <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-300 hover:text-blue-500 p-2">
                                 {showPassword ? <FaEyeSlash /> : <FaEye />}
@@ -186,7 +186,7 @@ const EditUserPage: React.FC = () => {
                             <div className="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none text-slate-300"><FaBuilding /></div>
                             <select
                                 name="department_id" required value={formData.department_id} onChange={handleChange}
-                                className="w-full pl-14 pr-10 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[1.8rem] text-sm font-bold appearance-none cursor-pointer focus:ring-4 focus:ring-blue-500/10 transition-all text-slate-800 dark:text-white"
+                                className="w-full pl-14 pr-10 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[1.8rem] text-sm font-bold appearance-none cursor-pointer focus:ring-4 focus:ring-[#7C3AED]/10 transition-all text-slate-800 dark:text-white"
                             >
                                 <option value="">{t('users_page.select_dept')}</option>
                                 {departments.map(d => <option key={d.department_id} value={d.department_id}>{d.name}</option>)}
@@ -200,7 +200,7 @@ const EditUserPage: React.FC = () => {
                             <div className="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none text-slate-300"><FaShieldAlt /></div>
                             <select
                                 name="role_id" required value={formData.role_id} onChange={handleChange}
-                                className="w-full pl-14 pr-10 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[1.8rem] text-sm font-bold appearance-none cursor-pointer focus:ring-4 focus:ring-blue-500/10 transition-all text-slate-800 dark:text-white"
+                                className="w-full pl-14 pr-10 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[1.8rem] text-sm font-bold appearance-none cursor-pointer focus:ring-4 focus:ring-[#7C3AED]/10 transition-all text-slate-800 dark:text-white"
                             >
                                 <option value="">{t('users_page.select_role')}</option>
                                 {roles.map(r => <option key={r.role_id} value={r.role_id}>{r.role_name}</option>)}

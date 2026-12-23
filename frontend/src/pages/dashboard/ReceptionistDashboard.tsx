@@ -88,7 +88,7 @@ const ReceptionistDashboard: React.FC = () => {
     <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8 animate-fade-in">
       {/* Header */}
       <div className="section-green rounded-2xl p-5 sm:p-6">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-700 to-teal-600 dark:from-emerald-400 dark:to-teal-300 bg-clip-text text-transparent">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-700 to-[#6D28D9] dark:from-emerald-400 dark:to-teal-300 bg-clip-text text-transparent">
           Receptionist Desk
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -100,7 +100,7 @@ const ReceptionistDashboard: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <Link
           to={`/${rolePrefix}/services/review`}
-          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600 text-white rounded-2xl transition-all shadow-md active:scale-98"
+          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-sky-600 to-[#6D28D9] hover:from-sky-500 hover:to-blue-600 text-white rounded-2xl transition-all shadow-md active:scale-98"
         >
           <FaClipboardList className="text-2xl sm:text-3xl mb-2" />
           <span className="font-bold text-xs sm:text-sm text-center">Review Bookings</span>
@@ -108,7 +108,7 @@ const ReceptionistDashboard: React.FC = () => {
 
         <Link
           to={`/${rolePrefix}/services/queue`}
-          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-[#D4AF37] to-[#A88724] hover:from-amber-400 hover:to-amber-600 text-[#022C22] hover:text-white rounded-2xl transition-all shadow-md active:scale-98"
+          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-[#A78BFA] to-[#5B21B6] hover:from-amber-400 hover:to-amber-600 text-[#4C1D95] hover:text-white rounded-2xl transition-all shadow-md active:scale-98"
         >
           <FaUsers className="text-2xl sm:text-3xl mb-2" />
           <span className="font-bold text-xs sm:text-sm text-center">Manage Queue</span>
@@ -124,7 +124,7 @@ const ReceptionistDashboard: React.FC = () => {
 
         <Link
           to={`/${rolePrefix}/dashboard/analytics`}
-          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-[#047857] to-[#064E3B] hover:from-emerald-600 hover:to-[#047857] text-white rounded-2xl transition-all shadow-md active:scale-98"
+          className="flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-[#7C3AED] to-[#4C1D95] hover:from-[#7C3AED] hover:to-[#7C3AED] text-white rounded-2xl transition-all shadow-md active:scale-98"
         >
           <FaChartLine className="text-2xl sm:text-3xl mb-2" />
           <span className="font-bold text-xs sm:text-sm text-center">Analytics</span>
@@ -210,7 +210,7 @@ const ReceptionistDashboard: React.FC = () => {
           </h2>
           <Link
             to={`/${rolePrefix}/services/review`}
-            className="px-3.5 py-1.5 bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-semibold rounded-lg transition-colors"
+            className="px-3.5 py-1.5 bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-semibold rounded-lg transition-colors"
           >
             Review All
           </Link>
@@ -240,7 +240,7 @@ const ReceptionistDashboard: React.FC = () => {
                   </span>
                   <Link
                     to={`/${rolePrefix}/services/review`}
-                    className="px-3 py-1 bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-400 hover:bg-[#047857] hover:text-white dark:hover:bg-[#047857] dark:hover:text-white text-xs font-bold rounded-lg transition-colors"
+                    className="px-3 py-1 bg-[#F5F3FF] dark:bg-emerald-950/50 text-[#7C3AED] dark:text-emerald-400 hover:bg-[#7C3AED] hover:text-white dark:hover:bg-[#7C3AED] dark:hover:text-white text-xs font-bold rounded-lg transition-colors"
                   >
                     Action
                   </Link>

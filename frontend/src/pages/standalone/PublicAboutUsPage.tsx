@@ -71,7 +71,7 @@ const PublicAboutUsPage: React.FC = () => {
   if (loading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center">
-        <div className="w-12 h-12 rounded-full border-4 border-[#047857] border-t-transparent animate-spin mb-4" />
+        <div className="w-12 h-12 rounded-full border-4 border-[#7C3AED] border-t-transparent animate-spin mb-4" />
         <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
           Loading our story...
         </p>
@@ -82,7 +82,7 @@ const PublicAboutUsPage: React.FC = () => {
   if (!content) {
     return (
       <div className="py-20 text-center">
-        <FaCut className="text-4xl text-[#047857] mx-auto mb-3" />
+        <FaCut className="text-4xl text-[#7C3AED] mx-auto mb-3" />
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">
           About Us content is currently unavailable
         </h2>
@@ -93,7 +93,7 @@ const PublicAboutUsPage: React.FC = () => {
   return (
     <div className="space-y-16 sm:space-y-20 pb-8">
         {/* 1. HERO SECTION: Excellence as a New Standard */}
-        <section className="relative overflow-hidden rounded-3xl bg-[#FAFBF9] dark:bg-[#0B1713] border border-[#E5E7EB] dark:border-[#1E3A2F] p-6 sm:p-10 lg:p-12 shadow-sm">
+        <section className="relative overflow-hidden rounded-3xl bg-[#FAFBF9] dark:bg-[#0F172A] border border-[#E5E7EB] dark:border-[#334155] p-6 sm:p-10 lg:p-12 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8 sm:mb-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -101,10 +101,10 @@ const PublicAboutUsPage: React.FC = () => {
               transition={{ duration: 0.5 }}
               className="lg:col-span-7"
             >
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-[#064E3B] dark:text-white leading-tight tracking-tight">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-[#4C1D95] dark:text-white leading-tight tracking-tight">
                 {content.hero.title_prefix}
                 <br />
-                <span className="italic font-semibold text-[#047857] dark:text-[#10B981]">
+                <span className="italic font-semibold text-[#7C3AED] dark:text-[#10B981]">
                   {content.hero.title_accent}
                 </span>
               </h1>
@@ -114,7 +114,7 @@ const PublicAboutUsPage: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="lg:col-span-5 lg:pl-6 border-l-2 border-[#D4AF37]/60"
+              className="lg:col-span-5 lg:pl-6 border-l-2 border-[#A78BFA]/60"
             >
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed m-0">
                 {content.hero.intro_note}
@@ -129,13 +129,13 @@ const PublicAboutUsPage: React.FC = () => {
               transition={{ duration: 0.6 }}
               className="lg:col-span-6"
             >
-              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 dark:border-[#1E3A2F] group aspect-[4/3] bg-slate-100 dark:bg-slate-900">
+              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 dark:border-[#334155] group aspect-[4/3] bg-slate-100 dark:bg-slate-900">
                 <img
                   src={resolveAboutImageUrl(content.hero.hero_image)}
                   alt="Salon Management System Sanctuary"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#022C22]/40 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#4C1D95]/40 via-transparent to-transparent pointer-events-none" />
               </div>
             </motion.div>
 
@@ -154,7 +154,7 @@ const PublicAboutUsPage: React.FC = () => {
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   to="/services"
-                  className="px-6 py-3 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white font-bold text-sm shadow-md shadow-[#047857]/20 inline-flex items-center gap-2 decoration-none transition-all"
+                  className="px-6 py-3 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white font-bold text-sm shadow-md shadow-[#7C3AED]/20 inline-flex items-center gap-2 decoration-none transition-all"
                 >
                   <FaCalendarAlt /> Explore Services & Book
                 </Link>
@@ -166,7 +166,7 @@ const PublicAboutUsPage: React.FC = () => {
         {/* 2. OUR CORE VALUES */}
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#064E3B] dark:text-white">
+            <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#4C1D95] dark:text-white">
               Our Core Values
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -182,13 +182,13 @@ const PublicAboutUsPage: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: idx * 0.06 }}
-                className="bg-white dark:bg-[#14251D] rounded-2xl p-6 border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm hover:shadow-md hover:border-[#047857]/40 transition-all"
+                className="bg-white dark:bg-[#1E293B] rounded-2xl p-6 border border-[#E5E7EB] dark:border-[#334155] shadow-sm hover:shadow-md hover:border-[#7C3AED]/40 transition-all"
               >
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 ${
                     val.highlighted
-                      ? 'bg-[#064E3B] text-white shadow-sm'
-                      : 'bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-300'
+                      ? 'bg-[#4C1D95] text-white shadow-sm'
+                      : 'bg-[#F5F3FF] dark:bg-emerald-950/60 text-[#7C3AED] dark:text-emerald-300'
                   }`}
                 >
                   <HiSparkles className="text-lg" />
@@ -207,7 +207,7 @@ const PublicAboutUsPage: React.FC = () => {
         {/* 3. OUR JOURNEY TIMELINE */}
         <section className="space-y-10">
           <div>
-            <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#064E3B] dark:text-white">
+            <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#4C1D95] dark:text-white">
               Our Journey
             </h2>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -215,7 +215,7 @@ const PublicAboutUsPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="relative space-y-12 pl-6 sm:pl-10 border-l-2 border-[#D1FAE5] dark:border-[#1E3A2F]">
+          <div className="relative space-y-12 pl-6 sm:pl-10 border-l-2 border-[#EDE9FE] dark:border-[#334155]">
             {content.journey_milestones.map((ms, idx) => (
               <motion.div
                 key={ms.id || idx}
@@ -226,7 +226,7 @@ const PublicAboutUsPage: React.FC = () => {
                 className="relative grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start"
               >
                 {/* Timeline dot */}
-                <span className="absolute -left-[31px] sm:-left-[47px] top-2 w-3.5 h-3.5 rounded-full bg-[#047857] ring-4 ring-[#ECFDF5] dark:ring-[#0B1713]" />
+                <span className="absolute -left-[31px] sm:-left-[47px] top-2 w-3.5 h-3.5 rounded-full bg-[#7C3AED] ring-4 ring-[#F5F3FF] dark:ring-[#0F172A]" />
 
                 <div className="lg:col-span-3">
                   <span className="text-3xl sm:text-4xl font-heading font-black text-slate-400 dark:text-slate-500">
@@ -236,7 +236,7 @@ const PublicAboutUsPage: React.FC = () => {
 
                 <div className="lg:col-span-9 space-y-4">
                   <div>
-                    <h3 className="text-lg font-bold text-[#047857] dark:text-emerald-400">
+                    <h3 className="text-lg font-bold text-[#7C3AED] dark:text-emerald-400">
                       {ms.title}
                     </h3>
                     <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
@@ -251,7 +251,7 @@ const PublicAboutUsPage: React.FC = () => {
                           key={imgIdx}
                           whileHover={{ y: -4, scale: 1.01 }}
                           transition={{ duration: 0.25 }}
-                          className="rounded-2xl overflow-hidden shadow-md border border-slate-200/80 dark:border-[#1E3A2F] aspect-[16/10] bg-slate-100 dark:bg-slate-900"
+                          className="rounded-2xl overflow-hidden shadow-md border border-slate-200/80 dark:border-[#334155] aspect-[16/10] bg-slate-100 dark:bg-slate-900"
                         >
                           <img
                             src={resolveAboutImageUrl(imgUrl)}
@@ -269,10 +269,10 @@ const PublicAboutUsPage: React.FC = () => {
         </section>
 
         {/* 4. OUR SPACE (ANIMATED / MOVABLE IMAGE CAROUSEL) */}
-        <section className="bg-white dark:bg-[#14251D] rounded-3xl p-6 sm:p-10 border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm">
+        <section className="bg-white dark:bg-[#1E293B] rounded-3xl p-6 sm:p-10 border border-[#E5E7EB] dark:border-[#334155] shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#064E3B] dark:text-white">
+              <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#4C1D95] dark:text-white">
                 {content.our_space.title}
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -288,7 +288,7 @@ const PublicAboutUsPage: React.FC = () => {
                     type="button"
                     onClick={handlePrevSpace}
                     aria-label="Previous space photo"
-                    className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#047857] hover:text-white hover:border-[#047857] flex items-center justify-center transition-colors"
+                    className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] flex items-center justify-center transition-colors"
                   >
                     <FaChevronLeft className="text-xs" />
                   </button>
@@ -296,7 +296,7 @@ const PublicAboutUsPage: React.FC = () => {
                     type="button"
                     onClick={handleNextSpace}
                     aria-label="Next space photo"
-                    className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#047857] hover:text-white hover:border-[#047857] flex items-center justify-center transition-colors"
+                    className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] flex items-center justify-center transition-colors"
                   >
                     <FaChevronRight className="text-xs" />
                   </button>
@@ -304,7 +304,7 @@ const PublicAboutUsPage: React.FC = () => {
                     type="button"
                     onClick={() => setIsAutoPlaying((p) => !p)}
                     aria-label={isAutoPlaying ? 'Pause slideshow' : 'Play slideshow'}
-                    className="px-3 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#047857] inline-flex items-center gap-1.5 transition-colors"
+                    className="px-3 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#7C3AED] inline-flex items-center gap-1.5 transition-colors"
                   >
                     {isAutoPlaying ? <FaPause className="text-[10px]" /> : <FaPlay className="text-[10px]" />}
                     <span>{isAutoPlaying ? 'Auto' : 'Paused'}</span>
@@ -318,7 +318,7 @@ const PublicAboutUsPage: React.FC = () => {
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
             >
-              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 dark:border-[#1E3A2F] aspect-[4/3] bg-slate-100 dark:bg-slate-900">
+              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 dark:border-[#334155] aspect-[4/3] bg-slate-100 dark:bg-slate-900">
                 {spaceImages.length > 0 && (
                   <AnimatePresence mode="wait">
                     <motion.img
@@ -360,8 +360,8 @@ const PublicAboutUsPage: React.FC = () => {
         </section>
 
         {/* 5. AWARDS & RECOGNITION */}
-        <section className="rounded-3xl bg-[#FAFBF9] dark:bg-[#0B1713] border border-[#E5E7EB] dark:border-[#1E3A2F] py-12 px-6 sm:px-10 text-center space-y-10">
-          <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#064E3B] dark:text-white">
+        <section className="rounded-3xl bg-[#FAFBF9] dark:bg-[#0F172A] border border-[#E5E7EB] dark:border-[#334155] py-12 px-6 sm:px-10 text-center space-y-10">
+          <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#4C1D95] dark:text-white">
             Awards &amp; Recognition
           </h2>
 
@@ -375,7 +375,7 @@ const PublicAboutUsPage: React.FC = () => {
                 transition={{ delay: idx * 0.08 }}
                 className="flex flex-col items-center space-y-3"
               >
-                <div className="w-16 h-16 rounded-full bg-white dark:bg-[#14251D] border border-slate-200 dark:border-[#1E3A2F] shadow-sm flex items-center justify-center text-[#D4AF37]">
+                <div className="w-16 h-16 rounded-full bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] shadow-sm flex items-center justify-center text-[#A78BFA]">
                   <FaTrophy className="text-2xl" />
                 </div>
                 <div>

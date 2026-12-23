@@ -17,7 +17,6 @@ import {
   getLocalizedServiceDescription,
 } from '../../services/serviceService';
 import { BACKEND_URL, fixImageUrl } from '../../services/apiService';
-import ThemeToggle from '../../components/ThemeToggle';
 import './EditServicePage.css';
 
 const EditServicePage: React.FC = () => {
@@ -260,8 +259,6 @@ const EditServicePage: React.FC = () => {
               <FaArrowLeft className="text-xs" />
               <span>{t('service_catalog.back')}</span>
             </button>
-
-            <ThemeToggle variant="segmented" />
           </div>
         </div>
 

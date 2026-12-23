@@ -25,6 +25,7 @@ import {
   StatusDistribution,
   RevenueStats,
 } from '../../services/serviceService';
+import { request } from '../../services/apiService';
 
 ChartJS.register(
   CategoryScale,
@@ -40,7 +41,7 @@ ChartJS.register(
 );
 
 const EMERALD_PALETTE = [
-  '#047857', // Primary Emerald
+  '#7C3AED', // Primary Emerald
   '#0284C7', // Sky
   '#F59E0B', // Amber
   '#6366F1', // Indigo
@@ -50,7 +51,7 @@ const EMERALD_PALETTE = [
 ];
 
 const STATUS_COLOR_MAP: Record<string, string> = {
-  completed: '#047857',
+  completed: '#7C3AED',
   approved: '#6366F1',
   serving: '#06B6D4',
   queued: '#8B5CF6',
@@ -61,7 +62,7 @@ const STATUS_COLOR_MAP: Record<string, string> = {
   cancelled: '#E11D48',
 };
 
-type AnalyticsTab = 'overview' | 'daily' | 'weekly' | 'monthly' | 'services' | 'barbers' | 'revenue';
+type AnalyticsTab = 'overview' | 'daily' | 'weekly' | 'monthly' | 'services' | 'barbers' | 'revenue' | 'complaints';
 type ChartForm = 'all' | 'curve' | 'bar' | 'pie';
 type PriceTier = 'all' | 'budget' | 'standard' | 'premium';
 
@@ -80,6 +81,8 @@ const DashboardAnalytics: React.FC = () => {
   const [barberPerformance, setBarberPerformance] = useState<BarberPerformance[]>([]);
   const [statusDistribution, setStatusDistribution] = useState<StatusDistribution | null>(null);
   const [revenueStats, setRevenueStats] = useState<RevenueStats | null>(null);
+  const [complaintStats, setComplaintStats] = useState<any>(null);
+  const [allServicesList, setAllServicesList] = useState<any[]>([]);
 
   const [activeTab, setActiveTab] = useState<AnalyticsTab>('overview');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -151,6 +154,17 @@ const DashboardAnalytics: React.FC = () => {
       if (barberRes.success) setBarberPerformance(barberRes.data);
       if (statusRes.success) setStatusDistribution(statusRes.data);
       if (revenueRes.success) setRevenueStats(revenueRes.data);
+
+      const [compSettled, svcSettled] = await Promise.allSettled([
+        request<{ success: boolean; data: any }>('/complaints/analytics'),
+        publicServiceApi.getAll(),
+      ]);
+      if (compSettled.status === 'fulfilled' && compSettled.value?.success) {
+        setComplaintStats(compSettled.value.data);
+      }
+      if (svcSettled.status === 'fulfilled' && svcSettled.value?.success) {
+        setAllServicesList(svcSettled.value.data || []);
+      }
     } catch (err) {
       console.error('Error loading analytics:', err);
       setError('Failed to load analytics data');
@@ -176,7 +190,7 @@ const DashboardAnalytics: React.FC = () => {
           backgroundColor: isDarkMode ? '#0f172a' : '#ffffff',
           titleColor: isDarkMode ? '#f8fafc' : '#0f172a',
           bodyColor: isDarkMode ? '#cbd5e1' : '#334155',
-          borderColor: '#A7F3D0',
+          borderColor: '#DDD6FE',
           borderWidth: 1,
           padding: 10,
         },
@@ -188,7 +202,13 @@ const DashboardAnalytics: React.FC = () => {
         },
         y: {
           beginAtZero: true,
-          ticks: { color: textColor, font: { size: 11 } },
+          suggestedMax: 5,
+          ticks: {
+            color: textColor,
+            font: { size: 11 },
+            precision: 0,
+            maxTicksLimit: 8,
+          },
           grid: { color: gridColor },
         },
       },
@@ -209,7 +229,7 @@ const DashboardAnalytics: React.FC = () => {
           backgroundColor: isDarkMode ? '#0f172a' : '#ffffff',
           titleColor: isDarkMode ? '#f8fafc' : '#0f172a',
           bodyColor: isDarkMode ? '#cbd5e1' : '#334155',
-          borderColor: '#A7F3D0',
+          borderColor: '#DDD6FE',
           borderWidth: 1,
           padding: 10,
         },
@@ -317,7 +337,7 @@ const DashboardAnalytics: React.FC = () => {
     return (
       <div className="p-6 flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-14 w-14 border-b-2 border-[#047857] mx-auto mb-4" />
+          <div className="animate-spin rounded-full h-14 w-14 border-b-2 border-[#7C3AED] mx-auto mb-4" />
           <p className="text-slate-600 dark:text-slate-300 font-medium">Loading analytics...</p>
         </div>
       </div>
@@ -371,7 +391,7 @@ const DashboardAnalytics: React.FC = () => {
               serviceStats?.approved || 0,
               serviceStats?.serving || 0,
             ],
-        backgroundColor: statusLabels.length ? statusColors : ['#047857', '#F59E0B', '#6366F1', '#06B6D4'],
+        backgroundColor: statusLabels.length ? statusColors : ['#7C3AED', '#F59E0B', '#6366F1', '#06B6D4'],
         borderWidth: 2,
         borderColor: isDarkMode ? '#0f172a' : '#ffffff',
       },
@@ -401,8 +421,8 @@ const DashboardAnalytics: React.FC = () => {
       {
         label: 'Completed',
         data: completeds,
-        backgroundColor: asLine ? 'rgba(4, 120, 87, 0.18)' : '#047857',
-        borderColor: '#047857',
+        backgroundColor: asLine ? 'rgba(124, 58, 237, 0.18)' : '#7C3AED',
+        borderColor: '#7C3AED',
         fill: asLine,
         tension: 0.42,
         borderRadius: asLine ? undefined : 6,
@@ -446,7 +466,7 @@ const DashboardAnalytics: React.FC = () => {
       {
         label: 'Completed',
         data: filteredCategories.map((c) => Number(c.completed || 0)),
-        backgroundColor: '#047857',
+        backgroundColor: '#7C3AED',
         borderRadius: 6,
       },
     ],
@@ -480,7 +500,7 @@ const DashboardAnalytics: React.FC = () => {
       {
         label: 'Completed',
         data: topServices.map((s) => Number(s.completed || 0)),
-        backgroundColor: '#047857',
+        backgroundColor: '#7C3AED',
         borderRadius: 6,
       },
     ],
@@ -493,8 +513,8 @@ const DashboardAnalytics: React.FC = () => {
       {
         label: 'Completed Income (ETB)',
         data: lastSixMonths.map((m) => Math.round(Number(m.completed || 0) * avgCompletedTicket)),
-        borderColor: '#047857',
-        backgroundColor: 'rgba(4, 120, 87, 0.16)',
+        borderColor: '#7C3AED',
+        backgroundColor: 'rgba(124, 58, 237, 0.16)',
         fill: true,
         tension: 0.42,
         pointRadius: 5,
@@ -524,7 +544,7 @@ const DashboardAnalytics: React.FC = () => {
       {
         label: 'Completed',
         data: barberPerformance.map((b) => Number(b.completed_bookings || 0)),
-        backgroundColor: '#047857',
+        backgroundColor: '#7C3AED',
         borderRadius: 6,
       },
     ],
@@ -549,7 +569,7 @@ const DashboardAnalytics: React.FC = () => {
       datasets: [
         {
           data: [compSum, pendSum, appSum],
-          backgroundColor: ['#047857', '#F59E0B', '#6366F1'],
+          backgroundColor: ['#7C3AED', '#F59E0B', '#6366F1'],
           borderWidth: 2,
           borderColor: isDarkMode ? '#0f172a' : '#ffffff',
         },
@@ -563,13 +583,13 @@ const DashboardAnalytics: React.FC = () => {
     return (
       <div className="space-y-6">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="glass-card p-4 border-t-2 border-t-[#059669]">
+          <div className="glass-card p-4 border-t-2 border-t-[#6D28D9]">
             <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Period Total</p>
             <p className="text-2xl font-heading font-black text-slate-900 dark:text-white mt-1">{totalSum}</p>
           </div>
-          <div className="glass-card p-4 border-t-2 border-t-[#047857]">
+          <div className="glass-card p-4 border-t-2 border-t-[#7C3AED]">
             <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Completed</p>
-            <p className="text-2xl font-heading font-black text-[#047857] dark:text-emerald-400 mt-1">{compSum}</p>
+            <p className="text-2xl font-heading font-black text-[#7C3AED] dark:text-emerald-400 mt-1">{compSum}</p>
           </div>
           <div className="glass-card p-4 border-t-2 border-t-amber-500">
             <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Waiting / Pending</p>
@@ -622,43 +642,43 @@ const DashboardAnalytics: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6 w-full min-w-0 overflow-x-hidden">
       {/* Header Banner */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#059669] text-white shadow-xl border border-emerald-500/25 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-bold uppercase tracking-wider mb-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
+      <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#4C1D95] via-[#7C3AED] to-[#6D28D9] text-white shadow-xl border border-[#A78BFA]/25 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="min-w-0">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[#EDE9FE] text-xs font-bold uppercase tracking-wider mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#EDE9FE] animate-pulse" />
             Business Intelligence
           </span>
-          <h1 className="text-2xl sm:text-3xl font-heading font-black tracking-tight">
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-heading font-black tracking-tight break-words">
             Analytics & Performance Suite
           </h1>
-          <p className="text-sm text-emerald-100/90 mt-1">
+          <p className="text-xs sm:text-sm text-[#EDE9FE]/90 mt-1">
             Daily, weekly, and monthly analytics with category & price filters across Pie, Curve, and Bar charts.
           </p>
         </div>
         <button
           onClick={loadAnalyticsData}
-          className="self-start md:self-auto px-4 py-2.5 rounded-xl bg-white text-[#047857] hover:bg-[#ECFDF5] font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 flex items-center gap-2"
+          className="self-start md:self-auto px-4 py-2.5 rounded-xl bg-white text-[#7C3AED] hover:bg-[#F5F3FF] font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 flex items-center gap-2 whitespace-nowrap shrink-0"
         >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          Refresh Data
+          <span>Refresh Data</span>
         </button>
       </div>
 
       {/* Interactive Filter & Chart Type Bar */}
-      <div className="glass-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <div>
+      <div className="glass-card p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 w-full min-w-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto">
+          <div className="min-w-0">
             <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
               Service Category
             </label>
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="input-modern !py-2 !px-3 text-xs font-semibold min-w-[170px]"
+              className="input-modern !py-2 !px-3 text-xs font-semibold w-full sm:min-w-[170px]"
             >
               <option value="all">All Categories</option>
               {availableCategories.map((cat) => (
@@ -669,14 +689,14 @@ const DashboardAnalytics: React.FC = () => {
             </select>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
               Price Range
             </label>
             <select
               value={priceTier}
               onChange={(e) => setPriceTier(e.target.value as PriceTier)}
-              className="input-modern !py-2 !px-3 text-xs font-semibold min-w-[180px]"
+              className="input-modern !py-2 !px-3 text-xs font-semibold w-full sm:min-w-[180px]"
             >
               <option value="all">All Prices</option>
               <option value="budget">Budget (&lt; 300 ETB)</option>
@@ -686,11 +706,11 @@ const DashboardAnalytics: React.FC = () => {
           </div>
         </div>
 
-        <div>
+        <div className="w-full lg:w-auto min-w-0">
           <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
             Chart Display Form
           </label>
-          <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="grid grid-cols-2 sm:inline-flex gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full sm:w-auto">
             {[
               { id: 'all', label: 'All Forms' },
               { id: 'curve', label: 'Curve' },
@@ -701,10 +721,10 @@ const DashboardAnalytics: React.FC = () => {
                 key={form.id}
                 type="button"
                 onClick={() => setChartForm(form.id as ChartForm)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
                   chartForm === form.id
-                    ? 'bg-[#047857] text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-[#047857] dark:hover:text-emerald-300'
+                    ? 'bg-[#7C3AED] text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-[#C084FC]'
                 }`}
               >
                 {form.label}
@@ -715,7 +735,7 @@ const DashboardAnalytics: React.FC = () => {
       </div>
 
       {/* Tab Navigation */}
-      <div className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-sm backdrop-blur-md">
+      <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-sm backdrop-blur-md">
         {[
           { id: 'overview', label: 'Overview' },
           { id: 'daily', label: 'Daily' },
@@ -724,14 +744,15 @@ const DashboardAnalytics: React.FC = () => {
           { id: 'services', label: 'Categories & Prices' },
           { id: 'barbers', label: 'Barbers' },
           { id: 'revenue', label: 'Income & Revenue' },
+          { id: 'complaints', label: 'Complaints & Ratings' },
         ].map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as AnalyticsTab)}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
+            className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
               activeTab === tab.id
-                ? 'bg-[#047857] text-white shadow-md shadow-[#047857]/25'
-                : 'text-slate-600 dark:text-slate-400 hover:text-[#047857] dark:hover:text-emerald-300 hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/40'
+                ? 'bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/25'
+                : 'text-slate-600 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-[#C084FC] hover:bg-[#F5F3FF] dark:hover:bg-[#4C1D95]/30'
             }`}
           >
             {tab.label}
@@ -743,24 +764,24 @@ const DashboardAnalytics: React.FC = () => {
       {activeTab === 'overview' && (
         <>
           {/* KPI Summary Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-            <div className="glass-card-hover p-4 border-t-2 border-t-[#047857]">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
+            <div className="glass-card-hover p-4 border-t-2 border-t-[#7C3AED]">
               <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Income</p>
-              <p className="text-xl font-heading font-black text-[#047857] dark:text-emerald-400 mt-1">
+              <p className="text-xl font-heading font-black text-[#7C3AED] dark:text-emerald-400 mt-1">
                 ETB {Number(revenueStats?.total || 0).toLocaleString()}
               </p>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Today: ETB {Number(revenueStats?.today || 0).toFixed(0)}</p>
             </div>
 
-            <div className="glass-card-hover p-4 border-t-2 border-t-[#059669]">
+            <div className="glass-card-hover p-4 border-t-2 border-t-[#6D28D9]">
               <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Services Booked</p>
               <p className="text-2xl font-heading font-black text-slate-900 dark:text-white mt-1">{serviceStats?.total || 0}</p>
-              <p className="text-[11px] text-[#059669] dark:text-emerald-400 font-semibold mt-1">This month: {serviceStats?.thisMonth || 0}</p>
+              <p className="text-[11px] text-[#6D28D9] dark:text-emerald-400 font-semibold mt-1">This month: {serviceStats?.thisMonth || 0}</p>
             </div>
 
             <div className="glass-card-hover p-4 border-t-2 border-t-[#10B981]">
               <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Completed</p>
-              <p className="text-2xl font-heading font-black text-[#047857] dark:text-emerald-400 mt-1">{serviceStats?.completed || 0}</p>
+              <p className="text-2xl font-heading font-black text-[#7C3AED] dark:text-emerald-400 mt-1">{serviceStats?.completed || 0}</p>
               <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">{completionRate}% completion rate</p>
             </div>
 
@@ -805,14 +826,18 @@ const DashboardAnalytics: React.FC = () => {
                           data: lastSixMonths.map((m) => m.total),
                           borderColor: '#0284C7',
                           backgroundColor: 'rgba(2, 132, 199, 0.14)',
+                          borderWidth: 2.5,
+                          pointRadius: 4,
+                          pointHoverRadius: 6,
+                          pointBackgroundColor: '#0284C7',
                           fill: true,
                           tension: 0.42,
                         },
                         {
                           label: 'Completed',
                           data: lastSixMonths.map((m) => m.completed),
-                          borderColor: '#047857',
-                          backgroundColor: 'rgba(4, 120, 87, 0.18)',
+                          borderColor: '#7C3AED',
+                          backgroundColor: 'rgba(124, 58, 237, 0.18)',
                           fill: true,
                           tension: 0.42,
                         },
@@ -955,8 +980,8 @@ const DashboardAnalytics: React.FC = () => {
                       {
                         label: 'Completed',
                         data: filteredCategories.map((c) => Number(c.completed || 0)),
-                        borderColor: '#047857',
-                        backgroundColor: 'rgba(4, 120, 87, 0.18)',
+                        borderColor: '#7C3AED',
+                        backgroundColor: 'rgba(124, 58, 237, 0.18)',
                         fill: true,
                         tension: 0.42,
                         pointRadius: 5,
@@ -1008,7 +1033,7 @@ const DashboardAnalytics: React.FC = () => {
                         datasets: [
                           {
                             data: priceTierStats.map((t) => t.bookings),
-                            backgroundColor: ['#10B981', '#047857', '#F59E0B'],
+                            backgroundColor: ['#10B981', '#7C3AED', '#F59E0B'],
                             borderWidth: 2,
                             borderColor: isDarkMode ? '#0f172a' : '#ffffff',
                           },
@@ -1035,7 +1060,7 @@ const DashboardAnalytics: React.FC = () => {
                         {
                           label: 'Estimated Income (ETB)',
                           data: priceTierStats.map((t) => Math.round(t.revenue)),
-                          backgroundColor: ['#10B981', '#047857', '#0D9488'],
+                          backgroundColor: ['#10B981', '#7C3AED', '#0D9488'],
                           borderRadius: 6,
                         },
                       ],
@@ -1055,10 +1080,10 @@ const DashboardAnalytics: React.FC = () => {
               {filteredServices.slice(0, 12).map((service, index) => (
                 <div
                   key={index}
-                  className="flex items-center justify-between p-3.5 bg-[#ECFDF5]/60 dark:bg-slate-800/60 rounded-xl border border-[#A7F3D0]/60 dark:border-slate-800"
+                  className="flex items-center justify-between p-3.5 bg-[#F5F3FF]/60 dark:bg-slate-800/60 rounded-xl border border-[#DDD6FE]/60 dark:border-slate-800"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 bg-[#047857] text-white rounded-xl flex items-center justify-center font-bold text-xs shadow-sm">
+                    <span className="w-8 h-8 bg-[#7C3AED] text-white rounded-xl flex items-center justify-center font-bold text-xs shadow-sm">
                       {index + 1}
                     </span>
                     <div>
@@ -1069,7 +1094,7 @@ const DashboardAnalytics: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-bold text-[#047857] dark:text-emerald-400 text-sm">
+                    <p className="font-bold text-[#7C3AED] dark:text-emerald-400 text-sm">
                       {service.total_bookings} booked
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -1113,8 +1138,8 @@ const DashboardAnalytics: React.FC = () => {
                           {
                             label: 'Completed',
                             data: barberPerformance.map((b) => Number(b.completed_bookings || 0)),
-                            borderColor: '#047857',
-                            backgroundColor: 'rgba(4, 120, 87, 0.18)',
+                            borderColor: '#7C3AED',
+                            backgroundColor: 'rgba(124, 58, 237, 0.18)',
                             fill: true,
                             tension: 0.42,
                             pointRadius: 5,
@@ -1175,12 +1200,12 @@ const DashboardAnalytics: React.FC = () => {
                   className="bg-slate-50/70 dark:bg-slate-800/50 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700/60 shadow-sm"
                 >
                   <div className="flex items-center gap-3.5 mb-4">
-                    <div className="w-12 h-12 bg-[#047857] text-white rounded-2xl flex items-center justify-center font-heading font-black text-base shadow-sm">
+                    <div className="w-12 h-12 bg-[#7C3AED] text-white rounded-2xl flex items-center justify-center font-heading font-black text-base shadow-sm">
                       {barber.barber_name?.charAt(0) || 'B'}
                     </div>
                     <div>
                       <p className="font-bold text-slate-900 dark:text-white leading-tight">{barber.barber_name}</p>
-                      <p className="text-xs text-[#047857] dark:text-[#10B981] font-semibold mt-0.5">
+                      <p className="text-xs text-[#7C3AED] dark:text-[#10B981] font-semibold mt-0.5">
                         Barber Specialist
                       </p>
                     </div>
@@ -1193,7 +1218,7 @@ const DashboardAnalytics: React.FC = () => {
                       <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">Total</p>
                     </div>
                     <div className="text-center p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700/50 shadow-sm">
-                      <p className="text-xl font-heading font-black text-[#047857] dark:text-emerald-400">
+                      <p className="text-xl font-heading font-black text-[#7C3AED] dark:text-emerald-400">
                         {barber.completed_bookings}
                       </p>
                       <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">
@@ -1203,7 +1228,7 @@ const DashboardAnalytics: React.FC = () => {
                   </div>
                   <div className="mt-3 p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700/50 shadow-sm flex items-center justify-between">
                     <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Avg. Service Price</span>
-                    <span className="text-base font-heading font-bold text-[#047857] dark:text-[#10B981]">
+                    <span className="text-base font-heading font-bold text-[#7C3AED] dark:text-[#10B981]">
                       ETB {Number(barber.avg_service_price || 0).toFixed(2)}
                     </span>
                   </div>
@@ -1218,19 +1243,19 @@ const DashboardAnalytics: React.FC = () => {
       {activeTab === 'revenue' && (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
-            <div className="bg-gradient-to-br from-[#047857] to-[#064E3B] rounded-2xl shadow-lg shadow-[#047857]/20 p-5 text-white">
+            <div className="bg-gradient-to-br from-[#7C3AED] to-[#4C1D95] rounded-2xl shadow-lg shadow-[#7C3AED]/20 p-5 text-white">
               <p className="text-emerald-100 text-xs font-semibold uppercase tracking-wider">Today's Income</p>
               <p className="text-2xl sm:text-3xl font-heading font-black mt-1">
                 ETB {revenueStats?.today?.toFixed(2) || '0.00'}
               </p>
             </div>
-            <div className="bg-gradient-to-br from-[#059669] to-[#047857] rounded-2xl shadow-lg shadow-[#059669]/20 p-5 text-white">
+            <div className="bg-gradient-to-br from-[#6D28D9] to-[#7C3AED] rounded-2xl shadow-lg shadow-[#6D28D9]/20 p-5 text-white">
               <p className="text-emerald-100 text-xs font-semibold uppercase tracking-wider">This Week</p>
               <p className="text-2xl sm:text-3xl font-heading font-black mt-1">
                 ETB {revenueStats?.thisWeek?.toFixed(2) || '0.00'}
               </p>
             </div>
-            <div className="bg-gradient-to-br from-[#10B981] to-[#059669] rounded-2xl shadow-lg shadow-[#10B981]/20 p-5 text-white">
+            <div className="bg-gradient-to-br from-[#10B981] to-[#6D28D9] rounded-2xl shadow-lg shadow-[#10B981]/20 p-5 text-white">
               <p className="text-emerald-50 text-xs font-semibold uppercase tracking-wider">This Month</p>
               <p className="text-2xl sm:text-3xl font-heading font-black mt-1">
                 ETB {revenueStats?.thisMonth?.toFixed(2) || '0.00'}
@@ -1287,7 +1312,7 @@ const DashboardAnalytics: React.FC = () => {
                         {
                           label: 'Completed Income (ETB)',
                           data: topServices.map((s) => Math.round(Number(s.completed || 0) * Number(s.price || 0))),
-                          backgroundColor: '#047857',
+                          backgroundColor: '#7C3AED',
                           borderRadius: 6,
                         },
                         {
@@ -1305,6 +1330,135 @@ const DashboardAnalytics: React.FC = () => {
             )}
           </div>
         </>
+      )}
+
+      {/* Complaints & Service Ratings Tab */}
+      {activeTab === 'complaints' && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="glass-card p-4 border-t-2 border-t-[#7C3AED]">
+              <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Total Complaints</p>
+              <p className="text-2xl font-heading font-black text-slate-900 dark:text-white mt-1">
+                {complaintStats?.total || 0}
+              </p>
+            </div>
+            <div className="glass-card p-4 border-t-2 border-t-amber-500">
+              <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Pending Issues</p>
+              <p className="text-2xl font-heading font-black text-amber-600 dark:text-amber-400 mt-1">
+                {(complaintStats?.statusDistribution || []).find((s: any) => String(s.status).toLowerCase() === 'pending')?.count || 0}
+              </p>
+            </div>
+            <div className="glass-card p-4 border-t-2 border-t-emerald-500">
+              <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Resolved</p>
+              <p className="text-2xl font-heading font-black text-emerald-600 dark:text-emerald-400 mt-1">
+                {(complaintStats?.statusDistribution || []).find((s: any) => String(s.status).toLowerCase() === 'resolved')?.count || 0}
+              </p>
+            </div>
+            <div className="glass-card p-4 border-t-2 border-t-[#A78BFA]">
+              <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Active Services</p>
+              <p className="text-2xl font-heading font-black text-[#7C3AED] dark:text-[#A78BFA] mt-1">
+                {allServicesList.length}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {(chartForm === 'all' || chartForm === 'bar') && (
+              <div className="glass-card p-6">
+                <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">
+                  Complaints by Status (Bar Chart)
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                  Customer feedback &amp; service complaints status distribution
+                </p>
+                <div className="h-72">
+                  <Bar
+                    data={{
+                      labels: (complaintStats?.statusDistribution || []).map((s: any) => s.status || 'Unknown'),
+                      datasets: [
+                        {
+                          label: 'Complaints',
+                          data: (complaintStats?.statusDistribution || []).map((s: any) => Number(s.count || 0)),
+                          backgroundColor: ['#F59E0B', '#0284C7', '#10B981', '#7C3AED', '#E11D48'],
+                          borderRadius: 6,
+                        },
+                      ],
+                    }}
+                    options={cartesianOptions}
+                  />
+                </div>
+              </div>
+            )}
+
+            {(chartForm === 'all' || chartForm === 'pie') && (
+              <div className="glass-card p-6">
+                <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">
+                  Complaints by Priority &amp; Type (Pie / Donut)
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                  Breakdown by priority level
+                </p>
+                <div className="h-72">
+                  <Doughnut
+                    data={{
+                      labels: (complaintStats?.priorityDistribution || []).map((p: any) => p.priority || 'Medium'),
+                      datasets: [
+                        {
+                          data: (complaintStats?.priorityDistribution || []).map((p: any) => Number(p.count || 0)),
+                          backgroundColor: ['#7C3AED', '#F59E0B', '#E11D48', '#0284C7'],
+                          borderWidth: 2,
+                          borderColor: isDarkMode ? '#0f172a' : '#ffffff',
+                        },
+                      ],
+                    }}
+                    options={radialOptions}
+                  />
+                </div>
+              </div>
+            )}
+
+            {(chartForm === 'all' || chartForm === 'curve') && (
+              <div className="glass-card p-6 lg:col-span-2">
+                <h3 className="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">
+                  Service Ratings &amp; Review Volume (Curve)
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                  Average rating (out of 5) and total reviews across created services
+                </p>
+                <div className="h-72">
+                  <Line
+                    data={{
+                      labels: allServicesList.slice(0, 10).map((s: any) =>
+                        String(s.service_name || '').length > 16
+                          ? `${String(s.service_name).slice(0, 16)}…`
+                          : s.service_name
+                      ),
+                      datasets: [
+                        {
+                          label: 'Avg Rating (0-5)',
+                          data: allServicesList.slice(0, 10).map((s: any) => Number(s.avg_rating || s.rating_avg || 0)),
+                          borderColor: '#7C3AED',
+                          backgroundColor: 'rgba(124, 58, 237, 0.16)',
+                          fill: true,
+                          tension: 0.4,
+                        },
+                        {
+                          label: 'Total Reviews',
+                          data: allServicesList.slice(0, 10).map((s: any) => Number(s.total_ratings || s.rating_count || 0)),
+                          borderColor: '#F59E0B',
+                          backgroundColor: 'rgba(245, 158, 11, 0.12)',
+                          fill: true,
+                          tension: 0.4,
+                        },
+                      ],
+                    }}
+                    options={cartesianOptions}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

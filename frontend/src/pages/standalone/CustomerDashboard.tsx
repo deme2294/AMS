@@ -111,7 +111,7 @@ const CustomerDashboard: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center gap-3">
-              <div className="bg-blue-600 p-2 rounded-lg">
+              <div className="bg-[#7C3AED] p-2 rounded-lg">
                 <FaCut className="text-white text-xl" />
               </div>
               <span className="text-xl font-bold text-gray-900">Salon Management System</span>
@@ -137,7 +137,7 @@ const CustomerDashboard: React.FC = () => {
           {/* Sidebar */}
           <div className="lg:col-span-1">
             <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-              <div className="p-6 bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+              <div className="p-6 bg-gradient-to-r from-[#7C3AED] to-indigo-700 text-white">
                 <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
                   <FaUser className="text-2xl" />
                 </div>
@@ -164,7 +164,7 @@ const CustomerDashboard: React.FC = () => {
                 >
                   <FaCalendarAlt /> My Appointments
                   {bookings.length > 0 && (
-                    <span className="ml-auto bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
+                    <span className="ml-auto bg-[#7C3AED] text-white text-xs px-2 py-1 rounded-full">
                       {bookings.length}
                     </span>
                   )}
@@ -235,7 +235,7 @@ const CustomerDashboard: React.FC = () => {
                       placeholder="Search services..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500"
+                      className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#7C3AED]"
                     />
                   </div>
                 </div>
@@ -304,7 +304,7 @@ const CustomerDashboard: React.FC = () => {
 
                           <button
                             onClick={() => handleBookService(service.id)}
-                            className="w-full mt-4 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2"
+                            className="w-full mt-4 py-2 bg-[#7C3AED] text-white font-semibold rounded-lg hover:bg-[#6D28D9] transition-colors flex items-center justify-center gap-2"
                           >
                             <FaCalendarAlt /> Book Now
                           </button>
@@ -343,7 +343,7 @@ const CustomerDashboard: React.FC = () => {
                     <p className="text-gray-500 mb-6">Book your first appointment today!</p>
                     <button
                       onClick={() => setActiveTab('services')}
-                      className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                      className="px-6 py-2 bg-[#7C3AED] text-white rounded-lg hover:bg-[#6D28D9] transition-colors"
                     >
                       Browse Services
                     </button>
@@ -402,7 +402,7 @@ const CustomerDashboard: React.FC = () => {
                       <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
                       <input
                         type="text"
-                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
                         defaultValue={user?.name || ''}
                         readOnly
                       />
@@ -413,7 +413,7 @@ const CustomerDashboard: React.FC = () => {
                       <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
                       <input
                         type="email"
-                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
                         defaultValue={user?.email || ''}
                         readOnly
                       />
@@ -424,7 +424,7 @@ const CustomerDashboard: React.FC = () => {
                       <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
                       <input
                         type="text"
-                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
                         defaultValue={user?.user_name || ''}
                         readOnly
                       />

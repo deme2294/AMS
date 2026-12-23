@@ -5,7 +5,7 @@
 
 :root {
   --sb-page-bg: #f8fafc;
-  --sb-page-bg-gradient: radial-gradient(circle at 10% 20%, rgba(5, 150, 105, 0.04) 0%, transparent 40%),
+  --sb-page-bg-gradient: radial-gradient(circle at 10% 20%, rgba(109, 40, 217, 0.04) 0%, transparent 40%),
                          radial-gradient(circle at 90% 80%, rgba(14, 165, 233, 0.04) 0%, transparent 40%);
   --sb-card-bg: #ffffff;
   --sb-card-bg-glass: rgba(255, 255, 255, 0.88);
@@ -21,10 +21,10 @@
 
   --sb-input-bg: #ffffff;
   --sb-input-border: #cbd5e1;
-  --sb-input-border-focus: #047857;
+  --sb-input-border-focus: #7C3AED;
   --sb-input-text: #0f172a;
   --sb-input-placeholder: #94a3b8;
-  --sb-input-ring: rgba(4, 120, 87, 0.12);
+  --sb-input-ring: rgba(124, 58, 237, 0.12);
 
   --sb-slot-bg: #ffffff;
   --sb-slot-border: #e2e8f0;
@@ -37,7 +37,7 @@
   --sb-summary-title: #312e81;
 
   --sb-step-badge-bg: #e0e7ff;
-  --sb-step-badge-text: #064E3B;
+  --sb-step-badge-text: #4C1D95;
   --sb-step-badge-border: #c7d2fe;
 
   --sb-stylist-card-bg: #ffffff;
@@ -53,7 +53,7 @@
 .dark,
 [data-theme='dark'] {
   --sb-page-bg: #090d16;
-  --sb-page-bg-gradient: radial-gradient(circle at 15% 15%, rgba(5, 150, 105, 0.12) 0%, transparent 45%),
+  --sb-page-bg-gradient: radial-gradient(circle at 15% 15%, rgba(109, 40, 217, 0.12) 0%, transparent 45%),
                          radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.1) 0%, transparent 45%),
                          radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.05) 0%, transparent 60%);
   --sb-card-bg: #0f172a;
@@ -70,24 +70,24 @@
 
   --sb-input-bg: rgba(2, 6, 23, 0.7);
   --sb-input-border: #334155;
-  --sb-input-border-focus: #059669;
+  --sb-input-border-focus: #6D28D9;
   --sb-input-text: #f8fafc;
   --sb-input-placeholder: #64748b;
-  --sb-input-ring: rgba(5, 150, 105, 0.25);
+  --sb-input-ring: rgba(109, 40, 217, 0.25);
 
   --sb-slot-bg: rgba(2, 6, 23, 0.6);
   --sb-slot-border: #1e293b;
   --sb-slot-text: #cbd5e1;
   --sb-slot-hover-bg: #1e293b;
-  --sb-slot-hover-border: #059669;
+  --sb-slot-hover-border: #6D28D9;
 
   --sb-summary-bg: linear-gradient(135deg, rgba(30, 27, 75, 0.35) 0%, rgba(15, 23, 42, 0.6) 100%);
-  --sb-summary-border: rgba(5, 150, 105, 0.3);
+  --sb-summary-border: rgba(109, 40, 217, 0.3);
   --sb-summary-title: #e0e7ff;
 
-  --sb-step-badge-bg: rgba(4, 120, 87, 0.2);
+  --sb-step-badge-bg: rgba(124, 58, 237, 0.2);
   --sb-step-badge-text: #a5b4fc;
-  --sb-step-badge-border: rgba(5, 150, 105, 0.3);
+  --sb-step-badge-border: rgba(109, 40, 217, 0.3);
 
   --sb-stylist-card-bg: rgba(2, 6, 23, 0.6);
   --sb-stylist-card-border: #1e293b;
@@ -177,7 +177,7 @@
 .sb-hero-media-wrapper {
   position: relative;
   min-height: 240px;
-  background: linear-gradient(135deg, rgba(4, 120, 87, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
   overflow: hidden;
 }
 
@@ -290,15 +290,15 @@
 }
 
 .sb-stat-icon-blue {
-  background: rgba(5, 150, 105, 0.12);
-  color: #047857;
-  border: 1px solid rgba(5, 150, 105, 0.2);
+  background: rgba(109, 40, 217, 0.12);
+  color: #7C3AED;
+  border: 1px solid rgba(109, 40, 217, 0.2);
 }
 
 .dark .sb-stat-icon-blue {
-  background: rgba(5, 150, 105, 0.2);
+  background: rgba(109, 40, 217, 0.2);
   color: #10B981;
-  border-color: rgba(5, 150, 105, 0.35);
+  border-color: rgba(109, 40, 217, 0.35);
 }
 
 .sb-price-tag-container {
@@ -378,14 +378,14 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #047857 0%, #059669 100%);
+  background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.75rem;
   font-weight: 800;
-  box-shadow: 0 2px 6px rgba(4, 120, 87, 0.3);
+  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3);
 }
 
 .sb-step-title {
@@ -423,22 +423,22 @@
 }
 
 .sb-stylist-card.selected {
-  border-color: #047857;
-  background: linear-gradient(135deg, rgba(4, 120, 87, 0.08) 0%, rgba(5, 150, 105, 0.04) 100%);
-  box-shadow: 0 4px 14px rgba(4, 120, 87, 0.15);
+  border-color: #7C3AED;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(109, 40, 217, 0.04) 100%);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.15);
 }
 
 .dark .sb-stylist-card.selected {
-  border-color: #059669;
-  background: linear-gradient(135deg, rgba(4, 120, 87, 0.25) 0%, rgba(5, 150, 105, 0.12) 100%);
-  box-shadow: 0 4px 18px rgba(4, 120, 87, 0.3);
+  border-color: #6D28D9;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.25) 0%, rgba(109, 40, 217, 0.12) 100%);
+  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.3);
 }
 
 .sb-stylist-avatar {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 0.75rem;
-  background: linear-gradient(135deg, #10B981 0%, #047857 100%);
+  background: linear-gradient(135deg, #10B981 0%, #7C3AED 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -488,7 +488,7 @@
   left: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  color: #059669;
+  color: #6D28D9;
   font-size: 1.125rem;
   pointer-events: none;
 }
@@ -519,10 +519,10 @@
 }
 
 .sb-date-chip.active {
-  background: #047857;
+  background: #7C3AED;
   color: #ffffff;
-  border-color: #047857;
-  box-shadow: 0 2px 8px rgba(4, 120, 87, 0.3);
+  border-color: #7C3AED;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
 }
 
 /* Step 3: Slots Grid */
@@ -570,10 +570,10 @@
 }
 
 .sb-slot-btn.active {
-  background: linear-gradient(135deg, #047857 0%, #059669 100%);
-  border-color: #047857;
+  background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+  border-color: #7C3AED;
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(4, 120, 87, 0.35);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
   transform: translateY(-2px) scale(1.02);
 }
 
@@ -750,7 +750,7 @@
   width: 100%;
   padding: 1.125rem 1.5rem;
   border-radius: 1rem;
-  background: linear-gradient(135deg, #047857 0%, #059669 100%);
+  background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
   color: #ffffff;
   font-size: 1rem;
   font-weight: 800;
@@ -760,16 +760,16 @@
   gap: 0.75rem;
   border: none;
   cursor: pointer;
-  box-shadow: 0 8px 24px -4px rgba(4, 120, 87, 0.4);
+  box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.4);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
 }
 
 .sb-submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #064E3B 0%, #047857 100%);
+  background: linear-gradient(135deg, #4C1D95 0%, #7C3AED 100%);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px rgba(4, 120, 87, 0.5);
+  box-shadow: 0 12px 28px -4px rgba(124, 58, 237, 0.5);
 }
 
 .sb-submit-btn:disabled {
@@ -812,7 +812,7 @@
   font-weight: 900;
   font-size: 1.25rem;
   letter-spacing: 0.1em;
-  color: #047857;
+  color: #7C3AED;
 }
 
 .dark .sb-ref-code-text {

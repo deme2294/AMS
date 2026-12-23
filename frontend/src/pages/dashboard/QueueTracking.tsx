@@ -88,7 +88,7 @@ const QueueTrackingPage: React.FC = () => {
     switch (status) {
       case 'not_started': return { 
         text: 'Confirmed / Awaiting Queue', 
-        color: 'bg-[#059669]/10 text-[#10B981] border border-[#047857]/30',
+        color: 'bg-[#6D28D9]/10 text-[#10B981] border border-[#7C3AED]/30',
         desc: 'Your appointment is approved and will enter the queue board shortly.'
       };
       case 'queued': return { 
@@ -159,7 +159,7 @@ const QueueTrackingPage: React.FC = () => {
                   value={referenceNumber}
                   onChange={(e) => setReferenceNumber(e.target.value)}
                   placeholder="e.g. BRB-2026-0001"
-                  className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-slate-800 dark:text-slate-200 placeholder-slate-400 text-sm font-mono tracking-wider transition-colors"
+                  className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent text-slate-800 dark:text-slate-200 placeholder-slate-400 text-sm font-mono tracking-wider transition-colors"
                   required
                 />
               </div>
@@ -222,7 +222,7 @@ const QueueTrackingPage: React.FC = () => {
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 gap-4 flex-wrap">
               <div>
                 <span className="text-2xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Reference</span>
-                <span className="text-lg font-mono font-extrabold text-[#047857] dark:text-blue-400 mt-0.5 block">{queueData.reference_number}</span>
+                <span className="text-lg font-mono font-extrabold text-[#7C3AED] dark:text-blue-400 mt-0.5 block">{queueData.reference_number}</span>
               </div>
               
               <div className={`px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider ${statusInfo.color}`}>
@@ -254,7 +254,7 @@ const QueueTrackingPage: React.FC = () => {
 
             {/* Queue Board Widgets */}
             {queueData.approval_status === 'approved' && queueData.queue_status !== 'completed' && (
-              <div className="p-5 bg-[#ECFDF5]/60 dark:bg-emerald-950/30 border border-[#D1FAE5] dark:border-emerald-800/40 rounded-2xl space-y-4">
+              <div className="p-5 bg-[#F5F3FF]/60 dark:bg-emerald-950/30 border border-[#EDE9FE] dark:border-emerald-800/40 rounded-2xl space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="text-2xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Position in Queue</span>
@@ -265,7 +265,7 @@ const QueueTrackingPage: React.FC = () => {
                   
                   <div className="text-right">
                     <span className="text-2xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Estimated Wait</span>
-                    <span className="text-3xl font-heading font-black text-[#047857] dark:text-[#10B981] mt-1 block">
+                    <span className="text-3xl font-heading font-black text-[#7C3AED] dark:text-[#10B981] mt-1 block">
                       {queueData.estimated_wait_time} <span className="text-xs font-bold text-slate-500 dark:text-slate-400">mins</span>
                     </span>
                   </div>
@@ -275,7 +275,7 @@ const QueueTrackingPage: React.FC = () => {
                 <div className="space-y-1">
                   <div className="bg-slate-200 dark:bg-slate-800 rounded-full h-2">
                     <div 
-                      className="bg-gradient-to-r from-[#047857] to-[#D4AF37] h-2 rounded-full transition-all duration-500" 
+                      className="bg-gradient-to-r from-[#7C3AED] to-[#A78BFA] h-2 rounded-full transition-all duration-500" 
                       style={{ width: Math.max(5, 100 - (queueData.queue_position * 15)) + '%' }}
                     ></div>
                   </div>

@@ -75,7 +75,7 @@ const PublicBlogPostPage: React.FC = () => {
       {/* Back button */}
       <button
         onClick={() => navigate(-1)}
-        className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-[#047857] dark:hover:text-[#10B981] transition-colors"
+        className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-[#10B981] transition-colors"
       >
         <ArrowLeftIcon className="w-4 h-4" />
         <span>{t('blog_page.post.back_to_articles')}</span>
@@ -84,7 +84,7 @@ const PublicBlogPostPage: React.FC = () => {
       {/* Article Header */}
       <header className="space-y-4">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#ECFDF5] dark:bg-[#064E3B]/70 text-[#047857] dark:text-[#10B981] border border-[#A7F3D0] dark:border-[#064E3B]/60">
+          <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#F5F3FF] dark:bg-[#4C1D95]/70 text-[#7C3AED] dark:text-[#10B981] border border-[#DDD6FE] dark:border-[#4C1D95]/60">
             {getCategoryLabel(post.category)}
           </span>
           <span className="text-xs text-slate-400">•</span>
@@ -143,7 +143,7 @@ const PublicBlogPostPage: React.FC = () => {
         </div>
         <Link
           to="/services"
-          className="px-6 py-3 rounded-2xl bg-[#047857] hover:bg-[#064E3B] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#059669]/25 whitespace-nowrap"
+          className="px-6 py-3 rounded-2xl bg-[#7C3AED] hover:bg-[#4C1D95] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#6D28D9]/25 whitespace-nowrap"
         >
           {t('blog_page.post.bottom_cta_button')}
         </Link>

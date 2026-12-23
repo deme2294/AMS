@@ -12,18 +12,18 @@ export type SizeVariant = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 // THEME TOKENS (both modes)
 // ─────────────────────────────────────────────────────────────
 const variantClasses: Record<ColorVariant, string> = {
-  primary:   'bg-[#047857] hover:bg-[#064E3B] text-white shadow-md shadow-[#047857]/25 hover:shadow-[#047857]/35 hover:-translate-y-0.5 active:translate-y-0 focus:ring-2 focus:ring-[#10B981]/40',
-  secondary: 'bg-[#ECFDF5] hover:bg-[#D1FAE5] dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/70 shadow-sm hover:-translate-y-0.5 active:translate-y-0',
-  success:   'bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#10B981] hover:to-[#059669] text-white shadow-md shadow-emerald-500/25 hover:-translate-y-0.5 active:translate-y-0',
+  primary:   'bg-[#7C3AED] hover:bg-[#4C1D95] text-white shadow-md shadow-[#7C3AED]/25 hover:shadow-[#7C3AED]/35 hover:-translate-y-0.5 active:translate-y-0 focus:ring-2 focus:ring-[#10B981]/40',
+  secondary: 'bg-[#F5F3FF] hover:bg-[#EDE9FE] dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-800/70 shadow-sm hover:-translate-y-0.5 active:translate-y-0',
+  success:   'bg-gradient-to-r from-[#6D28D9] to-[#7C3AED] hover:from-[#10B981] hover:to-[#6D28D9] text-white shadow-md shadow-emerald-500/25 hover:-translate-y-0.5 active:translate-y-0',
   danger:    'bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white shadow-md shadow-rose-500/25 hover:-translate-y-0.5 active:translate-y-0',
   warning:   'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white shadow-md shadow-amber-500/25 hover:-translate-y-0.5 active:translate-y-0',
   info:      'bg-gradient-to-r from-sky-500 to-cyan-600 hover:from-sky-400 hover:to-cyan-500 text-white shadow-md shadow-sky-500/25 hover:-translate-y-0.5 active:translate-y-0',
-  ghost:     'bg-transparent border border-slate-200/80 dark:border-slate-700/80 hover:bg-[#ECFDF5]/80 dark:hover:bg-emerald-950/40 text-slate-600 dark:text-slate-300 hover:text-[#047857] dark:hover:text-emerald-300 shadow-none',
-  dark:      'bg-[#064E3B] hover:bg-[#047857] text-white border border-emerald-800 shadow-md shadow-emerald-950/30 hover:-translate-y-0.5 active:translate-y-0',
+  ghost:     'bg-transparent border border-slate-200/80 dark:border-slate-700/80 hover:bg-[#F5F3FF]/80 dark:hover:bg-emerald-950/40 text-slate-600 dark:text-slate-300 hover:text-[#7C3AED] dark:hover:text-emerald-300 shadow-none',
+  dark:      'bg-[#4C1D95] hover:bg-[#7C3AED] text-white border border-emerald-800 shadow-md shadow-emerald-950/30 hover:-translate-y-0.5 active:translate-y-0',
 };
 
 const outlineVariantClasses: Record<ColorVariant, string> = {
-  primary:   'border border-[#047857] text-[#047857] dark:border-emerald-500 dark:text-emerald-400 hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/40 hover:border-[#064E3B]',
+  primary:   'border border-[#7C3AED] text-[#7C3AED] dark:border-emerald-500 dark:text-emerald-400 hover:bg-[#F5F3FF] dark:hover:bg-emerald-950/40 hover:border-[#4C1D95]',
   secondary: 'border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60',
   success:   'border border-emerald-500 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 hover:border-emerald-600',
   danger:    'border border-rose-500 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 hover:border-rose-600',
@@ -34,7 +34,7 @@ const outlineVariantClasses: Record<ColorVariant, string> = {
 };
 
 const badgeVariantClasses: Record<ColorVariant, string> = {
-  primary:   'bg-[#ECFDF5] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-500/30',
+  primary:   'bg-[#F5F3FF] dark:bg-emerald-500/15 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-500/30',
   secondary: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700',
   success:   'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30',
   danger:    'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-500/30',
@@ -130,7 +130,7 @@ interface CardHeaderProps { title: string; subtitle?: string; action?: ReactNode
 export const CardHeader: React.FC<CardHeaderProps> = ({ title, subtitle, action, icon }) => (
   <div className="flex items-start justify-between mb-5">
     <div className="flex items-center gap-3">
-      {icon && <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] dark:bg-emerald-500/10 flex items-center justify-center text-[#047857] dark:text-emerald-400">{icon}</div>}
+      {icon && <div className="w-10 h-10 rounded-xl bg-[#F5F3FF] dark:bg-emerald-500/10 flex items-center justify-center text-[#7C3AED] dark:text-emerald-400">{icon}</div>}
       <div>
         <h3 className="text-base font-bold text-gray-900 dark:text-white">{title}</h3>
         {subtitle && <p className="text-sm text-gray-500 dark:text-slate-400 mt-0.5">{subtitle}</p>}
@@ -191,7 +191,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(({
       {leftIcon && <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-400">{leftIcon}</span>}
       <input
         ref={ref}
-        className={`w-full bg-white dark:bg-[#14251D]/80 border ${error ? 'border-red-400 dark:border-red-500/70 focus:ring-red-200 dark:focus:ring-red-500/30' : 'border-[#E5E7EB] dark:border-[#1E3A2F] focus:border-[#047857] dark:focus:border-emerald-400 focus:ring-[#D1FAE5] dark:focus:ring-emerald-500/25'} rounded-xl text-sm text-[#1F2937] dark:text-[#F8FAFC] placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 transition-all duration-200 py-2.5 ${leftIcon ? 'pl-10' : 'pl-4'} ${rightIcon ? 'pr-10' : 'pr-4'} disabled:bg-slate-50 dark:disabled:bg-slate-800/40 disabled:cursor-not-allowed ${className}`}
+        className={`w-full bg-white dark:bg-[#1E293B]/80 border ${error ? 'border-red-400 dark:border-red-500/70 focus:ring-red-200 dark:focus:ring-red-500/30' : 'border-[#E5E7EB] dark:border-[#334155] focus:border-[#7C3AED] dark:focus:border-emerald-400 focus:ring-[#EDE9FE] dark:focus:ring-emerald-500/25'} rounded-xl text-sm text-[#1F2937] dark:text-[#F8FAFC] placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 transition-all duration-200 py-2.5 ${leftIcon ? 'pl-10' : 'pl-4'} ${rightIcon ? 'pr-10' : 'pr-4'} disabled:bg-slate-50 dark:disabled:bg-slate-800/40 disabled:cursor-not-allowed ${className}`}
         {...rest}
       />
       {rightIcon && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-400">{rightIcon}</span>}
@@ -210,7 +210,7 @@ export const Textarea: React.FC<TextareaProps> = ({ label, error, hint, wrapperC
   <div className={`flex flex-col gap-1.5 ${wrapperClass}`}>
     {label && <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">{label}</label>}
     <textarea
-      className={`w-full bg-white dark:bg-[#14251D]/80 border ${error ? 'border-red-400 dark:border-red-500/70' : 'border-[#E5E7EB] dark:border-[#1E3A2F] focus:border-[#047857] dark:focus:border-emerald-400 focus:ring-[#D1FAE5] dark:focus:ring-emerald-500/25'} rounded-xl text-sm text-[#1F2937] dark:text-[#F8FAFC] placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 transition-all duration-200 py-2.5 px-4 resize-none ${className}`}
+      className={`w-full bg-white dark:bg-[#1E293B]/80 border ${error ? 'border-red-400 dark:border-red-500/70' : 'border-[#E5E7EB] dark:border-[#334155] focus:border-[#7C3AED] dark:focus:border-emerald-400 focus:ring-[#EDE9FE] dark:focus:ring-emerald-500/25'} rounded-xl text-sm text-[#1F2937] dark:text-[#F8FAFC] placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 transition-all duration-200 py-2.5 px-4 resize-none ${className}`}
       rows={4} {...rest}
     />
     {error && <p className="text-xs text-rose-500 dark:text-rose-400">⚠ {error}</p>}
@@ -228,7 +228,7 @@ export const Select: React.FC<SelectProps> = ({ label, error, hint, options, pla
   <div className={`flex flex-col gap-1.5 ${wrapperClass}`}>
     {label && <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">{label}</label>}
     <select
-      className={`w-full bg-white dark:bg-[#14251D]/80 border ${error ? 'border-red-400 dark:border-red-500/70' : 'border-[#E5E7EB] dark:border-[#1E3A2F] focus:border-[#047857] dark:focus:border-emerald-400 focus:ring-[#D1FAE5] dark:focus:ring-emerald-500/25'} rounded-xl text-sm text-[#1F2937] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 transition-all duration-200 py-2.5 px-4 appearance-none cursor-pointer ${className}`}
+      className={`w-full bg-white dark:bg-[#1E293B]/80 border ${error ? 'border-red-400 dark:border-red-500/70' : 'border-[#E5E7EB] dark:border-[#334155] focus:border-[#7C3AED] dark:focus:border-emerald-400 focus:ring-[#EDE9FE] dark:focus:ring-emerald-500/25'} rounded-xl text-sm text-[#1F2937] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 transition-all duration-200 py-2.5 px-4 appearance-none cursor-pointer ${className}`}
       {...rest}
     >
       {placeholder && <option value="">{placeholder}</option>}
@@ -245,7 +245,7 @@ export const Select: React.FC<SelectProps> = ({ label, error, hint, options, pla
 interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: string; }
 export const Checkbox: React.FC<CheckboxProps> = ({ label, className = '', ...rest }) => (
   <label className="inline-flex items-center gap-2.5 cursor-pointer group">
-    <input type="checkbox" className={`w-4 h-4 rounded border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-[#047857] focus:ring-[#D1FAE5] dark:focus:ring-emerald-500/30 cursor-pointer ${className}`} {...rest} />
+    <input type="checkbox" className={`w-4 h-4 rounded border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-[#7C3AED] focus:ring-[#EDE9FE] dark:focus:ring-emerald-500/30 cursor-pointer ${className}`} {...rest} />
     {label && <span className="text-sm text-gray-700 dark:text-slate-300 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">{label}</span>}
   </label>
 );
@@ -253,7 +253,7 @@ export const Checkbox: React.FC<CheckboxProps> = ({ label, className = '', ...re
 interface RadioProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: string; }
 export const Radio: React.FC<RadioProps> = ({ label, className = '', ...rest }) => (
   <label className="inline-flex items-center gap-2.5 cursor-pointer group">
-    <input type="radio" className={`w-4 h-4 border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-[#047857] focus:ring-[#D1FAE5] dark:focus:ring-emerald-500/30 cursor-pointer ${className}`} {...rest} />
+    <input type="radio" className={`w-4 h-4 border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-[#7C3AED] focus:ring-[#EDE9FE] dark:focus:ring-emerald-500/30 cursor-pointer ${className}`} {...rest} />
     {label && <span className="text-sm text-gray-700 dark:text-slate-300 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">{label}</span>}
   </label>
 );
@@ -290,7 +290,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({ value, onChange, place
     </svg>
     <input
       value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
-      className="w-full bg-white dark:bg-[#14251D]/70 border border-[#E5E7EB] dark:border-[#1E3A2F] rounded-xl text-sm text-[#1F2937] dark:text-[#F8FAFC] placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#D1FAE5] dark:focus:ring-emerald-500/25 focus:border-[#047857] dark:focus:border-emerald-400 py-2.5 pl-10 pr-10 transition-all"
+      className="w-full bg-white dark:bg-[#1E293B]/70 border border-[#E5E7EB] dark:border-[#334155] rounded-xl text-sm text-[#1F2937] dark:text-[#F8FAFC] placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#EDE9FE] dark:focus:ring-emerald-500/25 focus:border-[#7C3AED] dark:focus:border-emerald-400 py-2.5 pl-10 pr-10 transition-all"
     />
     {value && (
       <button onClick={() => onChange('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500 hover:text-gray-700 dark:hover:text-slate-300 transition-colors">
@@ -318,7 +318,7 @@ export const Pagination: React.FC<PaginationProps> = ({ current, total, pageSize
   }
   const base = 'w-9 h-9 rounded-xl text-sm font-medium transition-all duration-200 flex items-center justify-center';
   const inactive = 'bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-400 dark:hover:border-slate-500';
-  const active   = 'bg-[#047857] text-white border border-[#047857] shadow-md shadow-[#047857]/25';
+  const active   = 'bg-[#7C3AED] text-white border border-[#7C3AED] shadow-md shadow-[#7C3AED]/25';
   return (
     <div className="flex items-center gap-1.5">
       <button onClick={() => onChange(current - 1)} disabled={current === 1} className={`${base} ${inactive} disabled:opacity-40 disabled:cursor-not-allowed`}>‹</button>
@@ -359,7 +359,7 @@ export function Table<T extends Record<string, any>>({
                 onClick={() => col.sortable && onSort?.(String(col.key))}>
                 <span className="inline-flex items-center gap-1.5">
                   {col.label}
-                  {col.sortable && sortKey === String(col.key) && <span className="text-[#047857] dark:text-emerald-400">{sortDir === 'asc' ? '↑' : '↓'}</span>}
+                  {col.sortable && sortKey === String(col.key) && <span className="text-[#7C3AED] dark:text-emerald-400">{sortDir === 'asc' ? '↑' : '↓'}</span>}
                 </span>
               </th>
             ))}
@@ -385,7 +385,7 @@ export function Table<T extends Record<string, any>>({
             </td></tr>
           ) : data.map((row, i) => (
             <tr key={rowKey ? String(row[rowKey]) : i} onClick={() => onRowClick?.(row)}
-              className={`border-b border-gray-100 dark:border-slate-800/50 transition-colors duration-150 ${onRowClick ? 'cursor-pointer hover:bg-[#ECFDF5]/60 dark:hover:bg-emerald-950/30' : 'hover:bg-gray-50 dark:hover:bg-slate-800/30'} ${i % 2 === 0 ? 'bg-white dark:bg-transparent' : 'bg-gray-50/50 dark:bg-slate-900/20'}`}>
+              className={`border-b border-gray-100 dark:border-slate-800/50 transition-colors duration-150 ${onRowClick ? 'cursor-pointer hover:bg-[#F5F3FF]/60 dark:hover:bg-emerald-950/30' : 'hover:bg-gray-50 dark:hover:bg-slate-800/30'} ${i % 2 === 0 ? 'bg-white dark:bg-transparent' : 'bg-gray-50/50 dark:bg-slate-900/20'}`}>
               {columns.map(col => (
                 <td key={String(col.key)} className={`px-4 py-3.5 text-gray-700 dark:text-slate-300 ${alignMap[col.align || 'left']}`}>
                   {col.render ? col.render(row, i) : row[String(col.key)]}
@@ -524,7 +524,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, active, onChange, variant = 'l
       <div className="flex items-center gap-1 p-1 bg-gray-100 dark:bg-slate-900/60 rounded-xl border border-gray-200 dark:border-slate-700/50 w-fit">
         {tabs.map(t => (
           <button key={t.key} onClick={() => onChange(t.key)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${active === t.key ? 'bg-[#047857] text-white shadow-md shadow-[#047857]/25' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'}`}>
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${active === t.key ? 'bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/25' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'}`}>
             {t.icon}{t.label}
             {t.count !== undefined && <Badge variant={active === t.key ? 'ghost' : 'secondary'} size="sm">{t.count}</Badge>}
           </button>
@@ -536,7 +536,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, active, onChange, variant = 'l
     <div className="flex items-center gap-0 border-b border-gray-200 dark:border-slate-700/50">
       {tabs.map(t => (
         <button key={t.key} onClick={() => onChange(t.key)}
-          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-all border-b-2 -mb-px ${active === t.key ? 'border-[#047857] text-[#047857] dark:border-emerald-400 dark:text-emerald-400' : 'border-transparent text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:hover:text-slate-300'}`}>
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-all border-b-2 -mb-px ${active === t.key ? 'border-[#7C3AED] text-[#7C3AED] dark:border-emerald-400 dark:text-emerald-400' : 'border-transparent text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:hover:text-slate-300'}`}>
           {t.icon}{t.label}
           {t.count !== undefined && <Badge variant={active === t.key ? 'primary' : 'secondary'} size="sm">{t.count}</Badge>}
         </button>
@@ -551,7 +551,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, active, onChange, variant = 'l
 interface ProgressBarProps { value: number; max?: number; color?: 'blue' | 'emerald' | 'violet' | 'amber' | 'red'; size?: 'sm' | 'md' | 'lg'; label?: string; showValue?: boolean; }
 export const ProgressBar: React.FC<ProgressBarProps> = ({ value, max = 100, color = 'blue', size = 'md', label, showValue = false }) => {
   const pct = Math.min(100, Math.max(0, (value / max) * 100));
-  const colorMap = { blue: 'from-blue-500 to-indigo-500', emerald: 'from-emerald-500 to-teal-500', violet: 'from-violet-500 to-purple-500', amber: 'from-amber-500 to-orange-500', red: 'from-red-500 to-rose-500' };
+  const colorMap = { blue: 'from-blue-500 to-indigo-500', emerald: 'from-[#8B5CF6] to-[#7C3AED]', violet: 'from-violet-500 to-purple-500', amber: 'from-amber-500 to-orange-500', red: 'from-red-500 to-rose-500' };
   const sizeMap = { sm: 'h-1.5', md: 'h-2.5', lg: 'h-4' };
   return (
     <div className="w-full">
@@ -627,7 +627,7 @@ export const Avatar: React.FC<AvatarProps> = ({ src, name, size = 'md', status }
   const initials = name ? name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase() : '?';
   return (
     <div className="relative inline-flex shrink-0">
-      <div className={`${sizeMap[size]} rounded-full overflow-hidden bg-gradient-to-br from-[#047857] to-[#064E3B] flex items-center justify-center font-bold text-white border-2 border-[#D4AF37]/40`}>
+      <div className={`${sizeMap[size]} rounded-full overflow-hidden bg-gradient-to-br from-[#7C3AED] to-[#4C1D95] flex items-center justify-center font-bold text-white border-2 border-[#A78BFA]/40`}>
         {src ? <img src={src} alt={name} className="w-full h-full object-cover" /> : <span>{initials}</span>}
       </div>
       {status && <span className={`absolute bottom-0 right-0 ${dotMap[size]} rounded-full ${statusColor} border-2 border-white dark:border-slate-900`} />}

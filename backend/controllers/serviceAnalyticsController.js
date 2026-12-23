@@ -63,7 +63,7 @@ exports.getServiceStats = async (req, res) => {
             db.promise().query(`SELECT COUNT(*) as count ${baseFrom} ${buildWhere()}`, params),
             db.promise().query(`SELECT COUNT(*) as count ${baseFrom} ${buildWhere(["sb.approval_status = 'waiting'"])}`, params),
             db.promise().query(`SELECT COUNT(*) as count ${baseFrom} ${buildWhere(["sb.approval_status = 'approved'"])}`, params),
-            db.promise().query(`SELECT COUNT(*) as count ${baseFrom} ${buildWhere(["(sb.status = 'completed' OR sb.booking_status = 'completed')"])}`, params),
+            db.promise().query(`SELECT COUNT(*) as count ${baseFrom} ${buildWhere(["sb.booking_status = 'completed'"])}`, params),
             db.promise().query(`SELECT COUNT(*) as count ${baseFrom} ${buildWhere(["sb.approval_status = 'rejected'"])}`, params),
             db.promise().query(`SELECT COUNT(*) as count ${baseFrom} ${buildWhere(['DATE(sb.appointment_date) = ?'])}`, [...params, today]),
             db.promise().query(`SELECT COUNT(*) as count ${baseFrom} ${buildWhere(['YEARWEEK(sb.appointment_date) = YEARWEEK(NOW())'])}`, params),
@@ -72,7 +72,7 @@ exports.getServiceStats = async (req, res) => {
                 `SELECT COUNT(*) as count
                  FROM queues q
                  LEFT JOIN service_bookings sb ON sb.id = q.booking_id
-                 LEFT JOIN services s ON s.id = COALESCE(q.service_id, sb.service_id)
+                 LEFT JOIN services s ON s.id = sb.service_id
                  LEFT JOIN service_categories c ON c.id = s.category_id
                  ${buildWhere(["q.queue_status = 'queued'"])}`,
                 params
@@ -81,7 +81,7 @@ exports.getServiceStats = async (req, res) => {
                 `SELECT COUNT(*) as count
                  FROM queues q
                  LEFT JOIN service_bookings sb ON sb.id = q.booking_id
-                 LEFT JOIN services s ON s.id = COALESCE(q.service_id, sb.service_id)
+                 LEFT JOIN services s ON s.id = sb.service_id
                  LEFT JOIN service_categories c ON c.id = s.category_id
                  ${buildWhere(["q.queue_status = 'serving'"])}`,
                 params
@@ -124,7 +124,7 @@ exports.getDailyBookings = async (req, res) => {
                 COUNT(*) as total,
                 SUM(CASE WHEN sb.approval_status = 'approved' THEN 1 ELSE 0 END) as approved,
                 SUM(CASE WHEN sb.approval_status = 'waiting' THEN 1 ELSE 0 END) as pending,
-                SUM(CASE WHEN (sb.status = 'completed' OR sb.booking_status = 'completed') THEN 1 ELSE 0 END) as completed
+                SUM(CASE WHEN sb.booking_status = 'completed' THEN 1 ELSE 0 END) as completed
             FROM service_bookings sb
             LEFT JOIN services s ON s.id = sb.service_id
             LEFT JOIN service_categories c ON c.id = s.category_id
@@ -158,7 +158,7 @@ exports.getMonthlyBookings = async (req, res) => {
                 DATE_FORMAT(sb.appointment_date, '%M %Y') as month_name,
                 COUNT(*) as total,
                 SUM(CASE WHEN sb.approval_status = 'approved' THEN 1 ELSE 0 END) as approved,
-                SUM(CASE WHEN (sb.status = 'completed' OR sb.booking_status = 'completed') THEN 1 ELSE 0 END) as completed
+                SUM(CASE WHEN sb.booking_status = 'completed' THEN 1 ELSE 0 END) as completed
             FROM service_bookings sb
             LEFT JOIN services s ON s.id = sb.service_id
             LEFT JOIN service_categories c ON c.id = s.category_id
@@ -189,7 +189,7 @@ exports.getCategoryBreakdown = async (req, res) => {
             SELECT 
                 c.category_name as category,
                 COUNT(sb.id) as total_bookings,
-                SUM(CASE WHEN (sb.status = 'completed' OR sb.booking_status = 'completed') THEN 1 ELSE 0 END) as completed,
+                SUM(CASE WHEN sb.booking_status = 'completed' THEN 1 ELSE 0 END) as completed,
                 COALESCE(AVG(s.price), 0) as avg_price
             FROM service_categories c
             LEFT JOIN services s ON s.category_id = c.id
@@ -223,7 +223,7 @@ exports.getServiceBreakdown = async (req, res) => {
                 s.price,
                 c.category_name as category,
                 COUNT(sb.id) as total_bookings,
-                SUM(CASE WHEN (sb.status = 'completed' OR sb.booking_status = 'completed') THEN 1 ELSE 0 END) as completed
+                SUM(CASE WHEN sb.booking_status = 'completed' THEN 1 ELSE 0 END) as completed
             FROM services s
             LEFT JOIN service_bookings sb ON sb.service_id = s.id
             LEFT JOIN service_categories c ON c.id = s.category_id
@@ -261,7 +261,7 @@ exports.getBarberPerformance = async (req, res) => {
                 e.employee_id as barber_id,
                 CONCAT(COALESCE(e.fname, 'Unknown'), ' ', COALESCE(e.lname, 'Barber')) as barber_name,
                 COUNT(CASE WHEN s.id IS NOT NULL ${joinFilterSql} THEN sb.id END) as total_bookings,
-                SUM(CASE WHEN (sb.status = 'completed' OR sb.booking_status = 'completed') AND s.id IS NOT NULL ${joinFilterSql} THEN 1 ELSE 0 END) as completed_bookings,
+                SUM(CASE WHEN sb.booking_status = 'completed' AND s.id IS NOT NULL ${joinFilterSql} THEN 1 ELSE 0 END) as completed_bookings,
                 COALESCE(AVG(CASE WHEN s.id IS NOT NULL ${joinFilterSql} THEN s.price END), 0) as avg_service_price
             FROM employees e
             LEFT JOIN service_bookings sb ON sb.barber_id = e.employee_id
@@ -303,13 +303,13 @@ exports.getStatusDistribution = async (req, res) => {
         
         const [completionStatuses] = await db.promise().query(`
             SELECT 
-                sb.status,
+                sb.booking_status as status,
                 COUNT(*) as count
             FROM service_bookings sb
             LEFT JOIN services s ON s.id = sb.service_id
             LEFT JOIN service_categories c ON c.id = s.category_id
             ${whereSql}
-            GROUP BY sb.status
+            GROUP BY sb.booking_status
         `, params);
         
         res.json({
@@ -341,7 +341,7 @@ exports.getRecentBookings = async (req, res) => {
                 sb.appointment_date,
                 sb.appointment_time,
                 sb.approval_status,
-                sb.status as booking_status,
+                sb.booking_status as booking_status,
                 sb.customer_name,
                 sb.customer_phone,
                 s.service_name,
@@ -373,7 +373,7 @@ exports.getRevenueStats = async (req, res) => {
     try {
         const today = new Date().toISOString().split('T')[0];
         const { conditions, params } = buildAnalyticsFilters(req.query);
-        const completedCond = "(sb.status = 'completed' OR sb.booking_status = 'completed')";
+        const completedCond = "sb.booking_status = 'completed'";
 
         const buildWhere = (extra = []) => `WHERE ${[completedCond, ...conditions, ...extra].join(' AND ')}`;
 

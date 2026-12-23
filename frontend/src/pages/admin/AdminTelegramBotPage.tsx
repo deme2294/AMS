@@ -153,10 +153,10 @@ const AdminTelegramBotPage: React.FC = () => {
   return (
     <div className="p-4 sm:p-6 max-w-7xl mx-auto space-y-6">
       {/* Header Banner */}
-      <div className="rounded-2xl bg-gradient-to-r from-[#064E3B] to-[#047857] text-white p-6 shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="rounded-2xl bg-gradient-to-r from-[#4C1D95] to-[#7C3AED] text-white p-6 shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-white/15 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
-            <FaTelegramPlane className="text-2xl text-[#F5E6B3]" />
+          <div className="w-12 h-12 rounded-2xl bg-white/15 border border-[#A78BFA]/40 flex items-center justify-center shrink-0">
+            <FaTelegramPlane className="text-2xl text-[#EDE9FE]" />
           </div>
           <div>
             <h1 className="text-xl sm:text-2xl font-black tracking-tight m-0">
@@ -172,7 +172,7 @@ const AdminTelegramBotPage: React.FC = () => {
             href={status?.bot_url || 'https://t.me/salon94bot'}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-xl bg-white text-[#064E3B] hover:bg-[#F5E6B3] font-bold text-xs inline-flex items-center gap-2 decoration-none transition-colors shadow-sm"
+            className="px-4 py-2 rounded-xl bg-white text-[#4C1D95] hover:bg-[#EDE9FE] font-bold text-xs inline-flex items-center gap-2 decoration-none transition-colors shadow-sm"
           >
             <FaTelegramPlane />
             <span>Open @{status?.bot_username || 'salon94bot'}</span>
@@ -194,12 +194,12 @@ const AdminTelegramBotPage: React.FC = () => {
         <div
           className={`p-4 rounded-xl border text-sm font-medium flex items-center gap-2.5 ${
             feedback.type === 'success'
-              ? 'bg-[#ECFDF5] dark:bg-emerald-950/40 border-[#A7F3D0] dark:border-emerald-800 text-[#064E3B] dark:text-emerald-300'
+              ? 'bg-[#F5F3FF] dark:bg-emerald-950/40 border-[#DDD6FE] dark:border-emerald-800 text-[#4C1D95] dark:text-emerald-300'
               : 'bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800 text-red-700 dark:text-red-300'
           }`}
         >
           {feedback.type === 'success' ? (
-            <FaCheckCircle className="shrink-0 text-[#047857]" />
+            <FaCheckCircle className="shrink-0 text-[#7C3AED]" />
           ) : (
             <FaExclamationTriangle className="shrink-0 text-red-500" />
           )}
@@ -213,7 +213,7 @@ const AdminTelegramBotPage: React.FC = () => {
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400 m-0">Bot Connection</p>
           <div className="mt-2 flex items-center gap-2">
             {status?.bot_info ? (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[#D1FAE5] text-[#064E3B]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[#EDE9FE] text-[#4C1D95]">
                 <FaCheckCircle /> Connected (@{status.bot_info.username})
               </span>
             ) : (
@@ -251,37 +251,37 @@ const AdminTelegramBotPage: React.FC = () => {
       </div>
 
       {/* Interactive Bot Control Commands Reference */}
-      <div className="bg-[#ECFDF5] dark:bg-emerald-950/30 rounded-2xl border border-[#A7F3D0] dark:border-emerald-800/70 p-4 sm:p-5">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#064E3B] dark:text-emerald-300 mb-2">
+      <div className="bg-[#F5F3FF] dark:bg-emerald-950/30 rounded-2xl border border-[#DDD6FE] dark:border-emerald-800/70 p-4 sm:p-5">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#4C1D95] dark:text-emerald-300 mb-2">
           Interactive Bot Commands in @{status?.bot_username || 'salon94bot'} (Admin Control)
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#D1FAE5] dark:border-emerald-900">
-            <code className="font-bold text-[#047857]">/help</code>
+          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#EDE9FE] dark:border-emerald-900">
+            <code className="font-bold text-[#7C3AED]">/help</code>
             <p className="text-slate-500 m-0 mt-0.5">Control menu</p>
           </div>
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#D1FAE5] dark:border-emerald-900">
-            <code className="font-bold text-[#047857]">/bookings</code>
+          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#EDE9FE] dark:border-emerald-900">
+            <code className="font-bold text-[#7C3AED]">/bookings</code>
             <p className="text-slate-500 m-0 mt-0.5">Approve, assign &amp; status</p>
           </div>
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#D1FAE5] dark:border-emerald-900">
-            <code className="font-bold text-[#047857]">/services</code>
+          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#EDE9FE] dark:border-emerald-900">
+            <code className="font-bold text-[#7C3AED]">/services</code>
             <p className="text-slate-500 m-0 mt-0.5">Toggle, edit, delete</p>
           </div>
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#D1FAE5] dark:border-emerald-900">
-            <code className="font-bold text-[#047857]">/addservice</code>
+          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#EDE9FE] dark:border-emerald-900">
+            <code className="font-bold text-[#7C3AED]">/addservice</code>
             <p className="text-slate-500 m-0 mt-0.5">Add &amp; /editservice</p>
           </div>
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#D1FAE5] dark:border-emerald-900">
-            <code className="font-bold text-[#047857]">/ratings</code>
+          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#EDE9FE] dark:border-emerald-900">
+            <code className="font-bold text-[#7C3AED]">/ratings</code>
             <p className="text-slate-500 m-0 mt-0.5">View &amp; moderate</p>
           </div>
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#D1FAE5] dark:border-emerald-900">
-            <code className="font-bold text-[#047857]">/complaints</code>
+          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#EDE9FE] dark:border-emerald-900">
+            <code className="font-bold text-[#7C3AED]">/complaints</code>
             <p className="text-slate-500 m-0 mt-0.5">Assign, status &amp; /reply</p>
           </div>
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#D1FAE5] dark:border-emerald-900">
-            <code className="font-bold text-[#047857]">/stats</code>
+          <div className="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-[#EDE9FE] dark:border-emerald-900">
+            <code className="font-bold text-[#7C3AED]">/stats</code>
             <p className="text-slate-500 m-0 mt-0.5">Live salon counts</p>
           </div>
         </div>
@@ -302,7 +302,7 @@ const AdminTelegramBotPage: React.FC = () => {
               type="button"
               onClick={handleDetectChats}
               disabled={detecting}
-              className="px-3 py-1.5 rounded-lg bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800 text-xs font-bold hover:bg-[#D1FAE5] transition-colors inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-[#F5F3FF] dark:bg-emerald-950/50 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-800 text-xs font-bold hover:bg-[#EDE9FE] transition-colors inline-flex items-center gap-1.5"
             >
               <FaBroadcastTower />
               <span>{detecting ? 'Detecting...' : 'Detect Chats'}</span>
@@ -318,7 +318,7 @@ const AdminTelegramBotPage: React.FC = () => {
               value={chatId}
               onChange={(e) => setChatId(e.target.value)}
               placeholder="e.g. 5984713365"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#047857]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
             />
           </div>
 
@@ -331,7 +331,7 @@ const AdminTelegramBotPage: React.FC = () => {
               value={channelId}
               onChange={(e) => setChannelId(e.target.value)}
               placeholder="e.g. @my_salon_channel or -1001234567890"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#047857]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
             />
           </div>
 
@@ -344,7 +344,7 @@ const AdminTelegramBotPage: React.FC = () => {
               value={contactUsername}
               onChange={(e) => setContactUsername(e.target.value)}
               placeholder="All_isfake"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#047857]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
             />
           </div>
 
@@ -353,7 +353,7 @@ const AdminTelegramBotPage: React.FC = () => {
               type="checkbox"
               checked={isEnabled}
               onChange={(e) => setIsEnabled(e.target.checked)}
-              className="w-4 h-4 accent-[#047857]"
+              className="w-4 h-4 accent-[#7C3AED]"
             />
             <span>Automatically push new &amp; updated bookings to Telegram</span>
           </label>
@@ -361,7 +361,7 @@ const AdminTelegramBotPage: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
           >
             <FaSave />
             <span>{saving ? 'Saving...' : 'Save Telegram Configuration'}</span>
@@ -390,14 +390,14 @@ const AdminTelegramBotPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setChatId(c.chat_id)}
-                        className="px-2.5 py-1 rounded-lg bg-[#047857] text-white font-bold hover:bg-[#064E3B]"
+                        className="px-2.5 py-1 rounded-lg bg-[#7C3AED] text-white font-bold hover:bg-[#4C1D95]"
                       >
                         Use Chat
                       </button>
                       <button
                         type="button"
                         onClick={() => setChannelId(c.chat_id)}
-                        className="px-2.5 py-1 rounded-lg bg-[#D4AF37] text-[#022C22] font-bold hover:bg-[#F5E6B3]"
+                        className="px-2.5 py-1 rounded-lg bg-[#A78BFA] text-[#4C1D95] font-bold hover:bg-[#EDE9FE]"
                       >
                         Use Channel
                       </button>
@@ -426,14 +426,14 @@ const AdminTelegramBotPage: React.FC = () => {
               value={customMessage}
               onChange={(e) => setCustomMessage(e.target.value)}
               placeholder="Write an announcement or leave blank to send a test alert..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#047857]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
             />
           </div>
 
           <button
             type="submit"
             disabled={sendingMsg}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
           >
             <FaPaperPlane />
             <span>{sendingMsg ? 'Sending...' : 'Send Message to Telegram'}</span>
@@ -445,7 +445,7 @@ const AdminTelegramBotPage: React.FC = () => {
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-base font-bold text-slate-900 dark:text-white m-0 flex items-center gap-2">
-            <FaCalendarAlt className="text-[#047857]" />
+            <FaCalendarAlt className="text-[#7C3AED]" />
             <span>Recent Bookings — Manual Telegram Push</span>
           </h2>
         </div>
@@ -470,7 +470,7 @@ const AdminTelegramBotPage: React.FC = () => {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {recentBookings.map((b) => (
                   <tr key={b.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="py-3 pr-4 font-mono text-xs font-bold text-[#047857] dark:text-emerald-400">
+                    <td className="py-3 pr-4 font-mono text-xs font-bold text-[#7C3AED] dark:text-emerald-400">
                       {b.reference_number || `#${b.id}`}
                     </td>
                     <td className="py-3 pr-4 font-semibold text-slate-800 dark:text-slate-200">
@@ -483,7 +483,7 @@ const AdminTelegramBotPage: React.FC = () => {
                       {b.appointment_date || b.booking_date} {b.appointment_time || b.time_slot}
                     </td>
                     <td className="py-3 pr-4">
-                      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[#ECFDF5] text-[#047857] dark:bg-emerald-950/50 dark:text-emerald-300">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F5F3FF] text-[#7C3AED] dark:bg-emerald-950/50 dark:text-emerald-300">
                         {b.booking_status || b.status || 'pending'}
                       </span>
                     </td>
@@ -492,7 +492,7 @@ const AdminTelegramBotPage: React.FC = () => {
                         type="button"
                         onClick={() => handlePushBooking(b.id)}
                         disabled={pushingBookingId === b.id}
-                        className="px-3 py-1.5 rounded-lg bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-60"
+                        className="px-3 py-1.5 rounded-lg bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-60"
                       >
                         <FaTelegramPlane />
                         <span>{pushingBookingId === b.id ? 'Sending...' : 'Send to Telegram'}</span>

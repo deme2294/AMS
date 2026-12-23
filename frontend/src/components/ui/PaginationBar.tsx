@@ -46,14 +46,14 @@ const PaginationBar: React.FC<PaginationBarProps> = ({
 
   return (
     <div
-      className={`mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-white dark:bg-[#14251D] border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm ${className}`}
+      className={`mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#E5E7EB] dark:border-[#334155] shadow-sm ${className}`}
     >
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         <button
           type="button"
           onClick={() => goToPage(currentPage - 1)}
           disabled={currentPage <= 1}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-[#E5E7EB] dark:border-[#1E3A2F] bg-white dark:bg-[#0B1713] text-[#047857] dark:text-emerald-300 hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/50 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-[#E5E7EB] dark:border-[#334155] bg-white dark:bg-[#0F172A] text-[#7C3AED] dark:text-emerald-300 hover:bg-[#F5F3FF] dark:hover:bg-emerald-950/50 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
         >
           <FaChevronLeft className="text-[10px]" />
           Previous
@@ -71,8 +71,8 @@ const PaginationBar: React.FC<PaginationBarProps> = ({
               onClick={() => goToPage(p)}
               className={`min-w-[34px] h-[34px] px-2.5 rounded-xl text-xs font-bold transition-all ${
                 currentPage === p
-                  ? 'bg-[#047857] text-white shadow-md shadow-[#047857]/25 border border-[#047857]'
-                  : 'bg-white dark:bg-[#0B1713] text-slate-700 dark:text-slate-300 border border-[#E5E7EB] dark:border-[#1E3A2F] hover:bg-[#ECFDF5] hover:text-[#047857] dark:hover:bg-emerald-950/40'
+                  ? 'bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/25 border border-[#7C3AED]'
+                  : 'bg-white dark:bg-[#0F172A] text-slate-700 dark:text-slate-300 border border-[#E5E7EB] dark:border-[#334155] hover:bg-[#F5F3FF] hover:text-[#7C3AED] dark:hover:bg-emerald-950/40'
               }`}
             >
               {p}
@@ -84,7 +84,7 @@ const PaginationBar: React.FC<PaginationBarProps> = ({
           type="button"
           onClick={() => goToPage(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#047857] text-white hover:bg-[#064E3B] disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition-all"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#7C3AED] text-white hover:bg-[#4C1D95] disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition-all"
         >
           Next
           <FaChevronRight className="text-[10px]" />
@@ -92,7 +92,7 @@ const PaginationBar: React.FC<PaginationBarProps> = ({
       </div>
 
       <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 sm:ml-2">
-        Page <strong className="text-[#047857] dark:text-emerald-400">{currentPage}</strong> of{' '}
+        Page <strong className="text-[#7C3AED] dark:text-emerald-400">{currentPage}</strong> of{' '}
         <strong>{totalPages}</strong>
         {totalItems !== undefined && itemsPerPage !== undefined && (
           <span className="text-slate-400 ml-1">({totalItems} total)</span>

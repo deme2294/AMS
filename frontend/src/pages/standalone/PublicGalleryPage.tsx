@@ -70,7 +70,7 @@ const PublicGalleryPage: React.FC = () => {
   return (
     <div className="space-y-10 sm:space-y-12 pb-10">
       {/* 1. HERO BANNER (matching reference screenshot) */}
-      <section className="relative overflow-hidden rounded-3xl min-h-[260px] sm:min-h-[340px] flex flex-col justify-between p-6 sm:p-10 text-white shadow-2xl border border-[#047857]/30">
+      <section className="relative overflow-hidden rounded-3xl min-h-[260px] sm:min-h-[340px] flex flex-col justify-between p-6 sm:p-10 text-white shadow-2xl border border-[#7C3AED]/30">
         <motion.img
           src={heroImage}
           alt="Salon Gallery"
@@ -79,7 +79,7 @@ const PublicGalleryPage: React.FC = () => {
           transition={{ duration: 5, ease: 'easeOut' }}
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#022C22]/85 via-[#064E3B]/65 to-black/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#4C1D95]/85 via-[#4C1D95]/65 to-black/45" />
 
         {/* Top Row: GALLERY label + BOOK NOW button */}
         <div className="relative z-10 flex items-center justify-between gap-4">
@@ -88,7 +88,7 @@ const PublicGalleryPage: React.FC = () => {
           </span>
           <Link
             to="/services"
-            className="px-5 py-2.5 rounded-full bg-white hover:bg-[#F5E6B3] text-[#022C22] font-extrabold text-xs uppercase tracking-wider shadow-lg inline-flex items-center gap-2 decoration-none transition-all"
+            className="px-5 py-2.5 rounded-full bg-white hover:bg-[#EDE9FE] text-[#4C1D95] font-extrabold text-xs uppercase tracking-wider shadow-lg inline-flex items-center gap-2 decoration-none transition-all"
           >
             <FaCalendarAlt className="text-[11px]" /> BOOK NOW
           </Link>
@@ -117,8 +117,8 @@ const PublicGalleryPage: React.FC = () => {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
                   active
-                    ? 'bg-[#047857] text-white shadow-md shadow-[#047857]/25'
-                    : 'bg-white dark:bg-[#14251D] text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-[#1E3A2F] hover:border-[#047857]'
+                    ? 'bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/25'
+                    : 'bg-white dark:bg-[#1E293B] text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-[#334155] hover:border-[#7C3AED]'
                 }`}
               >
                 {cat}
@@ -147,7 +147,7 @@ const PublicGalleryPage: React.FC = () => {
               transition={{ delay: idx * 0.05 }}
               whileHover={{ y: -4 }}
               onClick={() => setLightboxIdx(idx)}
-              className={`group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-slate-200/80 dark:border-[#1E3A2F] bg-slate-100 dark:bg-slate-900 cursor-pointer ${spanClasses}`}
+              className={`group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-slate-200/80 dark:border-[#334155] bg-slate-100 dark:bg-slate-900 cursor-pointer ${spanClasses}`}
             >
               <img
                 src={resolveGalleryImageUrl(item.image_url)}
@@ -162,7 +162,7 @@ const PublicGalleryPage: React.FC = () => {
                   {item.badge_label}
                 </span>
               ) : (
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-[#064E3B] dark:text-emerald-300 text-[10px] font-bold uppercase tracking-wider shadow-sm">
+                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-[#4C1D95] dark:text-emerald-300 text-[10px] font-bold uppercase tracking-wider shadow-sm">
                   {item.category}
                 </span>
               )}
@@ -184,7 +184,7 @@ const PublicGalleryPage: React.FC = () => {
                   {item.title}
                 </h3>
                 {item.badge_label ? (
-                  <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-white/90 border-b border-white/50 pb-0.5 mt-1 group-hover:text-[#F5E6B3] group-hover:border-[#F5E6B3] transition-colors">
+                  <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-white/90 border-b border-white/50 pb-0.5 mt-1 group-hover:text-[#EDE9FE] group-hover:border-[#EDE9FE] transition-colors">
                     EXPLORE &rarr;
                   </span>
                 ) : (
@@ -212,7 +212,7 @@ const PublicGalleryPage: React.FC = () => {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full bg-white dark:bg-[#14251D] rounded-3xl overflow-hidden shadow-2xl border border-white/10"
+              className="relative max-w-4xl w-full bg-white dark:bg-[#1E293B] rounded-3xl overflow-hidden shadow-2xl border border-white/10"
             >
               <button
                 type="button"
@@ -229,7 +229,7 @@ const PublicGalleryPage: React.FC = () => {
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous photo"
-                    className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-[#047857] text-white flex items-center justify-center transition-colors"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-[#7C3AED] text-white flex items-center justify-center transition-colors"
                   >
                     <FaChevronLeft />
                   </button>
@@ -237,7 +237,7 @@ const PublicGalleryPage: React.FC = () => {
                     type="button"
                     onClick={handleNext}
                     aria-label="Next photo"
-                    className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-[#047857] text-white flex items-center justify-center transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-[#7C3AED] text-white flex items-center justify-center transition-colors"
                   >
                     <FaChevronRight />
                   </button>
@@ -254,7 +254,7 @@ const PublicGalleryPage: React.FC = () => {
 
               <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#047857] dark:text-emerald-400">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C3AED] dark:text-emerald-400">
                     {filteredItems[lightboxIdx].category}
                   </span>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white m-0">
@@ -268,7 +268,7 @@ const PublicGalleryPage: React.FC = () => {
                 </div>
                 <Link
                   to="/services"
-                  className="px-5 py-2.5 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold uppercase tracking-wider decoration-none shrink-0 text-center"
+                  className="px-5 py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold uppercase tracking-wider decoration-none shrink-0 text-center"
                 >
                   Book This Look
                 </Link>

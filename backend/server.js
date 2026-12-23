@@ -681,6 +681,12 @@ startReminderDaemon(300000); // Scans every 5 minutes
 const { startTelegramBotController } = require('./services/telegramBotController');
 startTelegramBotController();
 
+// Auto-seed realistic sample data for analytics & full app demos (idempotent)
+const { runAutoSampleSeed } = require('./services/autoSampleSeeder');
+setTimeout(() => {
+  runAutoSampleSeed().catch(() => {});
+}, 4000);
+
 // (end of file)
 
 

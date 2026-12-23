@@ -52,7 +52,7 @@ const renderNavIcon = (icon?: string) => {
 
 const SectionDivider: React.FC<{ title: string; isSidebarOpen: boolean }> = ({ title, isSidebarOpen }) => (
   <div className={`px-5 mt-5 mb-2 transition-opacity duration-300 ${!isSidebarOpen ? 'hidden' : 'block'}`}>
-    <p className="text-[11px] font-bold text-emerald-300/70 uppercase tracking-wider font-heading">{title}</p>
+    <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider font-heading">{title}</p>
   </div>
 );
 
@@ -70,21 +70,21 @@ const NavItem: React.FC<{
       className={({ isActive }) => {
         const base = `flex items-center ${isSidebarOpen ? 'px-3.5' : 'justify-center px-2'} py-2.5 text-sm font-medium transition-all duration-200 rounded-xl mx-2 my-0.5 group relative`;
         return isActive
-          ? `${base} bg-emerald-600/30 text-white font-semibold shadow-sm border border-emerald-400/35 backdrop-blur-sm`
-          : `${base} text-emerald-100/80 hover:text-white hover:bg-emerald-500/15`;
+          ? `${base} bg-[#F5F3FF] dark:bg-[#7C3AED]/20 text-[#7C3AED] dark:text-white font-semibold shadow-sm border border-[#DDD6FE] dark:border-[#7C3AED]/45`
+          : `${base} text-slate-600 dark:text-slate-300 hover:text-[#7C3AED] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70`;
       }}
       title={!isSidebarOpen ? title : ''}
     >
       {({ isActive }) => (
         <>
-          <div className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 ${isActive ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/40' : 'bg-emerald-900/40 text-emerald-200 group-hover:bg-emerald-600 group-hover:text-white'}`}>
+          <div className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 ${isActive ? 'bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/30' : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 group-hover:bg-[#7C3AED] group-hover:text-white'}`}>
             {renderNavIcon(icon)}
           </div>
           <span className={`ml-3 transition-all duration-300 ${!isSidebarOpen ? 'hidden w-0 opacity-0' : 'block opacity-100 font-medium whitespace-nowrap overflow-hidden text-sm'}`}>
             {title}
           </span>
           {!isSidebarOpen && (
-            <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50 shadow-xl border border-slate-700/80 transition-opacity">
+            <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-[#0F172A] text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50 shadow-xl border border-slate-700/80 transition-opacity">
               {title}
             </div>
           )}
@@ -117,13 +117,13 @@ const SidebarDropdown: React.FC<{
         <Link
           to={basePath}
           onClick={() => onCollapsedClick(id)}
-          className={`w-full flex justify-center py-2.5 rounded-xl transition-all text-emerald-100 ${isCurrentActive ? 'bg-emerald-600/35' : 'hover:bg-emerald-500/20'}`}
+          className={`w-full flex justify-center py-2.5 rounded-xl transition-all text-slate-600 dark:text-slate-300 ${isCurrentActive ? 'bg-[#F5F3FF] dark:bg-[#7C3AED]/20' : 'hover:bg-slate-100 dark:hover:bg-slate-800/70'}`}
         >
-          <div className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all ${isCurrentActive ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30' : 'bg-emerald-900/50 text-emerald-200 group-hover:bg-emerald-500 group-hover:text-white'}`}>
+          <div className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all ${isCurrentActive ? 'bg-[#7C3AED] text-white shadow-lg shadow-[#7C3AED]/30' : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 group-hover:bg-[#7C3AED] group-hover:text-white'}`}>
             {renderNavIcon(icon)}
           </div>
         </Link>
-        <div className="absolute left-full top-2 ml-2 px-3 py-1.5 bg-emerald-950 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50 shadow-xl border border-emerald-700/80">
+        <div className="absolute left-full top-2 ml-2 px-3 py-1.5 bg-[#0F172A] text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50 shadow-xl border border-slate-700/80">
           {title}
         </div>
       </li>
@@ -137,16 +137,16 @@ const SidebarDropdown: React.FC<{
         onClick={(e) => onToggle(id, e.currentTarget.closest('li'))}
         aria-expanded={isOpen}
         className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-sm font-medium transition-all duration-200 rounded-xl group
-          ${isCurrentActive || isOpen ? 'text-white bg-emerald-600/30 border border-emerald-400/40 shadow-sm' : 'text-emerald-100/85 hover:text-white hover:bg-emerald-500/15 border border-transparent'}`}
+          ${isCurrentActive || isOpen ? 'text-[#7C3AED] dark:text-white bg-[#F5F3FF] dark:bg-slate-800/90 border border-[#DDD6FE] dark:border-[#7C3AED]/45 shadow-sm' : 'text-slate-700 dark:text-slate-300 hover:text-[#7C3AED] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 border border-transparent'}`}
       >
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          <div className={`flex items-center justify-center h-8 w-8 min-w-[32px] rounded-lg transition-all shrink-0 ${isCurrentActive || isOpen ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/30' : 'bg-emerald-900/50 text-emerald-200 group-hover:bg-emerald-500 group-hover:text-white'}`}>
+          <div className={`flex items-center justify-center h-8 w-8 min-w-[32px] rounded-lg transition-all shrink-0 ${isCurrentActive || isOpen ? 'bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/30' : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 group-hover:bg-[#7C3AED] group-hover:text-white'}`}>
             {renderNavIcon(icon)}
           </div>
           <span className="font-semibold whitespace-normal leading-snug text-sm text-left break-words">{title}</span>
         </div>
         <svg
-          className={`w-4 h-4 shrink-0 text-emerald-300/80 transition-transform duration-200 ${isOpen ? 'rotate-90 text-emerald-300' : ''}`}
+          className={`w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-90 text-[#7C3AED] dark:text-[#A78BFA]' : ''}`}
           fill="none" viewBox="0 0 24 24" stroke="currentColor"
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -154,7 +154,7 @@ const SidebarDropdown: React.FC<{
       </button>
       {isOpen && (
         <div className="mt-1">
-          <ul className="pl-3 border-l-2 border-emerald-800/80 ml-6 space-y-0.5 pt-1 pb-1">
+          <ul className="pl-3 border-l-2 border-slate-200 dark:border-slate-700/80 ml-6 space-y-0.5 pt-1 pb-1">
             {children}
           </ul>
         </div>
@@ -170,13 +170,13 @@ const DropdownItem: React.FC<{ title: string; to: string; onItemClick?: () => vo
       onClick={onItemClick}
       className={({ isActive }) => `flex items-center justify-between px-3 py-2 text-xs font-medium rounded-lg transition-all duration-150
         ${isActive 
-          ? 'text-emerald-300 font-semibold bg-emerald-600/25 border-l-2 border-emerald-400' 
-          : 'text-emerald-100/70 hover:text-white hover:bg-emerald-500/10'
+          ? 'text-[#7C3AED] dark:text-white font-semibold bg-[#EDE9FE]/80 dark:bg-[#7C3AED]/25 border-l-2 border-[#7C3AED] dark:border-[#A78BFA]' 
+          : 'text-slate-600 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60'
         }`}
     >
       {({ isActive }) => (
         <span className="flex items-center gap-2">
-          <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-emerald-400' : 'bg-emerald-700 group-hover:bg-emerald-400'}`}></span>
+          <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-[#7C3AED] dark:bg-[#A78BFA]' : 'bg-slate-300 dark:bg-slate-600 group-hover:bg-[#7C3AED] dark:group-hover:bg-[#A78BFA]'}`}></span>
           {title}
         </span>
       )}
@@ -806,23 +806,23 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
     : roleNavItems;
 
   return (
-    <nav className="font-sans overscroll-contain flex flex-col h-full bg-gradient-to-b from-emerald-900 via-emerald-950 to-teal-950 dark:from-emerald-950 dark:via-[#05241b] dark:to-slate-950 border-r border-emerald-800/60 dark:border-emerald-900/60 text-emerald-50 transition-all duration-300">
+    <nav className="font-sans overscroll-contain flex flex-col h-full bg-white dark:bg-[#0F172A] border-r border-[#E2E8F0] dark:border-slate-800 text-[#172033] dark:text-slate-200 transition-all duration-300">
       {/* Brand Header */}
       <div className={`flex flex-col gap-4 px-4 py-5 ${!isSidebarOpen ? 'items-center' : ''}`}>
         <Link to="/" className={`flex items-center gap-3 ${!isSidebarOpen ? 'justify-center' : ''} group`}>
           {logo ? (
             <img src={logo} alt={t('app_header.system_logo')} className="h-10 w-auto object-contain rounded-xl shadow-sm" />
           ) : (
-            <div className="h-10 w-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-md shadow-emerald-500/30 group-hover:scale-105 transition-transform">
-              B
+            <div className="h-10 w-10 bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-md shadow-[#7C3AED]/30 group-hover:scale-105 transition-transform">
+              S
             </div>
           )}
           {isSidebarOpen && (
             <div className="flex flex-col">
-              <span className="font-heading font-black text-lg tracking-tight text-white leading-none">
-                SMS <span className="text-emerald-400 font-extrabold text-sm tracking-widest uppercase">{t('app_header.portal')}</span>
+              <span className="font-heading font-black text-lg tracking-tight text-[#172033] dark:text-white leading-none">
+                SMS <span className="text-[#7C3AED] dark:text-[#A78BFA] font-extrabold text-sm tracking-widest uppercase">{t('app_header.portal')}</span>
               </span>
-              <span className="text-[10px] text-emerald-200/70 uppercase tracking-wider font-semibold mt-1">
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold mt-1">
                 {t('app_header.barber_management')}
               </span>
             </div>
@@ -832,7 +832,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
         {/* Search Bar */}
         <div className={`relative w-full mt-1 transition-all duration-300 ${!isSidebarOpen ? 'px-0 opacity-0 h-0 overflow-hidden' : 'opacity-100 h-10'}`}>
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <svg className="h-4 w-4 text-emerald-300/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
@@ -840,7 +840,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="block w-full pl-9 pr-3 py-2 text-xs border border-emerald-800/70 rounded-xl bg-emerald-950/60 text-white placeholder-emerald-200/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400 transition-all"
+            className="block w-full pl-9 pr-3 py-2 text-xs border border-[#E2E8F0] dark:border-slate-700/80 rounded-xl bg-[#F8FAFC] dark:bg-slate-900/80 text-[#172033] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] dark:focus:border-[#A78BFA] transition-all"
             placeholder={t('common.search')}
           />
         </div>
@@ -850,8 +850,8 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
       <ul className="flex flex-col space-y-1 pt-2 pb-6 flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-10 gap-3">
-            <div className="w-8 h-8 border-4 border-emerald-500/20 border-t-emerald-400 rounded-full animate-spin"></div>
-            <span className="text-xs text-emerald-200/70 font-bold uppercase tracking-widest">{t('common.loading')}</span>
+            <div className="w-8 h-8 border-4 border-slate-200 dark:border-slate-700 border-t-[#7C3AED] dark:border-t-[#A78BFA] rounded-full animate-spin"></div>
+            <span className="text-xs text-slate-400 font-bold uppercase tracking-widest">{t('common.loading')}</span>
           </div>
         ) : (
           filteredNavItems.map((entry, index) => {
@@ -902,17 +902,17 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
       </ul>
 
       {/* Bottom Footer: User Info & Collapse Toggle */}
-      <div className="mt-auto border-t border-emerald-900/60 p-3 space-y-2">
-        <div className={`w-full flex items-center gap-2.5 p-2 rounded-xl bg-emerald-950/60 border border-emerald-900/60 ${!isSidebarOpen ? 'justify-center' : ''}`}>
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#047857] to-[#064E3B] border border-[#D4AF37]/40 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
+      <div className="mt-auto border-t border-[#E2E8F0] dark:border-slate-800/80 p-3 space-y-2">
+        <div className={`w-full flex items-center gap-2.5 p-2 rounded-xl bg-[#F8FAFC] dark:bg-slate-900/80 border border-[#E2E8F0] dark:border-slate-800 ${!isSidebarOpen ? 'justify-center' : ''}`}>
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] border border-[#A78BFA]/30 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
             {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
           </div>
           {isSidebarOpen && (
             <div className="flex flex-col min-w-0">
-              <span className="text-xs font-bold text-emerald-50 truncate">
+              <span className="text-xs font-bold text-[#172033] dark:text-slate-100 truncate">
                 {user?.name || user?.user_name || 'Staff User'}
               </span>
-              <span className="text-[10px] text-[#F5E6B3] font-semibold uppercase tracking-wider truncate">
+              <span className="text-[10px] text-[#7C3AED] dark:text-[#A78BFA] font-semibold uppercase tracking-wider truncate">
                 {roleName}
               </span>
             </div>
@@ -922,16 +922,16 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
         {/* Sidebar Collapse Toggle */}
         <button
           onClick={toggleSidebar}
-          className={`w-full flex items-center gap-2 p-1.5 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-white/5 ${!isSidebarOpen ? 'justify-center' : ''}`}
+          className={`w-full flex items-center gap-2 p-1.5 rounded-xl transition-all duration-300 text-slate-500 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 ${!isSidebarOpen ? 'justify-center' : ''}`}
           title={isSidebarOpen ? t('app_header.collapse_sidebar') : t('app_header.expand_sidebar')}
         >
-          <div className="flex items-center justify-center w-6 h-6 rounded-lg text-slate-400">
+          <div className="flex items-center justify-center w-6 h-6 rounded-lg text-slate-500 dark:text-slate-400">
             <svg className={`w-4 h-4 transition-transform duration-300 ${!isSidebarOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </div>
           {isSidebarOpen && (
-            <span className="text-[11px] font-semibold text-slate-400">
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               {t('app_header.collapse_sidebar')}
             </span>
           )}

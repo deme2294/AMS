@@ -118,9 +118,9 @@ const AddNewUserPage: React.FC = () => {
           initial={{ scale: 0, rotate: -30 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: 'spring', damping: 14 }}
-          className="w-20 h-20 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 border border-[#A7F3D0] dark:border-emerald-800 flex items-center justify-center shadow-lg"
+          className="w-20 h-20 rounded-full bg-[#F5F3FF] dark:bg-emerald-950/60 border border-[#DDD6FE] dark:border-emerald-800 flex items-center justify-center shadow-lg"
         >
-          <FaCheckCircle className="w-10 h-10 text-[#047857] dark:text-emerald-400" />
+          <FaCheckCircle className="w-10 h-10 text-[#7C3AED] dark:text-emerald-400" />
         </motion.div>
         <div className="text-center space-y-1.5">
           <h2 className="text-2xl font-heading font-black text-slate-900 dark:text-white tracking-tight">
@@ -135,7 +135,7 @@ const AddNewUserPage: React.FC = () => {
   }
 
   const inputBase =
-    'w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#0B1713] border border-[#E5E7EB] dark:border-[#1E3A2F] rounded-xl text-sm font-medium text-[#1F2937] dark:text-[#F8FAFC] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#047857]/20 focus:border-[#047857] transition-all';
+    'w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#0F172A] border border-[#E5E7EB] dark:border-[#334155] rounded-xl text-sm font-medium text-[#1F2937] dark:text-[#F8FAFC] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] transition-all';
   const labelBase =
     'block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5';
 
@@ -146,9 +146,9 @@ const AddNewUserPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate(`/${rolePrefix}/users/all`)}
-          className="inline-flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-[#047857] dark:hover:text-emerald-400 transition-colors font-bold uppercase tracking-wider text-xs group"
+          className="inline-flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-emerald-400 transition-colors font-bold uppercase tracking-wider text-xs group"
         >
-          <span className="w-8 h-8 rounded-xl bg-white dark:bg-[#14251D] border border-[#E5E7EB] dark:border-[#1E3A2F] flex items-center justify-center shadow-sm group-hover:-translate-x-0.5 transition-transform">
+          <span className="w-8 h-8 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E5E7EB] dark:border-[#334155] flex items-center justify-center shadow-sm group-hover:-translate-x-0.5 transition-transform">
             <FaArrowLeft className="text-xs" />
           </span>
           {t('users_page.back_to_dashboard')}
@@ -157,24 +157,24 @@ const AddNewUserPage: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-[#14251D] rounded-2xl shadow-xl border border-[#E5E7EB] dark:border-[#1E3A2F] overflow-hidden"
+          className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-xl border border-[#E5E7EB] dark:border-[#334155] overflow-hidden"
         >
           {/* Top Emerald & Champagne Gold Header */}
-          <div className="px-6 py-5 bg-[#064E3B] border-b border-[#D4AF37]/30 text-white flex items-center justify-between gap-4">
+          <div className="px-6 py-5 bg-[#4C1D95] border-b border-[#A78BFA]/30 text-white flex items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-[#047857] border border-[#D4AF37]/50 flex items-center justify-center text-[#F5E6B3] text-lg shadow-sm">
+              <div className="w-11 h-11 rounded-xl bg-[#7C3AED] border border-[#A78BFA]/50 flex items-center justify-center text-[#EDE9FE] text-lg shadow-sm">
                 <FaUserPlus />
               </div>
               <div>
                 <h1 className="text-lg sm:text-xl font-heading font-black tracking-tight text-white leading-tight mb-0.5">
                   {t('users_page.new_user_title')}
                 </h1>
-                <p className="text-xs text-[#D1FAE5]/90 m-0">
+                <p className="text-xs text-[#EDE9FE]/90 m-0">
                   {t('users_page.new_user_subtitle')}
                 </p>
               </div>
             </div>
-            <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#D4AF37]/20 text-[#F5E6B3] border border-[#D4AF37]/40">
+            <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#A78BFA]/20 text-[#EDE9FE] border border-[#A78BFA]/40">
               New Account
             </span>
           </div>
@@ -194,8 +194,8 @@ const AddNewUserPage: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Section 1: Personal Details */}
               <div className="space-y-4">
-                <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-[#1E3A2F]">
-                  <span className="w-1.5 h-4 bg-[#047857] rounded-full" />
+                <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-[#334155]">
+                  <span className="w-1.5 h-4 bg-[#7C3AED] rounded-full" />
                   <h3 className="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 m-0">
                     Personal Information
                   </h3>
@@ -270,8 +270,8 @@ const AddNewUserPage: React.FC = () => {
 
               {/* Section 2: System Access */}
               <div className="space-y-4">
-                <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-[#1E3A2F]">
-                  <span className="w-1.5 h-4 bg-[#D4AF37] rounded-full" />
+                <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-[#334155]">
+                  <span className="w-1.5 h-4 bg-[#A78BFA] rounded-full" />
                   <h3 className="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 m-0">
                     System Access
                   </h3>
@@ -323,7 +323,7 @@ const AddNewUserPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleGeneratePassword}
-                        className="text-[11px] font-bold uppercase tracking-wider bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 px-2.5 py-1 rounded-lg hover:bg-[#D1FAE5] transition-colors"
+                        className="text-[11px] font-bold uppercase tracking-wider bg-[#F5F3FF] dark:bg-emerald-950/60 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-800/60 px-2.5 py-1 rounded-lg hover:bg-[#EDE9FE] transition-colors"
                       >
                         {t('users_page.auto_generate')}
                       </button>
@@ -342,7 +342,7 @@ const AddNewUserPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#047857] p-1 transition-colors"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#7C3AED] p-1 transition-colors"
                       >
                         {showPassword ? <FaEyeSlash /> : <FaEye />}
                       </button>
@@ -352,7 +352,7 @@ const AddNewUserPage: React.FC = () => {
               </div>
 
               {/* Actions */}
-              <div className="pt-4 border-t border-slate-100 dark:border-[#1E3A2F] flex flex-col-reverse sm:flex-row gap-3">
+              <div className="pt-4 border-t border-slate-100 dark:border-[#334155] flex flex-col-reverse sm:flex-row gap-3">
                 <button
                   type="button"
                   onClick={() => navigate(`/${rolePrefix}/users/all`)}
@@ -363,7 +363,7 @@ const AddNewUserPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="sm:w-2/3 py-2.5 px-5 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white font-bold uppercase tracking-wider text-xs shadow-md shadow-[#047857]/25 transition-all active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="sm:w-2/3 py-2.5 px-5 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white font-bold uppercase tracking-wider text-xs shadow-md shadow-[#7C3AED]/25 transition-all active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {loading ? (
                     <>

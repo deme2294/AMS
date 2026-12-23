@@ -481,7 +481,7 @@ const RolesPermissionsPage: React.FC = () => {
                             value={searchTerm}
                             onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
                             placeholder="Search roles by name or description..."
-                            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-800 dark:text-slate-100"
+                            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 text-slate-800 dark:text-slate-100"
                         />
                     </div>
 
@@ -608,7 +608,7 @@ const RolesPermissionsPage: React.FC = () => {
                                                             onClick={() => handleToggleRoleStatus(role)}
                                                             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-all focus:outline-none flex-shrink-0 ${
                                                                 Number(role.status) === 1
-                                                                    ? 'bg-emerald-500 shadow-sm shadow-emerald-500/20'
+                                                                    ? 'bg-emerald-500 shadow-sm shadow-[#7C3AED]/20'
                                                                     : 'bg-slate-200 dark:bg-slate-700'
                                                             }`}
                                                             title={Number(role.status) === 1 ? 'Click to deactivate' : 'Click to activate'}
@@ -822,7 +822,7 @@ const RolesPermissionsPage: React.FC = () => {
                                 onChange={(e) => setFormRoleName(e.target.value)}
                                 placeholder="e.g. Front Desk Supervisor, Auditor, Floor Manager"
                                 required
-                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20"
+                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
                             />
                         </div>
 
@@ -835,7 +835,7 @@ const RolesPermissionsPage: React.FC = () => {
                                 onChange={(e) => setFormDescription(e.target.value)}
                                 rows={3}
                                 placeholder="Describe what responsibilities and scope this role covers..."
-                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20"
+                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
                             />
                         </div>
 
@@ -847,7 +847,7 @@ const RolesPermissionsPage: React.FC = () => {
                                 <select
                                     value={cloneSourceId}
                                     onChange={(e) => setCloneSourceId(e.target.value)}
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20 font-semibold"
+                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#7C3AED]/20 font-semibold"
                                 >
                                     <option value="">Start with blank permissions</option>
                                     {roles.map(r => (
@@ -899,7 +899,7 @@ const RolesPermissionsPage: React.FC = () => {
                             type="submit"
                             disabled={submitting}
                             className={`px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white shadow-md transition-all flex items-center gap-2 ${
-                                editingRole ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'
+                                editingRole ? 'bg-amber-600 hover:bg-amber-700' : 'bg-[#7C3AED] hover:bg-[#6D28D9]'
                             }`}
                         >
                             {submitting && <Spinner animation="border" size="sm" />}
@@ -990,7 +990,7 @@ const RolesPermissionsPage: React.FC = () => {
             >
                 <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-[#ECFDF5] text-[#047857] dark:bg-emerald-950/50 dark:text-emerald-400 flex items-center justify-center">
+                        <div className="w-9 h-9 rounded-xl bg-[#F5F3FF] text-[#7C3AED] dark:bg-emerald-950/50 dark:text-emerald-400 flex items-center justify-center">
                             <i className="fas fa-users"></i>
                         </div>
                         <div>
@@ -1087,7 +1087,7 @@ const RolesPermissionsPage: React.FC = () => {
                             value={menuSearchTerm}
                             onChange={(e) => setMenuSearchTerm(e.target.value)}
                             placeholder="Filter module or section name..."
-                            className="w-full pl-9 pr-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500/20"
+                            className="w-full pl-9 pr-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
                         />
                     </div>
                     <div className="flex gap-2">

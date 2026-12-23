@@ -381,7 +381,7 @@ const LoginPage: React.FC = () => {
     return (
         <div className="relative isolate flex min-h-[calc(100dvh-14rem)] w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-indigo-50 text-slate-800 shadow-sm dark:border-slate-800 dark:from-slate-950 dark:via-slate-950 dark:to-indigo-950/40 dark:text-slate-100">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-                <div className="absolute top-[-10%] left-[-10%] h-[45%] w-[45%] rounded-full bg-indigo-300/30 blur-[140px] dark:bg-[#047857]/15"></div>
+                <div className="absolute top-[-10%] left-[-10%] h-[45%] w-[45%] rounded-full bg-indigo-300/30 blur-[140px] dark:bg-[#7C3AED]/15"></div>
                 <div className="absolute bottom-[-10%] right-[-10%] h-[45%] w-[45%] rounded-full bg-purple-300/25 blur-[140px] dark:bg-purple-600/15"></div>
                 <div className="absolute right-[20%] top-[30%] h-[25%] w-[25%] rounded-full bg-cyan-300/20 blur-[100px] dark:bg-cyan-500/10"></div>
 
@@ -406,12 +406,12 @@ const LoginPage: React.FC = () => {
                             <div>
                                 <h1 className="mb-3 text-4xl font-black leading-[1.05] tracking-tight text-slate-900 dark:text-white font-display 2xl:text-5xl">
                                     {t('login_page.hero_title')}
-                                    <span className="block bg-gradient-to-r from-indigo-600 via-indigo-500 to-teal-500 bg-clip-text text-transparent dark:from-indigo-400 dark:via-sky-300 dark:to-teal-300">
+                                    <span className="block bg-gradient-to-r from-indigo-600 via-indigo-500 to-[#7C3AED] bg-clip-text text-transparent dark:from-indigo-400 dark:via-sky-300 dark:to-teal-300">
                                         {t('login_page.hero_title_accent')}
                                     </span>
                                 </h1>
                                 <div className="h-1 w-20 bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full mb-3"></div>
-                                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#047857] dark:text-indigo-200/80">{t('login_page.brand_description')}</p>
+                                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7C3AED] dark:text-indigo-200/80">{t('login_page.brand_description')}</p>
                             </div>
                         </div>
 
@@ -423,7 +423,7 @@ const LoginPage: React.FC = () => {
                     {/* Feature Highlights */}
                     <div className="space-y-4">
                         <div className="group flex items-center space-x-4">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg shadow-[#059669]/20 transition-transform duration-300 group-hover:scale-110">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg shadow-[#6D28D9]/20 transition-transform duration-300 group-hover:scale-110">
                                 <ShieldSolidIcon className="w-5 h-5 text-white" />
                             </div>
                             <div>
@@ -443,7 +443,7 @@ const LoginPage: React.FC = () => {
                         </div>
 
                         <div className="group flex items-center space-x-4">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-600 shadow-lg shadow-[#059669]/20 transition-transform duration-300 group-hover:scale-110">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-600 shadow-lg shadow-[#6D28D9]/20 transition-transform duration-300 group-hover:scale-110">
                                 <CpuChipIcon className="w-5 h-5 text-white" />
                             </div>
                             <div>
@@ -453,7 +453,7 @@ const LoginPage: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="mt-8 max-w-lg rounded-2xl border border-[#A7F3D0]/80 bg-white/70 p-4 shadow-sm backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/50">
+                    <div className="mt-8 max-w-lg rounded-2xl border border-[#DDD6FE]/80 bg-white/70 p-4 shadow-sm backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/50">
                         <p className="text-sm font-semibold text-slate-900 dark:text-white">{t('login_page.workspace_title')}</p>
                         <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{t('login_page.workspace_description')}</p>
                     </div>
@@ -467,12 +467,12 @@ const LoginPage: React.FC = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.2 }}
-                            className={`rounded-3xl border border-slate-200/90 bg-white/90 p-5 shadow-xl shadow-slate-900/5 backdrop-blur-2xl transition-all duration-300 dark:border-slate-800/90 dark:bg-slate-900/85 dark:shadow-black/30 sm:p-8 ${isFormFocused ? 'border-[#047857]/50 shadow-[#059669]/10' : ''}`}
+                            className={`rounded-3xl border border-slate-200/90 bg-white/90 p-5 shadow-xl shadow-slate-900/5 backdrop-blur-2xl transition-all duration-300 dark:border-slate-800/90 dark:bg-slate-900/85 dark:shadow-black/30 sm:p-8 ${isFormFocused ? 'border-[#7C3AED]/50 shadow-[#6D28D9]/10' : ''}`}
                         >
                             {/* Header */}
                             <div className="text-center mb-7">
                                 <div className="mx-auto mb-4 flex w-fit items-center gap-2.5 xl:hidden">
-                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#047857] to-[#059669] text-white shadow-md shadow-[#047857]/20">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] text-white shadow-md shadow-[#7C3AED]/20">
                                         <SparklesIcon className="h-5 w-5" />
                                     </div>
                                     <div className="text-left">
@@ -484,9 +484,9 @@ const LoginPage: React.FC = () => {
                                     {t('login_page.welcome')}
                                 </h1>
                                 <p className="text-sm text-slate-600 dark:text-slate-400">{t('login_page.sign_in_subtitle')}</p>
-                                <div className="mt-3 inline-flex items-center rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-3.5 py-1 dark:border-[#047857]/25 dark:bg-[#059669]/10">
-                                    <span className="flex items-center text-[10px] font-bold uppercase tracking-widest text-[#047857] dark:text-[#A7F3D0]">
-                                        <SparklesIcon className="mr-1.5 h-3 w-3 text-[#047857] dark:text-[#10B981]" />
+                                <div className="mt-3 inline-flex items-center rounded-full border border-[#DDD6FE] bg-[#F5F3FF] px-3.5 py-1 dark:border-[#7C3AED]/25 dark:bg-[#6D28D9]/10">
+                                    <span className="flex items-center text-[10px] font-bold uppercase tracking-widest text-[#7C3AED] dark:text-[#DDD6FE]">
+                                        <SparklesIcon className="mr-1.5 h-3 w-3 text-[#7C3AED] dark:text-[#10B981]" />
                                         {t('login_page.workspace_title')}
                                     </span>
                                 </div>
@@ -605,7 +605,7 @@ const LoginPage: React.FC = () => {
                                             onBlur={() => setIsFormFocused(false)}
                                             required
                                             disabled={isLoading || isAccountLocked}
-                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#047857] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#7C3AED] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                             placeholder={t('login_page.username_placeholder')}
                                         />
                                     </div>
@@ -632,7 +632,7 @@ const LoginPage: React.FC = () => {
                                             onBlur={() => setIsFormFocused(false)}
                                             required
                                             disabled={isLoading || isAccountLocked}
-                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#047857] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#7C3AED] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                             placeholder={t('login_page.password_placeholder')}
                                         />
                                         <button
@@ -658,7 +658,7 @@ const LoginPage: React.FC = () => {
                                             checked={rememberMe}
                                             onChange={(e) => setRememberMe(e.target.checked)}
                                             disabled={isLoading || isAccountLocked}
-                                            className="h-4 w-4 cursor-pointer rounded border-slate-300 bg-white text-[#047857] accent-indigo-600 focus:ring-2 focus:ring-[#10B981]/20 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950"
+                                            className="h-4 w-4 cursor-pointer rounded border-slate-300 bg-white text-[#7C3AED] accent-indigo-600 focus:ring-2 focus:ring-[#10B981]/20 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950"
                                         />
                                         <span className="text-xs text-slate-700 dark:text-slate-300">{t('login_page.remember_me')}</span>
                                     </label>
@@ -668,7 +668,7 @@ const LoginPage: React.FC = () => {
                                             setIsRedeemingOnly(false);
                                             setShowForgotModal(true);
                                         }}
-                                        className="text-xs font-semibold text-[#047857] transition-colors hover:text-indigo-800 dark:text-[#10B981] dark:hover:text-[#A7F3D0]"
+                                        className="text-xs font-semibold text-[#7C3AED] transition-colors hover:text-indigo-800 dark:text-[#10B981] dark:hover:text-[#DDD6FE]"
                                     >
                                         {t('login_page.forgot_password')}
                                     </button>
@@ -680,7 +680,7 @@ const LoginPage: React.FC = () => {
                                     disabled={isLoading || isAccountLocked}
                                     className={`w-full py-3.5 px-6 rounded-xl font-semibold text-white transition-all duration-200 active:scale-[0.98] shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none text-sm flex items-center justify-center space-x-2 ${isAccountLocked
                                         ? 'bg-gradient-to-r from-rose-600 to-red-700 shadow-rose-600/30'
-                                        : 'bg-gradient-to-r from-[#047857] via-[#059669] to-[#047857] hover:from-indigo-500 hover:to-blue-500 shadow-[#047857]/30 hover:shadow-[#047857]/40 hover:-translate-y-0.5'
+                                        : 'bg-gradient-to-r from-[#7C3AED] via-[#6D28D9] to-[#7C3AED] hover:from-indigo-500 hover:to-blue-500 shadow-[#7C3AED]/30 hover:shadow-[#7C3AED]/40 hover:-translate-y-0.5'
                                         }`}
                                 >
                                     {isLoading ? (
@@ -725,8 +725,8 @@ const LoginPage: React.FC = () => {
                                     <div className="border-b border-slate-200 p-4 dark:border-slate-800 sm:p-6">
                                         <div className="flex items-center justify-between mb-5">
                                             <div className="flex items-center space-x-3">
-                                                <div className={`rounded-xl border p-2.5 ${isRedeemingOnly ? 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/15 dark:text-amber-300' : 'border-[#A7F3D0] bg-[#ECFDF5] text-[#047857] dark:border-[#047857]/20 dark:bg-[#059669]/15 dark:text-[#A7F3D0]'}`}>
-                                                    {isRedeemingOnly ? <ShieldCheckIcon className="h-5 w-5 text-amber-700 dark:text-amber-400" /> : <KeyIcon className="h-5 w-5 text-[#047857] dark:text-[#10B981]" />}
+                                                <div className={`rounded-xl border p-2.5 ${isRedeemingOnly ? 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/15 dark:text-amber-300' : 'border-[#DDD6FE] bg-[#F5F3FF] text-[#7C3AED] dark:border-[#7C3AED]/20 dark:bg-[#6D28D9]/15 dark:text-[#DDD6FE]'}`}>
+                                                    {isRedeemingOnly ? <ShieldCheckIcon className="h-5 w-5 text-amber-700 dark:text-amber-400" /> : <KeyIcon className="h-5 w-5 text-[#7C3AED] dark:text-[#10B981]" />}
                                                 </div>
                                                 <div>
                                                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -751,7 +751,7 @@ const LoginPage: React.FC = () => {
                                             </button>
                                         </div>
 
-                                        <div className={`relative overflow-hidden rounded-2xl border p-4 ${isRedeemingOnly ? 'border-amber-200 bg-amber-50 dark:border-amber-500/20 dark:bg-amber-950/20' : 'border-[#A7F3D0] bg-[#ECFDF5] dark:border-[#047857]/20 dark:bg-[#064E3B]/20'}`}>
+                                        <div className={`relative overflow-hidden rounded-2xl border p-4 ${isRedeemingOnly ? 'border-amber-200 bg-amber-50 dark:border-amber-500/20 dark:bg-amber-950/20' : 'border-[#DDD6FE] bg-[#F5F3FF] dark:border-[#7C3AED]/20 dark:bg-[#4C1D95]/20'}`}>
                                             <h4 className={`mb-1.5 text-xs font-bold uppercase tracking-wider ${isRedeemingOnly ? 'text-amber-800 dark:text-amber-400' : 'text-indigo-800 dark:text-[#10B981]'}`}>
                                                 {isRedeemingOnly ? 'UNLOCK ACCOUNT' : 'RECOVER ACCOUNT'}
                                             </h4>
@@ -769,13 +769,13 @@ const LoginPage: React.FC = () => {
                                         {forgotMsg && (
                                             <div className={`mb-4 p-3.5 rounded-xl border ${forgotMsg.toLowerCase().includes('successful')
                                                 ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-300'
-                                                : 'border-[#A7F3D0] bg-[#ECFDF5] text-indigo-800 dark:border-[#047857]/40 dark:bg-[#064E3B]/40 dark:text-[#A7F3D0]'
+                                                : 'border-[#DDD6FE] bg-[#F5F3FF] text-indigo-800 dark:border-[#7C3AED]/40 dark:bg-[#4C1D95]/40 dark:text-[#DDD6FE]'
                                                 }`}>
                                                 <div className="flex items-center space-x-2.5">
                                                     {(forgotMsg as string).toLowerCase().includes('successful') ? (
                                                         <CheckSolidIcon className="h-4 w-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
                                                     ) : (
-                                                        <EnvelopeIcon className="h-4 w-4 flex-shrink-0 text-[#047857] dark:text-[#10B981]" />
+                                                        <EnvelopeIcon className="h-4 w-4 flex-shrink-0 text-[#7C3AED] dark:text-[#10B981]" />
                                                     )}
                                                     <p className="text-xs">
                                                         {forgotMsg}
@@ -801,7 +801,7 @@ const LoginPage: React.FC = () => {
                                                             onChange={(e) => setForgotEmail(e.target.value)}
                                                             required
                                                             disabled={forgotLoading}
-                                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#047857] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#7C3AED] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                                             placeholder="Enter your registered email"
                                                         />
                                                     </div>
@@ -810,7 +810,7 @@ const LoginPage: React.FC = () => {
                                                     <button
                                                         type="submit"
                                                         disabled={forgotLoading}
-                                                        className={`w-full py-3 px-6 bg-gradient-to-r ${isRedeemingOnly ? 'from-amber-600 to-orange-600 shadow-amber-600/30' : 'from-[#047857] via-[#059669] to-[#047857] shadow-[#047857]/30'} hover:opacity-95 text-white font-semibold rounded-xl transition-all duration-200 active:scale-[0.98] shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm`}
+                                                        className={`w-full py-3 px-6 bg-gradient-to-r ${isRedeemingOnly ? 'from-amber-600 to-orange-600 shadow-amber-600/30' : 'from-[#7C3AED] via-[#6D28D9] to-[#7C3AED] shadow-[#7C3AED]/30'} hover:opacity-95 text-white font-semibold rounded-xl transition-all duration-200 active:scale-[0.98] shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm`}
                                                     >
                                                         {forgotLoading ? (
                                                             <div className="flex items-center justify-center space-x-2">
@@ -831,7 +831,7 @@ const LoginPage: React.FC = () => {
                                                             setForgotStep('otp');
                                                             setForgotMsg("Use the code from the security alert email.");
                                                         }}
-                                                        className="py-1 text-center text-xs font-medium text-[#047857] transition-colors hover:text-indigo-800 dark:text-[#10B981] dark:hover:text-[#A7F3D0]"
+                                                        className="py-1 text-center text-xs font-medium text-[#7C3AED] transition-colors hover:text-indigo-800 dark:text-[#10B981] dark:hover:text-[#DDD6FE]"
                                                     >
                                                         Already have a code from system alert?
                                                     </button>
@@ -856,7 +856,7 @@ const LoginPage: React.FC = () => {
                                                             onChange={(e) => setOtp(e.target.value)}
                                                             required
                                                             disabled={forgotLoading}
-                                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-center font-mono text-sm tracking-widest text-slate-900 placeholder-slate-500 transition-all focus:border-[#047857] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-center font-mono text-sm tracking-widest text-slate-900 placeholder-slate-500 transition-all focus:border-[#7C3AED] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                                             placeholder="Enter 6-digit code"
                                                             maxLength={6}
                                                         />
@@ -879,7 +879,7 @@ const LoginPage: React.FC = () => {
                                                                 onChange={(e) => setNewPassword(e.target.value)}
                                                                 required
                                                                 disabled={forgotLoading}
-                                                                className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#047857] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
+                                                                className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-500 transition-all focus:border-[#7C3AED] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 disabled:opacity-50 dark:border-slate-700/80 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950 dark:placeholder-slate-500"
                                                                 placeholder="Enter new secure password"
                                                             />
                                                         </div>
@@ -889,7 +889,7 @@ const LoginPage: React.FC = () => {
                                                 <button
                                                     type="submit"
                                                     disabled={forgotLoading}
-                                                    className={`w-full py-3 px-6 bg-gradient-to-r ${isRedeemingOnly ? 'from-amber-600 to-orange-600' : 'from-emerald-600 to-teal-600'} text-white font-semibold rounded-xl transition-all duration-200 active:scale-[0.98] shadow-lg shadow-black/30 disabled:opacity-50 disabled:cursor-not-allowed text-sm`}
+                                                    className={`w-full py-3 px-6 bg-gradient-to-r ${isRedeemingOnly ? 'from-amber-600 to-orange-600' : 'from-[#7C3AED] to-[#6D28D9]'} text-white font-semibold rounded-xl transition-all duration-200 active:scale-[0.98] shadow-lg shadow-black/30 disabled:opacity-50 disabled:cursor-not-allowed text-sm`}
                                                 >
                                                     {forgotLoading ? (
                                                         <div className="flex items-center justify-center space-x-2">
@@ -943,8 +943,8 @@ const LoginPage: React.FC = () => {
                                             </div>
                                             <div className="grid grid-cols-1 gap-2.5 sm:gap-3">
                                                 <div className="flex items-start space-x-3">
-                                                    <div className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ECFDF5] dark:bg-emerald-500/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
-                                                        <WifiIcon className="h-4 w-4 text-[#047857] dark:text-emerald-400" />
+                                                    <div className="w-7 h-7 sm:w-8 sm:h-8 bg-[#F5F3FF] dark:bg-emerald-500/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                                                        <WifiIcon className="h-4 w-4 text-[#7C3AED] dark:text-emerald-400" />
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Origin (IP)</p>
@@ -962,7 +962,7 @@ const LoginPage: React.FC = () => {
                                                 </div>
                                                 <div className="flex items-start space-x-3">
                                                     <div className="w-7 h-7 sm:w-8 sm:h-8 bg-emerald-500/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
-                                                        <ClockIcon className="h-4 w-4 text-[#059669] dark:text-emerald-400" />
+                                                        <ClockIcon className="h-4 w-4 text-[#6D28D9] dark:text-emerald-400" />
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Established</p>

@@ -66,13 +66,13 @@
 }
 
 .ssp-upload-zone:hover {
-  border-color: #059669;
-  background-color: rgba(5, 150, 105, 0.04);
+  border-color: #6D28D9;
+  background-color: rgba(109, 40, 217, 0.04);
 }
 
 .dark .ssp-upload-zone:hover {
   border-color: #10B981;
-  background-color: rgba(5, 150, 105, 0.1);
+  background-color: rgba(109, 40, 217, 0.1);
 }
 
 /* Live Simulated Customer Preview Card */
@@ -94,7 +94,7 @@
   height: 200px;
   width: 100%;
   position: relative;
-  background: linear-gradient(135deg, #047857 0%, #06b6d4 100%);
+  background: linear-gradient(135deg, #7C3AED 0%, #06b6d4 100%);
   overflow: hidden;
 }
 
@@ -131,8 +131,8 @@
 .ssp-input:focus,
 .ssp-select:focus,
 .ssp-textarea:focus {
-  border-color: #059669;
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+  border-color: #6D28D9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
 }
 
 .ssp-label {

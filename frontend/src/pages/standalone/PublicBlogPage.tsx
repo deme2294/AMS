@@ -60,7 +60,7 @@ const PublicBlogPage: React.FC = () => {
     <div className="max-w-6xl mx-auto px-4 py-8 space-y-8 animate-in fade-in duration-200">
       {/* Hero Banner */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <span className="px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-[#ECFDF5] dark:bg-violet-950/70 text-[#047857] dark:text-violet-300 border border-[#A7F3D0] dark:border-violet-800/60 inline-block shadow-sm">
+        <span className="px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-[#F5F3FF] dark:bg-violet-950/70 text-[#7C3AED] dark:text-violet-300 border border-[#DDD6FE] dark:border-violet-800/60 inline-block shadow-sm">
           {t('blog_page.badge')}
         </span>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -80,7 +80,7 @@ const PublicBlogPage: React.FC = () => {
               onClick={() => setSelectedCategory(cat.value)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize whitespace-nowrap transition-all ${
                 selectedCategory === cat.value
-                  ? 'bg-gradient-to-r from-[#047857] to-[#059669] text-white shadow-sm'
+                  ? 'bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -112,18 +112,18 @@ const PublicBlogPage: React.FC = () => {
           {posts.map((post) => (
             <article
               key={post.id}
-              className="section-violet rounded-3xl shadow-md hover:shadow-xl hover:border-[#10B981] dark:hover:border-[#047857] transition-all flex flex-col justify-between overflow-hidden group"
+              className="section-violet rounded-3xl shadow-md hover:shadow-xl hover:border-[#10B981] dark:hover:border-[#7C3AED] transition-all flex flex-col justify-between overflow-hidden group"
             >
               <div className="p-6 space-y-3">
                 <div className="flex items-center justify-between text-[11px] text-slate-400">
-                  <span className="font-bold text-[#047857] dark:text-[#10B981] uppercase tracking-wider">
+                  <span className="font-bold text-[#7C3AED] dark:text-[#10B981] uppercase tracking-wider">
                     {getCategoryLabel(post.category)}
                   </span>
                   <span>{new Date(post.created_at).toLocaleDateString()}</span>
                 </div>
 
                 <Link to={`/blog/${post.slug}`}>
-                  <h2 className="text-lg font-black text-slate-900 dark:text-white group-hover:text-[#047857] dark:group-hover:text-[#10B981] transition-colors line-clamp-2">
+                  <h2 className="text-lg font-black text-slate-900 dark:text-white group-hover:text-[#7C3AED] dark:group-hover:text-[#10B981] transition-colors line-clamp-2">
                     {post.title}
                   </h2>
                 </Link>
@@ -139,7 +139,7 @@ const PublicBlogPage: React.FC = () => {
                 </span>
                 <Link
                   to={`/blog/${post.slug}`}
-                  className="text-xs font-black text-[#047857] dark:text-[#10B981] flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                  className="text-xs font-black text-[#7C3AED] dark:text-[#10B981] flex items-center gap-1 group-hover:translate-x-1 transition-transform"
                 >
                   <span>{t('blog_page.read_article')}</span>
                   <ArrowRightIcon className="w-3.5 h-3.5" />

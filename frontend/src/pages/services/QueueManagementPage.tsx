@@ -125,11 +125,11 @@ const QueueManagementPage: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
           <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span className="w-2 h-5 bg-[#047857] rounded-full"></span>
+            <span className="w-2 h-5 bg-[#7C3AED] rounded-full"></span>
             <h1 className="text-3xl font-heading font-black tracking-tight text-slate-900 dark:text-white">
               {t('queue_page.title')}
             </h1>
-            <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-[#F5E6B3] border border-[#D1FAE5] dark:border-[#D4AF37]/30">
+            <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-[#F5F3FF] dark:bg-emerald-950/50 text-[#7C3AED] dark:text-[#EDE9FE] border border-[#EDE9FE] dark:border-[#A78BFA]/30">
               {selectedBranchId === 'all' ? t('queue_page.all_branches') : (currentBranch?.branch_name || t('queue_page.active_branch'))}
             </span>
           </div>
@@ -225,7 +225,7 @@ const QueueManagementPage: React.FC = () => {
       ) : (
         <div className="space-y-4">
           <h2 className="text-base font-heading font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-            <span className="w-1.5 h-4 bg-[#047857] rounded-full"></span>
+            <span className="w-1.5 h-4 bg-[#7C3AED] rounded-full"></span>
             {t('queue_page.active_flow')}
           </h2>
           
@@ -317,7 +317,7 @@ const QueueManagementPage: React.FC = () => {
                           <button
                             onClick={() => handleUpdateStatus(entry.id, 'completed')}
                             disabled={actionLoading}
-                            className="flex-1 md:flex-none px-4 py-2 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20 active:scale-95 transition-all"
+                            className="flex-1 md:flex-none px-4 py-2 bg-gradient-to-r from-[#8B5CF6] to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-[#7C3AED]/20 active:scale-95 transition-all"
                           >
                             <FaCheckDouble className="text-[10px]" />
                             <span>{t('queue_page.done')}</span>

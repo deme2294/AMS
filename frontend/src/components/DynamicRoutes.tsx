@@ -423,7 +423,7 @@ const DynamicRoutes: React.FC = () => {
                             </p>
                             <a
                                 href={`/${rolePrefix}/dashboard/overview`}
-                                className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-blue-600 hover:bg-blue-700 transition-all duration-200 shadow-lg shadow-blue-500/30"
+                                className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-[#7C3AED] hover:bg-[#6D28D9] transition-all duration-200 shadow-lg shadow-[#7C3AED]/30"
                             >
                                 Return to Dashboard
                             </a>

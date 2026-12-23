@@ -1210,7 +1210,7 @@ const ServicesPage: React.FC = () => {
                       <div className="d-flex align-items-center gap-2.5">
                         <div 
                           className="rounded-circle d-flex align-items-center justify-content-center text-white font-bold text-sm"
-                          style={{ width: '38px', height: '38px', background: 'linear-gradient(135deg, #047857 0%, #064E3B 100%)' }}
+                          style={{ width: '38px', height: '38px', background: 'linear-gradient(135deg, #7C3AED 0%, #4C1D95 100%)' }}
                         >
                           {(review.customer_name || 'C').charAt(0).toUpperCase()}
                         </div>
@@ -1219,7 +1219,7 @@ const ServicesPage: React.FC = () => {
                             {review.customer_name}
                           </h6>
                           <span className="text-xs text-muted">
-                            Service: <strong className="text-[#047857] dark:text-emerald-400">{review.service_name}</strong>
+                            Service: <strong className="text-[#7C3AED] dark:text-emerald-400">{review.service_name}</strong>
                           </span>
                         </div>
                       </div>
@@ -1241,7 +1241,7 @@ const ServicesPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => navigate(`/admin/services/edit/${review.service_id}`)}
-                        className="px-3 py-1 rounded-lg text-xs font-semibold bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 hover:bg-[#D1FAE5] transition-colors border border-[#A7F3D0] dark:border-emerald-800/60"
+                        className="px-3 py-1 rounded-lg text-xs font-semibold bg-[#F5F3FF] dark:bg-emerald-950/50 text-[#7C3AED] dark:text-emerald-300 hover:bg-[#EDE9FE] transition-colors border border-[#DDD6FE] dark:border-emerald-800/60"
                       >
                         {t('service_catalog.manage_service')}
                       </button>
@@ -1388,7 +1388,7 @@ const ServicesPage: React.FC = () => {
           </Modal.Body>
           <Modal.Footer className="service-modal-footer justify-content-end">
             <button type="button" className="btn btn-outline-secondary rounded-xl px-4 font-semibold" onClick={() => setShowPackageModal(false)}>{t('service_catalog.service_form.cancel')}</button>
-            <button type="submit" className="btn text-white rounded-xl px-4 font-semibold bg-[#047857] hover:bg-[#064E3B] border-0" disabled={packageSubmitting}>
+            <button type="submit" className="btn text-white rounded-xl px-4 font-semibold bg-[#7C3AED] hover:bg-[#4C1D95] border-0" disabled={packageSubmitting}>
               {packageSubmitting ? t('service_catalog.service_form.saving') : t('service_catalog.save_package')}
             </button>
           </Modal.Footer>
@@ -1437,7 +1437,7 @@ const ServicesPage: React.FC = () => {
               <div className="col-12 col-lg-8">
                 <div className="service-modal-section">
                   <div className="service-modal-section-title">
-                    <FaCut className="text-[#047857] dark:text-emerald-400" />
+                    <FaCut className="text-[#7C3AED] dark:text-emerald-400" />
                     <span>{t("service_catalog.service_form.basic_information")}</span>
                   </div>
 
@@ -1568,7 +1568,7 @@ const ServicesPage: React.FC = () => {
 
                 <div className="service-modal-section">
                   <div className="service-modal-section-title">
-                    <FaMoneyBillWave className="text-[#047857] dark:text-emerald-400" />
+                    <FaMoneyBillWave className="text-[#7C3AED] dark:text-emerald-400" />
                     <span>{t("service_catalog.service_form.pricing")}</span>
                   </div>
                   <div className="row g-3">
@@ -1604,7 +1604,7 @@ const ServicesPage: React.FC = () => {
 
                 <div className="service-modal-section">
                   <div className="service-modal-section-title">
-                    <FaClock className="text-[#047857] dark:text-emerald-400" />
+                    <FaClock className="text-[#7C3AED] dark:text-emerald-400" />
                     <span>{t("service_catalog.service_form.timing")}</span>
                   </div>
                   <div className="row g-3 align-items-end">
@@ -1674,7 +1674,7 @@ const ServicesPage: React.FC = () => {
 
                 <div className="service-modal-section mb-lg-0">
                   <div className="service-modal-section-title">
-                    <FaStar className="text-[#D4AF37]" />
+                    <FaStar className="text-[#A78BFA]" />
                     <span>{t("service_catalog.service_form.options")}</span>
                   </div>
                   <div className="row g-3 align-items-center">
@@ -1744,7 +1744,7 @@ const ServicesPage: React.FC = () => {
                 <div className="service-modal-section mb-0">
                   <div>
                     <div className="service-modal-section-title">
-                      <FaImage className="text-[#047857] dark:text-emerald-400" />
+                      <FaImage className="text-[#7C3AED] dark:text-emerald-400" />
                       <span>{t("service_catalog.service_form.media")}</span>
                     </div>
 
@@ -1773,13 +1773,13 @@ const ServicesPage: React.FC = () => {
                           </div>
                         ) : (
                           <div className="py-3">
-                            <FaImage className="fs-2 text-[#047857] dark:text-emerald-400 mb-2" />
+                            <FaImage className="fs-2 text-[#7C3AED] dark:text-emerald-400 mb-2" />
                             <p className="text-muted small mb-0 fw-medium">
                               {t("service_catalog.service_form.upload_image")}
                             </p>
                           </div>
                         )}
-                        <label className="btn btn-sm mt-2 px-3 py-1.5 rounded-lg fw-semibold text-white bg-[#047857] hover:bg-[#064E3B] cursor-pointer d-inline-flex align-items-center gap-1.5">
+                        <label className="btn btn-sm mt-2 px-3 py-1.5 rounded-lg fw-semibold text-white bg-[#7C3AED] hover:bg-[#4C1D95] cursor-pointer d-inline-flex align-items-center gap-1.5">
                           <FaImage className="text-xs" />
                           <span>{t("service_catalog.service_form.upload_image")}</span>
                           <input
@@ -1824,7 +1824,7 @@ const ServicesPage: React.FC = () => {
                     </Form.Group>
                   </div>
 
-                  <div className="mt-3 p-3 rounded-xl bg-[#ECFDF5] dark:bg-emerald-950/40 border border-[#A7F3D0] dark:border-emerald-800/60 text-xs text-[#064E3B] dark:text-emerald-200">
+                  <div className="mt-3 p-3 rounded-xl bg-[#F5F3FF] dark:bg-emerald-950/40 border border-[#DDD6FE] dark:border-emerald-800/60 text-xs text-[#4C1D95] dark:text-emerald-200">
                     <strong>{t("common.note", "Note:")}</strong> {t("service_catalog.service_form.active_service_note")}
                   </div>
                 </div>
@@ -1852,7 +1852,7 @@ const ServicesPage: React.FC = () => {
             </div>
             <button
               type="submit"
-              className="btn text-white rounded-xl px-4 py-2 fw-bold bg-[#047857] hover:bg-[#064E3B] border-0 shadow-sm d-inline-flex align-items-center justify-content-center gap-2"
+              className="btn text-white rounded-xl px-4 py-2 fw-bold bg-[#7C3AED] hover:bg-[#4C1D95] border-0 shadow-sm d-inline-flex align-items-center justify-content-center gap-2"
               disabled={submitting || formSuccess}
               style={{ minWidth: "170px" }}
             >
@@ -1928,17 +1928,17 @@ const ServicesPage: React.FC = () => {
                   </div>
                 )}
                 <div className="service-view-hero-overlay">
-                  <div className="d-flex justify-content-between align-items-end flex-wrap gap-2">
-                    <div>
-                      <span className="text-xs uppercase font-bold tracking-widest text-indigo-300 block mb-1">
+                  <div className="flex justify-between items-end flex-wrap gap-2">
+                    <div className="min-w-0">
+                      <span className="text-[11px] uppercase font-bold tracking-widest text-[#EDE9FE] block mb-1">
                         Service Profile #{viewingService.id}
                       </span>
-                      <h3 className="text-2xl font-black text-white mb-0 font-display">
+                      <h3 className="text-xl sm:text-2xl font-black text-white mb-0 font-display break-words">
                         {viewingService.service_name}
                       </h3>
                     </div>
-                    <div className="d-flex align-items-center gap-2">
-                      <span className="badge-modern badge-modern-info text-xs">
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/20 text-white border border-white/30 backdrop-blur-sm">
                         {viewingService.service_type ? viewingService.service_type.toUpperCase() : 'STANDARD'}
                       </span>
                     </div>
@@ -1956,8 +1956,9 @@ const ServicesPage: React.FC = () => {
                       <FaMoneyBillWave />
                     </div>
                     <span className="service-stat-label">Service Price</span>
-                    <div className="service-stat-value text-emerald-600 dark:text-emerald-400">
-                      {viewingService.price.toFixed(2)} <span className="text-xs font-semibold">ETB</span>
+                    <div className="service-stat-value text-emerald-600 dark:text-emerald-400 flex flex-wrap items-baseline gap-1">
+                      <span>{viewingService.price.toFixed(2)}</span>
+                      <span className="text-xs font-semibold">ETB</span>
                     </div>
                     {viewingService.discount_price && (
                       <div className="text-xs text-slate-400 mt-1">
@@ -2059,22 +2060,22 @@ const ServicesPage: React.FC = () => {
               </div>
             </Modal.Body>
 
-            <Modal.Footer className="justify-content-between p-3 bg-slate-50 dark:bg-slate-900 border-top border-slate-200 dark:border-slate-800 flex-wrap gap-2">
-              <div className="d-flex align-items-center gap-2">
+            <Modal.Footer className="flex flex-wrap items-center justify-between gap-2.5 p-3 sm:p-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex flex-wrap items-center gap-2">
                 {/* Instant Availability Toggle */}
                 <button
                   type="button"
                   onClick={() => handleToggleAvailability(viewingService.id, viewingService.is_available)}
-                  className={`btn-modern btn-modern-sm ${viewingService.is_available ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20' : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-transparent'}`}
+                  className={`btn-modern btn-modern-sm whitespace-nowrap ${viewingService.is_available ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20' : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-transparent'}`}
                   title="Toggle active status in booking catalogue"
                 >
                   {viewingService.is_available ? (
-                    <span className="d-flex align-items-center gap-1 font-semibold">
-                      <FaToggleOn className="text-emerald-500" size={16} /> Catalogue Active
+                    <span className="inline-flex items-center gap-1.5 font-semibold whitespace-nowrap">
+                      <FaToggleOn className="text-emerald-500 shrink-0" size={16} /> Catalogue Active
                     </span>
                   ) : (
-                    <span className="d-flex align-items-center gap-1 font-semibold">
-                      <FaToggleOff size={16} /> Catalogue Inactive
+                    <span className="inline-flex items-center gap-1.5 font-semibold whitespace-nowrap">
+                      <FaToggleOff className="shrink-0" size={16} /> Catalogue Inactive
                     </span>
                   )}
                 </button>
@@ -2086,10 +2087,10 @@ const ServicesPage: React.FC = () => {
                     setShowViewModal(false);
                     navigate(`/services/book/${viewingService.id}`);
                   }}
-                  className="btn-modern btn-modern-primary text-xs py-2 px-3.5 d-flex align-items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold shadow-md shadow-emerald-500/20"
+                  className="btn-modern btn-modern-primary text-xs py-2 px-3.5 inline-flex items-center gap-1.5 bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white font-bold shadow-md shadow-[#7C3AED]/20 whitespace-nowrap"
                   title="Directly book this service"
                 >
-                  <FaCalendarAlt />
+                  <FaCalendarAlt className="shrink-0" />
                   <span>Book Appointment</span>
                 </button>
 
@@ -2097,19 +2098,19 @@ const ServicesPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => window.open(`/services/book/${viewingService.id}`, '_blank')}
-                  className="btn-view-client-page"
+                  className="btn-view-client-page whitespace-nowrap inline-flex items-center gap-1.5"
                   title="Open live client appointment booking page"
                 >
-                  <FaCalendarAlt />
+                  <FaCalendarAlt className="shrink-0" />
                   <span>Client Page</span>
-                  <FaExternalLinkAlt className="text-[10px] opacity-70" />
+                  <FaExternalLinkAlt className="text-[10px] opacity-70 shrink-0" />
                 </button>
               </div>
 
-              <div className="d-flex align-items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 ml-auto">
                 <button
                   type="button"
-                  className="btn-modern btn-modern-secondary text-xs py-2 px-3"
+                  className="btn-modern btn-modern-secondary text-xs py-2 px-3.5 whitespace-nowrap"
                   onClick={() => {
                     setShowViewModal(false);
                     setViewingService(null);
@@ -2120,7 +2121,7 @@ const ServicesPage: React.FC = () => {
 
                 <button
                   type="button"
-                  className="btn-modern btn-modern-primary text-xs py-2 px-3.5 d-flex align-items-center gap-1.5"
+                  className="btn-modern btn-modern-primary text-xs py-2 px-3.5 inline-flex items-center gap-1.5 whitespace-nowrap"
                   onClick={() => {
                     setShowViewModal(false);
                     navigate(`/services/edit/${viewingService.id}`);

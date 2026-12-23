@@ -127,7 +127,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
               )}
 
               <Link to="/" className="public-nav-brand-link flex items-center gap-2 sm:gap-2.5 decoration-none group min-w-0">
-                <div className="public-nav-brand-mark w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-600 to-teal-600 shadow-md shadow-emerald-500/25 text-white flex items-center justify-center text-sm sm:text-lg group-hover:scale-105 transition-transform duration-300 shrink-0">
+                <div className="public-nav-brand-mark w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#7C3AED] via-[#7C3AED] to-[#6D28D9] shadow-md shadow-emerald-500/25 text-white flex items-center justify-center text-sm sm:text-lg group-hover:scale-105 transition-transform duration-300 shrink-0">
                   <FaCut className="text-sm sm:text-lg" />
                 </div>
                 <div className="public-nav-brand-text flex flex-col min-w-0">
@@ -182,7 +182,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => handleNavClick('/dashboard/overview')}
-                    className="flex items-center gap-1.5 px-3 2xl:px-4 py-2 rounded-xl text-xs 2xl:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-500/25 active:scale-95 transition-all whitespace-nowrap shrink-0 select-none"
+                    className="flex items-center gap-1.5 px-3 2xl:px-4 py-2 rounded-xl text-xs 2xl:text-sm font-bold text-white bg-[#7C3AED] hover:bg-emerald-500 shadow-md shadow-emerald-500/25 active:scale-95 transition-all whitespace-nowrap shrink-0 select-none"
                   >
                     <FaUser className="text-xs shrink-0" />
                     <span className="whitespace-nowrap">{t('public_nav.dashboard')}</span>
@@ -206,7 +206,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                   </button>
                   <button
                     onClick={() => handleNavClick('/register')}
-                    className="flex items-center gap-1.5 px-3 2xl:px-4 py-2 bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl shadow-md shadow-emerald-500/25 hover:shadow-lg hover:shadow-emerald-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs 2xl:text-sm uppercase tracking-wider whitespace-nowrap shrink-0 flex-shrink-0 select-none"
+                    className="flex items-center gap-1.5 px-3 2xl:px-4 py-2 bg-gradient-to-r from-[#7C3AED] via-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white font-bold rounded-xl shadow-md shadow-emerald-500/25 hover:shadow-lg hover:shadow-emerald-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all text-xs 2xl:text-sm uppercase tracking-wider whitespace-nowrap shrink-0 flex-shrink-0 select-none"
                   >
                     <FaUserPlus className="text-xs shrink-0" />
                     <span className="whitespace-nowrap">{t('public_nav.register')}</span>
@@ -348,20 +348,20 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
         </div>
 
         {/* 4-COLUMN SALON MANAGEMENT SYSTEM FOOTER */}
-        <footer className="bg-[#064E3B] dark:bg-[#022C22] text-emerald-50/90 border-t border-[#D4AF37]/25 w-full mt-auto relative z-10 transition-colors duration-300">
+        <footer className="bg-[#4C1D95] dark:bg-[#4C1D95] text-emerald-50/90 border-t border-[#A78BFA]/25 w-full mt-auto relative z-10 transition-colors duration-300">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
               {/* Column 1: Brand & Tagline */}
               <div className="space-y-3.5 min-w-0">
                 <Link to="/" className="inline-flex items-center gap-2.5 decoration-none group">
-                  <div className="w-9 h-9 rounded-xl bg-white/15 border border-[#D4AF37]/40 text-[#F5E6B3] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-white/15 border border-[#A78BFA]/40 text-[#EDE9FE] flex items-center justify-center shrink-0">
                     <FaCut className="text-base" />
                   </div>
                   <div className="flex flex-col">
                     <span className="font-heading font-black text-base text-white tracking-wide leading-tight">
                       Salon Management
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#F5E6B3]">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#EDE9FE]">
                       {t('app_header.management_platform')}
                     </span>
                   </div>
@@ -378,38 +378,38 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 </h4>
                 <ul className="space-y-2 text-xs sm:text-sm list-none p-0 m-0">
                   <li>
-                    <Link to="/" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                    <Link to="/" className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors">
                       {t('public_nav.home')}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/services" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                    <Link to="/services" className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors">
                       {t('public_nav.services')}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/about" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                    <Link to="/about" className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors">
                       {t('public_nav.about', 'About Us')}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/gallery" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                    <Link to="/gallery" className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors">
                       {t('public_nav.gallery', 'Gallery')}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/blog" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                    <Link to="/blog" className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors">
                       {t('public_nav.blog')}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/complaints" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                    <Link to="/complaints" className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors">
                       {t('public_nav.feedback')}
                     </Link>
                   </li>
                   {!isAuthenticated && (
                     <li>
-                      <Link to="/login" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                      <Link to="/login" className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors">
                         {t('public_nav.sign_in')}
                       </Link>
                     </li>
@@ -428,7 +428,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                       <li key={cat.id}>
                         <Link
                           to="/services"
-                          className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors"
+                          className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors"
                         >
                           {cat.category_name}
                         </Link>
@@ -437,22 +437,22 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                   ) : (
                     <>
                       <li>
-                        <Link to="/services" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                        <Link to="/services" className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors">
                           Hair Styling & Care
                         </Link>
                       </li>
                       <li>
-                        <Link to="/services" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                        <Link to="/services" className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors">
                           Luxury Facials & Skincare
                         </Link>
                       </li>
                       <li>
-                        <Link to="/services" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                        <Link to="/services" className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors">
                           Pedicure & Manicure
                         </Link>
                       </li>
                       <li>
-                        <Link to="/services" className="text-emerald-100/80 hover:text-[#F5E6B3] decoration-none transition-colors">
+                        <Link to="/services" className="text-emerald-100/80 hover:text-[#EDE9FE] decoration-none transition-colors">
                           Spa & Body Treatments
                         </Link>
                       </li>
@@ -468,13 +468,13 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 </h4>
                 <p className="text-xs sm:text-sm text-emerald-100/85 m-0">
                   <span className="font-semibold text-white">{t('public_nav.phone_label')}</span>{' '}
-                  <a href="tel:+251986591922" className="text-emerald-100/85 hover:text-[#F5E6B3] decoration-none transition-colors">
+                  <a href="tel:+251986591922" className="text-emerald-100/85 hover:text-[#EDE9FE] decoration-none transition-colors">
                     0986591922
                   </a>
                 </p>
                 <p className="text-xs sm:text-sm text-emerald-100/85 m-0 break-all">
                   <span className="font-semibold text-white">{t('public_nav.email_label')}</span>{' '}
-                  <a href="mailto:demshuterefe94@gmail.com" className="text-emerald-100/85 hover:text-[#F5E6B3] decoration-none transition-colors">
+                  <a href="mailto:demshuterefe94@gmail.com" className="text-emerald-100/85 hover:text-[#EDE9FE] decoration-none transition-colors">
                     demshuterefe94@gmail.com
                   </a>
                 </p>
@@ -489,7 +489,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     rel="noopener noreferrer"
                     aria-label="Chat on Instagram (@demshu12)"
                     title="Chat on Instagram (@demshu12)"
-                    className="w-9 h-9 rounded-full bg-white/15 hover:bg-[#D4AF37] text-white hover:text-[#022C22] flex items-center justify-center transition-all"
+                    className="w-9 h-9 rounded-full bg-white/15 hover:bg-[#A78BFA] text-white hover:text-[#4C1D95] flex items-center justify-center transition-all"
                   >
                     <FaInstagram className="text-sm" />
                   </a>
@@ -499,7 +499,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     rel="noopener noreferrer"
                     aria-label="Chat on Telegram (@All_isfake)"
                     title="Chat on Telegram (@All_isfake)"
-                    className="w-9 h-9 rounded-full bg-white/15 hover:bg-[#D4AF37] text-white hover:text-[#022C22] flex items-center justify-center transition-all"
+                    className="w-9 h-9 rounded-full bg-white/15 hover:bg-[#A78BFA] text-white hover:text-[#4C1D95] flex items-center justify-center transition-all"
                   >
                     <FaTelegramPlane className="text-sm" />
                   </a>
@@ -509,7 +509,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     rel="noopener noreferrer"
                     aria-label="Chat on WhatsApp (0986591922)"
                     title="Chat on WhatsApp (0986591922)"
-                    className="w-9 h-9 rounded-full bg-white/15 hover:bg-[#D4AF37] text-white hover:text-[#022C22] flex items-center justify-center transition-all"
+                    className="w-9 h-9 rounded-full bg-white/15 hover:bg-[#A78BFA] text-white hover:text-[#4C1D95] flex items-center justify-center transition-all"
                   >
                     <FaWhatsapp className="text-sm" />
                   </a>
@@ -521,13 +521,13 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
             <div className="mt-8 pt-6 border-t border-white/15 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-emerald-100/75">
               <span>{t('public_nav.footer')}</span>
               <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-                <Link to="/" className="text-emerald-100/75 hover:text-[#F5E6B3] decoration-none transition-colors">
+                <Link to="/" className="text-emerald-100/75 hover:text-[#EDE9FE] decoration-none transition-colors">
                   {t('public_nav.privacy')}
                 </Link>
-                <Link to="/" className="text-emerald-100/75 hover:text-[#F5E6B3] decoration-none transition-colors">
+                <Link to="/" className="text-emerald-100/75 hover:text-[#EDE9FE] decoration-none transition-colors">
                   {t('public_nav.terms')}
                 </Link>
-                <Link to="/complaints" className="text-emerald-100/75 hover:text-[#F5E6B3] decoration-none transition-colors">
+                <Link to="/complaints" className="text-emerald-100/75 hover:text-[#EDE9FE] decoration-none transition-colors">
                   {t('public_nav.support')}
                 </Link>
               </div>

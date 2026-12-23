@@ -202,7 +202,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
   const getNotificationIcon = (type: string) => {
     switch (type) {
       case 'booking':
-        return <BellAlertIcon className="w-4 h-4 text-[#047857]" />;
+        return <BellAlertIcon className="w-4 h-4 text-[#7C3AED]" />;
       case 'complaint':
         return <ExclamationTriangleIcon className="w-4 h-4 text-red-500" />;
       case 'contact':
@@ -231,7 +231,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
           {/* Professional Sidebar Toggle Button */}
           <button
             onClick={toggleSidebar}
-            className="w-9 h-9 rounded-xl text-slate-700 hover:text-[#047857] bg-white hover:bg-slate-100 dark:text-slate-200 dark:hover:text-emerald-300 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 flex items-center justify-center flex-shrink-0 group"
+            className="w-9 h-9 rounded-xl text-slate-700 hover:text-[#7C3AED] bg-white hover:bg-slate-100 dark:text-slate-200 dark:hover:text-emerald-300 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/25 active:scale-95 flex items-center justify-center flex-shrink-0 group"
             title={isSidebarOpen ? t('app_header.collapse_navigation_sidebar') : t('app_header.expand_navigation_sidebar')}
             aria-label={t('app_header.toggle_navigation_sidebar')}
           >
@@ -261,7 +261,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
               title={t('app_header.switch_active_salon_branch')}
               aria-label={t('app_header.switch_active_branch')}
             >
-              <div className="w-6 h-6 rounded-lg bg-emerald-500/10 dark:bg-emerald-400/20 text-[#047857] dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+              <div className="w-6 h-6 rounded-lg bg-emerald-500/10 dark:bg-emerald-400/20 text-[#7C3AED] dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
                 <BuildingStorefrontIcon className="w-4 h-4" />
               </div>
               <div className="hidden sm:flex flex-col min-w-0 pr-1">
@@ -289,7 +289,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                     <h3 className="text-xs font-heading font-bold uppercase tracking-wider text-slate-900 dark:text-white">{t('app_header.active_branch')}</h3>
                     <p className="text-[10px] text-slate-500 dark:text-slate-400">{t('app_header.switch_operational_scope')}</p>
                   </div>
-                  <span className="text-[10px] font-bold text-[#047857] dark:text-emerald-400 bg-[#ECFDF5] dark:bg-emerald-950/60 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-[#7C3AED] dark:text-emerald-400 bg-[#F5F3FF] dark:bg-emerald-950/60 px-2 py-0.5 rounded-full">
                     {t('app_header.location_count', { locationCount: branches.length })}
                   </span>
                 </div>
@@ -303,12 +303,12 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                     }}
                     className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-all text-xs font-medium ${
                       selectedBranchId === 'all'
-                        ? 'bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 font-semibold'
+                        ? 'bg-[#F5F3FF] dark:bg-emerald-950/50 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-800/60 font-semibold'
                         : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-[#047857] dark:text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold text-xs">
+                      <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-[#7C3AED] dark:text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold text-xs">
                         ALL
                       </div>
                       <div className="truncate">
@@ -317,7 +317,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                       </div>
                     </div>
                     {selectedBranchId === 'all' && (
-                      <CheckIcon className="w-4 h-4 text-[#047857] dark:text-emerald-400 flex-shrink-0" />
+                      <CheckIcon className="w-4 h-4 text-[#7C3AED] dark:text-emerald-400 flex-shrink-0" />
                     )}
                   </button>
 
@@ -335,7 +335,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                         }}
                         className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-all text-xs font-medium ${
                           isSelected
-                            ? 'bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 font-semibold'
+                            ? 'bg-[#F5F3FF] dark:bg-emerald-950/50 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-800/60 font-semibold'
                             : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
                         }`}
                       >
@@ -362,7 +362,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                           </div>
                         </div>
                         {isSelected && (
-                          <CheckIcon className="w-4 h-4 text-[#047857] dark:text-emerald-400 flex-shrink-0" />
+                          <CheckIcon className="w-4 h-4 text-[#7C3AED] dark:text-emerald-400 flex-shrink-0" />
                         )}
                       </button>
                     );
@@ -380,16 +380,16 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
           {/* Full Screen Toggle (desktop/tablet only) */}
           <button
             onClick={toggleFullScreen}
-            className="hidden md:flex w-9 h-9 items-center justify-center rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-[#047857] dark:text-slate-200 dark:hover:text-emerald-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 group"
+            className="hidden md:flex w-9 h-9 items-center justify-center rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-[#7C3AED] dark:text-slate-200 dark:hover:text-emerald-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/25 active:scale-95 group"
             title={isFullScreen ? "Exit Fullscreen" : "Enter Fullscreen"}
             aria-label={isFullScreen ? "Exit Fullscreen" : "Enter Fullscreen"}
           >
             {isFullScreen ? (
-              <svg className="w-4.5 h-4.5 text-slate-700 dark:text-slate-200 group-hover:text-[#047857] dark:group-hover:text-emerald-300 transition-transform duration-200 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-4.5 h-4.5 text-slate-700 dark:text-slate-200 group-hover:text-[#7C3AED] dark:group-hover:text-emerald-300 transition-transform duration-200 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M9 9h6m-6 6h6m3-12v3m0 0h3m-3 0l3-3m-15 15v-3m0 0h-3m3 0l-3 3m15-3v3m0 0h3m-3 0l3 3m-15-15v3m0 0h-3m3 0l-3-3" />
               </svg>
             ) : (
-              <svg className="w-4.5 h-4.5 text-slate-700 dark:text-slate-200 group-hover:text-[#047857] dark:group-hover:text-emerald-300 transition-transform duration-200 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-4.5 h-4.5 text-slate-700 dark:text-slate-200 group-hover:text-[#7C3AED] dark:group-hover:text-emerald-300 transition-transform duration-200 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
               </svg>
             )}
@@ -401,7 +401,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
               const isCurrentlyDark = document.documentElement.classList.contains('dark') || theme.themeMode === 'dark';
               handleThemeChange({ themeMode: isCurrentlyDark ? 'light' : 'dark' });
             }}
-            className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 flex items-center justify-center group"
+            className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/25 active:scale-95 flex items-center justify-center group"
             title={document.documentElement.classList.contains('dark') || theme.themeMode === 'dark' ? t('app_header.switch_to_light') : t('app_header.switch_to_dark')}
             aria-label={t('app_header.toggle_theme')}
           >
@@ -410,8 +410,8 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                 <SunIcon className="w-4.5 h-4.5 text-amber-500 dark:text-amber-300 group-hover:rotate-45 transition-transform duration-300 drop-shadow-[0_0_6px_rgba(245,158,11,0.5)]" />
               </span>
             ) : (
-              <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#ECFDF5] dark:bg-emerald-950/60">
-                <MoonIcon className="w-4.5 h-4.5 text-[#047857] dark:text-emerald-400 group-hover:-rotate-12 transition-transform duration-300 drop-shadow-[0_0_6px_rgba(79,70,229,0.3)]" />
+              <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#F5F3FF] dark:bg-emerald-950/60">
+                <MoonIcon className="w-4.5 h-4.5 text-[#7C3AED] dark:text-emerald-400 group-hover:-rotate-12 transition-transform duration-300 drop-shadow-[0_0_6px_rgba(79,70,229,0.3)]" />
               </span>
             )}
           </button>
@@ -420,12 +420,12 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
           <div className="relative hidden sm:block" ref={themeRef}>
             <button
               onClick={() => setOpenDropdown(openDropdown === 'theme' ? null : 'theme')}
-              className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-[#047857] dark:text-slate-200 dark:hover:text-emerald-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 flex items-center justify-center relative group"
+              className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-[#7C3AED] dark:text-slate-200 dark:hover:text-emerald-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/25 active:scale-95 flex items-center justify-center relative group"
               title={t('app_header.theme_settings_customization')}
               aria-label={t('app_header.theme_settings')}
             >
-              <Cog6ToothIcon className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300 text-slate-700 dark:text-slate-200 group-hover:text-[#047857] dark:group-hover:text-emerald-300" />
-              <div className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#ECFDF5]0 ring-2 ring-white dark:ring-slate-900 shadow-sm"></div>
+              <Cog6ToothIcon className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300 text-slate-700 dark:text-slate-200 group-hover:text-[#7C3AED] dark:group-hover:text-emerald-300" />
+              <div className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F5F3FF]0 ring-2 ring-white dark:ring-slate-900 shadow-sm"></div>
             </button>
 
             {openDropdown === 'theme' && (
@@ -444,7 +444,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                         onClick={() => handleThemeChange({ themeMode: 'light' })}
                         className={`flex flex-col items-center p-2 rounded-xl border text-xs font-medium transition-all ${
                           theme.themeMode === 'light' 
-                            ? 'border-[#047857] bg-[#ECFDF5] text-[#047857] dark:bg-indigo-950/40 dark:text-emerald-300 shadow-sm font-bold' 
+                            ? 'border-[#7C3AED] bg-[#F5F3FF] text-[#7C3AED] dark:bg-indigo-950/40 dark:text-emerald-300 shadow-sm font-bold' 
                             : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                         }`}
                       >
@@ -455,22 +455,22 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                         onClick={() => handleThemeChange({ themeMode: 'dark' })}
                         className={`flex flex-col items-center p-2 rounded-xl border text-xs font-medium transition-all ${
                           theme.themeMode === 'dark' 
-                            ? 'border-[#047857] bg-[#ECFDF5] text-[#047857] dark:bg-indigo-950/40 dark:text-emerald-300 shadow-sm font-bold' 
+                            ? 'border-[#7C3AED] bg-[#F5F3FF] text-[#7C3AED] dark:bg-indigo-950/40 dark:text-emerald-300 shadow-sm font-bold' 
                             : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                         }`}
                       >
-                        <MoonIcon className="w-4 h-4 mb-1 text-[#047857] dark:text-[#D4AF37]" />
+                        <MoonIcon className="w-4 h-4 mb-1 text-[#7C3AED] dark:text-[#A78BFA]" />
                         <span>{t('app_header.dark')}</span>
                       </button>
                       <button
                         onClick={() => handleThemeChange({ themeMode: 'system' })}
                         className={`flex flex-col items-center p-2 rounded-xl border text-xs font-medium transition-all ${
                           theme.themeMode === 'system' 
-                            ? 'border-[#047857] bg-[#ECFDF5] text-[#047857] dark:bg-indigo-950/40 dark:text-emerald-300 shadow-sm font-bold' 
+                            ? 'border-[#7C3AED] bg-[#F5F3FF] text-[#7C3AED] dark:bg-indigo-950/40 dark:text-emerald-300 shadow-sm font-bold' 
                             : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                         }`}
                       >
-                        <ComputerDesktopIcon className="w-4 h-4 mb-1 text-[#047857] dark:text-emerald-400" />
+                        <ComputerDesktopIcon className="w-4 h-4 mb-1 text-[#7C3AED] dark:text-emerald-400" />
                         <span>{t('app_header.auto')}</span>
                       </button>
                     </div>
@@ -480,12 +480,12 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                   <div>
                     <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2 block">{t('app_header.brand_accent')}</label>
                     <div className="flex gap-2">
-                      {['#047857', '#D4AF37', '#059669', '#064E3B', '#0284C7', '#D97706'].map((color) => (
+                      {['#7C3AED', '#A78BFA', '#6D28D9', '#4C1D95', '#0284C7', '#D97706'].map((color) => (
                         <button
                           key={color}
                           onClick={() => handleThemeChange({ primaryColor: color })}
                           className={`w-7 h-7 rounded-lg transition-all ${
-                            (theme.primaryColor || '#047857').toUpperCase() === color.toUpperCase() ? 'ring-2 ring-offset-2 ring-[#047857] scale-110 shadow-md' : 'opacity-80 hover:opacity-100'
+                            (theme.primaryColor || '#7C3AED').toUpperCase() === color.toUpperCase() ? 'ring-2 ring-offset-2 ring-[#7C3AED] scale-110 shadow-md' : 'opacity-80 hover:opacity-100'
                           }`}
                           style={{ backgroundColor: color }}
                         />
@@ -514,11 +514,11 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
           <div className="relative" ref={notificationsRef}>
             <button
               onClick={() => setOpenDropdown(openDropdown === 'notifications' ? null : 'notifications')}
-              className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-[#047857] dark:text-slate-200 dark:hover:text-emerald-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 flex items-center justify-center relative group"
+              className="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-[#7C3AED] dark:text-slate-200 dark:hover:text-emerald-300 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/25 active:scale-95 flex items-center justify-center relative group"
               title={t('common.notifications')}
               aria-label={t('common.notifications')}
             >
-              <BellAlertIcon className="w-5 h-5 group-hover:scale-105 transition-transform duration-200 text-slate-700 dark:text-slate-200 group-hover:text-[#047857] dark:group-hover:text-emerald-300" />
+              <BellAlertIcon className="w-5 h-5 group-hover:scale-105 transition-transform duration-200 text-slate-700 dark:text-slate-200 group-hover:text-[#7C3AED] dark:group-hover:text-emerald-300" />
               {notificationStats?.unread && notificationStats.unread > 0 ? (
                 <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-sm animate-pulse">
                   {notificationStats.unread > 9 ? '9+' : notificationStats.unread}
@@ -582,12 +582,12 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
               onClick={() => setOpenDropdown(openDropdown === 'profile' ? null : 'profile')}
               className="flex items-center gap-2.5 p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors focus:outline-none active:scale-95"
             >
-              <div className="w-8 h-8 rounded-xl overflow-hidden bg-gradient-to-br from-[#047857] to-[#059669] text-white font-heading font-black text-xs flex items-center justify-center shadow-sm">
+              <div className="w-8 h-8 rounded-xl overflow-hidden bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] text-white font-heading font-black text-xs flex items-center justify-center shadow-sm">
                 {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
               </div>
               <div className="hidden md:block text-left">
                 <p className="text-xs font-bold text-slate-800 dark:text-slate-200 leading-tight">{user?.name || t('app_header.user')}</p>
-                <p className="text-[10px] text-[#047857] dark:text-emerald-400 font-semibold leading-tight mt-0.5">{roleName}</p>
+                <p className="text-[10px] text-[#7C3AED] dark:text-emerald-400 font-semibold leading-tight mt-0.5">{roleName}</p>
               </div>
               <svg className={`w-3.5 h-3.5 text-slate-400 transition-transform ${openDropdown === 'profile' ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -626,11 +626,11 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
         <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-[10000] p-4">
           <div className="absolute inset-0" onClick={() => setShowThemeSettings(false)}></div>
           <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden animate-slide-up">
-            <div className="px-6 sm:px-8 py-5 bg-[#064E3B] border-b border-[#D4AF37]/30 text-white">
+            <div className="px-6 sm:px-8 py-5 bg-[#4C1D95] border-b border-[#A78BFA]/30 text-white">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-lg sm:text-xl font-heading font-black tracking-tight uppercase">{t('app_header.advanced_theme_settings')}</h2>
-                  <p className="text-[#D1FAE5] text-xs font-semibold uppercase tracking-wider mt-0.5">{t('app_header.customize_interface')}</p>
+                  <p className="text-[#EDE9FE] text-xs font-semibold uppercase tracking-wider mt-0.5">{t('app_header.customize_interface')}</p>
                 </div>
                 <button
                   onClick={() => setShowThemeSettings(false)}
@@ -651,7 +651,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                   <select
                     value={tempThemeSettings.fontFamily || 'Plus Jakarta Sans'}
                     onChange={(e) => setTempThemeSettings({ ...tempThemeSettings, fontFamily: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 font-medium focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all text-sm"
+                    className="w-full px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 font-medium focus:ring-2 focus:ring-[#A78BFA]/25 focus:outline-none transition-all text-sm"
                   >
                     <option value="Plus Jakarta Sans">{t('app_header.font_default')}</option>
                     <option value="Inter">Inter</option>
@@ -668,16 +668,16 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                   <div className="flex items-center gap-3">
                     <input
                       type="color"
-                      value={tempThemeSettings.primaryColor || '#047857'}
+                      value={tempThemeSettings.primaryColor || '#7C3AED'}
                       onChange={(e) => setTempThemeSettings({ ...tempThemeSettings, primaryColor: e.target.value })}
                       className="w-11 h-11 p-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer shadow-sm"
                     />
                     <input
                       type="text"
-                      value={tempThemeSettings.primaryColor || '#047857'}
+                      value={tempThemeSettings.primaryColor || '#7C3AED'}
                       onChange={(e) => setTempThemeSettings({ ...tempThemeSettings, primaryColor: e.target.value })}
-                      className="flex-1 px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 font-mono text-sm focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
-                      placeholder="#047857"
+                      className="flex-1 px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 font-mono text-sm focus:ring-2 focus:ring-[#A78BFA]/25 focus:outline-none transition-all"
+                      placeholder="#7C3AED"
                     />
                   </div>
                 </div>
@@ -693,8 +693,8 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                         onClick={() => setTempThemeSettings({ ...tempThemeSettings, density: d })}
                         className={`py-2 px-3 rounded-xl text-xs font-bold capitalize border transition-all ${
                           (tempThemeSettings.density || 'comfortable') === d
-                            ? 'bg-[#047857] text-white border-[#047857] shadow-sm'
-                            : 'bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-[#ECFDF5] hover:text-[#047857]'
+                            ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-sm'
+                            : 'bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-[#F5F3FF] hover:text-[#7C3AED]'
                         }`}
                       >
                         {d}
@@ -710,7 +710,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                   onClick={async () => {
                     const defaults: ThemeSettings = {
                       themeMode: 'system',
-                      primaryColor: '#047857',
+                      primaryColor: '#7C3AED',
                       fontFamily: 'Plus Jakarta Sans',
                       density: 'comfortable',
                     };
@@ -718,7 +718,7 @@ const EnhancedTopNavbar: React.FC<EnhancedTopNavbarProps> = ({ toggleSidebar, is
                     await handleThemeChange(defaults);
                     setShowThemeSettings(false);
                   }}
-                  className="px-4 py-2.5 rounded-xl text-xs font-bold border border-[#D4AF37]/60 bg-[#F5E6B3]/40 text-[#A88724] hover:bg-[#D4AF37] hover:text-[#022C22] transition-all"
+                  className="px-4 py-2.5 rounded-xl text-xs font-bold border border-[#A78BFA]/60 bg-[#EDE9FE]/40 text-[#5B21B6] hover:bg-[#A78BFA] hover:text-[#4C1D95] transition-all"
                 >
                   Reset Default
                 </button>

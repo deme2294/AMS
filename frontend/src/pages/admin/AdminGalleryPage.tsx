@@ -177,7 +177,7 @@ const AdminGalleryPage: React.FC = () => {
           <button
             type="button"
             onClick={openCreateForm}
-            className="px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white font-bold text-sm inline-flex items-center gap-2 shadow-sm transition-colors whitespace-nowrap"
+            className="px-4 py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white font-bold text-sm inline-flex items-center gap-2 shadow-sm transition-colors whitespace-nowrap"
           >
             <FaPlus /> Post Gallery Photo
           </button>
@@ -185,7 +185,7 @@ const AdminGalleryPage: React.FC = () => {
             href="/gallery"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2.5 rounded-xl border border-[#A7F3D0] dark:border-emerald-800/60 bg-[#ECFDF5] dark:bg-emerald-950/40 text-[#047857] dark:text-emerald-300 font-semibold text-sm inline-flex items-center gap-2 decoration-none hover:bg-[#D1FAE5] transition-colors whitespace-nowrap"
+            className="px-4 py-2.5 rounded-xl border border-[#DDD6FE] dark:border-emerald-800/60 bg-[#F5F3FF] dark:bg-emerald-950/40 text-[#7C3AED] dark:text-emerald-300 font-semibold text-sm inline-flex items-center gap-2 decoration-none hover:bg-[#EDE9FE] transition-colors whitespace-nowrap"
           >
             <FaEye /> Preview Public Gallery
           </a>
@@ -207,7 +207,7 @@ const AdminGalleryPage: React.FC = () => {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="bg-white dark:bg-[#14251D] rounded-2xl p-6 border border-[#A7F3D0] dark:border-[#1E3A2F] shadow-md space-y-4"
+          className="bg-white dark:bg-[#1E293B] rounded-2xl p-6 border border-[#DDD6FE] dark:border-[#334155] shadow-md space-y-4"
         >
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -324,7 +324,7 @@ const AdminGalleryPage: React.FC = () => {
                   className="input-modern flex-1"
                   required
                 />
-                <label className="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold cursor-pointer inline-flex items-center gap-2">
+                <label className="px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold cursor-pointer inline-flex items-center gap-2">
                   <FaUpload /> {uploading ? 'Uploading...' : 'Upload Photo'}
                   <input type="file" accept="image/*" className="hidden" onChange={handleUpload} />
                 </label>
@@ -334,7 +334,7 @@ const AdminGalleryPage: React.FC = () => {
                   type="checkbox"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="w-4 h-4 accent-[#047857]"
+                  className="w-4 h-4 accent-[#7C3AED]"
                 />
                 Visible on Public Gallery
               </label>
@@ -361,7 +361,7 @@ const AdminGalleryPage: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold inline-flex items-center gap-2 disabled:opacity-60"
+              className="px-5 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold inline-flex items-center gap-2 disabled:opacity-60"
             >
               <FaSave /> {saving ? 'Saving...' : editingItem ? 'Update Post' : 'Publish Photo'}
             </button>
@@ -372,7 +372,7 @@ const AdminGalleryPage: React.FC = () => {
       {/* Gallery Items Grid */}
       {loading ? (
         <div className="p-12 text-center">
-          <div className="w-10 h-10 border-4 border-[#047857] border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-10 h-10 border-4 border-[#7C3AED] border-t-transparent rounded-full animate-spin mx-auto" />
         </div>
       ) : items.length === 0 ? (
         <div className="p-12 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
@@ -386,7 +386,7 @@ const AdminGalleryPage: React.FC = () => {
           {items.map((item) => (
             <div
               key={item.id}
-              className="bg-white dark:bg-[#14251D] rounded-2xl overflow-hidden border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm flex flex-col justify-between"
+              className="bg-white dark:bg-[#1E293B] rounded-2xl overflow-hidden border border-[#E5E7EB] dark:border-[#334155] shadow-sm flex flex-col justify-between"
             >
               <div className="relative h-52 bg-slate-100 dark:bg-slate-900">
                 <img
@@ -394,13 +394,13 @@ const AdminGalleryPage: React.FC = () => {
                   alt={item.title}
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/90 text-[#064E3B] text-[10px] font-bold uppercase">
+                <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/90 text-[#4C1D95] text-[10px] font-bold uppercase">
                   {item.category}
                 </span>
                 <span
                   className={`absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                     item.is_active
-                      ? 'bg-[#047857] text-white'
+                      ? 'bg-[#7C3AED] text-white'
                       : 'bg-slate-800/80 text-slate-200'
                   }`}
                 >
@@ -421,7 +421,7 @@ const AdminGalleryPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openEditForm(item)}
-                    className="px-3 py-1.5 rounded-lg bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 text-xs font-bold inline-flex items-center gap-1 hover:bg-[#D1FAE5]"
+                    className="px-3 py-1.5 rounded-lg bg-[#F5F3FF] dark:bg-emerald-950/50 text-[#7C3AED] dark:text-emerald-300 text-xs font-bold inline-flex items-center gap-1 hover:bg-[#EDE9FE]"
                   >
                     <FaEdit /> Edit
                   </button>

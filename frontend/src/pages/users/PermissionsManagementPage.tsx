@@ -426,7 +426,7 @@ const PermissionsManagementPage: React.FC = () => {
             className={`fixed top-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-xl backdrop-blur-md flex items-center gap-3 border ${
               toastMessage.type === 'error'
                 ? 'bg-rose-500/90 text-white border-rose-600'
-                : 'bg-emerald-600/90 text-white border-emerald-700'
+                : 'bg-[#7C3AED]/90 text-white border-emerald-700'
             }`}
           >
             {toastMessage.type === 'error' ? <FaExclamationTriangle /> : <FaCheck />}
@@ -863,7 +863,7 @@ const PermissionsManagementPage: React.FC = () => {
                               onClick={() => handleRoleActionToggle(menu.id, 'can_create')}
                               className={`w-9 h-9 rounded-xl inline-flex items-center justify-center transition-all ${
                                 canCreate
-                                  ? 'bg-blue-500 text-white shadow-sm shadow-blue-500/30'
+                                  ? 'bg-blue-500 text-white shadow-sm shadow-[#7C3AED]/30'
                                   : 'bg-slate-100 dark:bg-slate-800 text-slate-300 dark:text-slate-600 hover:bg-slate-200'
                               }`}
                               title="Toggle Create Permission"
@@ -1167,7 +1167,7 @@ const PermissionsManagementPage: React.FC = () => {
               {/* Modal Header */}
               <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-400 flex items-center justify-center text-sm font-bold border border-[#A7F3D0] dark:border-emerald-900/40">
+                  <div className="w-9 h-9 rounded-xl bg-[#F5F3FF] dark:bg-emerald-950/60 text-[#7C3AED] dark:text-emerald-400 flex items-center justify-center text-sm font-bold border border-[#DDD6FE] dark:border-emerald-900/40">
                     <FaFolderPlus />
                   </div>
                   <div>

@@ -350,7 +350,7 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) =
                 className={`w-full text-left px-4 py-2.5 text-xs flex items-center justify-between font-bold tracking-tight ${i18n.language === 'en' ? 'text-blue-600 bg-blue-50/50 dark:bg-blue-900/20' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
               >
                 English
-                {i18n.language === 'en' && <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>}
+                {i18n.language === 'en' && <div className="w-1.5 h-1.5 rounded-full bg-[#7C3AED]"></div>}
               </button>
               <button
                 onClick={() => {
@@ -360,7 +360,7 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) =
                 className={`w-full text-left px-4 py-2.5 text-xs flex items-center justify-between font-bold tracking-tight ${i18n.language === 'am' ? 'text-blue-600 bg-blue-50/50 dark:bg-blue-900/20' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
               >
                 አማርኛ
-                {i18n.language === 'am' && <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>}
+                {i18n.language === 'am' && <div className="w-1.5 h-1.5 rounded-full bg-[#7C3AED]"></div>}
               </button>
               <button
                 onClick={() => {
@@ -370,7 +370,7 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) =
                 className={`w-full text-left px-4 py-2.5 text-xs flex items-center justify-between font-bold tracking-tight ${selectedLanguageCode === 'om' ? 'text-blue-600 bg-blue-50/50 dark:bg-blue-900/20' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
               >
                 Afaan Oromoo
-                {selectedLanguageCode === 'om' && <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>}
+                {selectedLanguageCode === 'om' && <div className="w-1.5 h-1.5 rounded-full bg-[#7C3AED]"></div>}
               </button>
               <button
                 onClick={() => {
@@ -380,7 +380,7 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) =
                 className={`w-full text-left px-4 py-2.5 text-xs flex items-center justify-between font-bold tracking-tight ${selectedLanguageCode === 'ti' ? 'text-blue-600 bg-blue-50/50 dark:bg-blue-900/20' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
               >
                 ትግርኛ
-                {selectedLanguageCode === 'ti' && <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>}
+                {selectedLanguageCode === 'ti' && <div className="w-1.5 h-1.5 rounded-full bg-[#7C3AED]"></div>}
               </button>
             </div>
           )}
@@ -512,7 +512,7 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) =
 
           <div className="relative bg-white dark:bg-gray-800 rounded-3xl shadow-2xl w-full max-w-md transform transition-all animate-scale-in border border-gray-200 dark:border-gray-700 overflow-hidden my-auto">
             {/* Header */}
-            <div className="px-8 py-6 bg-gradient-to-r from-blue-600 to-indigo-700 text-white relative">
+            <div className="px-8 py-6 bg-gradient-to-r from-[#7C3AED] to-indigo-700 text-white relative">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30 shadow-inner">
                   <FaShieldAlt className="text-2xl text-white" />
@@ -562,7 +562,7 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) =
                     type="password"
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="w-full pl-4 pr-10 py-3.5 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-bold text-sm focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all outline-none"
+                    className="w-full pl-4 pr-10 py-3.5 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-bold text-sm focus:ring-4 focus:ring-[#7C3AED]/10 focus:border-[#7C3AED] transition-all outline-none"
                     placeholder="Enter current password"
                     required
                   />
@@ -638,7 +638,7 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleSidebar, isSidebarOpen }) =
                 <button
                   type="submit"
                   disabled={isChangingPassword}
-                  className="flex-[1.5] py-4 px-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-indigo-700 text-white font-black uppercase text-[11px] tracking-widest shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed group"
+                  className="flex-[1.5] py-4 px-4 rounded-2xl bg-gradient-to-r from-[#7C3AED] via-indigo-600 to-indigo-700 text-white font-black uppercase text-[11px] tracking-widest shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed group"
                 >
                   {isChangingPassword ? (
                     <span className="flex items-center justify-center gap-2">

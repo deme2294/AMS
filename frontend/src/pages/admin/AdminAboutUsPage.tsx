@@ -179,7 +179,7 @@ const AdminAboutUsPage: React.FC = () => {
   if (loading) {
     return (
       <div className="p-8 text-center">
-        <div className="w-10 h-10 border-4 border-[#047857] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+        <div className="w-10 h-10 border-4 border-[#7C3AED] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
         <p className="text-sm text-slate-500 dark:text-slate-400">
           Loading About Us CMS...
         </p>
@@ -204,7 +204,7 @@ const AdminAboutUsPage: React.FC = () => {
           <button
             type="button"
             onClick={handleStartCreateNew}
-            className="px-4 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#A88724] text-[#022C22] hover:text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap shadow-sm"
+            className="px-4 py-2.5 rounded-xl bg-[#A78BFA] hover:bg-[#5B21B6] text-[#4C1D95] hover:text-white font-bold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap shadow-sm"
           >
             <FaPlus /> Create New About Us
           </button>
@@ -212,7 +212,7 @@ const AdminAboutUsPage: React.FC = () => {
             href="/about"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2.5 rounded-xl border border-[#A7F3D0] dark:border-emerald-800/60 bg-[#ECFDF5] dark:bg-emerald-950/40 text-[#047857] dark:text-emerald-300 font-semibold text-sm inline-flex items-center gap-2 decoration-none hover:bg-[#D1FAE5] transition-colors whitespace-nowrap"
+            className="px-4 py-2.5 rounded-xl border border-[#DDD6FE] dark:border-emerald-800/60 bg-[#F5F3FF] dark:bg-emerald-950/40 text-[#7C3AED] dark:text-emerald-300 font-semibold text-sm inline-flex items-center gap-2 decoration-none hover:bg-[#EDE9FE] transition-colors whitespace-nowrap"
           >
             <FaEye /> Preview Public Page
           </a>
@@ -250,10 +250,10 @@ const AdminAboutUsPage: React.FC = () => {
               return (
                 <div
                   key={prof.id}
-                  className={`rounded-2xl p-4 border transition-all bg-white dark:bg-[#14251D] flex flex-col justify-between gap-3 ${
+                  className={`rounded-2xl p-4 border transition-all bg-white dark:bg-[#1E293B] flex flex-col justify-between gap-3 ${
                     isSelected
-                      ? 'border-[#047857] ring-2 ring-[#047857]/20 shadow-md'
-                      : 'border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm'
+                      ? 'border-[#7C3AED] ring-2 ring-[#7C3AED]/20 shadow-md'
+                      : 'border-[#E5E7EB] dark:border-[#334155] shadow-sm'
                   }`}
                 >
                   <div>
@@ -264,7 +264,7 @@ const AdminAboutUsPage: React.FC = () => {
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase shrink-0 ${
                           prof.is_active
-                            ? 'bg-emerald-100 dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60'
+                            ? 'bg-emerald-100 dark:bg-emerald-950/60 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-800/60'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                         }`}
                       >
@@ -282,7 +282,7 @@ const AdminAboutUsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => selectProfileForEdit(prof)}
-                      className="px-3 py-1.5 rounded-lg bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 text-xs font-bold inline-flex items-center gap-1 hover:bg-[#D1FAE5] transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-[#F5F3FF] dark:bg-emerald-950/50 text-[#7C3AED] dark:text-emerald-300 text-xs font-bold inline-flex items-center gap-1 hover:bg-[#EDE9FE] transition-colors"
                     >
                       <FaEdit /> Edit
                     </button>
@@ -290,7 +290,7 @@ const AdminAboutUsPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleActivate(prof.id)}
-                        className="px-3 py-1.5 rounded-lg bg-[#F5E6B3]/60 dark:bg-[#D4AF37]/20 text-[#A88724] dark:text-[#F5E6B3] text-xs font-bold inline-flex items-center gap-1 hover:bg-[#F5E6B3] transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-[#EDE9FE]/60 dark:bg-[#A78BFA]/20 text-[#5B21B6] dark:text-[#EDE9FE] text-xs font-bold inline-flex items-center gap-1 hover:bg-[#EDE9FE] transition-colors"
                       >
                         <FaGlobe /> Publish
                       </button>
@@ -312,7 +312,7 @@ const AdminAboutUsPage: React.FC = () => {
       </div>
 
       {/* Editor Form Header Card */}
-      <div className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm space-y-4">
+      <div className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
             {isCreatingNew || editingId === null
@@ -323,7 +323,7 @@ const AdminAboutUsPage: React.FC = () => {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="px-5 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white font-bold text-sm shadow-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap disabled:opacity-60"
+            className="px-5 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white font-bold text-sm shadow-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap disabled:opacity-60"
           >
             <FaSave /> {saving ? 'Saving...' : isCreatingNew || editingId === null ? 'Create About Us' : 'Update About Us'}
           </button>
@@ -348,7 +348,7 @@ const AdminAboutUsPage: React.FC = () => {
                 type="checkbox"
                 checked={profileActive}
                 onChange={(e) => setProfileActive(e.target.checked)}
-                className="w-4 h-4 accent-[#047857]"
+                className="w-4 h-4 accent-[#7C3AED]"
               />
               Publish on Public About Us Page
             </label>
@@ -374,8 +374,8 @@ const AdminAboutUsPage: React.FC = () => {
               onClick={() => setActiveTab(tab.id as SectionTab)}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-all whitespace-nowrap ${
                 active
-                  ? 'bg-[#047857] text-white shadow-sm'
-                  : 'bg-white dark:bg-[#14251D] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#1E3A2F] hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/40'
+                  ? 'bg-[#7C3AED] text-white shadow-sm'
+                  : 'bg-white dark:bg-[#1E293B] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#334155] hover:bg-[#F5F3FF] dark:hover:bg-emerald-950/40'
               }`}
             >
               <Icon /> {tab.label}
@@ -386,7 +386,7 @@ const AdminAboutUsPage: React.FC = () => {
 
       {/* TAB 1: HERO & STORY */}
       {activeTab === 'hero' && (
-        <div className="bg-white dark:bg-[#14251D] rounded-2xl p-6 border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm space-y-5">
+        <div className="bg-white dark:bg-[#1E293B] rounded-2xl p-6 border border-[#E5E7EB] dark:border-[#334155] shadow-sm space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">
@@ -472,7 +472,7 @@ const AdminAboutUsPage: React.FC = () => {
                   }
                   className="input-modern flex-1"
                 />
-                <label className="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold cursor-pointer inline-flex items-center gap-2">
+                <label className="px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold cursor-pointer inline-flex items-center gap-2">
                   <FaUpload /> {uploadingKey === 'hero' ? 'Uploading...' : 'Upload Photo'}
                   <input
                     type="file"
@@ -523,7 +523,7 @@ const AdminAboutUsPage: React.FC = () => {
                   ],
                 })
               }
-              className="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold inline-flex items-center gap-1.5"
             >
               <FaPlus /> Add Core Value
             </button>
@@ -533,10 +533,10 @@ const AdminAboutUsPage: React.FC = () => {
             {content.core_values.map((val, idx) => (
               <div
                 key={val.id}
-                className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] space-y-3"
+                className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase text-[#047857] dark:text-emerald-400">
+                  <span className="text-xs font-bold uppercase text-[#7C3AED] dark:text-emerald-400">
                     Value #{idx + 1}
                   </span>
                   <div className="flex items-center gap-3">
@@ -616,7 +616,7 @@ const AdminAboutUsPage: React.FC = () => {
                   ],
                 })
               }
-              className="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold inline-flex items-center gap-1.5"
             >
               <FaPlus /> Add Milestone
             </button>
@@ -626,10 +626,10 @@ const AdminAboutUsPage: React.FC = () => {
             {content.journey_milestones.map((ms, idx) => (
               <div
                 key={ms.id}
-                className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] space-y-4"
+                className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] space-y-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase text-[#047857] dark:text-emerald-400">
+                  <span className="text-xs font-bold uppercase text-[#7C3AED] dark:text-emerald-400">
                     Milestone #{idx + 1}
                   </span>
                   <button
@@ -692,7 +692,7 @@ const AdminAboutUsPage: React.FC = () => {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-semibold text-slate-500">Milestone Photos</label>
-                    <label className="px-3 py-1.5 rounded-lg bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+                    <label className="px-3 py-1.5 rounded-lg bg-[#F5F3FF] dark:bg-emerald-950/60 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-800/60 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
                       <FaUpload /> {uploadingKey === `ms-${idx}` ? 'Uploading...' : 'Upload Photo'}
                       <input
                         type="file"
@@ -754,7 +754,7 @@ const AdminAboutUsPage: React.FC = () => {
 
       {/* TAB 4: OUR SPACE CAROUSEL */}
       {activeTab === 'space' && (
-        <div className="bg-white dark:bg-[#14251D] rounded-2xl p-6 border border-[#E5E7EB] dark:border-[#1E3A2F] space-y-5">
+        <div className="bg-white dark:bg-[#1E293B] rounded-2xl p-6 border border-[#E5E7EB] dark:border-[#334155] space-y-5">
           <div>
             <label className="block text-xs font-bold uppercase text-slate-500 mb-1.5">Section Title</label>
             <input
@@ -795,7 +795,7 @@ const AdminAboutUsPage: React.FC = () => {
                 Slideshow Photos (Animated Carousel)
               </label>
               <div className="flex items-center gap-2">
-                <label className="px-3.5 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+                <label className="px-3.5 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
                   <FaUpload /> {uploadingKey === 'space' ? 'Uploading...' : 'Upload Slide Photo'}
                   <input
                     type="file"
@@ -900,7 +900,7 @@ const AdminAboutUsPage: React.FC = () => {
                   ],
                 })
               }
-              className="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold inline-flex items-center gap-1.5"
             >
               <FaPlus /> Add Award / Recognition
             </button>
@@ -910,10 +910,10 @@ const AdminAboutUsPage: React.FC = () => {
             {content.awards.map((award, idx) => (
               <div
                 key={award.id}
-                className="bg-white dark:bg-[#14251D] rounded-2xl p-4 border border-[#E5E7EB] dark:border-[#1E3A2F] space-y-3"
+                className="bg-white dark:bg-[#1E293B] rounded-2xl p-4 border border-[#E5E7EB] dark:border-[#334155] space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <FaTrophy className="text-[#D4AF37]" />
+                  <FaTrophy className="text-[#A78BFA]" />
                   <button
                     type="button"
                     onClick={() =>

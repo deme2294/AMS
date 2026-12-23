@@ -20,7 +20,7 @@
     align-items: center;
     gap: 8px;
     background: rgba(16, 185, 129, 0.1);
-    color: #059669;
+    color: #6D28D9;
     padding: 8px 16px;
     border-radius: 100px;
     font-weight: 700;
@@ -190,7 +190,7 @@
 }
 
 .panel-value .status-active {
-    color: #059669;
+    color: #6D28D9;
 }
 
 .verify-footer {

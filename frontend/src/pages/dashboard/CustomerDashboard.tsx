@@ -258,14 +258,14 @@ const CustomerDashboard: React.FC = () => {
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap shrink-0 transition-all ${
                 isActive
-                  ? 'bg-[#047857] text-white shadow-md'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/40'
+                  ? 'bg-[#7C3AED] text-white shadow-md'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-[#F5F3FF] dark:hover:bg-emerald-950/40'
               }`}
             >
               <Icon className="text-base shrink-0" />
               <span>{tab.label}</span>
               {tab.badge !== undefined && tab.badge > 0 && (
-                <span className={`px-2 py-0.5 text-xs rounded-full shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-[#D1FAE5] text-[#064E3B] dark:bg-emerald-900/50 dark:text-emerald-300'}`}>
+                <span className={`px-2 py-0.5 text-xs rounded-full shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-[#EDE9FE] text-[#4C1D95] dark:bg-emerald-900/50 dark:text-emerald-300'}`}>
                   {tab.badge}
                 </span>
               )}
@@ -282,7 +282,7 @@ const CustomerDashboard: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-sky-600 shadow-sm min-w-0"
+              className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] border-t-2 border-t-sky-600 shadow-sm min-w-0"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
@@ -299,14 +299,14 @@ const CustomerDashboard: React.FC = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.06 }}
-              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-[#D4AF37] shadow-sm min-w-0"
+              className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] border-t-2 border-t-[#A78BFA] shadow-sm min-w-0"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Active / Upcoming</p>
-                  <p className="text-3xl font-extrabold text-[#A88724] dark:text-[#F5E6B3] mt-1">{activeBookings.length}</p>
+                  <p className="text-3xl font-extrabold text-[#5B21B6] dark:text-[#EDE9FE] mt-1">{activeBookings.length}</p>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-[#F5E6B3]/50 dark:bg-[#D4AF37]/15 text-[#A88724] dark:text-[#F5E6B3] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-[#EDE9FE]/50 dark:bg-[#A78BFA]/15 text-[#5B21B6] dark:text-[#EDE9FE] flex items-center justify-center shrink-0">
                   <FaClock className="text-xl" />
                 </div>
               </div>
@@ -316,12 +316,12 @@ const CustomerDashboard: React.FC = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.12 }}
-              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-emerald-500 shadow-sm min-w-0"
+              className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] border-t-2 border-t-emerald-500 shadow-sm min-w-0"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Completed</p>
-                  <p className="text-3xl font-extrabold text-[#047857] dark:text-emerald-400 mt-1">
+                  <p className="text-3xl font-extrabold text-[#7C3AED] dark:text-emerald-400 mt-1">
                     {bookings.filter((b) => String(b.status).toLowerCase() === 'completed').length}
                   </p>
                 </div>
@@ -335,7 +335,7 @@ const CustomerDashboard: React.FC = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.18 }}
-              className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] border-t-2 border-t-indigo-600 shadow-sm min-w-0"
+              className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] border-t-2 border-t-indigo-600 shadow-sm min-w-0"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
@@ -357,7 +357,7 @@ const CustomerDashboard: React.FC = () => {
           {/* Visual Overview Charts: My Booking Status Breakdown & Top Booked Services */}
           {bookings.length > 0 && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-              <div className="bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm">
+              <div className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] shadow-sm">
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white mb-1">Booking Status Breakdown</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Your {bookings.length} booked services by status</p>
                 <div className="h-56">
@@ -373,7 +373,7 @@ const CustomerDashboard: React.FC = () => {
                             customerAnalytics.statusCounts.serving,
                             customerAnalytics.statusCounts.cancelled,
                           ],
-                          backgroundColor: ['#047857', '#6366F1', '#F59E0B', '#06B6D4', '#E11D48'],
+                          backgroundColor: ['#7C3AED', '#6366F1', '#F59E0B', '#06B6D4', '#E11D48'],
                           borderWidth: 2,
                           borderColor: '#ffffff',
                         },
@@ -390,7 +390,7 @@ const CustomerDashboard: React.FC = () => {
                 </div>
               </div>
 
-              <div className="lg:col-span-2 bg-white dark:bg-[#14251D] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm">
+              <div className="lg:col-span-2 bg-white dark:bg-[#1E293B] rounded-2xl p-5 border border-[#E5E7EB] dark:border-[#334155] shadow-sm">
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white mb-1">My Booked vs Completed Services</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Frequency of services you have booked and completed</p>
                 <div className="h-56">
@@ -407,7 +407,7 @@ const CustomerDashboard: React.FC = () => {
                         {
                           label: 'Completed',
                           data: customerAnalytics.topServices.map(([, v]) => v.completed),
-                          backgroundColor: '#047857',
+                          backgroundColor: '#7C3AED',
                           borderRadius: 6,
                         },
                       ],
@@ -429,11 +429,11 @@ const CustomerDashboard: React.FC = () => {
           )}
 
           {/* Booked Services Status Breakdown */}
-          <div className="bg-white dark:bg-[#14251D] rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm">
+          <div className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#334155] shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                  <FaTicketAlt className="text-[#047857] dark:text-emerald-400" /> Booked Services & Live Status
+                  <FaTicketAlt className="text-[#7C3AED] dark:text-emerald-400" /> Booked Services & Live Status
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   Real-time overview of your appointment approvals, live queue stage, and completions
@@ -441,7 +441,7 @@ const CustomerDashboard: React.FC = () => {
               </div>
               <button
                 onClick={() => setActiveTab('appointments')}
-                className="text-xs font-semibold text-[#047857] dark:text-emerald-400 hover:underline flex items-center gap-1"
+                className="text-xs font-semibold text-[#7C3AED] dark:text-emerald-400 hover:underline flex items-center gap-1"
               >
                 All Bookings ({bookings.length}) <FaArrowRight />
               </button>
@@ -451,9 +451,9 @@ const CustomerDashboard: React.FC = () => {
             <div className="flex flex-wrap gap-2 mb-5">
               {[
                 { label: 'Pending / Waiting', count: bookings.filter((b) => ['pending', 'waiting'].includes(String(b.status).toLowerCase())).length, cls: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50' },
-                { label: 'Approved / Confirmed', count: bookings.filter((b) => ['approved', 'confirmed'].includes(String(b.status).toLowerCase())).length, cls: 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0] dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50' },
+                { label: 'Approved / Confirmed', count: bookings.filter((b) => ['approved', 'confirmed'].includes(String(b.status).toLowerCase())).length, cls: 'bg-[#F5F3FF] text-[#7C3AED] border-[#DDD6FE] dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50' },
                 { label: 'Serving Now', count: bookings.filter((b) => String(b.queue_status).toLowerCase() === 'serving').length, cls: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/50' },
-                { label: 'Completed', count: bookings.filter((b) => String(b.status).toLowerCase() === 'completed').length, cls: 'bg-[#D1FAE5]/70 text-[#064E3B] border-[#A7F3D0] dark:bg-emerald-900/40 dark:text-emerald-200 dark:border-emerald-700/50' },
+                { label: 'Completed', count: bookings.filter((b) => String(b.status).toLowerCase() === 'completed').length, cls: 'bg-[#EDE9FE]/70 text-[#4C1D95] border-[#DDD6FE] dark:bg-emerald-900/40 dark:text-emerald-200 dark:border-emerald-700/50' },
               ].map((st) => (
                 <span key={st.label} className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${st.cls}`}>
                   <span>{st.label}:</span>
@@ -463,11 +463,11 @@ const CustomerDashboard: React.FC = () => {
             </div>
 
             {bookings.length === 0 ? (
-              <div className="text-center py-8 bg-slate-50 dark:bg-[#0B1713] rounded-xl border border-dashed border-slate-200 dark:border-[#1E3A2F]">
+              <div className="text-center py-8 bg-slate-50 dark:bg-[#0F172A] rounded-xl border border-dashed border-slate-200 dark:border-[#334155]">
                 <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">You have not booked any services yet.</p>
                 <button
                   onClick={() => navigate(`/${rolePrefix}/services/book`)}
-                  className="mt-3 px-4 py-2 bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold rounded-xl transition-all"
+                  className="mt-3 px-4 py-2 bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold rounded-xl transition-all"
                 >
                   Browse & Book a Service
                 </button>
@@ -479,7 +479,7 @@ const CustomerDashboard: React.FC = () => {
                   const qSt = String(booking.queue_status || 'not_started').replace('_', ' ');
                   const isActive = !['completed', 'cancelled', 'no_show', 'rejected'].includes(st);
                   return (
-                    <div key={booking.id} className="p-4 rounded-xl bg-slate-50 dark:bg-[#0B1713]/80 border border-slate-200 dark:border-[#1E3A2F] flex flex-col justify-between gap-3">
+                    <div key={booking.id} className="p-4 rounded-xl bg-slate-50 dark:bg-[#0F172A]/80 border border-slate-200 dark:border-[#334155] flex flex-col justify-between gap-3">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <h4 className="font-bold text-slate-900 dark:text-white text-sm">{booking.service_name}</h4>
@@ -488,8 +488,8 @@ const CustomerDashboard: React.FC = () => {
                           </p>
                         </div>
                         <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${
-                          st === 'completed' ? 'bg-emerald-100 text-[#047857] dark:bg-emerald-900/40 dark:text-emerald-300' :
-                          st === 'approved' || st === 'confirmed' ? 'bg-[#D1FAE5] text-[#064E3B] dark:bg-emerald-950/60 dark:text-emerald-300' :
+                          st === 'completed' ? 'bg-emerald-100 text-[#7C3AED] dark:bg-emerald-900/40 dark:text-emerald-300' :
+                          st === 'approved' || st === 'confirmed' ? 'bg-[#EDE9FE] text-[#4C1D95] dark:bg-emerald-950/60 dark:text-emerald-300' :
                           st === 'pending' || st === 'waiting' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' :
                           'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
                         }`}>
@@ -497,10 +497,10 @@ const CustomerDashboard: React.FC = () => {
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-[#1E3A2F]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-[#334155]">
                         <div className="flex items-center gap-2 flex-wrap">
                           {booking.reference_number && (
-                            <span className="px-2 py-0.5 bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 font-mono text-[11px] font-bold rounded border border-[#D1FAE5] dark:border-emerald-800/50">
+                            <span className="px-2 py-0.5 bg-[#F5F3FF] dark:bg-emerald-950/50 text-[#7C3AED] dark:text-emerald-300 font-mono text-[11px] font-bold rounded border border-[#EDE9FE] dark:border-emerald-800/50">
                               {booking.reference_number}
                             </span>
                           )}
@@ -513,7 +513,7 @@ const CustomerDashboard: React.FC = () => {
                           {isActive && (
                             <button
                               onClick={() => navigate(`/${rolePrefix}/services/book/${(booking as any).service_id || 0}?editBookingId=${booking.id}`)}
-                              className="px-2.5 py-1.5 bg-[#F5E6B3]/60 hover:bg-[#D4AF37] text-[#A88724] hover:text-[#022C22] border border-[#D4AF37]/50 text-[11px] font-bold rounded-lg transition-colors"
+                              className="px-2.5 py-1.5 bg-[#EDE9FE]/60 hover:bg-[#A78BFA] text-[#5B21B6] hover:text-[#4C1D95] border border-[#A78BFA]/50 text-[11px] font-bold rounded-lg transition-colors"
                             >
                               Edit
                             </button>
@@ -521,7 +521,7 @@ const CustomerDashboard: React.FC = () => {
                           {booking.reference_number && (
                             <button
                               onClick={() => navigate(`/${rolePrefix}/queues/track/${booking.reference_number}`)}
-                              className="px-3 py-1.5 bg-[#047857] hover:bg-[#064E3B] text-white text-[11px] font-semibold rounded-lg shadow-sm transition-colors"
+                              className="px-3 py-1.5 bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-[11px] font-semibold rounded-lg shadow-sm transition-colors"
                             >
                               Live Queue
                             </button>
@@ -536,11 +536,11 @@ const CustomerDashboard: React.FC = () => {
           </div>
 
           {/* Customer Service Issues & Feedback Section */}
-          <div className="bg-white dark:bg-[#14251D] rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm">
+          <div className="bg-white dark:bg-[#1E293B] rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] dark:border-[#334155] shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                  <FaExclamationTriangle className="text-[#D4AF37]" /> Service Issues & Support
+                  <FaExclamationTriangle className="text-[#A78BFA]" /> Service Issues & Support
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   Report an issue related to a salon service and track Admin responses & resolution status
@@ -553,13 +553,13 @@ const CustomerDashboard: React.FC = () => {
                     setIssueSuccess(null);
                     setShowIssueModal(true);
                   }}
-                  className="px-3.5 py-2 bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold rounded-xl shadow-sm transition-all"
+                  className="px-3.5 py-2 bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold rounded-xl shadow-sm transition-all"
                 >
                   + Report Service Issue
                 </button>
                 <button
                   onClick={() => navigate(`/${rolePrefix}/complaints`)}
-                  className="px-3.5 py-2 bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 hover:bg-[#D1FAE5] text-xs font-bold rounded-xl transition-all"
+                  className="px-3.5 py-2 bg-[#F5F3FF] dark:bg-emerald-950/50 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-800/60 hover:bg-[#EDE9FE] text-xs font-bold rounded-xl transition-all"
                 >
                   Track All ({myComplaints.length})
                 </button>
@@ -567,11 +567,11 @@ const CustomerDashboard: React.FC = () => {
             </div>
 
             {myComplaints.length === 0 ? (
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0B1713] border border-slate-200 dark:border-[#1E3A2F] text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-[#334155] text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <span>No service issues reported yet. Need help with a booking or service quality?</span>
                 <button
                   onClick={() => setShowIssueModal(true)}
-                  className="text-[#047857] dark:text-emerald-400 font-bold hover:underline self-start sm:self-center"
+                  className="text-[#7C3AED] dark:text-emerald-400 font-bold hover:underline self-start sm:self-center"
                 >
                   Submit Feedback / Issue &rarr;
                 </button>
@@ -581,7 +581,7 @@ const CustomerDashboard: React.FC = () => {
                 {myComplaints.slice(0, 4).map((c) => {
                   const cStatus = String(c.status || 'Pending').toLowerCase();
                   return (
-                  <div key={c.complaint_id || c.reference_number} className="p-4 rounded-xl bg-slate-50 dark:bg-[#0B1713]/80 border border-slate-200 dark:border-[#1E3A2F] space-y-2">
+                  <div key={c.complaint_id || c.reference_number} className="p-4 rounded-xl bg-slate-50 dark:bg-[#0F172A]/80 border border-slate-200 dark:border-[#334155] space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <span className="text-[11px] font-mono font-bold text-slate-400 block">{c.reference_number}</span>
@@ -589,7 +589,7 @@ const CustomerDashboard: React.FC = () => {
                       </div>
                       <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                         cStatus === 'resolved' || cStatus === 'closed'
-                          ? 'bg-emerald-100 text-[#047857] dark:bg-emerald-900/40 dark:text-emerald-300'
+                          ? 'bg-emerald-100 text-[#7C3AED] dark:bg-emerald-900/40 dark:text-emerald-300'
                           : cStatus === 'in progress' || cStatus === 'in_progress'
                           ? 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300'
                           : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
@@ -599,7 +599,7 @@ const CustomerDashboard: React.FC = () => {
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">{c.description}</p>
                     {c.admin_response && (
-                      <div className="p-2.5 rounded-lg bg-[#ECFDF5] dark:bg-emerald-950/40 border border-[#A7F3D0] dark:border-emerald-800/50 text-xs text-[#064E3B] dark:text-emerald-200">
+                      <div className="p-2.5 rounded-lg bg-[#F5F3FF] dark:bg-emerald-950/40 border border-[#DDD6FE] dark:border-emerald-800/50 text-xs text-[#4C1D95] dark:text-emerald-200">
                         <strong className="block text-[10px] uppercase tracking-wider mb-0.5">Admin Response:</strong>
                         {c.admin_response}
                       </div>
@@ -620,7 +620,7 @@ const CustomerDashboard: React.FC = () => {
               </div>
               <button
                 onClick={() => setActiveTab('services')}
-                className="text-xs font-semibold text-[#047857] dark:text-emerald-400 hover:underline flex items-center gap-1"
+                className="text-xs font-semibold text-[#7C3AED] dark:text-emerald-400 hover:underline flex items-center gap-1"
               >
                 Browse Catalog <FaArrowRight />
               </button>
@@ -628,11 +628,11 @@ const CustomerDashboard: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
               {services.slice(0, 3).map((service) => (
-                <div key={service.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#047857] dark:hover:border-emerald-500 transition-all flex flex-col justify-between">
+                <div key={service.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#7C3AED] dark:hover:border-emerald-500 transition-all flex flex-col justify-between">
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <h4 className="font-bold text-slate-800 dark:text-white text-sm">{service.service_name}</h4>
-                      <span className="font-extrabold text-[#047857] dark:text-[#D4AF37] text-sm">${service.price}</span>
+                      <span className="font-extrabold text-[#7C3AED] dark:text-[#A78BFA] text-sm">${service.price}</span>
                     </div>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
                       {getLocalizedServiceDescription(service, i18n.language, 'Professional styling & grooming service.')}
@@ -640,7 +640,7 @@ const CustomerDashboard: React.FC = () => {
                   </div>
                   <button
                     onClick={() => handleBookService(service.id)}
-                    className="mt-4 w-full py-2 bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#047857] dark:text-emerald-400 hover:bg-[#047857] hover:text-white dark:hover:bg-[#047857] dark:hover:text-white rounded-lg text-xs font-bold transition-all text-center"
+                    className="mt-4 w-full py-2 bg-[#F5F3FF] dark:bg-emerald-950/50 text-[#7C3AED] dark:text-emerald-400 hover:bg-[#7C3AED] hover:text-white dark:hover:bg-[#7C3AED] dark:hover:text-white rounded-lg text-xs font-bold transition-all text-center"
                   >
                     Book Appointment
                   </button>
@@ -666,7 +666,7 @@ const CustomerDashboard: React.FC = () => {
                 placeholder="Search services..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none dark:text-white placeholder-slate-400"
+                className="w-full pl-9 pr-4 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-[#7C3AED] focus:outline-none dark:text-white placeholder-slate-400"
               />
             </div>
           </div>
@@ -723,7 +723,7 @@ const CustomerDashboard: React.FC = () => {
                         disabled={!service.is_available}
                         className={`w-full py-2.5 rounded-xl font-bold text-sm transition-all shadow-sm ${
                           service.is_available
-                            ? 'bg-[#047857] hover:bg-[#064E3B] text-white active:scale-98'
+                            ? 'bg-[#7C3AED] hover:bg-[#4C1D95] text-white active:scale-98'
                             : 'bg-slate-200 dark:bg-slate-700 text-slate-400 cursor-not-allowed'
                         }`}
                       >
@@ -756,20 +756,20 @@ const CustomerDashboard: React.FC = () => {
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">My Appointments</h2>
             <button
               onClick={() => setActiveTab('services')}
-              className="px-4 py-2 bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold rounded-xl shadow-sm transition-colors"
+              className="px-4 py-2 bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold rounded-xl shadow-sm transition-colors"
             >
               + New Booking
             </button>
           </div>
 
           {bookings.length === 0 ? (
-            <div className="text-center py-16 bg-white dark:bg-[#14251D] rounded-2xl border border-slate-200 dark:border-[#1E3A2F]">
+            <div className="text-center py-16 bg-white dark:bg-[#1E293B] rounded-2xl border border-slate-200 dark:border-[#334155]">
               <FaCalendarAlt className="text-5xl text-slate-300 dark:text-slate-600 mx-auto mb-3" />
               <h3 className="font-bold text-slate-700 dark:text-slate-300">No Appointments Yet</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Book your first salon service to get started</p>
               <button
                 onClick={() => setActiveTab('services')}
-                className="px-5 py-2.5 bg-[#047857] text-white rounded-xl text-xs font-bold hover:bg-[#064E3B] transition-all"
+                className="px-5 py-2.5 bg-[#7C3AED] text-white rounded-xl text-xs font-bold hover:bg-[#4C1D95] transition-all"
               >
                 Browse Services
               </button>
@@ -825,7 +825,7 @@ const CustomerDashboard: React.FC = () => {
                       {!['completed', 'cancelled', 'no_show', 'rejected'].includes(String(booking.status || (booking as any).booking_status || '').toLowerCase()) && (
                         <button
                           onClick={() => navigate(`/${rolePrefix}/services/book/${(booking as any).service_id || 0}?editBookingId=${booking.id}`)}
-                          className="px-3.5 py-2 bg-[#F5E6B3]/60 hover:bg-[#D4AF37] text-[#A88724] hover:text-[#022C22] border border-[#D4AF37]/50 text-xs font-bold rounded-xl shadow-sm transition-all"
+                          className="px-3.5 py-2 bg-[#EDE9FE]/60 hover:bg-[#A78BFA] text-[#5B21B6] hover:text-[#4C1D95] border border-[#A78BFA]/50 text-xs font-bold rounded-xl shadow-sm transition-all"
                         >
                           Edit Booking
                         </button>
@@ -833,7 +833,7 @@ const CustomerDashboard: React.FC = () => {
                       {booking.reference_number && (
                         <button
                           onClick={() => navigate(`/${rolePrefix}/queues/track/${booking.reference_number}`)}
-                          className="px-4 py-2 bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold rounded-xl shadow-sm transition-all"
+                          className="px-4 py-2 bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold rounded-xl shadow-sm transition-all"
                         >
                           Track Live Queue
                         </button>
@@ -862,7 +862,7 @@ const CustomerDashboard: React.FC = () => {
       {activeTab === 'profile' && (
         <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm max-w-2xl">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-16 h-16 bg-[#064E3B] border-2 border-[#D4AF37]/60 rounded-2xl flex items-center justify-center text-white text-2xl font-extrabold shadow-md">
+            <div className="w-16 h-16 bg-[#4C1D95] border-2 border-[#A78BFA]/60 rounded-2xl flex items-center justify-center text-white text-2xl font-extrabold shadow-md">
               {user?.name ? user.name.charAt(0).toUpperCase() : <FaUser />}
             </div>
             <div>
@@ -886,8 +886,8 @@ const CustomerDashboard: React.FC = () => {
       {/* Compact Modal: Report Service Issue */}
       {showIssueModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E5E7EB] dark:border-[#1E3A2F] bg-white dark:bg-[#14251D] shadow-2xl p-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#1E3A2F] mb-4">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E5E7EB] dark:border-[#334155] bg-white dark:bg-[#1E293B] shadow-2xl p-5">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#334155] mb-4">
               <div>
                 <h3 className="font-heading font-bold text-base text-slate-900 dark:text-white">Report Service Issue</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">Submit a complaint or feedback linked to a service</p>
@@ -903,7 +903,7 @@ const CustomerDashboard: React.FC = () => {
 
             {issueSuccess ? (
               <div className="py-6 text-center">
-                <FaCheckCircle className="text-3xl text-[#047857] mx-auto mb-2" />
+                <FaCheckCircle className="text-3xl text-[#7C3AED] mx-auto mb-2" />
                 <p className="text-sm font-bold text-slate-900 dark:text-white">{issueSuccess}</p>
               </div>
             ) : (
@@ -979,7 +979,7 @@ const CustomerDashboard: React.FC = () => {
                   <button
                     type="submit"
                     disabled={submittingIssue}
-                    className="flex-1 py-2 rounded-xl text-xs font-bold bg-[#047857] hover:bg-[#064E3B] text-white shadow-md transition-all disabled:opacity-50"
+                    className="flex-1 py-2 rounded-xl text-xs font-bold bg-[#7C3AED] hover:bg-[#4C1D95] text-white shadow-md transition-all disabled:opacity-50"
                   >
                     {submittingIssue ? 'Submitting...' : 'Submit Issue'}
                   </button>

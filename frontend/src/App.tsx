@@ -87,11 +87,11 @@ const AppContent: React.FC = () => {
             theme={{
                 algorithm: isDarkMode ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
                 token: {
-                    colorPrimary: '#047857',
-                    colorInfo: '#059669',
+                    colorPrimary: isDarkMode ? '#A78BFA' : '#7C3AED',
+                    colorInfo: '#7C3AED',
                     colorSuccess: '#10B981',
-                    colorLink: isDarkMode ? '#34d399' : '#047857',
-                    colorLinkHover: isDarkMode ? '#6ee7b7' : '#064E3B',
+                    colorLink: isDarkMode ? '#A78BFA' : '#7C3AED',
+                    colorLinkHover: isDarkMode ? '#C084FC' : '#6D28D9',
                     borderRadius: 10,
                 },
             }}

@@ -304,7 +304,7 @@ const ServiceDetailsPage: React.FC = () => {
                       {selectedTab === tab && (
                         <motion.div
                           layoutId="activeTab"
-                          className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-blue-400"
+                          className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#7C3AED] dark:bg-blue-400"
                         />
                       )}
                     </button>
@@ -479,7 +479,7 @@ const ServiceDetailsPage: React.FC = () => {
               disabled={!service.is_available}
               className={`w-full py-4 rounded-xl font-bold text-base flex items-center justify-center gap-3 transition-all duration-300 shadow-lg ${
                 service.is_available
-                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 hover:shadow-xl hover:shadow-blue-500/30 active:scale-[0.98]'
+                  ? 'bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white hover:from-[#6D28D9] hover:to-[#5B21B6] hover:shadow-xl hover:shadow-[#7C3AED]/30 active:scale-[0.98]'
                   : 'bg-gray-300 dark:bg-slate-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
               }`}
             >
@@ -561,7 +561,7 @@ const ServiceDetailsPage: React.FC = () => {
           disabled={!service.is_available}
           className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg transition-all ${
             service.is_available
-              ? 'bg-gradient-to-r from-[#047857] to-[#059669] text-white shadow-blue-500/25 active:scale-95'
+              ? 'bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white shadow-[#7C3AED]/25 active:scale-95'
               : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
           }`}
         >

@@ -130,7 +130,7 @@ const MarketingCampaignsPage: React.FC = () => {
       {/* Toast Notification */}
       {notification && (
         <div className={`p-4 rounded-2xl shadow-xl flex items-center justify-between text-xs font-bold text-white transition-all ${
-          notification.type === 'success' ? 'bg-emerald-600' : 'bg-rose-600'
+          notification.type === 'success' ? 'bg-[#7C3AED]' : 'bg-rose-600'
         }`}>
           <span>{notification.message}</span>
           <button onClick={() => setNotification(null)} className="ml-4 opacity-80 hover:opacity-100">✕</button>
@@ -360,7 +360,7 @@ const MarketingCampaignsPage: React.FC = () => {
                         <button
                           onClick={() => handleExecute(camp.id)}
                           disabled={executingId === camp.id}
-                          className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm active:scale-95 transition-all"
+                          className="px-3.5 py-1.5 rounded-xl bg-[#7C3AED] hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm active:scale-95 transition-all"
                         >
                           <PaperAirplaneIcon className="w-3.5 h-3.5" />
                           <span>{executingId === camp.id ? 'Sending...' : 'Dispatch'}</span>

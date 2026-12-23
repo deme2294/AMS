@@ -157,8 +157,8 @@ const CustomerRegister: React.FC = () => {
           <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
             {t('register_page.success_description')}
           </p>
-          <div className="flex items-center justify-center gap-3 text-sm text-[#047857] dark:text-[#10B981] font-semibold bg-[#059669]/5 py-3 px-4 rounded-xl border border-[#047857]/15">
-            <Spinner animation="border" size="sm" className="text-[#047857] dark:text-[#10B981]" />
+          <div className="flex items-center justify-center gap-3 text-sm text-[#7C3AED] dark:text-[#10B981] font-semibold bg-[#6D28D9]/5 py-3 px-4 rounded-xl border border-[#7C3AED]/15">
+            <Spinner animation="border" size="sm" className="text-[#7C3AED] dark:text-[#10B981]" />
             <span>{t('register_page.redirecting')}</span>
           </div>
         </motion.div>
@@ -171,7 +171,7 @@ const CustomerRegister: React.FC = () => {
       {/* Back Button */}
       <button 
         onClick={() => navigate('/')}
-        className="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-[#047857] dark:hover:text-white mb-6 transition-all duration-300 group text-sm font-semibold bg-white/80 dark:bg-slate-800/40 hover:bg-slate-100 dark:hover:bg-slate-800/85 px-4 py-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/30 shadow-sm"
+        className="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-white mb-6 transition-all duration-300 group text-sm font-semibold bg-white/80 dark:bg-slate-800/40 hover:bg-slate-100 dark:hover:bg-slate-800/85 px-4 py-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/30 shadow-sm"
       >
         <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" /> {t('register_page.back_to_home')}
       </button>
@@ -214,7 +214,7 @@ const CustomerRegister: React.FC = () => {
               {/* Column 1: Personal Details */}
               <div className="section-indigo rounded-2xl p-5 space-y-4">
                 <div className="flex items-center gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
-                  <span className="w-1.5 h-4 bg-[#047857] rounded-full"></span>
+                  <span className="w-1.5 h-4 bg-[#7C3AED] rounded-full"></span>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-slate-200 uppercase tracking-widest">{t('register_page.personal_details')}</h3>
                 </div>
 
@@ -232,7 +232,7 @@ const CustomerRegister: React.FC = () => {
                       value={formData.full_name}
                       onChange={handleChange}
                       placeholder={t('register_page.full_name_placeholder')}
-                      className="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#047857] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
+                      className="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#7C3AED] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
                       required
                     />
                   </div>
@@ -253,7 +253,7 @@ const CustomerRegister: React.FC = () => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder={t('register_page.email_placeholder')}
-                      className="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#047857] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
+                      className="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#7C3AED] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
                       required
                     />
                   </div>
@@ -274,7 +274,7 @@ const CustomerRegister: React.FC = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder={t('register_page.phone_placeholder')}
-                      className="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#047857] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
+                      className="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#7C3AED] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
                       required
                     />
                   </div>
@@ -285,7 +285,7 @@ const CustomerRegister: React.FC = () => {
               {/* Column 2: Account Setup */}
               <div className="section-cyan rounded-2xl p-5 space-y-4">
                 <div className="flex items-center gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
-                  <span className="w-1.5 h-4 bg-blue-600 rounded-full"></span>
+                  <span className="w-1.5 h-4 bg-[#7C3AED] rounded-full"></span>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-slate-200 uppercase tracking-widest">{t('register_page.account_setup')}</h3>
                 </div>
 
@@ -303,7 +303,7 @@ const CustomerRegister: React.FC = () => {
                       value={formData.username}
                       onChange={handleChange}
                       placeholder={t('register_page.username_placeholder')}
-                      className="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#047857] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
+                      className="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#7C3AED] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
                       required
                     />
                   </div>
@@ -324,7 +324,7 @@ const CustomerRegister: React.FC = () => {
                       value={formData.password}
                       onChange={handleChange}
                       placeholder="••••••••"
-                      className="w-full pl-11 pr-12 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#047857] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
+                      className="w-full pl-11 pr-12 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#7C3AED] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
                       required
                     />
                     <button
@@ -340,7 +340,7 @@ const CustomerRegister: React.FC = () => {
                 {/* Dynamic Password Strength Checklist */}
                 <div className="p-4 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-2.5">
                   <p className="font-bold text-slate-900 dark:text-slate-200 text-xs flex items-center gap-2">
-                    <FaShieldAlt className="text-[#047857] dark:text-blue-400" /> {t('register_page.security_standards_check')}
+                    <FaShieldAlt className="text-[#7C3AED] dark:text-blue-400" /> {t('register_page.security_standards_check')}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <div className="flex items-center gap-2">
@@ -400,7 +400,7 @@ const CustomerRegister: React.FC = () => {
                       value={formData.confirm_password}
                       onChange={handleChange}
                       placeholder="••••••••"
-                      className="w-full pl-11 pr-12 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#047857] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
+                      className="w-full pl-11 pr-12 py-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 focus:border-[#7C3AED] dark:focus:border-[#10B981] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#10B981]/20 transition-all rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-sm font-medium"
                       required
                     />
                     <button
@@ -422,7 +422,7 @@ const CustomerRegister: React.FC = () => {
                 type="submit"
                 id="reg-submit-btn"
                 disabled={loading}
-                className="w-full py-4 bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/20 hover:shadow-emerald-600/30 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2.5 text-sm uppercase tracking-wider"
+                className="w-full py-4 bg-gradient-to-r from-[#7C3AED] via-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white font-bold rounded-xl shadow-lg shadow-[#7C3AED]/20 hover:shadow-[#7C3AED]/30 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2.5 text-sm uppercase tracking-wider"
               >
                 {loading ? (
                   <>
@@ -445,7 +445,7 @@ const CustomerRegister: React.FC = () => {
               {t('register_page.already_registered')}{' '}
               <Link 
                 to="/login" 
-                className="text-[#047857] dark:text-blue-400 font-bold hover:text-[#059669] dark:hover:text-blue-300 hover:underline transition-all"
+                className="text-[#7C3AED] dark:text-blue-400 font-bold hover:text-[#6D28D9] dark:hover:text-blue-300 hover:underline transition-all"
               >
                 {t('register_page.access_gateway')}
               </Link>
@@ -457,11 +457,11 @@ const CustomerRegister: React.FC = () => {
       {/* Trust & Performance Indicators */}
       <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
         <div className="section-indigo backdrop-blur-md rounded-2xl p-4">
-          <div className="text-2xl font-black font-heading text-transparent bg-clip-text bg-gradient-to-r from-[#047857] to-[#059669] dark:from-blue-400 dark:to-cyan-300">100%</div>
+          <div className="text-2xl font-black font-heading text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] dark:from-blue-400 dark:to-cyan-300">100%</div>
           <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mt-1">{t('register_page.trust_ssl')}</div>
         </div>
         <div className="section-emerald backdrop-blur-md rounded-2xl p-4">
-          <div className="text-2xl font-black font-heading text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-300">{t('register_page.trust_strict_value')}</div>
+          <div className="text-2xl font-black font-heading text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] dark:from-emerald-400 dark:to-teal-300">{t('register_page.trust_strict_value')}</div>
           <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mt-1">{t('register_page.trust_role_segregation')}</div>
         </div>
         <div className="section-amber backdrop-blur-md rounded-2xl p-4">

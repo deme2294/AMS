@@ -22,9 +22,9 @@
 }
 
 .services-tab-btn.active {
-  background: linear-gradient(135deg, #047857 0%, #059669 100%);
+  background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(4, 120, 87, 0.3);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
 }
 
 .services-tab-btn:not(.active) {
@@ -95,11 +95,11 @@
 }
 
 .services-modern-table tbody tr:hover td {
-  background-color: rgba(5, 150, 105, 0.05);
+  background-color: rgba(109, 40, 217, 0.05);
 }
 
 .dark .services-modern-table tbody tr:hover td {
-  background-color: rgba(5, 150, 105, 0.18);
+  background-color: rgba(109, 40, 217, 0.18);
 }
 
 /* Image Thumbnails */
@@ -129,16 +129,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(5, 150, 105, 0.1) 0%, rgba(139, 92, 246, 0.15) 100%);
-  color: #059669;
+  background: linear-gradient(135deg, rgba(109, 40, 217, 0.1) 0%, rgba(139, 92, 246, 0.15) 100%);
+  color: #6D28D9;
   font-size: 1.1rem;
-  border: 1px solid rgba(5, 150, 105, 0.2);
+  border: 1px solid rgba(109, 40, 217, 0.2);
 }
 
 .dark .service-thumb-fallback {
-  background: linear-gradient(135deg, rgba(5, 150, 105, 0.2) 0%, rgba(139, 92, 246, 0.25) 100%);
+  background: linear-gradient(135deg, rgba(109, 40, 217, 0.2) 0%, rgba(139, 92, 246, 0.25) 100%);
   color: #a5b4fc;
-  border-color: rgba(5, 150, 105, 0.3);
+  border-color: rgba(109, 40, 217, 0.3);
 }
 
 /* Action Icon Buttons */
@@ -157,23 +157,23 @@
 }
 
 .service-action-btn.edit {
-  color: #047857;
-  background: rgba(5, 150, 105, 0.08);
+  color: #7C3AED;
+  background: rgba(109, 40, 217, 0.08);
 }
 
 .service-action-btn.edit:hover {
-  background: rgba(5, 150, 105, 0.18);
-  color: #064E3B;
+  background: rgba(109, 40, 217, 0.18);
+  color: #4C1D95;
   transform: translateY(-1px);
 }
 
 .dark .service-action-btn.edit {
   color: #10B981;
-  background: rgba(5, 150, 105, 0.15);
+  background: rgba(109, 40, 217, 0.15);
 }
 
 .dark .service-action-btn.edit:hover {
-  background: rgba(5, 150, 105, 0.28);
+  background: rgba(109, 40, 217, 0.28);
   color: #a5b4fc;
 }
 
@@ -220,8 +220,8 @@
 }
 
 .service-filter-select:focus {
-  border-color: #059669;
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+  border-color: #6D28D9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
 }
 
 /* Modal Dark Mode Overrides */
@@ -252,8 +252,8 @@
 
 .dark .form-control:focus,
 .dark .form-select:focus {
-  border-color: #059669 !important;
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.25) !important;
+  border-color: #6D28D9 !important;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.25) !important;
 }
 
 /* ========================================================
@@ -290,7 +290,7 @@
 }
 
 .service-clickable-title:hover {
-  color: #047857 !important;
+  color: #7C3AED !important;
   transform: translateX(2px);
 }
 
@@ -305,23 +305,32 @@
 
 .service-table-thumb.clickable:hover {
   transform: scale(1.14);
-  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.3);
 }
 
 /* ========================================================
    ADMIN SERVICE DETAILS VIEW MODAL (LUXURY PRESENTATION)
    ======================================================== */
 .service-view-modal-custom .modal-dialog {
-  max-width: 820px;
-  margin: 1.5rem auto;
+  --bs-modal-width: 980px;
+  width: calc(100% - 1rem);
+  max-width: 980px !important;
+  margin: 0.75rem auto;
+}
+
+@media (min-width: 640px) {
+  .service-view-modal-custom .modal-dialog {
+    width: calc(100% - 2.5rem);
+    margin: 1.5rem auto;
+  }
 }
 
 .service-view-modal-custom .modal-content {
   border-radius: 1.5rem !important;
   overflow: hidden;
   box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.25);
-  height: 84vh;
-  max-height: 88vh;
+  height: auto;
+  max-height: 90vh;
   display: flex !important;
   flex-direction: column !important;
   background: #ffffff;
@@ -336,6 +345,7 @@
 
 .service-view-modal-custom .modal-body {
   overflow-y: auto !important;
+  overflow-x: hidden !important;
   flex: 1 1 auto !important;
   min-height: 0 !important;
 }
@@ -369,8 +379,8 @@
 .service-view-hero {
   position: relative;
   width: 100%;
-  height: 170px;
-  background: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%);
+  height: 185px;
+  background: linear-gradient(135deg, #4C1D95 0%, #2E1065 100%);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -390,24 +400,38 @@
 .service-view-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.2) 60%, transparent 100%);
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.25) 60%, transparent 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.5rem 1.75rem;
+  padding: 1rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .service-view-hero-overlay {
+    padding: 1.5rem 1.75rem;
+  }
 }
 
 /* Metric Cards Grid */
 .service-stat-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.875rem;
-  margin-bottom: 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 440px) {
   .service-stat-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .service-stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
   }
 }
 
@@ -415,7 +439,11 @@
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 1rem;
-  padding: 1rem;
+  padding: 1rem 1.125rem;
+  min-width: 0;
+  overflow: hidden;
+  word-break: normal;
+  overflow-wrap: normal;
   transition: all 0.2s ease;
 }
 
@@ -427,7 +455,7 @@
 
 .service-stat-box:hover {
   transform: translateY(-2px);
-  border-color: #10B981;
+  border-color: #7C3AED;
 }
 
 .service-stat-icon {
@@ -442,12 +470,12 @@
 }
 
 .service-stat-icon.blue {
-  background: rgba(5, 150, 105, 0.12);
-  color: #047857;
+  background: rgba(109, 40, 217, 0.12);
+  color: #7C3AED;
 }
 
 .dark .service-stat-icon.blue {
-  background: rgba(5, 150, 105, 0.25);
+  background: rgba(109, 40, 217, 0.25);
   color: #10B981;
 }
 
@@ -553,27 +581,27 @@
   border-radius: 0.75rem;
   font-size: 0.8125rem;
   font-weight: 700;
-  background: rgba(5, 150, 105, 0.1);
-  color: #047857;
-  border: 1px solid rgba(5, 150, 105, 0.25);
+  background: rgba(109, 40, 217, 0.1);
+  color: #7C3AED;
+  border: 1px solid rgba(109, 40, 217, 0.25);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-view-client-page:hover {
-  background: #047857;
+  background: #7C3AED;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
 }
 
 .dark .btn-view-client-page {
-  background: rgba(5, 150, 105, 0.2);
+  background: rgba(109, 40, 217, 0.2);
   color: #a5b4fc;
-  border-color: rgba(5, 150, 105, 0.35);
+  border-color: rgba(109, 40, 217, 0.35);
 }
 
 .dark .btn-view-client-page:hover {
-  background: #059669;
+  background: #6D28D9;
   color: #ffffff;
 }
 
@@ -586,7 +614,7 @@
   border-radius: 1.25rem;
   overflow: hidden;
   box-shadow: 0 25px 50px -12px rgba(2, 44, 34, 0.25);
-  background: #f8faf9;
+  background: #F8FAFC;
 }
 
 .dark .service-modal-modern .modal-content {
@@ -604,9 +632,9 @@
 
 .service-modal-modern .service-modal-header {
   flex-shrink: 0;
-  background: linear-gradient(135deg, #064E3B 0%, #047857 100%);
+  background: linear-gradient(135deg, #4C1D95 0%, #7C3AED 100%);
   color: #ffffff;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.25);
   padding: 1rem 1.25rem;
 }
 
@@ -650,12 +678,12 @@
 }
 
 .service-modal-modern .service-modal-body::-webkit-scrollbar-thumb {
-  background: rgba(4, 120, 87, 0.35);
+  background: rgba(124, 58, 237, 0.35);
   border-radius: 9999px;
 }
 
 .service-modal-modern .service-modal-body::-webkit-scrollbar-thumb:hover {
-  background: #047857;
+  background: #7C3AED;
 }
 
 .service-modal-section {
@@ -680,7 +708,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #064E3B;
+  color: #4C1D95;
   margin-bottom: 0.875rem;
   padding-bottom: 0.625rem;
   border-bottom: 1px solid #f1f5f9;
@@ -724,8 +752,8 @@
 
 .service-modal-modern .form-control:focus,
 .service-modal-modern .form-select:focus {
-  border-color: #047857;
-  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.15);
+  border-color: #7C3AED;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
 }
 
 .service-modal-modern .service-modal-footer {
@@ -742,21 +770,21 @@
 }
 
 .service-upload-zone {
-  border: 1.5px dashed #a7f3d0;
+  border: 1.5px dashed #DDD6FE;
   border-radius: 0.875rem;
   padding: 1rem;
   text-align: center;
-  background: #ecfdf5;
+  background: #F5F3FF;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .dark .service-upload-zone {
   border-color: #065f46;
-  background: rgba(6, 78, 59, 0.25);
+  background: rgba(76, 29, 149, 0.25);
 }
 
 .service-upload-zone:hover {
-  border-color: #047857;
+  border-color: #7C3AED;
 }
 
 

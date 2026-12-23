@@ -137,7 +137,7 @@ const TrackMyBooking: React.FC = () => {
                                 value={referenceNumber}
                                 onChange={(e) => setReferenceNumber(e.target.value)}
                                 placeholder="e.g. BRB-2026-0001"
-                                className="w-full pl-10 pr-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-slate-200 placeholder-slate-650 text-sm font-mono tracking-wider"
+                                className="w-full pl-10 pr-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent text-slate-200 placeholder-slate-650 text-sm font-mono tracking-wider"
                                 required
                             />
                         </div>
@@ -145,7 +145,7 @@ const TrackMyBooking: React.FC = () => {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+                            className="w-full py-3 bg-gradient-to-r from-[#7C3AED] to-indigo-600 hover:from-[#6D28D9] hover:to-indigo-700 text-white font-bold rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
                         >
                             {loading ? (
                                 <>
@@ -235,7 +235,7 @@ const TrackMyBooking: React.FC = () => {
 
                         {/* Queue Position (when queued/serving) */}
                         {queueData.queue_status === 'queued' || queueData.queue_status === 'serving' ? (
-                            <div className="p-5 bg-blue-600/5 border border-blue-500/20 rounded-2xl space-y-4">
+                            <div className="p-5 bg-[#7C3AED]/5 border border-blue-500/20 rounded-2xl space-y-4">
                                 <div className="flex items-center justify-between">
                                     <div>
                                         <span className="text-2xs font-semibold text-slate-400 uppercase tracking-wider block">Queue Position</span>

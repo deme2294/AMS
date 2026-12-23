@@ -318,14 +318,14 @@ const RateServicePage: React.FC = () => {
 
           {/* Upper Pagination Controls: Showing count + Per-Page Select */}
           {filteredServices.length > 0 && (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 px-4 py-3 rounded-2xl bg-white dark:bg-[#14251D] border border-[#E5E7EB] dark:border-[#1E3A2F] shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 px-4 py-3 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#E5E7EB] dark:border-[#334155] shadow-sm">
               <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 m-0">
                 Showing{' '}
-                <strong className="text-[#047857] dark:text-emerald-400">
+                <strong className="text-[#7C3AED] dark:text-emerald-400">
                   {(currentPage - 1) * itemsPerPage + 1}
                 </strong>
                 –
-                <strong className="text-[#047857] dark:text-emerald-400">
+                <strong className="text-[#7C3AED] dark:text-emerald-400">
                   {Math.min(currentPage * itemsPerPage, filteredServices.length)}
                 </strong>{' '}
                 of <strong>{filteredServices.length}</strong> services
@@ -345,7 +345,7 @@ const RateServicePage: React.FC = () => {
                     setItemsPerPage(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#ECFDF5] dark:bg-[#0B1713] text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-[#1E3A2F] focus:outline-none focus:ring-2 focus:ring-[#047857]/30 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F5F3FF] dark:bg-[#0F172A] text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-[#334155] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 cursor-pointer"
                 >
                   <option value={6}>6 Services</option>
                   <option value={9}>9 Services</option>
@@ -398,7 +398,7 @@ const RateServicePage: React.FC = () => {
                   <button
                     type="button"
                     className="rs-picker-rate-btn"
-                    style={isAlreadyRated ? { backgroundColor: '#F5E6B3', color: '#A88724', borderColor: '#D4AF37' } : undefined}
+                    style={isAlreadyRated ? { backgroundColor: '#EDE9FE', color: '#5B21B6', borderColor: '#A78BFA' } : undefined}
                   >
                     {isAlreadyRated ? 'Update Rating' : 'Rate Now'} <FaChevronRight style={{ fontSize: '0.75rem' }} />
                   </button>

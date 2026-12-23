@@ -363,8 +363,8 @@ const ServiceBookingPage: React.FC = () => {
       <div className="sb-page-wrapper flex items-center justify-center">
         <div className="text-center p-8 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-sm w-full">
           <div className="relative w-14 h-14 mx-auto mb-4">
-            <div className="absolute inset-0 rounded-full border-4 border-[#047857]/20 animate-ping"></div>
-            <div className="animate-spin rounded-full h-14 w-14 border-4 border-[#047857] border-t-transparent"></div>
+            <div className="absolute inset-0 rounded-full border-4 border-[#7C3AED]/20 animate-ping"></div>
+            <div className="animate-spin rounded-full h-14 w-14 border-4 border-[#7C3AED] border-t-transparent"></div>
           </div>
           <h3 className="font-bold text-slate-800 dark:text-slate-100 text-lg mb-1">Loading Service</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">Preparing appointment calendar...</p>
@@ -413,7 +413,7 @@ const ServiceBookingPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopyRef}
-                className="px-3.5 py-2 rounded-xl bg-[#ECFDF5] dark:bg-slate-800 text-[#047857] dark:text-emerald-400 hover:bg-[#D1FAE5] dark:hover:bg-slate-700 text-xs font-bold transition-all flex items-center gap-1.5 border border-[#A7F3D0] dark:border-slate-700"
+                className="px-3.5 py-2 rounded-xl bg-[#F5F3FF] dark:bg-slate-800 text-[#7C3AED] dark:text-emerald-400 hover:bg-[#EDE9FE] dark:hover:bg-slate-700 text-xs font-bold transition-all flex items-center gap-1.5 border border-[#DDD6FE] dark:border-slate-700"
                 title="Copy reference code"
               >
                 {copied ? <FaCheck className="text-emerald-500" /> : <FaCopy />}
@@ -436,7 +436,7 @@ const ServiceBookingPage: React.FC = () => {
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">Time Window:</span>
-              <span className="font-bold text-[#047857] dark:text-emerald-400">{formatSlotTime(selectedSlot)}</span>
+              <span className="font-bold text-[#7C3AED] dark:text-emerald-400">{formatSlotTime(selectedSlot)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">Total Due:</span>
@@ -694,7 +694,7 @@ const ServiceBookingPage: React.FC = () => {
                     }}
                     className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
                       bookingBranchId === b.id
-                        ? 'border-[#047857] bg-[#ECFDF5]/60 dark:bg-emerald-950/40 ring-2 ring-[#047857]/20 shadow-md'
+                        ? 'border-[#7C3AED] bg-[#F5F3FF]/60 dark:bg-emerald-950/40 ring-2 ring-[#7C3AED]/20 shadow-md'
                         : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white/60 dark:bg-slate-800/40'
                     }`}
                   >
@@ -717,7 +717,7 @@ const ServiceBookingPage: React.FC = () => {
                     <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] font-semibold text-slate-400">
                       <span>{b.opening_time?.slice(0, 5)} - {b.closing_time?.slice(0, 5)}</span>
                       {bookingBranchId === b.id && (
-                        <span className="text-[#047857] dark:text-emerald-400 font-bold">Selected ✓</span>
+                        <span className="text-[#7C3AED] dark:text-emerald-400 font-bold">Selected ✓</span>
                       )}
                     </div>
                   </div>
@@ -728,9 +728,9 @@ const ServiceBookingPage: React.FC = () => {
             {/* STEP 2: Select Specialist / Barber */}
             <div>
               {editBookingId && (
-                <div className="mb-5 p-4 rounded-2xl bg-[#F5E6B3]/40 dark:bg-[#D4AF37]/10 border border-[#D4AF37]/50 space-y-3">
+                <div className="mb-5 p-4 rounded-2xl bg-[#EDE9FE]/40 dark:bg-[#A78BFA]/10 border border-[#A78BFA]/50 space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#A88724] dark:text-[#F5E6B3]">
+                    <span className="text-xs font-bold text-[#5B21B6] dark:text-[#EDE9FE]">
                       Editing Active Booking {createdRef ? `(${createdRef})` : ''} — change service, barber, or time below
                     </span>
                   </div>
@@ -745,7 +745,7 @@ const ServiceBookingPage: React.FC = () => {
                           setActiveServiceId(Number(e.target.value));
                           setSelectedSlot('');
                         }}
-                        className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#047857]/30"
+                        className="w-full px-3 py-2 rounded-xl border border-[#A78BFA]/40 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30"
                       >
                         {allServices.map((s) => (
                           <option key={s.id} value={s.id}>
@@ -863,7 +863,7 @@ const ServiceBookingPage: React.FC = () => {
 
               {loadingSlots ? (
                 <div className="sb-slot-empty flex items-center justify-center gap-3">
-                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-[#047857] border-t-transparent"></div>
+                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-[#7C3AED] border-t-transparent"></div>
                   <span className="text-xs font-semibold">Updating slot calendar...</span>
                 </div>
               ) : availableSlots.length === 0 ? (
@@ -883,7 +883,7 @@ const ServiceBookingPage: React.FC = () => {
                       setSelectedDate(tomorrow.toISOString().split('T')[0]);
                       setSelectedSlot('');
                     }}
-                    className="px-4 py-2 bg-[#ECFDF5] dark:bg-slate-800 text-[#047857] dark:text-emerald-400 rounded-xl text-xs font-bold hover:bg-[#D1FAE5] dark:hover:bg-slate-700 transition-all border border-[#A7F3D0] dark:border-slate-700"
+                    className="px-4 py-2 bg-[#F5F3FF] dark:bg-slate-800 text-[#7C3AED] dark:text-emerald-400 rounded-xl text-xs font-bold hover:bg-[#EDE9FE] dark:hover:bg-slate-700 transition-all border border-[#DDD6FE] dark:border-slate-700"
                   >
                     Check Tomorrow's Schedule &rarr;
                   </button>
@@ -995,7 +995,7 @@ const ServiceBookingPage: React.FC = () => {
               >
                 <div className="sb-summary-header">
                   <h4>Appointment Summary</h4>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#047857] dark:text-emerald-400 bg-white/60 dark:bg-slate-900/60 px-2.5 py-1 rounded-full border border-[#A7F3D0] dark:border-emerald-800">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] dark:text-emerald-400 bg-white/60 dark:bg-slate-900/60 px-2.5 py-1 rounded-full border border-[#DDD6FE] dark:border-emerald-800">
                     Live Calculation
                   </span>
                 </div>

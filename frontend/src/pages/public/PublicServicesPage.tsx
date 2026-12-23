@@ -91,7 +91,7 @@ const PublicServicesPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
             <div className="flex items-center space-x-4">
-              <div className="w-10 h-10 bg-[#064E3B] border border-[#D4AF37]/40 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-[#4C1D95] border border-[#A78BFA]/40 rounded-lg flex items-center justify-center">
                 <FaCut className="text-white text-lg" />
               </div>
               <div>
@@ -122,7 +122,7 @@ const PublicServicesPage: React.FC = () => {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search by service name or description..."
-                  className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 />
               </div>
             </div>
@@ -133,7 +133,7 @@ const PublicServicesPage: React.FC = () => {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full pl-4 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-4 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               >
                 <option value="all">All Categories</option>
                 {categories.map(category => (
@@ -150,7 +150,7 @@ const PublicServicesPage: React.FC = () => {
               <select
                 value={selectedBarber}
                 onChange={(e) => setSelectedBarber(e.target.value)}
-                className="w-full pl-4 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-4 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               >
                 <option value="all">All Barbers</option>
                 {barbers.map(barber => (
@@ -167,7 +167,7 @@ const PublicServicesPage: React.FC = () => {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full pl-4 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-4 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               >
                 <option value="latest">Newest First</option>
                 <option value="price-low">Price: Low to High</option>
@@ -252,7 +252,7 @@ const PublicServicesPage: React.FC = () => {
                       }
                       navigate(`/${getRolePrefix(user)}/services/book/${service.id}`);
                     }}
-                    className="w-full py-2 px-4 bg-[#047857] text-white font-semibold rounded-lg hover:bg-[#064E3B] transition-colors"
+                    className="w-full py-2 px-4 bg-[#7C3AED] text-white font-semibold rounded-lg hover:bg-[#4C1D95] transition-colors"
                   >
                     Book Now
                   </button>

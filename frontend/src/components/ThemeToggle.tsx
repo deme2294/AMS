@@ -88,15 +88,15 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       <button
         type="button"
         onClick={() => handleSelectMode(nextMode)}
-        className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold border border-[#E5E7EB] dark:border-[#1E3A2F] bg-white dark:bg-[#14251D] text-[#1F2937] dark:text-[#F8FAFC] hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/50 hover:border-[#047857] dark:hover:border-[#D4AF37]/50 shadow-sm transition-all duration-200 active:scale-95 shrink-0 whitespace-nowrap ${className}`}
+        className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold border border-[#E5E7EB] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-[#1F2937] dark:text-[#F8FAFC] hover:bg-[#F5F3FF] dark:hover:bg-emerald-950/50 hover:border-[#7C3AED] dark:hover:border-[#A78BFA]/50 shadow-sm transition-all duration-200 active:scale-95 shrink-0 whitespace-nowrap ${className}`}
         title={isDark ? t('app_header.switch_to_light') : t('app_header.switch_to_dark')}
         aria-label={isDark ? t('app_header.switch_to_light') : t('app_header.switch_to_dark')}
         aria-pressed={isDark}
       >
         {isDark ? (
-          <SunIcon className="w-4 h-4 text-[#D4AF37] shrink-0" />
+          <SunIcon className="w-4 h-4 text-[#A78BFA] shrink-0" />
         ) : (
-          <MoonIcon className="w-4 h-4 text-[#047857] shrink-0" />
+          <MoonIcon className="w-4 h-4 text-[#7C3AED] shrink-0" />
         )}
         {showLabels ? (
           <span className="whitespace-nowrap">

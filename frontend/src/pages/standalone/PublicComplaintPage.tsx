@@ -38,8 +38,8 @@ import { publicServiceApi, Service } from '../../services/serviceService';
 const COMPLAINT_TYPE_OPTIONS = [
   {
     id: 'services',
-    icon: <FaCut className="text-[#059669]" />,
-    color: 'border-[#047857]/30 bg-[#ECFDF5]/30 dark:bg-[#064E3B]/20'
+    icon: <FaCut className="text-[#6D28D9]" />,
+    color: 'border-[#7C3AED]/30 bg-[#F5F3FF]/30 dark:bg-[#4C1D95]/20'
   },
   {
     id: 'prices',
@@ -233,7 +233,7 @@ const PublicComplaintPage: React.FC = () => {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12">
       {/* Header Banner */}
       <div className="text-center max-w-2xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] dark:bg-[#064E3B]/40 border border-[#A7F3D0]/60 dark:border-[#064E3B]/40 text-[#047857] dark:text-[#10B981] text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F3FF] dark:bg-[#4C1D95]/40 border border-[#DDD6FE]/60 dark:border-[#4C1D95]/40 text-[#7C3AED] dark:text-[#10B981] text-xs font-semibold uppercase tracking-wider mb-3">
           <FaShieldAlt /> {t('complaint_page.badge')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-black font-heading text-slate-900 dark:text-white tracking-tight">
@@ -252,7 +252,7 @@ const PublicComplaintPage: React.FC = () => {
             }}
             className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
               activeTab === 'submit'
-                ? 'bg-white dark:bg-slate-900 text-[#047857] dark:text-[#10B981] shadow-sm'
+                ? 'bg-white dark:bg-slate-900 text-[#7C3AED] dark:text-[#10B981] shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -262,7 +262,7 @@ const PublicComplaintPage: React.FC = () => {
             onClick={() => setActiveTab('track')}
             className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
               activeTab === 'track'
-                ? 'bg-white dark:bg-slate-900 text-[#047857] dark:text-[#10B981] shadow-sm'
+                ? 'bg-white dark:bg-slate-900 text-[#7C3AED] dark:text-[#10B981] shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -298,7 +298,7 @@ const PublicComplaintPage: React.FC = () => {
                     {t('complaint_page.tracking_reference')}
                   </span>
                   <div className="flex items-center justify-center gap-3">
-                    <span className="text-2xl font-mono font-black text-[#047857] dark:text-[#10B981]">
+                    <span className="text-2xl font-mono font-black text-[#7C3AED] dark:text-[#10B981]">
                       {submittedRef}
                     </span>
                     <button
@@ -353,7 +353,7 @@ const PublicComplaintPage: React.FC = () => {
                             onClick={() => setFormData((prev) => ({ ...prev, complaint_type: type.id }))}
                             className={`p-4 rounded-2xl border-2 transition-all cursor-pointer flex items-start gap-3.5 ${
                               isSelected
-                                ? 'border-indigo-600 bg-[#ECFDF5]/50 dark:bg-[#064E3B]/40 shadow-md ring-2 ring-indigo-500/20'
+                                ? 'border-indigo-600 bg-[#F5F3FF]/50 dark:bg-[#4C1D95]/40 shadow-md ring-2 ring-indigo-500/20'
                                 : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900/60'
                             }`}
                           >
@@ -515,7 +515,7 @@ const PublicComplaintPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="btn-modern btn-modern-primary !px-8 !py-3 rounded-2xl font-bold text-sm shadow-lg shadow-[#059669]/25 inline-flex items-center gap-2"
+                      className="btn-modern btn-modern-primary !px-8 !py-3 rounded-2xl font-bold text-sm shadow-lg shadow-[#6D28D9]/25 inline-flex items-center gap-2"
                     >
                       {submitting ? (
                         <>
@@ -544,7 +544,7 @@ const PublicComplaintPage: React.FC = () => {
           >
             <div className="section-cyan p-6 sm:p-8 rounded-3xl shadow-xl max-w-2xl mx-auto">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                <FaSearch className="text-[#059669]" /> {t('complaint_page.track_title')}
+                <FaSearch className="text-[#6D28D9]" /> {t('complaint_page.track_title')}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
                 {t('complaint_page.track_intro', { example: 'CMP-2026-4892' })}
@@ -634,7 +634,7 @@ const PublicComplaintPage: React.FC = () => {
                         className="w-full text-left p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:border-[#10B981] transition-all flex flex-wrap items-center justify-between gap-2"
                       >
                         <div className="min-w-0">
-                          <div className="text-[11px] font-mono font-bold text-[#047857] dark:text-[#10B981]">
+                          <div className="text-[11px] font-mono font-bold text-[#7C3AED] dark:text-[#10B981]">
                             {item.reference_number}
                           </div>
                           <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
@@ -642,7 +642,7 @@ const PublicComplaintPage: React.FC = () => {
                           </div>
                           {item.service_name && (
                             <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
-                              <FaCut className="text-[10px] text-[#059669]" />
+                              <FaCut className="text-[10px] text-[#6D28D9]" />
                               <span>{item.service_name}</span>
                             </div>
                           )}
@@ -652,7 +652,7 @@ const PublicComplaintPage: React.FC = () => {
                             item.status === 'Resolved'
                               ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
                               : item.status === 'In Progress'
-                              ? 'bg-[#D1FAE5] text-[#047857] dark:bg-[#064E3B]/50 dark:text-[#A7F3D0]'
+                              ? 'bg-[#EDE9FE] text-[#7C3AED] dark:bg-[#4C1D95]/50 dark:text-[#DDD6FE]'
                               : item.status === 'Closed'
                               ? 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                               : 'bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
@@ -692,7 +692,7 @@ const PublicComplaintPage: React.FC = () => {
                         trackedComplaint.status === 'Resolved'
                           ? 'badge-emerald text-emerald-700 dark:text-emerald-300'
                           : trackedComplaint.status === 'In Progress'
-                          ? 'badge-indigo text-[#047857] dark:text-[#A7F3D0]'
+                          ? 'badge-indigo text-[#7C3AED] dark:text-[#DDD6FE]'
                           : trackedComplaint.status === 'Closed'
                           ? 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                           : 'badge-amber text-amber-700 dark:text-amber-300'
@@ -730,7 +730,7 @@ const PublicComplaintPage: React.FC = () => {
                         key={step.key}
                         className={`p-2.5 rounded-xl border text-center text-xs font-bold transition-all ${
                           isDone
-                            ? 'bg-[#ECFDF5] dark:bg-[#064E3B]/40 border-[#10B981]/50 text-[#047857] dark:text-[#A7F3D0]'
+                            ? 'bg-[#F5F3FF] dark:bg-[#4C1D95]/40 border-[#10B981]/50 text-[#7C3AED] dark:text-[#DDD6FE]'
                             : 'bg-slate-50/50 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 text-slate-400'
                         }`}
                       >
@@ -742,9 +742,9 @@ const PublicComplaintPage: React.FC = () => {
 
                 {/* Related Service Tracking Card */}
                 {(trackedComplaint.service_name || trackedComplaint.service_id) && (
-                  <div className="p-4 rounded-2xl bg-[#ECFDF5]/50 dark:bg-[#064E3B]/20 border border-[#A7F3D0]/80 dark:border-[#064E3B]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="p-4 rounded-2xl bg-[#F5F3FF]/50 dark:bg-[#4C1D95]/20 border border-[#DDD6FE]/80 dark:border-[#4C1D95]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="space-y-1">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#047857] dark:text-[#10B981] flex items-center gap-1.5">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] dark:text-[#10B981] flex items-center gap-1.5">
                         <FaCut /> {t('complaint_page.related_service_label', 'Related Service')}
                       </span>
                       <div className="text-sm font-bold text-slate-900 dark:text-white">
@@ -764,7 +764,7 @@ const PublicComplaintPage: React.FC = () => {
                     {trackedComplaint.service_id && (
                       <Link
                         to={`/services/book/${trackedComplaint.service_id}`}
-                        className="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm shrink-0"
+                        className="px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#4C1D95] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm shrink-0"
                       >
                         <span>{t('complaint_page.view_service', 'View / Book Service')}</span>
                         <FaArrowRight className="text-[10px]" />

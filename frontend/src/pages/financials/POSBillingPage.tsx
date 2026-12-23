@@ -222,7 +222,7 @@ const POSBillingPage: React.FC = () => {
       {/* Toast Notification */}
       {notification && (
         <div className={`p-4 rounded-2xl shadow-xl flex items-center justify-between text-xs font-bold text-white transition-all ${
-          notification.type === 'success' ? 'bg-emerald-600' : 'bg-rose-600'
+          notification.type === 'success' ? 'bg-[#7C3AED]' : 'bg-rose-600'
         }`}>
           <span>{notification.message}</span>
           <button onClick={() => setNotification(null)} className="ml-4 opacity-80 hover:opacity-100">✕</button>
@@ -670,7 +670,7 @@ const POSBillingPage: React.FC = () => {
             className={`w-full py-3.5 rounded-2xl text-sm font-black transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 ${
               cart.length === 0 || processingOrder
                 ? 'bg-slate-300 dark:bg-slate-700 text-slate-500 cursor-not-allowed'
-                : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-500/25'
+                : 'bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white shadow-emerald-500/25'
             }`}
           >
             <CheckBadgeIcon className="w-5 h-5" />
@@ -727,7 +727,7 @@ const POSBillingPage: React.FC = () => {
                   const shareText = `✨ Receipt for ${completedOrder.invoice_number} at Salon Management System.\nTotal: ${completedOrder.total_amount} ETB. Thank you!`;
                   window.open(`https://wa.me/${(completedOrder.customer_phone || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(shareText)}`, '_blank');
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20"
+                className="flex-1 py-2.5 rounded-xl bg-[#7C3AED] hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md shadow-[#7C3AED]/20"
               >
                 <ShareIcon className="w-4 h-4" />
                 <span>WhatsApp</span>

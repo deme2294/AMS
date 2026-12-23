@@ -231,7 +231,7 @@ const ReviewBookingsPage: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2 h-5 bg-[#047857] rounded-full"></span>
+            <span className="w-2 h-5 bg-[#7C3AED] rounded-full"></span>
             <h1 className="text-3xl font-heading font-black tracking-tight text-slate-900 dark:text-white">
               {t('review_bookings.title')}
             </h1>
@@ -261,7 +261,7 @@ const ReviewBookingsPage: React.FC = () => {
         className="glass-card p-5 border-l-4 border-l-emerald-500"
       >
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-emerald-500/20 shrink-0">
+          <div className="w-9 h-9 bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] rounded-xl flex items-center justify-center text-white shadow-md shadow-[#7C3AED]/20 shrink-0">
             <FaCheck className="text-sm" />
           </div>
           <div>
@@ -320,7 +320,7 @@ const ReviewBookingsPage: React.FC = () => {
             initial={{ opacity: 0, scale: 0.95, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -8 }}
-            className="p-4 bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-indigo-500/10 border-2 border-emerald-500/40 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg"
+            className="p-4 bg-gradient-to-r from-[#8B5CF6]/15 via-teal-500/10 to-indigo-500/10 border-2 border-emerald-500/40 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/30">
@@ -365,7 +365,7 @@ const ReviewBookingsPage: React.FC = () => {
           onClick={() => setActiveTab('waiting')}
           className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-200 ${
             activeTab === 'waiting'
-              ? 'bg-[#047857] text-white shadow-md shadow-[#047857]/25'
+              ? 'bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/25'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
@@ -376,7 +376,7 @@ const ReviewBookingsPage: React.FC = () => {
           onClick={() => setActiveTab('approved')}
           className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-200 ${
             activeTab === 'approved'
-              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/25'
+              ? 'bg-[#7C3AED] text-white shadow-md shadow-emerald-500/25'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
@@ -593,7 +593,7 @@ const ReviewBookingsPage: React.FC = () => {
                         <button
                           onClick={() => handleApprove(booking.id)}
                           disabled={actionLoadingId !== null}
-                          className="flex-1 py-2 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20 active:scale-95 transition-all"
+                          className="flex-1 py-2 px-4 bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-[#7C3AED]/20 active:scale-95 transition-all"
                         >
                           {actionLoadingId === booking.id ? (
                             <FaSpinner className="animate-spin" />

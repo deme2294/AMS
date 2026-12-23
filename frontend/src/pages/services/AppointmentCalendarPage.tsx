@@ -525,7 +525,7 @@ const AppointmentCalendarPage: React.FC = () => {
                     window.open(`https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(text)}`, '_blank');
                   }
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm"
+                className="flex-1 py-2.5 rounded-xl bg-[#7C3AED] hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm"
               >
                 <ShareIcon className="w-4 h-4" />
                 <span>{t('calendar_page.whatsapp_notification')}</span>

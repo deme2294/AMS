@@ -162,7 +162,7 @@ const FinancialsManagementPage: React.FC = () => {
             </button>
             <button
               onClick={() => setIsRecordPaymentModalOpen(true)}
-              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black shadow-lg shadow-emerald-500/25 transition-all active:scale-95 flex items-center gap-2 text-sm"
+              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black shadow-lg shadow-emerald-500/25 transition-all active:scale-95 flex items-center gap-2 text-sm"
             >
               <PlusIcon className="w-5 h-5 stroke-[2.5]" />
               <span>Record Payment</span>
@@ -499,7 +499,7 @@ const FinancialsManagementPage: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-md active:scale-95"
+                  className="px-5 py-2 text-xs font-bold rounded-xl bg-[#7C3AED] hover:bg-[#5B21B6] text-white shadow-md active:scale-95"
                 >
                   Confirm Payment
                 </button>

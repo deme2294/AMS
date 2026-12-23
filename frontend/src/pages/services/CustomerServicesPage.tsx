@@ -220,17 +220,17 @@ const CustomerServicesPage: React.FC = () => {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#022C22] via-[#064E3B] to-[#047857] p-8 md:p-10 text-white border border-[#D4AF37]/30 shadow-2xl"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#4C1D95] via-[#4C1D95] to-[#7C3AED] p-8 md:p-10 text-white border border-[#A78BFA]/30 shadow-2xl"
       >
-        <div className="absolute -right-16 -top-16 w-80 h-80 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -right-16 -top-16 w-80 h-80 bg-[#A78BFA]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -left-16 -bottom-16 w-80 h-80 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F5E6B3] text-xs font-semibold uppercase tracking-wider mb-4">
-            <FaGem className="text-[#D4AF37] text-xs" /> {t('customer_services.hero_badge')}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A78BFA]/15 border border-[#A78BFA]/40 text-[#EDE9FE] text-xs font-semibold uppercase tracking-wider mb-4">
+            <FaGem className="text-[#A78BFA] text-xs" /> {t('customer_services.hero_badge')}
           </div>
           <h1 className="text-3xl md:text-5xl font-heading font-black tracking-tight mb-4 leading-tight">
-            {t('customer_services.hero_title_1')} <span className="text-[#F5E6B3]">{t('customer_services.hero_title_2')}</span>
+            {t('customer_services.hero_title_1')} <span className="text-[#EDE9FE]">{t('customer_services.hero_title_2')}</span>
           </h1>
           <p className="text-emerald-100/90 text-sm md:text-base leading-relaxed mb-6 max-w-2xl">
             {t('customer_services.hero_desc')}
@@ -242,11 +242,11 @@ const CustomerServicesPage: React.FC = () => {
               {t('customer_services.pill_stylists')}
             </div>
             <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15">
-              <span className="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
+              <span className="w-2 h-2 rounded-full bg-[#A78BFA]"></span>
               {t('customer_services.pill_queue')}
             </div>
             <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15">
-              <span className="w-2 h-2 rounded-full bg-[#F5E6B3]"></span>
+              <span className="w-2 h-2 rounded-full bg-[#EDE9FE]"></span>
               {t('customer_services.pill_reviews')}
             </div>
           </div>
@@ -269,7 +269,7 @@ const CustomerServicesPage: React.FC = () => {
               placeholder={t('customer_services.search_placeholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-10 py-3 text-sm bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-[#047857]/30 focus:border-[#047857] outline-none transition-all"
+              className="w-full pl-10 pr-10 py-3 text-sm bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-[#7C3AED]/30 focus:border-[#7C3AED] outline-none transition-all"
             />
             {searchTerm && (
               <button
@@ -286,8 +286,8 @@ const CustomerServicesPage: React.FC = () => {
             onClick={() => setShowFeaturedOnly(!showFeaturedOnly)}
             className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shrink-0 ${
               showFeaturedOnly
-                ? 'bg-[#D4AF37] text-[#022C22] shadow-lg shadow-[#D4AF37]/25 ring-2 ring-[#F5E6B3]'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#ECFDF5] hover:text-[#047857] dark:hover:bg-slate-700'
+                ? 'bg-[#A78BFA] text-[#4C1D95] shadow-lg shadow-[#A78BFA]/25 ring-2 ring-[#EDE9FE]'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#F5F3FF] hover:text-[#7C3AED] dark:hover:bg-slate-700'
             }`}
           >
             <FaStar className="text-xs" /> {t('customer_services.featured_only')}
@@ -300,8 +300,8 @@ const CustomerServicesPage: React.FC = () => {
             onClick={() => setSelectedCategory(null)}
             className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
               !selectedCategory
-                ? 'bg-[#047857] text-white shadow-md shadow-[#047857]/25'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#ECFDF5] hover:text-[#047857] dark:hover:bg-slate-700'
+                ? 'bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/25'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#F5F3FF] hover:text-[#7C3AED] dark:hover:bg-slate-700'
             }`}
           >
             {t('customer_services.all_services', { count: services.length })}
@@ -319,11 +319,11 @@ const CustomerServicesPage: React.FC = () => {
                     ? 'text-white shadow-md'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
-                style={isSelected ? { backgroundColor: cat.color || '#047857' } : {}}
+                style={isSelected ? { backgroundColor: cat.color || '#7C3AED' } : {}}
               >
                 <span
                   className="w-2.5 h-2.5 rounded-full"
-                  style={{ backgroundColor: cat.color || '#047857' }}
+                  style={{ backgroundColor: cat.color || '#7C3AED' }}
                 />
                 {cat.category_name}
                 <span className="text-[10px] opacity-75 font-normal">({count})</span>
@@ -347,7 +347,7 @@ const CustomerServicesPage: React.FC = () => {
           animate={{ opacity: 1 }}
           className="text-center py-16 glass-card"
         >
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-400 flex items-center justify-center mb-4">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#F5F3FF] dark:bg-emerald-950/60 text-[#7C3AED] dark:text-emerald-400 flex items-center justify-center mb-4">
             <FaSpa className="text-2xl" />
           </div>
           <h3 className="text-lg font-heading font-bold text-slate-800 dark:text-slate-200 mb-1">{t('customer_services.no_services')}</h3>
@@ -387,8 +387,8 @@ const CustomerServicesPage: React.FC = () => {
                         }}
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5]/40 to-[#F5E6B3]/30 dark:from-[#064E3B]/40 dark:to-[#022C22]/60">
-                        <FaSpa className="text-5xl text-[#047857]/40 dark:text-emerald-400/40" />
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#F5F3FF] via-[#EDE9FE]/40 to-[#EDE9FE]/30 dark:from-[#4C1D95]/40 dark:to-[#4C1D95]/60">
+                        <FaSpa className="text-5xl text-[#7C3AED]/40 dark:text-emerald-400/40" />
                       </div>
                     )}
 
@@ -399,7 +399,7 @@ const CustomerServicesPage: React.FC = () => {
                     <div className="absolute top-3 inset-x-3 flex items-start justify-between gap-2 z-10">
                       <div className="min-w-0">
                         {service.is_featured && (
-                          <div className="px-2.5 py-1 bg-[#D4AF37] text-[#022C22] text-[10px] font-extrabold uppercase tracking-wider rounded-full inline-flex items-center gap-1 shadow-md shadow-[#D4AF37]/30 whitespace-nowrap">
+                          <div className="px-2.5 py-1 bg-[#A78BFA] text-[#4C1D95] text-[10px] font-extrabold uppercase tracking-wider rounded-full inline-flex items-center gap-1 shadow-md shadow-[#A78BFA]/30 whitespace-nowrap">
                             <FaStar className="shrink-0" /> <span>{t('customer_services.featured')}</span>
                           </div>
                         )}
@@ -409,18 +409,18 @@ const CustomerServicesPage: React.FC = () => {
                         {service.discount_price ? (
                           <div className="flex items-center gap-1.5 whitespace-nowrap">
                             <span className="text-[11px] text-slate-400 line-through">{service.price} ETB</span>
-                            <span className="text-xs sm:text-sm font-heading font-black text-[#047857] dark:text-emerald-400">{service.discount_price} ETB</span>
+                            <span className="text-xs sm:text-sm font-heading font-black text-[#7C3AED] dark:text-emerald-400">{service.discount_price} ETB</span>
                           </div>
                         ) : (
-                          <span className="text-xs sm:text-sm font-heading font-black text-[#047857] dark:text-emerald-400 whitespace-nowrap">{service.price} ETB</span>
+                          <span className="text-xs sm:text-sm font-heading font-black text-[#7C3AED] dark:text-emerald-400 whitespace-nowrap">{service.price} ETB</span>
                         )}
                       </div>
                     </div>
 
                     {/* Category Tag */}
                     {service.category_name && (
-                      <div className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] px-3 py-1 bg-[#022C22]/75 backdrop-blur-md text-white text-xs font-bold rounded-xl border border-white/20 flex items-center gap-1.5">
-                        <FaTag className="text-[10px] text-[#D4AF37] shrink-0" />
+                      <div className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] px-3 py-1 bg-[#4C1D95]/75 backdrop-blur-md text-white text-xs font-bold rounded-xl border border-white/20 flex items-center gap-1.5">
+                        <FaTag className="text-[10px] text-[#A78BFA] shrink-0" />
                         <span className="truncate">{service.category_name}</span>
                       </div>
                     )}
@@ -455,12 +455,12 @@ const CustomerServicesPage: React.FC = () => {
                         )}
                       </div>
 
-                      <h3 className="font-heading font-bold text-slate-900 dark:text-white text-lg leading-snug group-hover:text-[#047857] dark:group-hover:text-emerald-400 transition-colors mb-1">
+                      <h3 className="font-heading font-bold text-slate-900 dark:text-white text-lg leading-snug group-hover:text-[#7C3AED] dark:group-hover:text-emerald-400 transition-colors mb-1">
                         {service.service_name}
                       </h3>
 
                       {service.short_description && (
-                        <p className="text-xs font-semibold text-[#047857] dark:text-[#F5E6B3] mb-2">
+                        <p className="text-xs font-semibold text-[#7C3AED] dark:text-[#EDE9FE] mb-2">
                           {service.short_description}
                         </p>
                       )}
@@ -474,7 +474,7 @@ const CustomerServicesPage: React.FC = () => {
                       {/* Meta duration info */}
                       <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-4 pt-3 border-t border-slate-100 dark:border-slate-800">
                         <span className="flex items-center gap-1.5 font-medium whitespace-nowrap">
-                          <FaClock className="text-[#047857] dark:text-emerald-400 shrink-0" />
+                          <FaClock className="text-[#7C3AED] dark:text-emerald-400 shrink-0" />
                           <span>{t('customer_services.duration_label')}</span>
                           <strong className="text-slate-800 dark:text-slate-200">{formatDuration(service.duration_minutes)}</strong>
                         </span>
@@ -485,7 +485,7 @@ const CustomerServicesPage: React.FC = () => {
                         <div className="flex flex-wrap gap-2">
                           <button
                             onClick={() => handleViewService(service.id)}
-                            className="flex-1 min-w-[115px] py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap bg-[#ECFDF5] dark:bg-emerald-950/50 hover:bg-[#D1FAE5] dark:hover:bg-emerald-900/60 text-[#047857] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-800/60 transition-all active:scale-95"
+                            className="flex-1 min-w-[115px] py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap bg-[#F5F3FF] dark:bg-emerald-950/50 hover:bg-[#EDE9FE] dark:hover:bg-emerald-900/60 text-[#7C3AED] dark:text-emerald-300 border border-[#DDD6FE] dark:border-emerald-800/60 transition-all active:scale-95"
                             title={t('customer_services.view_details_tooltip')}
                           >
                             <FaEye className="text-xs shrink-0" /> {t('customer_services.view_details')}
@@ -495,12 +495,12 @@ const CustomerServicesPage: React.FC = () => {
                             onClick={() => handleOpenRatingModal(service)}
                             className={`flex-1 min-w-[115px] py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap border transition-all active:scale-95 ${
                               myRatingsMap[service.id]
-                                ? 'bg-[#F5E6B3]/50 dark:bg-[#D4AF37]/15 text-[#A88724] dark:text-[#F5E6B3] border-[#D4AF37]/50 hover:bg-[#F5E6B3]/80'
-                                : 'bg-slate-50 dark:bg-slate-800 hover:bg-[#ECFDF5] dark:hover:bg-emerald-950/40 text-slate-700 dark:text-slate-200 hover:text-[#047857] dark:hover:text-emerald-300 border-slate-200 dark:border-slate-700'
+                                ? 'bg-[#EDE9FE]/50 dark:bg-[#A78BFA]/15 text-[#5B21B6] dark:text-[#EDE9FE] border-[#A78BFA]/50 hover:bg-[#EDE9FE]/80'
+                                : 'bg-slate-50 dark:bg-slate-800 hover:bg-[#F5F3FF] dark:hover:bg-emerald-950/40 text-slate-700 dark:text-slate-200 hover:text-[#7C3AED] dark:hover:text-emerald-300 border-slate-200 dark:border-slate-700'
                             }`}
                             title={myRatingsMap[service.id] ? t('customer_services.update_rating_tooltip') : t('customer_services.rate_service_tooltip')}
                           >
-                            <FaComments className={`text-xs shrink-0 ${myRatingsMap[service.id] ? 'text-[#A88724] dark:text-[#D4AF37]' : 'text-[#047857] dark:text-emerald-400'}`} />
+                            <FaComments className={`text-xs shrink-0 ${myRatingsMap[service.id] ? 'text-[#5B21B6] dark:text-[#A78BFA]' : 'text-[#7C3AED] dark:text-emerald-400'}`} />
                             {myRatingsMap[service.id] ? t('customer_services.update_rating') : t('customer_services.rate_service')}
                           </button>
                         </div>
@@ -512,8 +512,8 @@ const CustomerServicesPage: React.FC = () => {
                             !service.is_available
                               ? 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed'
                               : activeBookingsByService[service.id]
-                              ? 'bg-[#D4AF37] hover:bg-[#A88724] text-[#022C22] hover:text-white shadow-[#D4AF37]/25 active:scale-95'
-                              : 'bg-[#047857] hover:bg-[#064E3B] text-white shadow-[#047857]/25 active:scale-95'
+                              ? 'bg-[#A78BFA] hover:bg-[#5B21B6] text-[#4C1D95] hover:text-white shadow-[#A78BFA]/25 active:scale-95'
+                              : 'bg-[#7C3AED] hover:bg-[#4C1D95] text-white shadow-[#7C3AED]/25 active:scale-95'
                           }`}
                         >
                           {!service.is_available ? (
@@ -556,7 +556,7 @@ const CustomerServicesPage: React.FC = () => {
         <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-2xl">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#F5F3FF] dark:bg-emerald-950/60 text-[#7C3AED] dark:text-emerald-400 flex items-center justify-center shrink-0">
                 <FaStar className="text-sm" />
               </div>
               <div>
@@ -632,7 +632,7 @@ const CustomerServicesPage: React.FC = () => {
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
                   placeholder={t('customer_services.feedback_placeholder')}
-                  className="w-full p-2.5 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-[#047857]/25 focus:border-[#047857] outline-none transition-all resize-none"
+                  className="w-full p-2.5 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-[#7C3AED]/25 focus:border-[#7C3AED] outline-none transition-all resize-none"
                 />
               </div>
 
@@ -648,7 +648,7 @@ const CustomerServicesPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={submittingRating}
-                  className="flex-1 py-2 rounded-xl text-xs font-bold text-white bg-[#047857] hover:bg-[#064E3B] shadow-md shadow-[#047857]/25 flex items-center justify-center gap-2 transition-all"
+                  className="flex-1 py-2 rounded-xl text-xs font-bold text-white bg-[#7C3AED] hover:bg-[#4C1D95] shadow-md shadow-[#7C3AED]/25 flex items-center justify-center gap-2 transition-all"
                 >
                   {submittingRating ? (
                     <>

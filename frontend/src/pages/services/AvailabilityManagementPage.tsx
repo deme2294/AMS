@@ -399,9 +399,9 @@ const AvailabilityManagementPage: React.FC = () => {
   }
 
   return (
-    <div className="container-fluid py-6 max-w-[1600px] mx-auto animate-fade-in">
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5 pb-3 border-b border-slate-200 dark:border-slate-800">
-        <div>
+    <div className="w-full min-w-0 px-3 sm:px-5 lg:px-6 py-4 sm:py-6 max-w-[1600px] mx-auto animate-fade-in">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="min-w-0">
           <button
             onClick={() => navigate(-1)}
             className="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1.5 mb-2 rounded-xl"
@@ -409,11 +409,11 @@ const AvailabilityManagementPage: React.FC = () => {
           >
             <FaArrowLeft /> {t('availability_page.back')}
           </button>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{t('availability_page.title')}</h2>
-          <p className="text-slate-500 dark:text-slate-400 mt-1 mb-0 text-sm">{t('availability_page.subtitle')}</p>
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight break-words">{t('availability_page.title')}</h2>
+          <p className="text-slate-500 dark:text-slate-400 mt-1 mb-0 text-xs sm:text-sm">{t('availability_page.subtitle')}</p>
         </div>
-        <button className="btn btn-outline-secondary rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-300 dark:border-slate-700 font-semibold px-4 py-2 shrink-0" onClick={resetForm} disabled={submitting}>
-          <FaTimes className="me-2" /> {t('availability_page.reset_form')}
+        <button className="btn btn-outline-secondary rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-300 dark:border-slate-700 font-semibold px-4 py-2 shrink-0 self-start sm:self-center inline-flex items-center gap-2 text-xs sm:text-sm" onClick={resetForm} disabled={submitting}>
+          <FaTimes /> <span>{t('availability_page.reset_form')}</span>
         </button>
       </div>
 
@@ -421,7 +421,7 @@ const AvailabilityManagementPage: React.FC = () => {
         <div
           className="alert rounded-xl border p-4 mb-4 d-flex align-items-center gap-3 shadow-sm"
           style={{
-            background: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)',
+            background: 'linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%)',
             borderColor: '#6ee7b7',
             color: '#065f46',
           }}
@@ -445,10 +445,10 @@ const AvailabilityManagementPage: React.FC = () => {
         <div className="alert alert-danger rounded-xl border border-red-200 bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 shadow-sm p-4 mb-4">{formError}</div>
       )}
 
-      <div className="row g-4">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         {/* Left Side: Form and Filters */}
-        <div className="col-lg-4">
-          <div className="card border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 rounded-3xl shadow-sm p-4 sticky-top" style={{ top: '90px' }}>
+        <div className="xl:col-span-4 w-full min-w-0">
+          <div className="card border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 rounded-3xl shadow-sm p-4 sm:p-5 xl:sticky xl:top-[84px]">
             <h6 className="fw-bold text-slate-800 dark:text-slate-100 mb-3 uppercase tracking-wider text-xs">{t('availability_page.filters_parameters')}</h6>
 
             <Form.Group className="mb-3">
@@ -483,7 +483,7 @@ const AvailabilityManagementPage: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-4">
               <Form.Group className="mb-3">
                 <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">{t('availability_page.start_time')}</Form.Label>
-                <div className="d-flex gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   <Form.Control
                     type="number"
                     min={1}
@@ -491,7 +491,7 @@ const AvailabilityManagementPage: React.FC = () => {
                     name="start_hour"
                     value={formData.start_hour}
                     onChange={handleChange}
-                    className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2"
+                    className="w-full min-w-0 bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 text-center"
                     required
                   />
                   <Form.Control
@@ -500,11 +500,10 @@ const AvailabilityManagementPage: React.FC = () => {
                     value={formData.start_minute}
                     onChange={handleChange}
                     placeholder="MM"
-                    style={{ width: 90 }}
-                    className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 text-center"
+                    className="w-full min-w-0 bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 text-center"
                     required
                   />
-                  <Form.Select name="start_ampm" value={formData.start_ampm} onChange={handleChange} style={{ width: 110 }} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 cursor-pointer">
+                  <Form.Select name="start_ampm" value={formData.start_ampm} onChange={handleChange} className="w-full min-w-0 bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 cursor-pointer">
                     <option value="AM">{t('availability_page.am')}</option>
                     <option value="PM">{t('availability_page.pm')}</option>
                   </Form.Select>
@@ -513,7 +512,7 @@ const AvailabilityManagementPage: React.FC = () => {
 
               <Form.Group className="mb-3">
                 <Form.Label className="text-slate-600 dark:text-slate-300 text-xs font-bold">{t('availability_page.end_time')}</Form.Label>
-                <div className="d-flex gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   <Form.Control
                     type="number"
                     min={1}
@@ -521,7 +520,7 @@ const AvailabilityManagementPage: React.FC = () => {
                     name="end_hour"
                     value={formData.end_hour}
                     onChange={handleChange}
-                    className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2"
+                    className="w-full min-w-0 bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 text-center"
                     required
                   />
                   <Form.Control
@@ -530,11 +529,10 @@ const AvailabilityManagementPage: React.FC = () => {
                     value={formData.end_minute}
                     onChange={handleChange}
                     placeholder="MM"
-                    style={{ width: 90 }}
-                    className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 text-center"
+                    className="w-full min-w-0 bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 text-center"
                     required
                   />
-                  <Form.Select name="end_ampm" value={formData.end_ampm} onChange={handleChange} style={{ width: 110 }} className="bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 cursor-pointer">
+                  <Form.Select name="end_ampm" value={formData.end_ampm} onChange={handleChange} className="w-full min-w-0 bg-white dark:bg-slate-750 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-2 cursor-pointer">
                     <option value="AM">{t('availability_page.am')}</option>
                     <option value="PM">{t('availability_page.pm')}</option>
                   </Form.Select>
@@ -556,7 +554,7 @@ const AvailabilityManagementPage: React.FC = () => {
                 </Form.Select>
               </Form.Group>
 
-              <button className="btn w-100 rounded-xl py-3 fw-bold tracking-tight shadow-md hover:shadow-lg transition-all text-white bg-[#047857] hover:bg-[#064E3B] border-0" disabled={submitting || !serviceId || Number(formData.max_bookings) < 1}>
+              <button className="btn w-100 rounded-xl py-3 fw-bold tracking-tight shadow-md hover:shadow-lg transition-all text-white bg-[#7C3AED] hover:bg-[#4C1D95] border-0" disabled={submitting || !serviceId || Number(formData.max_bookings) < 1}>
                 {submitting ? <Spinner animation="border" size="sm" /> : (mode === 'create' ? <><FaPlus className="me-2" /> {t('availability_page.add_slot')}</> : <><FaEdit className="me-2" /> {t('availability_page.update_slot')}</>)}
               </button>
             </form>
@@ -564,11 +562,11 @@ const AvailabilityManagementPage: React.FC = () => {
         </div>
 
         {/* Right Side: Slots List Table */}
-        <div className="col-lg-8">
-          <div className="card border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 rounded-3xl shadow-sm p-4 min-h-[600px]">
+        <div className="xl:col-span-8 w-full min-w-0">
+          <div className="card border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 rounded-3xl shadow-sm p-4 sm:p-5 min-h-[320px] xl:min-h-[580px] min-w-0">
             <h6 className="fw-bold text-slate-800 dark:text-slate-100 mb-4 uppercase tracking-wider text-xs">{t('availability_page.active_slots_schedule')}</h6>
             {!serviceId ? (
-              <div className="flex flex-col items-center justify-center h-[400px] text-center">
+              <div className="flex flex-col items-center justify-center min-h-[260px] xl:h-[400px] text-center px-3">
                 <div className="bg-slate-100 dark:bg-slate-750 p-4 rounded-full mb-3">
                   <FaPlus className="text-3xl text-slate-400" />
                 </div>
@@ -576,7 +574,7 @@ const AvailabilityManagementPage: React.FC = () => {
                 <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm">{t('availability_page.select_service_prompt_desc')}</p>
               </div>
             ) : slots.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-[400px] text-center">
+              <div className="flex flex-col items-center justify-center min-h-[260px] xl:h-[400px] text-center px-3">
                 <div className="bg-slate-100 dark:bg-slate-750 p-4 rounded-full mb-3">
                   <FaTimes className="text-3xl text-slate-400" />
                 </div>
@@ -584,7 +582,7 @@ const AvailabilityManagementPage: React.FC = () => {
                 <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm">{t('availability_page.no_slots_desc')}</p>
               </div>
             ) : (
-              <div className="table-responsive rounded-2xl border border-slate-200/80 dark:border-slate-700/80 overflow-hidden">
+              <div className="w-full overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-700/80">
                 <table className="table table-hover align-middle mb-0">
                   <thead className="bg-slate-100/80 dark:bg-slate-750 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
                     <tr><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_start_time')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_end_time')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_service_type')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_assigned_barber')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_capacity')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider">{t('availability_page.col_slot_status')}</th><th className="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-end" style={{ width: '120px' }}>{t('availability_page.col_actions')}</th></tr>

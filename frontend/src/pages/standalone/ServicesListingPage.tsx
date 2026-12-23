@@ -115,13 +115,13 @@ const ServicesListingPage: React.FC = () => {
               placeholder={t('public_homepage.search_placeholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30 focus:border-[#047857] dark:focus:border-[#10B981] transition-all text-sm"
+              className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30 focus:border-[#7C3AED] dark:focus:border-[#10B981] transition-all text-sm"
             />
           </div>
           <select
             value={selectedCategory || ''}
             onChange={(e) => setSelectedCategory(e.target.value ? Number(e.target.value) : null)}
-            className="px-4 py-2.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30 focus:border-[#047857] transition-all cursor-pointer text-sm font-medium"
+            className="px-4 py-2.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30 focus:border-[#7C3AED] transition-all cursor-pointer text-sm font-medium"
           >
             <option value="">{t('service_catalog.all_categories')}</option>
             {categories.map(cat => (
@@ -150,7 +150,7 @@ const ServicesListingPage: React.FC = () => {
                 setItemsPerPage(Number(e.target.value));
                 setCurrentPage(1);
               }}
-              className="px-3 py-2.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30 focus:border-[#047857] transition-all cursor-pointer text-sm font-medium"
+              className="px-3 py-2.5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30 focus:border-[#7C3AED] transition-all cursor-pointer text-sm font-medium"
             >
               {[6, 12, 24, 48].map((count) => (
                 <option key={count} value={count}>{count}</option>
@@ -185,7 +185,7 @@ const ServicesListingPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.04 }}
-                  className="group bg-white/90 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/90 rounded-2xl overflow-hidden hover:border-[#047857]/40 dark:hover:border-[#047857]/40 hover:shadow-xl hover:shadow-[#059669]/5 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
+                  className="group bg-white/90 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/90 rounded-2xl overflow-hidden hover:border-[#7C3AED]/40 dark:hover:border-[#7C3AED]/40 hover:shadow-xl hover:shadow-[#6D28D9]/5 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
                 >
                   {/* Service Image */}
                   <div className="relative h-48 sm:h-52 bg-slate-100 dark:bg-slate-950/60 overflow-hidden">
@@ -222,7 +222,7 @@ const ServicesListingPage: React.FC = () => {
                   {/* Service Details */}
                   <div className="p-6 flex flex-col flex-1">
                     <div className="flex justify-between items-start mb-2.5 gap-2">
-                      <h3 className="text-lg font-heading font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-[#047857] dark:group-hover:text-[#10B981] transition-colors">
+                      <h3 className="text-lg font-heading font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-[#7C3AED] dark:group-hover:text-[#10B981] transition-colors">
                         {service.service_name}
                       </h3>
                       <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/60 px-2.5 py-1 rounded-lg flex-shrink-0">
@@ -254,13 +254,13 @@ const ServicesListingPage: React.FC = () => {
                             </span>
                           </div>
                         ) : (
-                          <span className="text-2xl font-heading font-black text-[#047857] dark:text-[#10B981]">
+                          <span className="text-2xl font-heading font-black text-[#7C3AED] dark:text-[#10B981]">
                             {service.price} <span className="text-xs font-bold text-slate-500">ETB</span>
                           </span>
                         )}
                       </div>
                       <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 px-2.5 py-1.5 rounded-lg font-medium">
-                        <FaClock className="text-[#047857] dark:text-[#10B981]" /> 
+                        <FaClock className="text-[#7C3AED] dark:text-[#10B981]" /> 
                         <span>{formatDuration(service.duration_minutes)}</span>
                       </div>
                     </div>
@@ -270,7 +270,7 @@ const ServicesListingPage: React.FC = () => {
                       <div className="flex flex-wrap gap-2">
                         <button
                           onClick={() => navigate(isAuthenticated ? `/${rolePrefix}/services/${service.id}` : `/services/${service.id}`)}
-                          className="flex-1 min-w-[115px] whitespace-nowrap py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 border border-emerald-200/90 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white shadow-sm"
+                          className="flex-1 min-w-[115px] whitespace-nowrap py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 border border-emerald-200/90 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-[#7C3AED] hover:text-white dark:hover:bg-[#7C3AED] dark:hover:text-white shadow-sm"
                         >
                           <FaEye className="text-sm shrink-0" />
                           <span>{t('public_homepage.view_details')}</span>
@@ -280,7 +280,7 @@ const ServicesListingPage: React.FC = () => {
                           disabled={!service.is_available}
                           className={`flex-1 min-w-[115px] whitespace-nowrap py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-1.5 transition-all shadow-md text-xs uppercase tracking-wider ${
                             service.is_available 
-                              ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-600/20' 
+                              ? 'bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white shadow-[#7C3AED]/20' 
                               : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
                           }`}
                         >
@@ -313,7 +313,7 @@ const ServicesListingPage: React.FC = () => {
                   aria-current={currentPage === page ? 'page' : undefined}
                   className={`px-4 py-2 rounded-xl font-semibold text-sm border transition-all ${
                     currentPage === page 
-                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20' 
+                      ? 'bg-[#7C3AED] text-white border-emerald-600 shadow-md shadow-[#7C3AED]/20' 
                       : 'bg-white dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >

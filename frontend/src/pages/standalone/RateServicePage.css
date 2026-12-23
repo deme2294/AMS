@@ -50,9 +50,9 @@
   --rs-badge-cat-text: #6d28d9;
   --rs-badge-cat-border: #ddd6fe;
 
-  --rs-badge-price-bg: #ecfdf5;
-  --rs-badge-price-text: #047857;
-  --rs-badge-price-border: #a7f3d0;
+  --rs-badge-price-bg: #F5F3FF;
+  --rs-badge-price-text: #7C3AED;
+  --rs-badge-price-border: #DDD6FE;
 
   /* Buttons */
   --rs-btn-submit-bg: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
@@ -765,7 +765,7 @@
 
 .rs-alert-success {
   background: #065f46;
-  color: #ecfdf5;
+  color: #F5F3FF;
   border: 1px solid #10b981;
   border-radius: 0.875rem;
   padding: 0.875rem 1.25rem;
@@ -808,7 +808,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.875rem;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.06) 100%);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(109, 40, 217, 0.06) 100%);
   border: 1px solid rgba(16, 185, 129, 0.35);
   border-left: 4px solid #10b981;
   border-radius: 0.875rem;
@@ -849,7 +849,7 @@
 /* Dark Mode Override for Edit Banner */
 .dark .rs-notice-edit-mode,
 [data-theme='dark'] .rs-notice-edit-mode {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(109, 40, 217, 0.08) 100%);
   border-color: rgba(16, 185, 129, 0.3);
   border-left-color: #34d399;
   color: var(--rs-text-secondary);
