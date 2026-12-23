@@ -32,7 +32,10 @@ const getBaseUrl = (url: string, fallback: string): string => {
 
 // Dev: backend port may auto-change (server scans from 5005).
 // IMPORTANT: Force BACKEND_URL to localhost:5005 for this project to avoid stale ports.
-const rawBaseUrl = "http://localhost:5005";
+const rawBaseUrl =
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_BACKEND_URL ||
+  "http://localhost:5005";
 export const BACKEND_URL = getBaseUrl(rawBaseUrl, "http://localhost:5005");
 
 
