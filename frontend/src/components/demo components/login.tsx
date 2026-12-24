@@ -159,18 +159,25 @@ const LoginPage: React.FC = () => {
         }
         setError(null);
 
-        // Allow username or email, so less strict validation here on username format unless it's strictly email
-        if (!userName) {
+        const effectiveUsername = (userName || usernameRef.current?.value || '').trim();
+        const effectivePassword = password || passwordRef.current?.value || '';
+
+        if (!effectiveUsername) {
             setError("Username/Email is required.");
-            setIsLoading(false); // Ensure loading state is reset
+            setIsLoading(false);
+            return;
+        }
+        if (!effectivePassword) {
+            setError("Password is required.");
+            setIsLoading(false);
             return;
         }
 
         try {
             const result = await login({
-                user_name: userName,
-                pass: password,
-                forceLogout: false
+                user_name: effectiveUsername,
+                pass: effectivePassword,
+                forceLogout: true
             });
 
             console.log("[AUTH] Login Result:", result);
@@ -349,9 +356,11 @@ const LoginPage: React.FC = () => {
         setError(null);
         setIsLoading(true);
         try {
+            const effectiveUsername = (userName || usernameRef.current?.value || '').trim();
+            const effectivePassword = password || passwordRef.current?.value || '';
             const result = await login({
-                user_name: userName,
-                pass: password,
+                user_name: effectiveUsername,
+                pass: effectivePassword,
                 forceLogout: true
             });
 

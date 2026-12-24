@@ -66,6 +66,7 @@ const envOrigins = [process.env.FRONTEND_URL, process.env.WEBSITE_URL]
   .map((u) => String(u).trim().replace(/\/+$/, ''));
 
 const allowedOrigins = [
+  "https://ams-beryl-chi.vercel.app",
   "https://admin.ethiopianitpark.et",
   "https://ethiopianitpark.et",
   "https://www.ethiopianitpark.et",

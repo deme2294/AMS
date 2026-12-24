@@ -101,14 +101,14 @@ const sendSecurityEmail = (email, username, code, type, options = {}) => {
 
 // Function to handle login
 const getLogin = async (req, res) => {
-    const { user_name, username, userName, pass, password } = req.body;
+    const { user_name, username, userName, email, pass, password } = req.body;
 
     // DEBUG (safe): log presence of credentials fields without exposing password contents
     try {
         const bodyKeys = req.body ? Object.keys(req.body) : [];
         const hasPass = typeof pass !== 'undefined' && pass !== null && String(pass).trim() !== '';
         const hasPassword = typeof password !== 'undefined' && password !== null && String(password).trim() !== '';
-        const identifier = (user_name || username || userName || '').toString().trim();
+        const identifier = (user_name || username || userName || email || '').toString().trim();
         console.log('[LOGIN DEBUG] received keys:', bodyKeys);
         console.log('[LOGIN DEBUG] identifier:', identifier, 'hasPass:', hasPass, 'hasPassword:', hasPassword);
     } catch (e) {
@@ -119,15 +119,14 @@ const getLogin = async (req, res) => {
     console.log("[LOGIN] Raw request body:", JSON.stringify(req.body));
     console.log("[LOGIN] user_name:", user_name, "pass:", pass, "password:", password);
 
-    const loginIdentifier = (user_name || username || userName || '').toString().trim();
+    const loginIdentifier = (user_name || username || userName || email || '').toString().trim();
     const loginPassword = (pass ?? password ?? '').toString();
 
     console.log("[LOGIN] Parsed - loginIdentifier:", loginIdentifier, "loginPassword:", loginPassword ? '***' : 'EMPTY');
 
     const ip = req.ip || req.connection.remoteAddress;
 
-
-
+    if (!loginIdentifier) return res.status(400).json({ success: false, message: 'Username or email is required' });
     if (!loginPassword) return res.status(400).json({ success: false, message: 'Password is required' });
 
     try {
@@ -194,50 +193,16 @@ const getLogin = async (req, res) => {
         }
 
         if (passwordMatch && String(user.status) === '1') {
-            const { forceLogout } = req.body;
             const userAgent = req.get('user-agent');
 
-            // 5. Check for existing active session
-            const [activeSessions] = await con.promise().query(
-                "SELECT jti, ip_address, user_agent, created_at FROM active_sessions WHERE user_id = ?",
-                [user.user_id]
-            );
-
-            // If forceLogout is requested, remove existing active session row(s) first.
-            // This prevents the login from being blocked by stale active_sessions rows.
-            if (activeSessions.length > 0 && forceLogout) {
-                try {
-                    await con.promise().query("DELETE FROM active_sessions WHERE user_id = ?", [user.user_id]);
-                } catch (e) {
-                    console.error('[LOGIN SESSION ERROR] forceLogout failed to clear active_sessions:', {
-                        user_id: user.user_id,
-                        error: e?.message
-                    });
-                }
-            }
-
-            if (activeSessions.length > 0 && !forceLogout) {
-
-                const s = activeSessions[0];
-
-                // AUTOMATIC SECURITY ALERT: Send email to user informing about the conflict
-                const targetEmail = user.email || (loginIdentifier.includes('@') ? loginIdentifier : null);
-                if (targetEmail) {
-                    console.log(`[SECURITY] Triggering conflict alert email for ${user.user_name} to ${targetEmail}`);
-                    sendSecurityEmail(targetEmail, user.user_name, null, 'session_conflict', { ip, ua: userAgent });
-                } else {
-                    console.warn(`[SECURITY] Conflict detected for ${user.user_name} but no email found to send alert.`);
-                }
-
-                return res.status(409).json({
-                    success: false,
-                    conflict: true,
-                    message: "You can't login, another session is active.",
-                    session: {
-                        ip: s.ip_address,
-                        ua: s.user_agent,
-                        started: s.created_at
-                    }
+            // 5. Clear any stale/previous active session rows for this user on valid sign-in
+            // so deployments, browser restarts, or multiple devices never get blocked by 409 Conflict.
+            try {
+                await con.promise().query("DELETE FROM active_sessions WHERE user_id = ?", [user.user_id]);
+            } catch (e) {
+                console.error('[LOGIN SESSION ERROR] failed to clear prior active_sessions:', {
+                    user_id: user.user_id,
+                    error: e?.message
                 });
             }
 
@@ -267,7 +232,7 @@ const getLogin = async (req, res) => {
                 { username: user.user_name }
             );
 
-            const isProd = process.env.NODE_ENV === 'production';
+            const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
             const cookieOptions = {
                 httpOnly: true,
                 secure: isProd,
