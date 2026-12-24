@@ -10,6 +10,7 @@ import { Alert, Spinner } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../components/Auth/AuthContext';
 import { publicServiceApi, bookingApi, Service, ServiceCategory, getLocalizedServiceDescription } from '../../services/serviceService';
+import { BACKEND_URL } from '../../services/apiService';
 
 interface Booking {
   id: number;
@@ -258,7 +259,7 @@ const CustomerDashboard: React.FC = () => {
                         <div className="relative h-40 bg-gradient-to-br from-blue-100 to-indigo-100">
                           {service.service_image ? (
                             <img
-                              src={service.service_image.startsWith('http') ? service.service_image : `http://localhost:5005/${service.service_image}`}
+                              src={service.service_image.startsWith('http') ? service.service_image : `${BACKEND_URL}/${service.service_image}`}
                               alt={service.service_name}
                               className="w-full h-full object-cover"
                             />

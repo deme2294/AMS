@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { publicServiceApi, Service, ServiceCategory, getLocalizedServiceDescription } from '../../services/serviceService';
+import { BACKEND_URL } from '../../services/apiService';
 import { motion } from 'framer-motion';
 import { 
   FaSearch, FaCut, FaClock, FaStar, FaCalendarAlt, FaToggleOff, FaEye
@@ -191,7 +192,7 @@ const ServicesListingPage: React.FC = () => {
                   <div className="relative h-48 sm:h-52 bg-slate-100 dark:bg-slate-950/60 overflow-hidden">
                     {service.service_image ? (
                       <img
-                        src={service.service_image.startsWith('http') ? service.service_image : `http://localhost:5005/${service.service_image}`}
+                        src={service.service_image.startsWith('http') ? service.service_image : `${BACKEND_URL}/${service.service_image}`}
                         alt={service.service_name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         onError={(e) => { 

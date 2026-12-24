@@ -1111,6 +1111,7 @@ const processTelegramUpdate = async (u) => {
 const pollLoop = async () => {
   const token = getBotToken();
   if (!token) return;
+  let nextDelay = 2500;
   try {
     const resp = await fetch(
       `https://api.telegram.org/bot${token}/getUpdates?offset=${lastUpdateOffset + 1}&timeout=10&allowed_updates=${encodeURIComponent(
@@ -1127,9 +1128,10 @@ const pollLoop = async () => {
       }
     }
   } catch (err) {
+    nextDelay = 15000;
     console.warn('[TelegramBot] poll warning:', err?.message || err);
   } finally {
-    setTimeout(pollLoop, 2500);
+    setTimeout(pollLoop, nextDelay);
   }
 };
 

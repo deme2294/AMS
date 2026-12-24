@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { publicServiceApi, Service, ServiceCategory, getLocalizedServiceDescription } from '../../services/serviceService';
+import { BACKEND_URL } from '../../services/apiService';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaSearch,
@@ -477,7 +478,7 @@ const PublicHomepage: React.FC = () => {
                       >
                         {service.service_image ? (
                           <img
-                            src={service.service_image.startsWith('http') ? service.service_image : `http://localhost:5005/${service.service_image}`}
+                            src={service.service_image.startsWith('http') ? service.service_image : `${BACKEND_URL}/${service.service_image}`}
                             alt={service.service_name}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             onError={(e) => {
@@ -680,8 +681,8 @@ const PublicHomepage: React.FC = () => {
                   <img
                     src={
                       viewingService.banner_image
-                        ? (viewingService.banner_image.startsWith('http') ? viewingService.banner_image : `http://localhost:5005/${viewingService.banner_image}`)
-                        : (viewingService.service_image?.startsWith('http') ? viewingService.service_image : `http://localhost:5005/${viewingService.service_image}`)
+                        ? (viewingService.banner_image.startsWith('http') ? viewingService.banner_image : `${BACKEND_URL}/${viewingService.banner_image}`)
+                        : (viewingService.service_image?.startsWith('http') ? viewingService.service_image : `${BACKEND_URL}/${viewingService.service_image}`)
                     }
                     alt={viewingService.service_name}
                     className="absolute inset-0 w-full h-full object-cover"

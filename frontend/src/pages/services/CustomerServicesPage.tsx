@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../components/Auth/AuthContext';
 import PaginationBar from '../../components/ui/PaginationBar';
 import { publicServiceApi, ratingsApi, bookingApi, Service, ServiceCategory, getLocalizedServiceDescription } from '../../services/serviceService';
+import { BACKEND_URL } from '../../services/apiService';
 
 const CustomerServicesPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -377,8 +378,8 @@ const CustomerServicesPage: React.FC = () => {
                       <img
                         src={
                           service.banner_image
-                            ? (service.banner_image.startsWith('http') ? service.banner_image : `http://localhost:5005/${service.banner_image}`)
-                            : (service.service_image?.startsWith('http') ? service.service_image : `http://localhost:5005/${service.service_image}`)
+                            ? (service.banner_image.startsWith('http') ? service.banner_image : `${BACKEND_URL}/${service.banner_image}`)
+                            : (service.service_image?.startsWith('http') ? service.service_image : `${BACKEND_URL}/${service.service_image}`)
                         }
                         alt={service.service_name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

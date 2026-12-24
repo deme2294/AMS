@@ -17,6 +17,7 @@ import {
 } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../components/Auth/AuthContext';
+import { BACKEND_URL } from '../../services/apiService';
 import PaginationBar from '../../components/ui/PaginationBar';
 import { publicServiceApi, ratingsApi, Service, getLocalizedServiceDescription } from '../../services/serviceService';
 import { getRolePrefix } from '../../utils/roles';
@@ -455,7 +456,7 @@ const RateServicePage: React.FC = () => {
   const serviceImageUrl = service.service_image
     ? service.service_image.startsWith('http')
       ? service.service_image
-      : `http://localhost:5005/${service.service_image}`
+      : `${BACKEND_URL}/${service.service_image}`
     : null;
 
   return (
