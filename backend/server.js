@@ -67,10 +67,6 @@ const envOrigins = [process.env.FRONTEND_URL, process.env.WEBSITE_URL]
 
 const allowedOrigins = [
   "https://ams-beryl-chi.vercel.app",
-  "https://admin.ethiopianitpark.et",
-  "https://ethiopianitpark.et",
-  "https://www.ethiopianitpark.et",
-  "https://api-cms.startechaigroup.com",
   "http://localhost:3000",
   "http://localhost:3033",
   "http://localhost:3034",
@@ -338,7 +334,6 @@ app.get("/robots.txt", (req, res) => {
   res.send("User-agent: *\nAllow: /");
 });
 
-
 // Auth Routes - Mounted early with multiple paths for maximum resilience
 // Supports both legacy/root calls and standard /api calls
 app.use("/api", authRoutes);
@@ -377,6 +372,7 @@ app.use("/api/about-us", require("./routes/aboutUsRoutes.js"));
 app.use("/api/homepage-hero", require("./routes/homepageHeroRoutes.js"));
 app.use("/api/gallery", require("./routes/galleryRoutes.js"));
 app.use("/api/telegram", require("./routes/telegramRoutes.js"));
+app.use("/api/id-card-persons", require("./routes/idCardPersonsRoutes.js"));
 app.use("/api/packages", require("./routes/packageRoutes.js"));
 app.use("/packages", require("./routes/packageRoutes.js"));
 
@@ -493,7 +489,7 @@ const killProcessOnPort = async (port) => {
     const { stdout } = await execPromise(`netstat -ano | findstr :${port} | findstr LISTENING`);
     const lines = stdout.trim().split('\n');
     const pids = new Set();
-    
+
     for (const line of lines) {
       const parts = line.trim().split(/\s+/);
       const pid = parts[parts.length - 1];
@@ -693,7 +689,7 @@ startTelegramBotController();
 // Auto-seed realistic sample data for analytics & full app demos (idempotent)
 const { runAutoSampleSeed } = require('./services/autoSampleSeeder');
 setTimeout(() => {
-  runAutoSampleSeed().catch(() => {});
+  runAutoSampleSeed().catch(() => { });
 }, 4000);
 
 // (end of file)

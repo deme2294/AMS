@@ -7,7 +7,7 @@ const crypto = require("crypto");
 const SESSION_INACTIVITY_LIMIT = 10 * 60 * 1000; // 10 minutes
 const MAX_SESSION_LIFETIME = 4 * 60 * 60 * 1000; // 4 hours absolute max
 
-const isProd = process.env.NODE_ENV === 'production';
+const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
 const cookieOptions = {
   httpOnly: true,
   secure: isProd,
