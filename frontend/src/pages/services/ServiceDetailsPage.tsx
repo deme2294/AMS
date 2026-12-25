@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../components/Auth/AuthContext';
 import { getRolePrefix } from '../../utils/roles';
 import { publicServiceApi, Service, bookingApi, getLocalizedServiceDescription } from '../../services/serviceService';
-import { BACKEND_URL } from '../../services/apiService';
+import { fixImageUrl } from '../../services/apiService';
 
 const ServiceDetailsPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -27,6 +27,7 @@ const ServiceDetailsPage: React.FC = () => {
   const [isFavorite, setIsFavorite] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const [selectedTab, setSelectedTab] = useState<'overview' | 'reviews' | 'barbers'>('overview');
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     if (id) {
@@ -151,11 +152,12 @@ const ServiceDetailsPage: React.FC = () => {
           >
             {/* Service Image */}
             <div className="relative h-64 md:h-80 bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-slate-700 dark:to-slate-600">
-              {service.service_image ? (
+              {(service.banner_image || service.service_image) && !imageError ? (
                 <img
-                  src={service.service_image.startsWith('http') ? service.service_image : `${BACKEND_URL}${service.service_image}`}
+                  src={fixImageUrl(service.banner_image || service.service_image) || ''}
                   alt={service.service_name}
                   className="w-full h-full object-cover"
+                  onError={() => setImageError(true)}
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">

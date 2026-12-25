@@ -435,6 +435,8 @@ const getServices = async (req, res) => {
             SELECT 
                 s.*,
                 sc.category_name,
+                COALESCE(NULLIF(s.service_image, ''), NULLIF(s.banner_image, ''), NULLIF(sc.category_image, ''), NULLIF(sc.image, ''), NULLIF(sc.image_url, '')) AS service_image,
+                COALESCE(NULLIF(s.banner_image, ''), NULLIF(sc.banner_image, ''), NULLIF(sc.category_image, ''), NULLIF(sc.image, '')) AS banner_image,
                 e.name as barber_name,
                 u.user_name as created_by_name
             FROM services s
@@ -529,7 +531,10 @@ const getServiceById = async (req, res) => {
         const { id } = req.params;
 
         const [services] = await con.promise().query(
-            `SELECT s.*, sc.category_name, e.name as barber_name
+            `SELECT s.*, sc.category_name,
+                    COALESCE(NULLIF(s.service_image, ''), NULLIF(s.banner_image, ''), NULLIF(sc.category_image, ''), NULLIF(sc.image, ''), NULLIF(sc.image_url, '')) AS service_image,
+                    COALESCE(NULLIF(s.banner_image, ''), NULLIF(sc.banner_image, ''), NULLIF(sc.category_image, ''), NULLIF(sc.image, '')) AS banner_image,
+                    e.name as barber_name
              FROM services s
              LEFT JOIN service_categories sc ON s.category_id = sc.id
              LEFT JOIN employees e ON s.barber_id = e.employee_id
@@ -564,7 +569,10 @@ const getServiceByIdForPublic = async (req, res) => {
         const { id } = req.params;
 
         const [services] = await con.promise().query(
-            `SELECT s.*, sc.category_name, e.name as barber_name,
+            `SELECT s.*, sc.category_name,
+                    COALESCE(NULLIF(s.service_image, ''), NULLIF(s.banner_image, ''), NULLIF(sc.category_image, ''), NULLIF(sc.image, ''), NULLIF(sc.image_url, '')) AS service_image,
+                    COALESCE(NULLIF(s.banner_image, ''), NULLIF(sc.banner_image, ''), NULLIF(sc.category_image, ''), NULLIF(sc.image, '')) AS banner_image,
+                    e.name as barber_name,
                     COALESCE(sr_agg.unique_count, 0) AS rating_count,
                     COALESCE(sr_agg.avg_rating, 0) AS rating_avg
              FROM services s

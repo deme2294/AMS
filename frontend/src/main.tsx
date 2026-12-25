@@ -12,11 +12,11 @@ if (import.meta.env.PROD) {
 
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App'
-import './i18n/i18n' // Import i18n initialization
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap/dist/js/bootstrap.bundle'
 import './index.css'
+import './i18n/i18n' // Import i18n initialization
+import App from './App'
 import { I18nextProvider } from 'react-i18next'
 import i18n from './i18n/i18n'
 
