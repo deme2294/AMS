@@ -14,6 +14,8 @@ async function ensureCategoryImageColumns(db) {
     'ALTER TABLE service_categories MODIFY COLUMN category_image LONGTEXT NULL',
     'ALTER TABLE service_categories MODIFY COLUMN banner_image LONGTEXT NULL',
     'ALTER TABLE services MODIFY COLUMN service_image LONGTEXT NULL',
+    'ALTER TABLE services MODIFY COLUMN banner_image LONGTEXT NULL',
+    'ALTER TABLE service_packages MODIFY COLUMN package_image LONGTEXT NULL',
   ];
 
   for (const sql of statements) {

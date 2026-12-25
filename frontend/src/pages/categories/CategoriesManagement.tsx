@@ -71,6 +71,7 @@ const CategoriesManagement: React.FC = () => {
   const [fileList, setFileList] = useState<UploadFile[]>([]);
   const [imageFile, setImageFile] = useState<File | undefined>();
   const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [brokenImages, setBrokenImages] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     loadCategories();
@@ -81,6 +82,7 @@ const CategoriesManagement: React.FC = () => {
       setLoading(true);
       const data = await categoryService.getAllCategories();
       setCategories(data || []);
+      setBrokenImages({});
     } catch (error: any) {
       const errMsg = error.response?.data?.message || error.message || t('categories_page.load_failed');
       message.error(errMsg);
@@ -246,7 +248,8 @@ const CategoriesManagement: React.FC = () => {
       key: 'image',
       width: 90,
       render: (image: string, record: ServiceCategory) => {
-        const imageSrc = record.image ? getCategoryImageUrl(record.image) : null;
+        const rawImg = record.image || (record as any).category_image || (record as any).image_url || (record as any).banner_image;
+        const imageSrc = rawImg && !brokenImages[record.id] ? getCategoryImageUrl(rawImg) : null;
         const isFaIcon = record.icon && (record.icon.startsWith('fa-') || record.icon.includes('fa '));
 
         return (
@@ -261,8 +264,8 @@ const CategoriesManagement: React.FC = () => {
                   src={imageSrc}
                   alt={record.category_name}
                   className="w-12 h-12 object-cover rounded-xl shadow-sm border border-slate-200/80 dark:border-slate-700/80 transition-transform group-hover:scale-105"
-                  onError={(e) => {
-                    (e.target as HTMLElement).style.display = 'none';
+                  onError={() => {
+                    setBrokenImages((prev) => ({ ...prev, [record.id]: true }));
                   }}
                 />
                 <div className="absolute inset-0 bg-black/40 rounded-xl opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">

@@ -701,9 +701,10 @@ const createService = async (req, res) => {
         }
 
         // Handle image upload or passed URL
+        await ensureCategoryImageColumns(con);
         let imagePath = req.body.image_url || req.body.service_image || null;
         if (req.file) {
-            imagePath = `/uploads/services/${req.file.filename}`;
+            imagePath = fileToDataUrl(req.file) || `/uploads/services/${req.file.filename}`;
         }
 
         // Fallback: copy category_image into service image when service_image is not uploaded
@@ -839,9 +840,10 @@ const updateService = async (req, res) => {
         }
 
         // Handle image upload - keep existing if no new file
+        await ensureCategoryImageColumns(con);
         let imagePath = existing[0].service_image;
         if (req.file) {
-            imagePath = `/uploads/services/${req.file.filename}`;
+            imagePath = fileToDataUrl(req.file) || `/uploads/services/${req.file.filename}`;
         }
 
         // Fallback: if still missing, copy from selected category_image
@@ -2742,9 +2744,10 @@ const createServicePackage = async (req, res) => {
 
         const slug = package_name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
+        await ensureCategoryImageColumns(con);
         let imagePath = null;
         if (req.file) {
-            imagePath = `/uploads/services/${req.file.filename}`;
+            imagePath = fileToDataUrl(req.file) || `/uploads/services/${req.file.filename}`;
         }
 
         const featured = is_featured === '1' || is_featured === 1 || is_featured === true;
@@ -2804,9 +2807,10 @@ const updateServicePackage = async (req, res) => {
             return res.status(404).json({ success: false, message: "Service package not found" });
         }
 
+        await ensureCategoryImageColumns(con);
         let imagePath = existing[0].package_image;
         if (req.file) {
-            imagePath = `/uploads/services/${req.file.filename}`;
+            imagePath = fileToDataUrl(req.file) || `/uploads/services/${req.file.filename}`;
         }
 
         const featured = is_featured !== undefined ? (is_featured === '1' || is_featured === 1 || is_featured === true) : existing[0].is_featured;
