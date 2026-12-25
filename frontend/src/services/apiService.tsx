@@ -155,8 +155,8 @@ export const fixImageUrl = (url: string | null | undefined): string | null => {
     cleanUrl = cleanUrl.replace(/https?:\/\/api\.ethiopianitpark\.et/, '');
   }
 
-  // 4. If it's already an absolute URL, return it
-  if (cleanUrl.startsWith('http')) return cleanUrl;
+  // 4. If it's already an absolute, data, or blob URL, return it
+  if (cleanUrl.startsWith('http') || cleanUrl.startsWith('data:') || cleanUrl.startsWith('blob:')) return cleanUrl;
 
   // 5. If it starts with /uploads or uploads/, prepend backend URL
   if (cleanUrl.startsWith('/uploads')) return `${BACKEND_URL}${cleanUrl}`;

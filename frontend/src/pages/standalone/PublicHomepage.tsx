@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { publicServiceApi, Service, ServiceCategory, getLocalizedServiceDescription } from '../../services/serviceService';
-import { BACKEND_URL } from '../../services/apiService';
+import { fixImageUrl } from '../../services/apiService';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaSearch,
@@ -58,6 +58,7 @@ const PublicHomepage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const [onlyFeatured, setOnlyFeatured] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [brokenImages, setBrokenImages] = useState<Record<number, boolean>>({});
   const [itemsPerPage, setItemsPerPage] = useState(PAGE_SIZE_OPTIONS[0]);
   const [viewingService, setViewingService] = useState<Service | null>(null);
   const [modalSize, setModalSize] = useState<'standard' | 'expanded' | 'fullscreen'>('standard');
@@ -476,14 +477,13 @@ const PublicHomepage: React.FC = () => {
                         className="relative h-48 sm:h-52 bg-slate-100 dark:bg-slate-950/80 overflow-hidden cursor-pointer group/img"
                         title="Click to view full service details"
                       >
-                        {service.service_image ? (
+                        {service.service_image && !brokenImages[service.id] ? (
                           <img
-                            src={service.service_image.startsWith('http') ? service.service_image : `${BACKEND_URL}/${service.service_image}`}
+                            src={fixImageUrl(service.service_image) || ''}
                             alt={service.service_name}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            onError={(e) => {
-                              e.currentTarget.src = '';
-                              e.currentTarget.style.display = 'none';
+                            onError={() => {
+                              setBrokenImages((prev) => ({ ...prev, [service.id]: true }));
                             }}
                           />
                         ) : (
@@ -680,9 +680,7 @@ const PublicHomepage: React.FC = () => {
                 {viewingService.banner_image || viewingService.service_image ? (
                   <img
                     src={
-                      viewingService.banner_image
-                        ? (viewingService.banner_image.startsWith('http') ? viewingService.banner_image : `${BACKEND_URL}/${viewingService.banner_image}`)
-                        : (viewingService.service_image?.startsWith('http') ? viewingService.service_image : `${BACKEND_URL}/${viewingService.service_image}`)
+                      fixImageUrl(viewingService.banner_image || viewingService.service_image) || ''
                     }
                     alt={viewingService.service_name}
                     className="absolute inset-0 w-full h-full object-cover"

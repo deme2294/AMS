@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../components/Auth/AuthContext';
 import PaginationBar from '../../components/ui/PaginationBar';
 import { publicServiceApi, ratingsApi, bookingApi, Service, ServiceCategory, getLocalizedServiceDescription } from '../../services/serviceService';
-import { BACKEND_URL } from '../../services/apiService';
+import { fixImageUrl } from '../../services/apiService';
 
 const CustomerServicesPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -23,6 +23,7 @@ const CustomerServicesPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const [showFeaturedOnly, setShowFeaturedOnly] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [brokenImages, setBrokenImages] = useState<Record<number, boolean>>({});
   const ITEMS_PER_PAGE = 6;
 
   // Rating Modal state & existing user ratings/bookings
@@ -374,17 +375,15 @@ const CustomerServicesPage: React.FC = () => {
                   {/* Service Visual Header */}
                   <div className="relative h-52 overflow-hidden bg-slate-100 dark:bg-slate-800">
                     {/* Background Banner or Service Image */}
-                    {service.banner_image || service.service_image ? (
+                    {(service.banner_image || service.service_image) && !brokenImages[service.id] ? (
                       <img
                         src={
-                          service.banner_image
-                            ? (service.banner_image.startsWith('http') ? service.banner_image : `${BACKEND_URL}/${service.banner_image}`)
-                            : (service.service_image?.startsWith('http') ? service.service_image : `${BACKEND_URL}/${service.service_image}`)
+                          fixImageUrl(service.banner_image || service.service_image) || ''
                         }
                         alt={service.service_name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
+                        onError={() => {
+                          setBrokenImages((prev) => ({ ...prev, [service.id]: true }));
                         }}
                       />
                     ) : (

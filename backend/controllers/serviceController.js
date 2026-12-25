@@ -353,6 +353,8 @@ const getServicesPublic = async (req, res) => {
 
         let query = `
             SELECT s.*, sc.category_name, e.name as barber_name,
+                   COALESCE(NULLIF(s.service_image, ''), NULLIF(s.banner_image, ''), NULLIF(sc.category_image, ''), NULLIF(sc.image, ''), NULLIF(sc.image_url, '')) AS service_image,
+                   COALESCE(NULLIF(s.banner_image, ''), NULLIF(sc.banner_image, ''), NULLIF(sc.category_image, ''), NULLIF(sc.image, '')) AS banner_image,
                    COALESCE(sr_agg.unique_count, 0) AS rating_count,
                    COALESCE(sr_agg.avg_rating, 0) AS rating_avg
             FROM services s
@@ -622,11 +624,17 @@ const getCategoriesForPublic = async (req, res) => {
         query += " ORDER BY category_name ASC";
 
         const [categories] = await con.promise().query(query, params);
+        const normalized = categories.map((cat) => ({
+            ...cat,
+            image: cat.image || cat.category_image || cat.image_url || cat.banner_image || null,
+            category_image: cat.category_image || cat.image || cat.image_url || cat.banner_image || null,
+            banner_image: cat.banner_image || cat.category_image || cat.image || cat.image_url || null,
+        }));
 
         return res.status(200).json({
             success: true,
-            data: categories,
-            count: categories.length
+            data: normalized,
+            count: normalized.length
         });
     } catch (error) {
         console.error("Error fetching public categories:", error);
