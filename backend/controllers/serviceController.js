@@ -3,6 +3,7 @@
 
 const con = require("../models/db");
 const { generateReferenceNumber } = require("./queueController");
+const { ensureCategoryImageColumns, fileToDataUrl } = require("../utils/categoryImageHelper");
 const {
     notifyAdminOfNewBooking,
     notifyAdminOfNewRating,
@@ -141,9 +142,10 @@ const createServiceCategory = async (req, res) => {
             });
         }
 
+        await ensureCategoryImageColumns(con);
         let categoryImage = null;
         if (req.file) {
-            categoryImage = `/uploads/service-categories/${req.file.filename}`;
+            categoryImage = fileToDataUrl(req.file) || `/uploads/service-categories/${req.file.filename}`;
         }
 
         // Insert
@@ -213,11 +215,12 @@ const updateServiceCategory = async (req, res) => {
             }
         }
 
-        // Handle image upload - if new file provided, use it; otherwise keep existing
+        // Handle image upload - if new file provided, store as Data URL for cross-environment persistence
         // Important: multer middleware uses field name 'image'
+        await ensureCategoryImageColumns(con);
         let categoryImage = existing[0].category_image;
         if (req.file) {
-            categoryImage = `/uploads/service-categories/${req.file.filename}`;
+            categoryImage = fileToDataUrl(req.file) || `/uploads/service-categories/${req.file.filename}`;
         }
 
         // DEBUG log (helps diagnose "Failed to update service category")

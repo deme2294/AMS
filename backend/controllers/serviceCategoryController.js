@@ -1,6 +1,7 @@
 const db = require('../models/db');
 const path = require('path');
 const fs = require('fs');
+const { ensureCategoryImageColumns, fileToDataUrl } = require('../utils/categoryImageHelper');
 
 /**
  * Get all service categories
@@ -133,10 +134,11 @@ exports.createCategory = async (req, res) => {
             });
         }
         
-        // Get image path if uploaded or provided
+        // Get image path/data URL if uploaded or provided
+        await ensureCategoryImageColumns(db);
         let image_url = image || req.body.image_url || null;
         if (req.file) {
-            image_url = `/uploads/categories/${req.file.filename}`;
+            image_url = fileToDataUrl(req.file) || `/uploads/categories/${req.file.filename}`;
         }
         const bannerVal = banner_image || image_url;
 
@@ -224,7 +226,8 @@ exports.updateCategory = async (req, res) => {
             });
         }
         
-        // Get image path if uploaded or passed
+        // Get image path/data URL if uploaded or passed
+        await ensureCategoryImageColumns(db);
         let image_url = image || req.body.image_url || existing[0].image || existing[0].category_image || existing[0].image_url;
         if (req.file) {
             // Delete old image if exists
@@ -234,7 +237,7 @@ exports.updateCategory = async (req, res) => {
                     fs.unlinkSync(oldImagePath);
                 }
             }
-            image_url = `/uploads/categories/${req.file.filename}`;
+            image_url = fileToDataUrl(req.file) || `/uploads/categories/${req.file.filename}`;
         }
 
         const bannerVal = banner_image !== undefined ? banner_image : (existing[0].banner_image || image_url);

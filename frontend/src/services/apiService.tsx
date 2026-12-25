@@ -37,6 +37,7 @@ const rawBaseUrl =
   import.meta.env.VITE_BACKEND_URL ||
   "http://localhost:5005";
 export const BACKEND_URL = getBaseUrl(rawBaseUrl, "http://localhost:5005");
+apiClient.defaults.baseURL = BACKEND_URL;
 
 
 export const WEBSITE_URL = getBaseUrl(import.meta.env.VITE_WEBSITE_URL || "https://ethiopianitpark.et", "https://ethiopianitpark.et");
