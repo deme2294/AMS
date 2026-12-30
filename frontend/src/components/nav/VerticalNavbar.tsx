@@ -369,7 +369,6 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             items: [
               { title: 'All Users', path: '/admin/users/all' },
               { title: 'Add User', path: '/admin/users/add' },
-              { title: 'Manage Employees', path: '/admin/users/manage-employees' },
               { title: 'Roles Management', path: '/admin/users/roles' },
               { title: 'Permission Center', path: '/admin/users/permissions' },
             ]
@@ -385,6 +384,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 0a.5.5 0 0 1 .5.5V1h10V.5a.5.5 0 0 1 1 0V1h1a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h1V.5a.5.5 0 0 1 .5-.5zM1 3v12h14V3H1zm3 2h2v2H4V5zm4 0h2v2H8V5zm4 0h2v2h-2V5zm-8 4h2v2H4V9zm4 0h2v2H8V9zm4 0h2v2h-2V9zm-8 4h2v2H4v-2zm4 0h2v2H8v-2zm4 0h2v2h-2v-2z"/></svg>',
             color: 'teal',
             items: [
+              { title: 'Salons Management', path: '/admin/salons' },
               { title: 'POS Billing Terminal', path: '/admin/pos' },
               { title: 'Branch Management', path: '/admin/branches' },
               { title: 'Material & Inventory', path: '/admin/inventory' },
@@ -591,20 +591,6 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             ]
           }
         },
-        { type: 'divider', title: 'Team' },
-        {
-          type: 'group',
-          group: {
-            id: 'mgr-team',
-            title: 'Staff Management',
-            basePath: '/manager/users',
-            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>',
-            color: 'purple',
-            items: [
-              { title: 'Manage Employees', path: '/manager/users/manage-employees' },
-            ]
-          }
-        },
         { type: 'divider', title: 'Enterprise Salons' },
         {
           type: 'group',
@@ -615,6 +601,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 0a.5.5 0 0 1 .5.5V1h10V.5a.5.5 0 0 1 1 0V1h1a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h1V.5a.5.5 0 0 1 .5-.5zM1 3v12h14V3H1zm3 2h2v2H4V5zm4 0h2v2H8V5zm4 0h2v2h-2V5zm-8 4h2v2H4V9zm4 0h2v2H8V9zm4 0h2v2h-2V9zm-8 4h2v2H4v-2zm4 0h2v2H8v-2zm4 0h2v2h-2v-2z"/></svg>',
             color: 'teal',
             items: [
+              { title: 'Salons Management', path: '/manager/salons' },
               { title: 'POS Billing Terminal', path: '/manager/pos' },
               { title: 'Branch Management', path: '/manager/branches' },
               { title: 'Material & Inventory', path: '/manager/inventory' },
@@ -622,6 +609,40 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
               { title: 'Marketing & Retention', path: '/manager/marketing' },
             ]
           }
+        },
+      ];
+    }
+
+    // ---------------------------------------------------------------
+    // ROLE 6: SALON OWNER — Multi-Salon, Branches, Barbers & Bookings
+    // ---------------------------------------------------------------
+    if (roleId === 6) {
+      return [
+        { type: 'divider', title: 'Salon Owner' },
+        {
+          type: 'item',
+          item: { title: 'Dashboard Overview', path: '/salon-owner/dashboard/overview', icon: 'fas fa-chart-pie' }
+        },
+        {
+          type: 'item',
+          item: { title: 'My Salons & Brands', path: '/salon-owner/salons', icon: 'fas fa-store' }
+        },
+        {
+          type: 'item',
+          item: { title: 'Branch Management', path: '/salon-owner/branches', icon: 'fas fa-code-branch' }
+        },
+        { type: 'divider', title: 'Operations' },
+        {
+          type: 'item',
+          item: { title: 'Services Catalogue', path: '/salon-owner/services', icon: 'fas fa-cut' }
+        },
+        {
+          type: 'item',
+          item: { title: 'Review Bookings', path: '/salon-owner/services/review', icon: 'fas fa-calendar-check' }
+        },
+        {
+          type: 'item',
+          item: { title: 'Queue Management', path: '/salon-owner/services/queue', icon: 'fas fa-list-ol' }
         },
       ];
     }

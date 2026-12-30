@@ -345,6 +345,7 @@ app.use("/api/employees", employeeRoutes);
 app.use("/api/roles", require("./routes/roleRoutes.js"));
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/service-analytics", serviceAnalyticsRoutes);
+app.use("/api/salons", require("./routes/salonRoutes.js"));
 app.use("/api/branches", require("./routes/branchRoutes.js"));
 app.use("/branches", require("./routes/branchRoutes.js"));
 app.use("/api/inventory", require("./routes/inventoryRoutes.js"));
@@ -672,7 +673,12 @@ setInterval(async () => {
       }
     }
   } catch (err) {
-    console.error("[REMINDER] Error sending appointment reminders:", err);
+    const code = err?.code || '';
+    if (['ECONNRESET', 'ETIMEDOUT', 'ENOTFOUND', 'ECONNREFUSED'].includes(code)) {
+      console.warn(`[REMINDER] Transient DB connection issue (${code}); will retry on next cycle.`);
+    } else {
+      console.error("[REMINDER] Error sending appointment reminders:", err.message || err);
+    }
   }
 }, 60000); // Run every minute
 

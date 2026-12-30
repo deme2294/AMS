@@ -33,7 +33,6 @@ import QueueTrackingPage      from "../pages/dashboard/QueueTracking";
 import AllUsersPage           from "../pages/users/AllUsersPage";
 import AddNewUserPage         from "../pages/users/AddNewUserPage";
 import EditUserPage           from "../pages/users/EditUserPage";
-import ManageEmployeesPage    from "../pages/users/ManageEmployeesPage";
 import RolesPermissionsPage   from "../pages/users/RolesPermissionsPage";
 import PermissionsManagementPage from "../pages/users/PermissionsManagementPage";
 
@@ -44,6 +43,7 @@ import PublicComplaintPage     from "../pages/standalone/PublicComplaintPage";
 
 // Enterprise Multi-Branch, Inventory & Financials
 import BranchManagementPage from "../pages/branches/BranchManagementPage";
+import SalonsManagementPage from "../pages/salons/SalonsManagementPage";
 import InventoryManagementPage from "../pages/inventory/InventoryManagementPage";
 import FinancialsManagementPage from "../pages/financials/FinancialsManagementPage";
 import POSBillingPage from "../pages/financials/POSBillingPage";
@@ -70,6 +70,7 @@ const routeConfig: Record<string, React.ComponentType<any>> = {
     '/categories':           CategoriesManagement,
 
     // Enterprise Multi-Branch, Inventory & Financials
+    '/salons':               SalonsManagementPage,
     '/branches':             BranchManagementPage,
     '/inventory':            InventoryManagementPage,
     '/financials':           FinancialsManagementPage,
@@ -99,7 +100,6 @@ const routeConfig: Record<string, React.ComponentType<any>> = {
     '/users/all':            AllUsersPage,
     '/users/add':            AddNewUserPage,
     '/users/edit/:userId':   EditUserPage,
-    '/users/manage-employees': ManageEmployeesPage,
     '/users/roles':          RolesPermissionsPage,
     '/users/permissions':    PermissionsManagementPage,
     '/permissions':          PermissionsManagementPage,
@@ -113,25 +113,24 @@ const routeConfig: Record<string, React.ComponentType<any>> = {
 const ROLE_PERMISSIONS: Record<number, string[]> = {
     [ROLES.ADMIN]: [
         '/dashboard/overview', '/dashboard/analytics',
-        '/branches', '/inventory', '/financials', '/pos', '/calendar', '/marketing',
+        '/salons', '/branches', '/inventory', '/financials', '/pos', '/calendar', '/marketing',
         '/categories',
         '/complaints', '/complaints/manage', '/complaints/analytics',
         '/services/categories', '/services', '/services/availability', '/service-submission',
         '/services/review', '/services/queue',
         '/users/all', '/users/add', '/users/edit/:userId',
-        '/users/manage-employees', '/users/roles', '/users/permissions', '/permissions',
+        '/users/roles', '/users/permissions', '/permissions',
         '/customer/services',
         '/rate-services', '/rate-service/:id',
         '/telegram-bot',
     ],
     [ROLES.MANAGER]: [
         '/dashboard/overview', '/dashboard/analytics',
-        '/branches', '/inventory', '/financials', '/pos', '/calendar', '/marketing',
+        '/salons', '/branches', '/inventory', '/financials', '/pos', '/calendar', '/marketing',
         '/categories',
         '/complaints', '/complaints/manage', '/complaints/analytics',
         '/services/categories', '/services', '/services/availability',
         '/services/review', '/services/queue',
-        '/users/manage-employees',
         '/rate-services', '/rate-service/:id',
     ],
     [ROLES.BARBER]: [
@@ -156,6 +155,14 @@ const ROLE_PERMISSIONS: Record<number, string[]> = {
         '/rate-services', '/rate-service/:id',
         '/telegram-bot',
     ],
+    [ROLES.SALON_OWNER]: [
+        '/dashboard/overview',
+        '/salons', '/branches', '/inventory', '/financials', '/pos', '/calendar',
+        '/categories',
+        '/services/categories', '/services', '/services/availability',
+        '/services/review', '/services/queue',
+        '/rate-services', '/rate-service/:id',
+    ],
 };
 
 // ─────────────────────────────────────────────────────────
@@ -167,6 +174,7 @@ const ROLE_PREFIX: Record<number, string> = {
     [ROLES.CUSTOMER]: 'customer',
     [ROLES.MANAGER]: 'manager',
     [ROLES.RECEPTIONIST]: 'receptionist',
+    [ROLES.SALON_OWNER]: 'salon-owner',
 };
 
 // ─────────────────────────────────────────────────────────
@@ -175,6 +183,7 @@ const ROLE_PREFIX: Record<number, string> = {
 function RoleDashboard({ roleId }: { roleId: number }) {
     switch (roleId) {
         case ROLES.MANAGER:      return <ManagerDashboard />;
+        case ROLES.SALON_OWNER:  return <ManagerDashboard />;
         case ROLES.BARBER:       return <BarberDashboard />;
         case ROLES.RECEPTIONIST: return <ReceptionistDashboard />;
         case ROLES.CUSTOMER:     return <CustomerDashboard />;
@@ -368,7 +377,6 @@ const DynamicRoutes: React.FC = () => {
                         <Route path="all" element={<AllUsersPage />} />
                         <Route path="add" element={<AddNewUserPage />} />
                         <Route path="edit/:userId" element={<EditUserPage />} />
-                        <Route path="manage-employees" element={allowedPaths.has('/users/manage-employees') ? <ManageEmployeesPage /> : <Navigate to={`/${rolePrefix}/users/all`} replace />} />
                         <Route path="roles" element={allowedPaths.has('/users/roles') ? <RolesPermissionsPage /> : <Navigate to={`/${rolePrefix}/users/all`} replace />} />
                         <Route path="permissions" element={allowedPaths.has('/users/permissions') ? <PermissionsManagementPage /> : <Navigate to={`/${rolePrefix}/users/all`} replace />} />
                         <Route path="*" element={<Navigate to={`/${rolePrefix}/users/all`} replace />} />

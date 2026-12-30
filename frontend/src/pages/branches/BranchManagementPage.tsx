@@ -17,6 +17,8 @@ import {
 } from '@heroicons/react/24/outline';
 import {
   Branch,
+  Salon,
+  getSalons,
   getBranches,
   createBranch,
   updateBranch,
@@ -31,7 +33,12 @@ import PaginationBar from '../../components/ui/PaginationBar';
 
 const BranchManagementPage: React.FC = () => {
   const { branches, refreshBranches, selectedBranchId, setSelectedBranchId } = useBranch();
+  const [salons, setSalons] = useState<Salon[]>([]);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    getSalons().then((res) => setSalons(res?.data || [])).catch(() => {});
+  }, []);
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const ITEMS_PER_PAGE = 6;
@@ -58,6 +65,7 @@ const BranchManagementPage: React.FC = () => {
 
   // Form state for branch creation / edit
   const [formData, setFormData] = useState({
+    salon_id: '' as string | number,
     branch_name: '',
     branch_code: '',
     phone: '',
@@ -80,6 +88,7 @@ const BranchManagementPage: React.FC = () => {
   const handleOpenCreateModal = () => {
     setEditingBranch(null);
     setFormData({
+      salon_id: '',
       branch_name: '',
       branch_code: `BR-${Math.floor(100 + Math.random() * 900)}`,
       phone: '+251 ',
@@ -97,6 +106,7 @@ const BranchManagementPage: React.FC = () => {
   const handleOpenEditModal = (branch: Branch) => {
     setEditingBranch(branch);
     setFormData({
+      salon_id: branch.salon_id || '',
       branch_name: branch.branch_name,
       branch_code: branch.branch_code,
       phone: branch.phone || '',
@@ -123,12 +133,14 @@ const BranchManagementPage: React.FC = () => {
       if (editingBranch) {
         await updateBranch(editingBranch.id, {
           ...formData,
+          salon_id: formData.salon_id ? Number(formData.salon_id) : null,
           is_main_branch: formData.is_main_branch ? 1 : 0
         });
         showNotification('Branch updated successfully');
       } else {
         await createBranch({
           ...formData,
+          salon_id: formData.salon_id ? Number(formData.salon_id) : null,
           is_main_branch: formData.is_main_branch ? 1 : 0
         });
         showNotification('New branch registered successfully');
@@ -524,6 +536,23 @@ const BranchManagementPage: React.FC = () => {
             </div>
 
             <form onSubmit={handleSaveBranch} className="space-y-4 mt-5">
+              <div>
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 block">
+                  Parent Salon (Optional)
+                </label>
+                <select
+                  value={formData.salon_id}
+                  onChange={(e) => setFormData({ ...formData, salon_id: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20"
+                >
+                  <option value="">Standalone / Main System</option>
+                  {salons.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.salon_name} ({s.salon_type})
+                    </option>
+                  ))}
+                </select>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 block">

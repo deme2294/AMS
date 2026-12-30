@@ -134,7 +134,6 @@ const AppContent: React.FC = () => {
                         <Route path="/users/all" element={<RoleRedirect to={(p) => `/${p}/users/all`} />} />
                         <Route path="/users/add" element={<RoleRedirect to={(p) => `/${p}/users/add`} />} />
                         <Route path="/users/edit/:userId" element={<RoleRedirect to={(p, params) => `/${p}/users/edit/${params.userId}`} />} />
-                        <Route path="/users/manage-employees" element={<RoleRedirect to={(p) => `/${p}/users/manage-employees`} />} />
                         <Route path="/users/roles" element={<RoleRedirect to={(p) => `/${p}/users/roles`} />} />
                         <Route path="/users/permissions" element={<RoleRedirect to={(p) => `/${p}/users/permissions`} />} />
                         <Route path="/permissions" element={<RoleRedirect to={(p) => `/${p}/permissions`} />} />

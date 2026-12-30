@@ -18,6 +18,7 @@ const ROLES = Object.freeze({
     CUSTOMER: 3,
     MANAGER: 4,
     RECEPTIONIST: 5,
+    SALON_OWNER: 6,
 });
 
 /**
@@ -29,6 +30,7 @@ const ROLE_NAMES = Object.freeze({
     3: 'Customer',
     4: 'Manager',
     5: 'Receptionist',
+    6: 'Salon Owner',
 });
 
 /**
@@ -40,15 +42,16 @@ const ROLE_DESCRIPTIONS = Object.freeze({
     3: 'Book services, view history, rate completed services, and submit complaints.',
     4: 'Manage an assigned branch, employees, and operational reports.',
     5: 'Handle walk-ins, assist bookings, monitor queue, and check-in customers.',
+    6: 'Add and manage own salons, branches, barbers, services, and customer bookings.',
 });
 
 /**
  * Convenience groupings.
  */
-const STAFF_ROLES = Object.freeze([ROLES.ADMIN, ROLES.MANAGER, ROLES.BARBER, ROLES.RECEPTIONIST]);
-const MANAGEMENT_ROLES = Object.freeze([ROLES.ADMIN, ROLES.MANAGER]);
+const STAFF_ROLES = Object.freeze([ROLES.ADMIN, ROLES.MANAGER, ROLES.SALON_OWNER, ROLES.BARBER, ROLES.RECEPTIONIST]);
+const MANAGEMENT_ROLES = Object.freeze([ROLES.ADMIN, ROLES.MANAGER, ROLES.SALON_OWNER]);
 const ADMIN_ONLY = Object.freeze([ROLES.ADMIN]);
-const ALL_ROLES = Object.freeze([ROLES.ADMIN, ROLES.MANAGER, ROLES.BARBER, ROLES.RECEPTIONIST, ROLES.CUSTOMER]);
+const ALL_ROLES = Object.freeze([ROLES.ADMIN, ROLES.MANAGER, ROLES.SALON_OWNER, ROLES.BARBER, ROLES.RECEPTIONIST, ROLES.CUSTOMER]);
 
 /**
  * Get role name by ID.

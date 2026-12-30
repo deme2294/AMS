@@ -1,4 +1,5 @@
 const db = require('../models/db');
+const { ensureSalonSchema } = require('./salonController');
 
 /**
  * Branch Controller for Enterprise Multi-Branch Salon Management
@@ -7,20 +8,29 @@ const db = require('../models/db');
 // 1. Get all branches with operational metrics
 exports.getAllBranches = async (req, res) => {
   try {
-    const { status, search } = req.query;
+    await ensureSalonSchema();
+    const { status, search, salon_id } = req.query;
     let query = `
       SELECT 
         b.*,
+        MAX(s.salon_name) AS salon_name,
+        MAX(s.salon_type) AS salon_type,
         COUNT(DISTINCT eba.employee_id) AS staff_count,
         COUNT(DISTINCT sb.id) AS total_bookings,
         COUNT(DISTINCT CASE WHEN q.status IN ('waiting', 'called', 'in_progress') THEN q.id END) AS active_queues
       FROM branches b
+      LEFT JOIN salons s ON b.salon_id = s.id
       LEFT JOIN employee_branch_assignments eba ON b.id = eba.branch_id
       LEFT JOIN service_bookings sb ON b.id = sb.branch_id
       LEFT JOIN queues q ON b.id = q.branch_id
       WHERE 1=1
     `;
     const params = [];
+
+    if (salon_id) {
+      query += ` AND b.salon_id = ?`;
+      params.push(Number(salon_id));
+    }
 
     if (status) {
       query += ` AND b.status = ?`;
@@ -111,7 +121,9 @@ exports.getBranchById = async (req, res) => {
 // 3. Create a new branch
 exports.createBranch = async (req, res) => {
   try {
+    await ensureSalonSchema();
     const {
+      salon_id = null,
       branch_name,
       branch_code,
       phone,
@@ -150,10 +162,14 @@ exports.createBranch = async (req, res) => {
     }
 
     const [result] = await db.promise().query(
-      `INSERT INTO branches (branch_name, branch_code, phone, email, address, city, is_main_branch, status, opening_time, closing_time)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [branch_name, branch_code, phone, email, address, city, is_main_branch ? 1 : 0, status, opening_time, closing_time]
+      `INSERT INTO branches (salon_id, branch_name, branch_code, phone, email, address, city, is_main_branch, status, opening_time, closing_time)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [salon_id ? Number(salon_id) : null, branch_name, branch_code, phone, email, address, city, is_main_branch ? 1 : 0, status, opening_time, closing_time]
     );
+
+    if (salon_id) {
+      await db.promise().query(`UPDATE salons SET has_branches = 1 WHERE id = ?`, [Number(salon_id)]);
+    }
 
     const newBranchId = result.insertId;
 
@@ -190,8 +206,10 @@ exports.createBranch = async (req, res) => {
 // 4. Update branch
 exports.updateBranch = async (req, res) => {
   try {
+    await ensureSalonSchema();
     const { id } = req.params;
     const {
+      salon_id,
       branch_name,
       branch_code,
       phone,
@@ -215,6 +233,7 @@ exports.updateBranch = async (req, res) => {
 
     await db.promise().query(`
       UPDATE branches SET
+        salon_id = COALESCE(?, salon_id),
         branch_name = COALESCE(?, branch_name),
         branch_code = COALESCE(?, branch_code),
         phone = COALESCE(?, phone),
@@ -227,10 +246,15 @@ exports.updateBranch = async (req, res) => {
         closing_time = COALESCE(?, closing_time)
       WHERE id = ?
     `, [
+      salon_id !== undefined ? (salon_id ? Number(salon_id) : null) : null,
       branch_name, branch_code, phone, email, address, city,
       is_main_branch !== undefined ? (is_main_branch ? 1 : 0) : null,
       status, opening_time, closing_time, id
     ]);
+
+    if (salon_id) {
+      await db.promise().query(`UPDATE salons SET has_branches = 1 WHERE id = ?`, [Number(salon_id)]);
+    }
 
     return res.status(200).json({
       success: true,

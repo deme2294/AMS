@@ -13,6 +13,7 @@ const DEFAULT_ROLES = [
     { role_id: ROLES.CUSTOMER,     role_name: 'Customer',     description: 'Book services, view history, rate completed services, and submit complaints.', status: 1 },
     { role_id: ROLES.MANAGER,      role_name: 'Manager',      description: 'Manage an assigned branch, employees, and operational reports.', status: 1 },
     { role_id: ROLES.RECEPTIONIST, role_name: 'Receptionist', description: 'Handle walk-ins, assist bookings, monitor queue, and check-in customers.', status: 1 },
+    { role_id: ROLES.SALON_OWNER,  role_name: 'Salon Owner',  description: 'Add and manage own salons, branches, barbers, services, and customer bookings.', status: 1 },
 ];
 
 const roleController = {

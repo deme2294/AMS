@@ -43,7 +43,6 @@ export const navigationConfig: NavSection[] = [
     items: [
       { path: "/users/all", label: "Employees", icon: "fas fa-users" },
       { path: "/users/add", label: "Add Employee", icon: "fas fa-user-plus" },
-      { path: "/users/manage-employees", label: "Manage Employees", icon: "fas fa-id-card" },
     ]
   },
   {

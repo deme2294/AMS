@@ -2037,10 +2037,84 @@ export interface Branch {
   closing_time?: string;
   staff_count?: number;
   total_bookings?: number;
+  salon_id?: number | null;
+  salon_name?: string;
+  salon_type?: string;
   active_queues?: number;
   created_at?: string;
   staff?: any[];
 }
+
+export interface Salon {
+  id: number;
+  salon_name: string;
+  salon_code?: string;
+  salon_type: string;
+  description?: string | null;
+  owner_user_id?: number | null;
+  owner_name?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  address?: string | null;
+  city: string;
+  logo_url?: string | null;
+  has_branches: boolean | number;
+  status: 'active' | 'inactive';
+  branch_count?: number;
+  staff_count?: number;
+  total_bookings?: number;
+  branches?: Branch[];
+  staff?: any[];
+  services?: any[];
+  initial_branch_name?: string;
+  created_at?: string;
+}
+
+export const getSalons = async (params?: { status?: string; search?: string; salon_type?: string; mine?: boolean }) => {
+  return request<{ success: boolean; count: number; data: Salon[] }>('/salons', {
+    method: 'GET',
+    params,
+  });
+};
+
+export const getSalonById = async (id: number) => {
+  return request<{ success: boolean; data: Salon }>(`/salons/${id}`, {
+    method: 'GET',
+  });
+};
+
+export const createSalon = async (data: Partial<Salon>) => {
+  return request<{ success: boolean; message: string; data: Salon }>('/salons', {
+    method: 'POST',
+    data,
+  });
+};
+
+export const updateSalon = async (id: number, data: Partial<Salon>) => {
+  return request<{ success: boolean; message: string; data: Salon }>(`/salons/${id}`, {
+    method: 'PUT',
+    data,
+  });
+};
+
+export const deleteSalon = async (id: number) => {
+  return request<{ success: boolean; message: string }>(`/salons/${id}`, {
+    method: 'DELETE',
+  });
+};
+
+export const assignSalonBarber = async (salonId: number, data: { employee_id: number; branch_id?: number; commission_rate?: number }) => {
+  return request<{ success: boolean; message: string }>(`/salons/${salonId}/barbers`, {
+    method: 'POST',
+    data,
+  });
+};
+
+export const getSalonBookings = async (salonId: number) => {
+  return request<{ success: boolean; count: number; data: any[] }>(`/salons/${salonId}/bookings`, {
+    method: 'GET',
+  });
+};
 
 export interface BranchStats {
   branch: Branch;
@@ -2055,7 +2129,7 @@ export interface BranchStats {
   total_revenue: number;
 }
 
-export const getBranches = async (params?: { status?: string; search?: string }) => {
+export const getBranches = async (params?: { status?: string; search?: string; salon_id?: number }) => {
   return request<{ success: boolean; count: number; data: Branch[] }>('/branches', {
     method: 'GET',
     params

@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { publicServiceApi, bookingApi, Service, getLocalizedServiceDescription } from '../../services/serviceService';
-import { BACKEND_URL } from '../../services/apiService';
+import { BACKEND_URL, Salon, getSalons } from '../../services/apiService';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaCalendarAlt, FaClock, FaUser, FaPhone, FaEnvelope, FaCheckCircle,
@@ -22,6 +22,8 @@ const ServiceBookingPage: React.FC = () => {
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
   const { branches, selectedBranchId } = useBranch();
+  const [salons, setSalons] = useState<Salon[]>([]);
+  const [bookingSalonId, setBookingSalonId] = useState<number | ''>('');
   const [bookingBranchId, setBookingBranchId] = useState<number>(() => {
     if (typeof selectedBranchId === 'number') return selectedBranchId;
     return 1;
@@ -70,11 +72,15 @@ const ServiceBookingPage: React.FC = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const [serviceRes, barbersRes, allSvcRes] = await Promise.all([
+        const [serviceRes, barbersRes, allSvcRes, salonsRes] = await Promise.all([
           publicServiceApi.getById(Number(activeServiceId || serviceId)),
           publicServiceApi.getBarbers(),
-          publicServiceApi.getAll()
+          publicServiceApi.getAll(),
+          getSalons({ status: 'active' }).catch(() => ({ data: [] }))
         ]);
+        if (salonsRes && salonsRes.data) {
+          setSalons(salonsRes.data);
+        }
         if (serviceRes.success && serviceRes.data) {
           setService(serviceRes.data);
         }
@@ -261,6 +267,7 @@ const ServiceBookingPage: React.FC = () => {
       const targetSvcId = Number(activeServiceId || serviceId);
       const payload = {
         service_id: targetSvcId,
+        salon_id: bookingSalonId ? Number(bookingSalonId) : undefined,
         branch_id: bookingBranchId,
         barber_id: selectedBarber ? Number(selectedBarber) : undefined,
         booking_date: selectedDate,
@@ -677,15 +684,48 @@ const ServiceBookingPage: React.FC = () => {
 
           <form onSubmit={handleSubmitBooking} className="space-y-8">
             
-            {/* STEP 1: Select Salon Location */}
+            {/* STEP 1: Select Salon & Branch Location */}
             <div>
               <div className="sb-step-header">
                 <span className="sb-step-number">1</span>
-                <h3 className="sb-step-title">Select Salon Branch</h3>
+                <h3 className="sb-step-title">Select Salon &amp; Branch</h3>
               </div>
 
+              {salons.length > 0 && (
+                <div className="mb-4">
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
+                    Choose Salon Brand
+                  </label>
+                  <select
+                    value={bookingSalonId}
+                    onChange={(e) => {
+                      const nextSalonId = e.target.value ? Number(e.target.value) : '';
+                      setBookingSalonId(nextSalonId);
+                      if (nextSalonId) {
+                        const matching = branches.filter((b) => Number(b.salon_id) === Number(nextSalonId));
+                        if (matching.length > 0) {
+                          setBookingBranchId(matching[0].id);
+                        }
+                      }
+                      setSelectedSlot('');
+                    }}
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-slate-800 dark:text-white focus:outline-none focus:border-[#7C3AED]"
+                  >
+                    <option value="">All Salons / Default Location</option>
+                    {salons.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.salon_name} — {s.salon_type} ({s.city})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {branches.map((b) => (
+                {(bookingSalonId
+                  ? branches.filter((b) => Number(b.salon_id) === Number(bookingSalonId))
+                  : branches
+                ).map((b) => (
                   <div
                     key={b.id}
                     onClick={() => {

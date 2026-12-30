@@ -58,23 +58,11 @@
 
   html {
     @apply scroll-smooth antialiased;
-    font-size: 130%;
+    font-size: 100%;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     overflow-x: clip;
-  }
-
-  @media (max-width: 1024px) {
-    html {
-      font-size: 112%;
-    }
-  }
-
-  @media (max-width: 640px) {
-    html {
-      font-size: 100%;
-    }
   }
 
   body {

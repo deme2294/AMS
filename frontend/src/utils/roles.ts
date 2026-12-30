@@ -18,6 +18,7 @@ export const ROLES = {
     CUSTOMER: 3,
     MANAGER: 4,
     RECEPTIONIST: 5,
+    SALON_OWNER: 6,
 } as const;
 
 export type RoleId = typeof ROLES[keyof typeof ROLES];
@@ -28,6 +29,7 @@ export const ROLE_LABELS: Record<number, string> = {
     [ROLES.CUSTOMER]:     'Customer',
     [ROLES.MANAGER]:      'Manager',
     [ROLES.RECEPTIONIST]: 'Receptionist',
+    [ROLES.SALON_OWNER]:  'Salon Owner',
 };
 
 export const ROLE_DESCRIPTIONS: Record<number, string> = {
@@ -36,6 +38,7 @@ export const ROLE_DESCRIPTIONS: Record<number, string> = {
     [ROLES.CUSTOMER]:     'Book services, view history, rate completed services, and submit complaints.',
     [ROLES.MANAGER]:      'Manage an assigned branch, employees, and operational reports.',
     [ROLES.RECEPTIONIST]: 'Handle walk-ins, assist bookings, monitor queue, and check-in customers.',
+    [ROLES.SALON_OWNER]:  'Add and manage own salons, branches, barbers, services, and customer bookings.',
 };
 
 export const ROLE_COLORS: Record<number, string> = {
@@ -44,16 +47,17 @@ export const ROLE_COLORS: Record<number, string> = {
     [ROLES.CUSTOMER]:     'green',
     [ROLES.MANAGER]:      'purple',
     [ROLES.RECEPTIONIST]: 'teal',
+    [ROLES.SALON_OWNER]:  'indigo',
 };
 
 /** All role IDs that are considered "staff" (not customers). */
-export const STAFF_ROLE_IDS: RoleId[] = [ROLES.ADMIN, ROLES.MANAGER, ROLES.BARBER, ROLES.RECEPTIONIST];
+export const STAFF_ROLE_IDS: RoleId[] = [ROLES.ADMIN, ROLES.MANAGER, ROLES.SALON_OWNER, ROLES.BARBER, ROLES.RECEPTIONIST];
 
 /** Role IDs with management privileges. */
-export const MANAGEMENT_ROLE_IDS: RoleId[] = [ROLES.ADMIN, ROLES.MANAGER];
+export const MANAGEMENT_ROLE_IDS: RoleId[] = [ROLES.ADMIN, ROLES.MANAGER, ROLES.SALON_OWNER];
 
 /** System role IDs that cannot be deleted. */
-export const SYSTEM_ROLE_IDS: RoleId[] = [ROLES.ADMIN, ROLES.MANAGER, ROLES.BARBER, ROLES.RECEPTIONIST, ROLES.CUSTOMER];
+export const SYSTEM_ROLE_IDS: RoleId[] = [ROLES.ADMIN, ROLES.MANAGER, ROLES.SALON_OWNER, ROLES.BARBER, ROLES.RECEPTIONIST, ROLES.CUSTOMER];
 
 const DYNAMIC_PALETTE = ['indigo', 'cyan', 'amber', 'rose', 'emerald', 'sky', 'violet', 'fuchsia', 'orange'];
 
@@ -95,6 +99,7 @@ export const getRolePrefix = (user: any): string => {
     if (roleId === ROLES.CUSTOMER) return 'customer';
     if (roleId === ROLES.MANAGER) return 'manager';
     if (roleId === ROLES.RECEPTIONIST) return 'receptionist';
+    if (roleId === ROLES.SALON_OWNER) return 'salon-owner';
 
     // 2. Dynamic custom roles: normalize & slugify role_name if available
     const rawRoleName = String(user.role_name || user.role || '').trim().toLowerCase();

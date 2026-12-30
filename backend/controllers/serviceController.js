@@ -4,6 +4,7 @@
 const con = require("../models/db");
 const { generateReferenceNumber } = require("./queueController");
 const { ensureCategoryImageColumns, fileToDataUrl } = require("../utils/categoryImageHelper");
+const { ensureSalonSchema } = require("./salonController");
 const {
     notifyAdminOfNewBooking,
     notifyAdminOfNewRating,
@@ -1452,16 +1453,21 @@ const createBooking = async (req, res) => {
 
         // Generate reference number immediately on submission
         const reference_number = await generateReferenceNumber();
+        await ensureSalonSchema();
+        const bookingSalonId = req.body.salon_id ? Number(req.body.salon_id) : null;
+        const bookingBranchId = req.body.branch_id ? Number(req.body.branch_id) : null;
 
         // Insert booking (consume availability)
         const [result] = await con.promise().query(
             `INSERT INTO service_bookings 
-             (service_id, barber_id, availability_slot_id, customer_name, customer_phone, customer_email, appointment_date, appointment_time, booking_note, booking_status, created_at, customer_id, reference_number)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', NOW(), ?, ?)`,
+             (service_id, barber_id, availability_slot_id, salon_id, branch_id, customer_name, customer_phone, customer_email, appointment_date, appointment_time, booking_note, booking_status, created_at, customer_id, reference_number)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', NOW(), ?, ?)`,
             [
                 service_id,
                 barber_id || null,
                 availability_slot_id,
+                bookingSalonId,
+                bookingBranchId,
                 customer_name,
                 customer_phone,
                 customer_email || null,

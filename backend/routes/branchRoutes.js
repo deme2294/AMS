@@ -7,8 +7,8 @@ const branchController = require('../controllers/branchController');
 
 // Roles groupings
 const ADMIN_ONLY = [ROLES.ADMIN];
-const ADMIN_AND_MANAGER = [ROLES.ADMIN, ROLES.MANAGER];
-const STAFF_ROLES = [ROLES.ADMIN, ROLES.MANAGER, ROLES.BARBER, ROLES.RECEPTIONIST];
+const ADMIN_AND_MANAGER = [ROLES.ADMIN, ROLES.MANAGER, ROLES.SALON_OWNER];
+const STAFF_ROLES = [ROLES.ADMIN, ROLES.MANAGER, ROLES.SALON_OWNER, ROLES.BARBER, ROLES.RECEPTIONIST];
 
 // Public / Client Accessible: Get all active branches (for booking & customer view)
 router.get('/', branchController.getAllBranches);
