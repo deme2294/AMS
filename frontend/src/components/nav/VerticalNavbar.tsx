@@ -51,7 +51,7 @@ const renderNavIcon = (icon?: string) => {
 };
 
 const SectionDivider: React.FC<{ title: string; isSidebarOpen: boolean }> = ({ title, isSidebarOpen }) => (
-  <div className={`px-5 mt-5 mb-2 transition-opacity duration-300 ${!isSidebarOpen ? 'hidden' : 'block'}`}>
+  <div className={`px-5 mt-3 mb-1 first:mt-0.5 transition-opacity duration-300 ${!isSidebarOpen ? 'hidden' : 'block'}`}>
     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider font-heading">{title}</p>
   </div>
 );
@@ -829,7 +829,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
   return (
     <nav className="font-sans overscroll-contain flex flex-col h-full bg-white dark:bg-[#0F172A] border-r border-[#E2E8F0] dark:border-slate-800 text-[#172033] dark:text-slate-200 transition-all duration-300">
       {/* Brand Header */}
-      <div className={`flex flex-col gap-4 px-4 py-5 ${!isSidebarOpen ? 'items-center' : ''}`}>
+      <div className={`flex flex-col gap-2.5 px-4 pt-3.5 pb-2 ${!isSidebarOpen ? 'items-center' : ''}`}>
         <Link to="/" className={`flex items-center gap-3 ${!isSidebarOpen ? 'justify-center' : ''} group`}>
           {logo ? (
             <img src={logo} alt={t('app_header.system_logo')} className="h-10 w-auto object-contain rounded-xl shadow-sm" />
@@ -851,7 +851,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
         </Link>
 
         {/* Search Bar */}
-        <div className={`relative w-full mt-1 transition-all duration-300 ${!isSidebarOpen ? 'px-0 opacity-0 h-0 overflow-hidden' : 'opacity-100 h-10'}`}>
+        <div className={`relative w-full transition-all duration-300 ${!isSidebarOpen ? 'px-0 opacity-0 h-0 overflow-hidden' : 'opacity-100 h-9'}`}>
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
             <svg className="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -868,7 +868,7 @@ const VerticalNavbar: React.FC<VerticalNavbarProps> = ({ isSidebarOpen, toggleSi
       </div>
 
       {/* Menu List */}
-      <ul className="flex flex-col space-y-1 pt-2 pb-6 flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+      <ul className="flex flex-col space-y-0.5 pt-1 pb-4 flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-10 gap-3">
             <div className="w-8 h-8 border-4 border-slate-200 dark:border-slate-700 border-t-[#7C3AED] dark:border-t-[#A78BFA] rounded-full animate-spin"></div>

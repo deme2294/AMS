@@ -9,27 +9,32 @@ const con = require("../models/db");
 const addUser = async (req, res) => {
   const { fname, lname, email, phone, department_id, role_id, user_name, password, status = '1' } = req.body;
 
-  if (!user_name || !password || !email || !fname || !lname) {
+  const cleanUser = user_name ? String(user_name).trim() : '';
+  const cleanEmail = email ? String(email).trim() : '';
+  const cleanFname = fname ? String(fname).trim() : '';
+  const cleanLname = lname ? String(lname).trim() : '';
+  const normalizedPhone = phone ? String(phone).replace(/[\s\-()]/g, '').trim() : '';
+
+  if (!cleanUser || !password || !cleanEmail || !cleanFname || !cleanLname) {
     return res.status(400).json({ message: "Missing required fields (username, password, email, first name, last name)" });
   }
 
   // Phone Validation (Optional but must be valid if provided)
-  const phoneRegex = /^(\+251|0)[79]\d{8}$/;
-  if (phone && !phoneRegex.test(phone)) {
-    return res.status(400).json({ message: "Invalid phone number format. Use +251 9... or 09..." });
+  const phoneRegex = /^(\+?\d{9,15}|0[79]\d{8})$/;
+  if (normalizedPhone && !phoneRegex.test(normalizedPhone)) {
+    return res.status(400).json({ message: "Invalid phone number format. Use +2519... or 09..." });
   }
 
   // Email Validation
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
+  if (!emailRegex.test(cleanEmail)) {
     return res.status(400).json({ message: "Invalid email address format" });
   }
 
-  // Strong password policy: min 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special char
-  const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-  if (!passwordRegex.test(password)) {
+  // Password policy: minimum 8 characters (matches frontend AddNewUserPage validation)
+  if (String(password).length < 8) {
     return res.status(400).json({
-      message: "Password does not meet security requirements. It must be at least 8 characters long and include uppercase, lowercase, numbers, and special characters (@$!%*?&)."
+      message: "Password must be at least 8 characters long."
     });
   }
 
@@ -58,10 +63,10 @@ const addUser = async (req, res) => {
       "INSERT INTO employees (name, fname, lname, email, phone, department_id, role_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
       [
         empName,
-        fname.trim(),
-        lname.trim(),
-        email.trim(),
-        phone ? phone.trim() : null,
+        cleanFname,
+        cleanLname,
+        cleanEmail,
+        normalizedPhone || null,
         department_id ? Number(department_id) : null,
         role_id ? Number(role_id) : null
       ]
@@ -102,9 +107,10 @@ const updateUser = async (req, res) => {
   const { fname, lname, user_name, email, phone, department_id, role_id, password, status } = req.body;
 
   // Phone Validation
-  const phoneRegex = /^(\+251|0)[79]\d{8}$/;
-  if (phone && !phoneRegex.test(phone)) {
-    return res.status(400).json({ message: "Invalid phone number format. Use +251 9... or 09..." });
+  const normalizedPhone = phone ? String(phone).replace(/[\s\-()]/g, '').trim() : '';
+  const phoneRegex = /^(\+?\d{9,15}|0[79]\d{8})$/;
+  if (normalizedPhone && !phoneRegex.test(normalizedPhone)) {
+    return res.status(400).json({ message: "Invalid phone number format. Use +2519... or 09..." });
   }
 
   // Email Validation if provided
@@ -171,7 +177,7 @@ const updateUser = async (req, res) => {
           lname ? lname.trim() : null,
           fullName || null,
           email ? email.trim() : null,
-          phone ? phone.trim() : null,
+          normalizedPhone || null,
           department_id !== undefined ? (department_id ? Number(department_id) : null) : null,
           role_id !== undefined ? (role_id ? Number(role_id) : null) : null,
           employee_id
@@ -197,11 +203,10 @@ const updateUser = async (req, res) => {
     }
 
     if (password && password.trim() !== "") {
-      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-      if (!passwordRegex.test(password)) {
+      if (String(password).trim().length < 8) {
         await connection.rollback();
         return res.status(400).json({
-          message: "New password does not meet security requirements. It must be at least 8 characters long and include uppercase, lowercase, numbers, and special characters (@$!%*?&)."
+          message: "New password must be at least 8 characters long."
         });
       }
       const hashedPassword = await bcrypt.hash(password, 10);
